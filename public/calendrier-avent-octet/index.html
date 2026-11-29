@@ -31,7 +31,7 @@
     if (!/^(www\.)?lesingedunumerique\.fr$/.test(location.hostname)) return;
     try { if (localStorage.getItem('lsdn-no-stats')) return; } catch {}
     const body = JSON.stringify({ p: location.pathname, r: document.referrer, u: new URLSearchParams(location.search).get('utm_source') });
-    navigator.sendBeacon('https://admin.stan-bouchet.fr/api/public/lsdn/nav', new Blob([body], { type: 'text/plain' }));
+    navigator.sendBeacon('https://admin.stan-bouchet.fr/api/public/audience/nav', new Blob([body], { type: 'text/plain' }));
   })();
 </script>
 </head>
