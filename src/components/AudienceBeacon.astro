@@ -4,8 +4,8 @@
 // Rien n'est stocké dans le navigateur. Pour exclure ses propres visites :
 // localStorage.setItem('lsdn-no-stats', '1') dans la console du site.
 const endpoint = import.meta.env.DEV
-  ? (import.meta.env.PUBLIC_LSDN_STATS_ENDPOINT ?? 'http://localhost:3000/api/public/lsdn/nav')
-  : 'https://admin.stan-bouchet.fr/api/public/lsdn/nav';
+  ? (import.meta.env.PUBLIC_LSDN_STATS_ENDPOINT ?? 'http://localhost:3000/api/public/audience/nav')
+  : 'https://admin.stan-bouchet.fr/api/public/audience/nav';
 const dev = import.meta.env.DEV;
 ---
 
