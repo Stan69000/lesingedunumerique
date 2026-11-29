@@ -70,8 +70,8 @@ function write(storageKey, value) {
 
 const KEY = SITE ? 'octet-avent-2026' : 'octet-avent-2026-sandbox-v2';
 const STATS_KEY = KEY + '-stats';
-// v2 : le son passe activé par défaut ; l'ancienne clé avait enregistré « coupé » chez tout le monde.
-const PREFS_KEY = 'octet-avent-prefs-v2';
+// Nouvelle clé (son activé par défaut) : l'ancienne, 'octet-avent-prefs', avait enregistré « coupé » chez tout le monde.
+const PREFS_KEY = 'octet-avent-son';
 const isDay = (d) => Number.isInteger(d) && d >= 1 && d <= 24;
 const valid = (v) => ({
   day: isDay(v?.day) ? v.day : 1,
