@@ -120,10 +120,18 @@ const STAT_LABELS = {
   carnet: 'Carnets imprimés',
   game: 'Grands jeux ouverts', agenda: 'Rappels ajoutés à l’agenda', links: 'Liens de reprise copiés',
 };
+// Sur le site, chaque action part aussi, anonyme, vers le suivi de l'admin (nom de l'action seulement).
+const STATS_URL = SITE ? document.querySelector('meta[name="avent-stats"]')?.content : undefined;
+function beacon(event) {
+  if (!STATS_URL || event === 'visits' || navigator.webdriver || !navigator.sendBeacon) return;
+  try { if (localStorage.getItem('lsdn-no-stats')) return; } catch {}
+  navigator.sendBeacon(STATS_URL, new Blob([JSON.stringify({ e: event })], { type: 'text/plain' }));
+}
 function count(event) {
   stats[event] = (stats[event] ?? 0) + 1;
   write(STATS_KEY, stats);
   renderStats();
+  beacon(event);
 }
 function renderStats() {
   $('stats').replaceChildren(...Object.entries(STAT_LABELS).flatMap(([k, label]) => [h('dt', { text: label }), h('dd', { text: String(stats[k] ?? 0) })]));
