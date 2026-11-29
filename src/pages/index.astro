@@ -16,7 +16,7 @@ import { getPlanches, planchePath } from '../lib/bd';
 import { getPublishedBriefs } from '../lib/briefs';
 import aLaUne from '../data/a-la-une.json';
 import { lexique } from '../lib/lexique';
-import { footerNav } from '../config/nav';
+import { footerNav, linkAttrs } from '../config/nav';
 import '../styles/global.css';
 import '../styles/home.css';
 
@@ -342,7 +342,7 @@ const currentPath = Astro.url.pathname;
             <h2 class="footer-line-label">Menu</h2>
             <ul class="footer-line-content footer-links">
 {footerNav.map((item) => (
-<li><a href={item.href}>{item.label}</a></li>
+<li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>
 ))}
             </ul>
           </div>

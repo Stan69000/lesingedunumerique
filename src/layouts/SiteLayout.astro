@@ -6,7 +6,7 @@ import FooterProjects from '../components/FooterProjects.astro';
 import MaintenanceContent from '../components/MaintenanceContent.astro';
 import ShareButtons from '../components/ShareButtons.astro';
 import { siteSettings } from '../config/site';
-import { footerNav } from '../config/nav';
+import { footerNav, linkAttrs } from '../config/nav';
 
 interface Props {
   title: string;
@@ -117,7 +117,7 @@ const isVeillePage = currentPath.startsWith('/veille');
                   <h2 class="footer-line-label">Menu</h2>
                   <ul class="footer-line-content footer-links">
 {footerNav.map((item) => (
-<li><a href={item.href}>{item.label}</a></li>
+<li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>
 ))}
                   </ul>
                 </div>

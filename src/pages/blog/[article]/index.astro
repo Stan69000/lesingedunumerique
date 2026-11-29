@@ -13,7 +13,7 @@ import OctetBook from '../../../components/OctetBook.astro';
 import { siteSettings } from '../../../config/site';
 import essentiels from '../../../data/essentiels.json';
 import { estimateReadingTimeMinutes } from '../../../lib/reading-time';
-import { footerNav } from '../../../config/nav';
+import { footerNav, linkAttrs } from '../../../config/nav';
 
 export async function getStaticPaths() {
   const allEntries = await getCollection('blog');
@@ -787,7 +787,7 @@ const articleSchema = {
                         <span class="footer-line-label">Menu</span>
                         <ul class="footer-line-content footer-links">
 {footerNav.map((item) => (
-<li><a href={item.href}>{item.label}</a></li>
+<li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>
 ))}
                         </ul>
                       </div>
