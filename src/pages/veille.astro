@@ -99,24 +99,10 @@ function sectionDefaultTag(sectionKey = '') {
 
 function tagsForArticle(article, sectionKey = '') {
   const sectionTag = sectionDefaultTag(sectionKey || article?.blockKey || '');
-  const sourceTag = sourceLabel(article)
-    .trim()
-    .toLowerCase()
-    .replace(/^www\./i, '')
-    .replace(/\.gouv\.fr$/i, ' gouv')
-    .replace(/\.(fr|com|org|net|eu|info)$/i, '')
-    .replace(/[^a-z0-9\s-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 20);
   const seed = [sectionTag, ...(article?.tags || [])];
-  if (sourceTag && sourceTag.length >= 3) seed.push(sourceTag);
   return uniqueTags(seed, 4);
 }
 
-const allSources = [...new Set(allArticles.map((article) => sourceLabel(article)).filter(Boolean))].sort((a, b) =>
-  a.localeCompare(b, 'fr'),
-);
 const allTags = [
   ...new Set(
     allArticles
@@ -126,24 +112,22 @@ const allTags = [
   ),
 ].sort((a, b) => a.localeCompare(b, 'fr'));
 
+const pageTitle = 'Alertes arnaques et fuites de données | Le Singe Du Numérique';
+const pageDescription =
+  'La veille du Singe Du Numérique, association d’inclusion numérique : les arnaques qui circulent et les fuites de données récentes, avec les bons réflexes et les contacts utiles, sans jargon.';
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Cyber Veille',
-  description:
-    'Ne laissez pas les arnaques vous surprendre. Mise à jour à 7h00, 13h00 et 18h00.',
+  name: 'Alertes arnaques et fuites de données',
+  description: pageDescription,
+  url: 'https://lesingedunumerique.fr/veille/',
   inLanguage: 'fr-FR',
-  mainEntity: {
-    '@type': 'ItemList',
-    numberOfItems: allArticles.length,
-    itemListElement: allArticles.slice(0, 24).map((article, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      url: safeHttpUrl(article.url) || undefined,
-      name: article.title,
-      datePublished: article.publishedAt,
-      publisher: sourceLabel(article),
-    })),
+  about: ['Arnaques en ligne', 'Fuites de données', 'Prévention numérique'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'Le Singe Du Numérique',
+    url: 'https://lesingedunumerique.fr/',
   },
 };
 
@@ -196,16 +180,15 @@ function isFranceArticle(article) {
 ---
 
 <SiteLayout
-  title="Alertes arnaques | Le Singe Du Numérique"
-  description="Ne laissez pas les arnaques vous surprendre. Savoir, c’est déjà une protection."
-  eyebrow="Arnaques et fuites de données"
-  headline="Alertes"
-  accent="arnaques"
-  intro={`⚠️ Ne laissez pas les arnaques vous surprendre
+  title={pageTitle}
+  description={pageDescription}
+  eyebrow="La veille du Singe"
+  headline="Alertes arnaques"
+  accent="et fuites de données"
+  intro={`Les arnaques changent souvent de visage : faux colis, faux conseiller bancaire, faux message des impôts… Et quand un site se fait voler ses données, ses clients ne le savent pas toujours.
 
-Savoir, c’est déjà une protection.
-Informez-vous, partagez, protégez-vous… et protégez les autres.
-Mise à jour hebdomadaire lorsqu’il y a de nouvelles actualités détectées.`}
+Ici, le Singe Du Numérique rassemble ces alertes pour que chacun puisse les repérer à temps, sans jargon et sans jugement. Savoir, c’est déjà se protéger… et protéger les autres.
+La page se met à jour automatiquement plusieurs fois par jour.`}
   showShare={false}
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -244,7 +227,6 @@ Mise à jour hebdomadaire lorsqu’il y a de nouvelles actualités détectées.`
           <span class="filter-label">Site d’origine</span>
           <select id="veille-source" class="filter-input">
             <option value="">Tous les sites</option>
-            {allSources.map((source) => <option value={source}>{source}</option>)}
           </select>
         </label>
 
@@ -296,7 +278,7 @@ Mise à jour hebdomadaire lorsqu’il y a de nouvelles actualités détectées.`
           <p class="empty-state">Aucune alerte récente pour le moment. Les contacts utiles restent disponibles en haut de page.</p>
         ) : (
           <>
-          <div class="veille-grid" data-section-grid>
+          <div class="veille-grid" data-section-grid data-nosnippet>
             {visibleArticles.map((article, index) => {
               const articleTags = tagsForArticle(article, section.key);
               const articleSource = sourceLabel(article);
@@ -322,7 +304,7 @@ Mise à jour hebdomadaire lorsqu’il y a de nouvelles actualités détectées.`
                       })}
                     </time>
                   </p>
-                  <h3>{article.title}</h3>
+                  <p class="card-title">{article.title}</p>
                 </header>
 
                 {articleTags.length > 0 && (
@@ -378,6 +360,12 @@ Mise à jour hebdomadaire lorsqu’il y a de nouvelles actualités détectées.`
     const internationalInput = document.getElementById('veille-international');
     const resetButton = document.getElementById('veille-reset');
     const cards = Array.from(document.querySelectorAll('.veille-card'));
+    if (sourceSelect instanceof HTMLSelectElement) {
+      const sources = [...new Set(cards.map((card) => card.getAttribute('data-source') || '').filter(Boolean))].sort(
+        (a, b) => a.localeCompare(b, 'fr'),
+      );
+      for (const source of sources) sourceSelect.add(new Option(source, source));
+    }
     const sectionLimits = new Map();
     const DEFAULT_VISIBLE_PER_SECTION = 6;
 
@@ -873,9 +861,12 @@ Mise à jour hebdomadaire lorsqu’il y a de nouvelles actualités détectées.`
     white-space: normal;
   }
 
-  .card-head h3 {
+  .card-head .card-title {
     margin: 0.45rem 0 0;
+    color: var(--text-main);
     font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     line-height: 1.4;
   }
 
