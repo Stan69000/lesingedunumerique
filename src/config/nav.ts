@@ -4,6 +4,7 @@ export interface NavItem {
   href: string;
   label: string;
   matchPrefix?: boolean;
+  newTab?: boolean;
 }
 
 export const mainNav: NavItem[] = [
@@ -15,7 +16,7 @@ export const mainNav: NavItem[] = [
   { href: '/outils/', label: 'Nos outils', matchPrefix: true },
   { href: '/asso/', label: 'L’association' },
   { href: '/contact/', label: 'Contact' },
-  ...(aventEnAvant() ? [{ href: AVENT_HREF, label: 'Calendrier de l’Avent' }] : []),
+  ...(aventEnAvant() ? [{ href: AVENT_HREF, label: 'Calendrier de l’Avent', newTab: true }] : []),
 ];
 
 export const navCta: NavItem = { href: '/adhesion/', label: 'Rejoindre' };
@@ -28,6 +29,9 @@ export const footerNav: NavItem[] = [
   { href: '/plan-du-site/', label: 'Plan du site' },
   { href: '/mentions-legales/', label: 'Mentions légales' },
 ];
+
+export const linkAttrs = (item: NavItem) =>
+  item.newTab ? { target: '_blank', rel: 'noopener', 'aria-label': `${item.label} (nouvel onglet)` } : {};
 
 const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') : path);
 

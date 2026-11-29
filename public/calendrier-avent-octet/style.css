@@ -21,7 +21,6 @@
   color: var(--texte);
   background: var(--creme);
 }
-html.big { font-size: 21px; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: linear-gradient(var(--nuit) 0 420px, var(--creme) 420px); }
@@ -93,7 +92,6 @@ main { max-width: 72rem; margin: 0 auto; padding: 0 1rem 2rem; }
 .avatar-mamie { background: #7c3aad; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.4rem; align-items: start; }
-html.big .layout { grid-template-columns: 1fr; }
 
 .maison { filter: drop-shadow(0 14px 24px rgba(13, 31, 64, .2)); }
 .roof { position: relative; background: #7d2b22; clip-path: polygon(50% 0, 100% 100%, 0 100%); height: 110px; display: grid; place-items: end center; padding-bottom: 14px; }
@@ -147,7 +145,6 @@ html.big .layout { grid-template-columns: 1fr; }
 .legend > span { display: inline-flex; align-items: center; gap: .35rem; margin-right: .6rem; }
 
 .side { display: grid; gap: 1rem; }
-html.big .side { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .card { background: var(--papier); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 1rem 1.1rem; }
 .card p:last-child { margin-bottom: 0; }
 .tree-card { text-align: center; }

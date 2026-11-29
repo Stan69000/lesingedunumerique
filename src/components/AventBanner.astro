@@ -9,7 +9,7 @@ import { AVENT_FIN, AVENT_HREF, aventEnAvant } from '../config/avent';
     </div>
     <div class="avent-banner-body">
       <p class="avent-banner-label">Du 1er au 24 décembre</p>
-      <h2 id="avent-banner-title"><a href={AVENT_HREF}>Le calendrier de l’Avent d’Octet</a></h2>
+      <h2 id="avent-banner-title"><a href={AVENT_HREF} target="_blank" rel="noopener">Le calendrier de l’Avent d’Octet<span class="avent-banner-sr"> (nouvel onglet)</span></a></h2>
       <p>Une fenêtre par jour, des petits défis de 3 à 15 minutes à faire en famille. Le Bug a enfermé le grand jeu de la veillée : aide Octet à retrouver le code !</p>
       <span class="avent-banner-cta" aria-hidden="true">Ouvrir le calendrier →</span>
     </div>
@@ -52,6 +52,7 @@ import { AVENT_FIN, AVENT_HREF, aventEnAvant } from '../config/avent';
   .avent-banner h2 a:focus-visible { outline: none; }
   .avent-banner:focus-within { outline: 3px solid #ffd174; outline-offset: 3px; }
   .avent-banner p { margin: 0; line-height: 1.5; }
+  .avent-banner-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .avent-banner-cta { display: inline-block; margin-top: 10px; font-weight: 700; color: #ffd174; }
   @media (max-width: 560px) {
     .avent-banner { flex-direction: column; align-items: flex-start; }

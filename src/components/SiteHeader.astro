@@ -1,13 +1,13 @@
 ---
 import '../styles/links.css';
 import SearchTrigger from './SearchTrigger.astro';
-import { ariaCurrent, mainNav, navCta } from '../config/nav';
+import { ariaCurrent, linkAttrs, mainNav, navCta } from '../config/nav';
 const currentPath = Astro.url.pathname;
 ---
 <header class="site-header" data-site-header>
   <div class="site-header-inner">
     <a class="site-header-brand" href="/" aria-label="Le Singe Du Numérique, accueil"><img src="/logo.svg" width="36" height="44" alt="" /></a>
-    <nav class="site-header-nav" aria-label="Navigation principale"><ul>{mainNav.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)}>{item.label}</a></li>)}</ul></nav>
+    <nav class="site-header-nav" aria-label="Navigation principale"><ul>{mainNav.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></nav>
     <div class="site-header-actions">
       <a class="site-header-join" href={navCta.href} aria-current={ariaCurrent(navCta, currentPath)}>{navCta.label}</a>
       <button class="site-header-theme" id="theme-toggle" type="button" aria-label="Activer le thème clair" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
@@ -17,7 +17,7 @@ const currentPath = Astro.url.pathname;
   </div>
   <dialog class="site-header-dialog" id="mobile-menu" aria-labelledby="site-menu-title">
     <div class="site-header-dialog-top"><h2 id="site-menu-title">Explorer le site</h2><button type="button" data-site-menu-close aria-label="Fermer le menu principal">✕</button></div>
-    <nav aria-label="Navigation mobile"><ul>{mainNav.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)}>{item.label}</a></li>)}<li><a href={navCta.href} class="site-header-join" aria-current={ariaCurrent(navCta, currentPath)}>{navCta.label}</a></li></ul></nav>
+    <nav aria-label="Navigation mobile"><ul>{mainNav.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}<li><a href={navCta.href} class="site-header-join" aria-current={ariaCurrent(navCta, currentPath)}>{navCta.label}</a></li></ul></nav>
     <button class="site-header-mobile-theme" id="mobile-theme-btn" type="button" aria-pressed="false">Activer le thème clair</button>
   </dialog>
 </header>

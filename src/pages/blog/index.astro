@@ -8,7 +8,7 @@ import MaintenanceContent from '../../components/MaintenanceContent.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import { siteSettings } from '../../config/site';
 import { estimateReadingTimeMinutes } from '../../lib/reading-time';
-import { footerNav } from '../../config/nav';
+import { footerNav, linkAttrs } from '../../config/nav';
 
 const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
 posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -226,7 +226,7 @@ const blogSchema = {
             <span class="footer-line-label">Menu</span>
             <ul class="footer-line-content footer-links">
 {footerNav.map((item) => (
-<li><a href={item.href}>{item.label}</a></li>
+<li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>
 ))}
             </ul>
           </div>

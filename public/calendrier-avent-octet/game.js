@@ -70,7 +70,8 @@ function write(storageKey, value) {
 
 const KEY = SITE ? 'octet-avent-2026' : 'octet-avent-2026-sandbox-v2';
 const STATS_KEY = KEY + '-stats';
-const PREFS_KEY = 'octet-avent-prefs';
+// v2 : le son passe activé par défaut ; l'ancienne clé avait enregistré « coupé » chez tout le monde.
+const PREFS_KEY = 'octet-avent-prefs-v2';
 const isDay = (d) => Number.isInteger(d) && d >= 1 && d <= 24;
 const valid = (v) => ({
   day: isDay(v?.day) ? v.day : 1,
@@ -106,7 +107,7 @@ function parisDay(at = new Date()) {
 }
 if (SITE) state.day = parisDay();
 
-const prefs = { sound: false, big: false, test: false, ...read(PREFS_KEY, {}) };
+const prefs = { sound: true, test: false, ...read(PREFS_KEY, {}) };
 if (SITE) prefs.test = false;
 else if (new URLSearchParams(location.search).has('test')) prefs.test = true;
 const stats = read(STATS_KEY, {});
@@ -1700,9 +1701,7 @@ async function copyResume() {
 }
 
 function applyPrefs() {
-  document.documentElement.classList.toggle('big', prefs.big);
   $('toggle-sound').setAttribute('aria-pressed', String(prefs.sound));
-  $('toggle-big').setAttribute('aria-pressed', String(prefs.big));
   $('toggle-test').setAttribute('aria-pressed', String(prefs.test));
   $('bandeau-test').hidden = !prefs.test;
   write(PREFS_KEY, prefs);
@@ -1738,7 +1737,6 @@ $('toggle-sound').addEventListener('click', () => {
   applyPrefs();
   if (prefs.sound) sfx('pop');
 });
-$('toggle-big').addEventListener('click', () => { prefs.big = !prefs.big; applyPrefs(); });
 $('toggle-test').addEventListener('click', () => {
   prefs.test = !prefs.test;
   applyPrefs();
