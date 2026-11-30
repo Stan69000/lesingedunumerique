@@ -3,7 +3,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../config/site';
 import { getPlanches, parSaison, plancheCode, planchePath } from '../../lib/bd';
 
+import { getPublishedMangas, mangaPath } from '../../lib/mangas';
+
 const planches = await getPlanches();
+const mangaVedette = (await getPublishedMangas())[0];
 const recentes = [...planches].sort((a, b) =>
   b.data.pubDate.getTime() - a.data.pubDate.getTime() || planches.indexOf(b) - planches.indexOf(a)
 );
@@ -64,6 +67,15 @@ const itemListSchema = {
             <a href={planchePath(derniere)} class="cta-button cta-primary">Lire la dernière BD →</a>
             {premiere && <a class="bd-start" href={planchePath(premiere)}>Découvrir la série depuis le début</a>}
           </div>
+        </section>
+      )}
+
+      {mangaVedette && (
+        <section class="bd-archives" aria-labelledby="bd-mangas-title">
+          <h2 id="bd-mangas-title">Mangas du Singe</h2>
+          <p>{mangaVedette.data.description}</p>
+          <p><a class="cta-button cta-primary" href={mangaPath(mangaVedette)}>Lire {mangaVedette.data.title}</a></p>
+          <p><a href="/bd/mangas/">Voir tous les mangas</a></p>
         </section>
       )}
 
