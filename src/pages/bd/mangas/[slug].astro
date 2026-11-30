@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import MangaReader from '../../../components/MangaReader.astro';
+import { getPublishedMangas } from '../../../lib/mangas';
+
+export async function getStaticPaths() {
+  return (await getPublishedMangas()).map((manga) => ({ params: { slug: manga.id }, props: { manga } }));
+}
+
+interface Props { manga: CollectionEntry<'mangas'>; }
+const { manga } = Astro.props;
+const { title, description, cover, elements, pdf } = manga.data;
+---
+<SiteLayout title={`${title} | Les mangas du Singe`} headline={title} description={description}
+  intro={description} image={cover.src}>
+  <p><a href="/bd/mangas/">Voir tous les mangas</a></p>
+  <MangaReader elements={elements} />
+  {pdf && <p><a href={pdf} download>Télécharger {title} (PDF)</a></p>}
+</SiteLayout>

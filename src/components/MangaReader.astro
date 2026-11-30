@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  elements: CollectionEntry<'mangas'>['data']['elements'];
+}
+
+const { elements } = Astro.props;
+const messageLabels = {
+  vocal: 'Message vocal', sms: 'SMS', appel: 'Appel', fichier: 'Fichier', notification: 'Notification',
+};
+const firstPanel = elements.findIndex((element) => element.type === 'case');
+---
+<div class="manga-reader">
+  {elements.map((element, index) => {
+    switch (element.type) {
+      case 'scene':
+        return <h2 class="scene">{element.text}</h2>;
+      case 'case':
+        return <img class="case" src={element.src} alt={element.alt} width={element.width} height={element.height}
+          loading={index === firstPanel ? 'eager' : 'lazy'}
+          fetchpriority={index === firstPanel ? 'high' : undefined} decoding="async" />;
+      case 'bulle':
+        return <p class:list={['bulle', element.cote]}>
+          <span class="manga-sr-only">{element.personnage} : </span>{element.text}
+        </p>;
+      case 'message':
+        return <div class="message">
+          <p class="message-label">{messageLabels[element.format]} · {element.expediteur}</p>
+          <p>{element.text}</p>
+        </div>;
+      case 'regard-octet':
+        return <section class="octet">
+          <h2>Le Regard d’Octet</h2>
+          <p><strong>{element.question}</strong></p>
+          <p>{element.conseil}</p>
+          <p><a href={element.source.url}>{element.source.titre}</a></p>
+        </section>;
+    }
+  })}
+</div>
+<style>
+  .manga-reader {
+    max-inline-size: 44rem; margin-inline: auto; padding: 1rem clamp(.5rem, 3vw, 1.5rem) 2rem;
+    color: #f5ebdd; background: #0c1015; font-size: 1.125rem; line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .manga-reader :is(h2, p) { margin: 0; color: inherit; }
+  .manga-reader > * + * { margin-block-start: 1rem; }
+  .manga-reader .scene { color: #edaa70; font-size: .95rem; margin-block: 1.75rem .6rem; }
+  .case { display: block; inline-size: 100%; block-size: auto; }
+  .manga-reader .bulle {
+    inline-size: fit-content; max-inline-size: 92%; border-radius: 1rem; padding: .5em .8em;
+    background: #f5ebdd; color: #0c1015; margin-block-start: .5rem; white-space: pre-line;
+  }
+  .droite { margin-inline-start: auto !important; }
+  .message, .octet { padding: .75rem; background: #19242d; border-radius: .5rem; }
+  .message p, .octet p { white-space: pre-line; }
+  .message p + p, .octet p { margin-block-start: .45rem; }
+  .manga-reader .message-label { font-weight: 700; color: #edaa70; font-size: .9rem; }
+  .octet { margin-block-start: 2rem; }
+  .octet a { color: #edaa70; text-decoration: underline; }
+  .manga-sr-only {
+    position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+</style>

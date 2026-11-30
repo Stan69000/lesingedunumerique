@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { getPublishedMangas, mangaPath } from '../../../lib/mangas';
+
+const mangas = await getPublishedMangas();
+---
+<SiteLayout title="Mangas du Singe | Le Singe Du Numérique" headline="Mangas du Singe"
+  description="Des histoires du Singe du Numérique à lire en défilant, sur téléphone ou ordinateur."
+  noindex={mangas.length === 0}>
+  <p><a href="/bd/">Les BD d’Octet</a></p>
+  {mangas.length === 0 ? <p>Les premiers mangas arrivent bientôt.</p> : (
+    <ul class="manga-list">
+      {mangas.map((manga) => (
+        <li>
+          <article>
+            <img src={manga.data.cover.src} alt={manga.data.cover.alt} width={manga.data.cover.width}
+              height={manga.data.cover.height} loading="lazy" decoding="async" />
+            <h2><a href={mangaPath(manga)}>{manga.data.title}</a></h2>
+            <p>{manga.data.description}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )}
+</SiteLayout>
+<style>
+  .manga-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; padding: 0; }
+  .manga-list li { list-style: none; }
+  .manga-list img { display: block; inline-size: 100%; block-size: auto; }
+</style>
