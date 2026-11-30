@@ -1,0 +1,524 @@
+{
+  "title": "C’est bien moi",
+  "description": "À Lyon, quatre amis préparent leur premier concert. Un message vocal vient bousculer leurs plans.",
+  "pubDate": "2026-11-30",
+  "draft": false,
+  "tags": [
+    "Manga",
+    "Webtoon",
+    "Arnaques en ligne",
+    "Usurpation d’identité"
+  ],
+  "cover": {
+    "src": "/bd/mangas/c-est-bien-moi/case-01.webp",
+    "alt": "Au bord de la Saône, Lina approche de la salle éclairée avec sa guitare sur le dos.",
+    "width": 1024,
+    "height": 380
+  },
+  "elements": [
+    {
+      "type": "scene",
+      "text": "Lyon · La veille du concert"
+    },
+    {
+      "type": "case",
+      "alt": "Au bord de la Saône, Lina approche de la salle éclairée avec sa guitare sur le dos.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-01.webp"
+    },
+    {
+      "type": "case",
+      "alt": "Sur scène, Lina joue de la guitare. Milo est assis près du micro, une tasse devant lui.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-02.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Six mois qu’on répète dans mon salon. Demain, y aura des gens qu’on connaît pas.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "On a vendu douze places. On en connaît neuf.",
+      "cote": "droite"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Je pourrai te voir d’ici pendant le premier morceau, Milo ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Cherche la régie lumière. Je serai juste à côté de Nabil.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Yasmine filme Lina et Milo, téléphone tenu à la verticale. Camille la regarde depuis le bord de la scène.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-03.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Yasmine",
+      "text": "Je filme le refrain. Ça fera un extrait pour annoncer le concert.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "Envoie-le à Lina, Yasmine. Je termine les horaires et le budget.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Dans les coulisses, Milo tient sa tasse. Lina lui sourit, le menton posé dans la main.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-04.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Merci pour le coup de main. Je te dois un café.",
+      "cote": "droite"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Vu le boulot, une cafetière.",
+      "cote": "gauche"
+    },
+    {
+      "type": "scene",
+      "text": "Plus tard, chez Camille"
+    },
+    {
+      "type": "case",
+      "alt": "Assise à sa table de cuisine, Camille regarde son téléphone. Un cahier est ouvert près de sa tasse.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-05.webp"
+    },
+    {
+      "type": "message",
+      "format": "notification",
+      "expediteur": "Planning de Camille",
+      "text": "Inès à l’accueil. Jules à la billetterie. Nabil à la sono. Je garde la caisse."
+    },
+    {
+      "type": "message",
+      "format": "notification",
+      "expediteur": "Le groupe des bénévoles",
+      "text": "« Milo » a envoyé un message vocal."
+    },
+    {
+      "type": "case",
+      "alt": "Camille porte le téléphone à son oreille. Elle fixe le vide, attentive.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-06.webp"
+    },
+    {
+      "type": "message",
+      "format": "vocal",
+      "expediteur": "Milo, nom affiché",
+      "text": "Camille, tu peux passer la liste des bénévoles et leurs numéros à la remplaçante ? Je te dois un café."
+    },
+    {
+      "type": "case",
+      "alt": "Camille appuie sur l’écran, juste à côté de l’icône du document.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-07.webp"
+    },
+    {
+      "type": "message",
+      "format": "fichier",
+      "expediteur": "Camille",
+      "text": "Message envoyé : Liste des bénévoles.pdf"
+    },
+    {
+      "type": "scene",
+      "text": "Le lendemain · Avant l’ouverture"
+    },
+    {
+      "type": "case",
+      "alt": "À l’entrée de la salle, Camille aborde Lina tandis qu’un bénévole prépare les chaises derrière elles.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-08.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "T’as changé l’heure des balances ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Non. Pourquoi ?",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Lina traverse les rangées de chaises vides en lisant son téléphone.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-09.webp"
+    },
+    {
+      "type": "message",
+      "format": "sms",
+      "expediteur": "Inès",
+      "text": "On m’a dit de venir à 20 h."
+    },
+    {
+      "type": "message",
+      "format": "sms",
+      "expediteur": "Nabil, à la sono",
+      "text": "On m’a dit de rester chez moi."
+    },
+    {
+      "type": "message",
+      "format": "sms",
+      "expediteur": "Jules",
+      "text": "Je croyais être remplacé."
+    },
+    {
+      "type": "case",
+      "alt": "En coulisses, Yasmine et Lina consultent leurs téléphones. Elles écarquillent les yeux.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-10.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Yasmine",
+      "text": "Ils ont tous reçu un message différent.",
+      "cote": "gauche"
+    },
+    {
+      "type": "case",
+      "alt": "Dans les coulisses, Lina tient son téléphone à l’oreille, près d’une issue éclairée en vert.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-11.webp"
+    },
+    {
+      "type": "message",
+      "format": "appel",
+      "expediteur": "Lina, vers le numéro habituel de Milo",
+      "text": "Milo ? T’as demandé la liste ?"
+    },
+    {
+      "type": "case",
+      "alt": "Sur le quai, Milo s’arrête avec son sac de courses. Il ouvre la bouche, surpris.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-12.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Quelle liste ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "case",
+      "alt": "Assis côte à côte en coulisses, Lina et Milo se penchent sur le téléphone qu’elle tient.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-13.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Écoute. Elle a cru que c’était toi.",
+      "cote": "gauche"
+    },
+    {
+      "type": "case",
+      "alt": "Milo fixe l’écran. Son regard change en écoutant le début du vocal.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-14.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Remets le début.",
+      "cote": "droite"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Tu reconnais ta voix ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Écoute derrière. Les deux notes que t’as ratées à la fin du refrain.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Sur le téléphone tenu à la verticale, la vidéo montre Lina à la guitare et Milo assis à côté d’elle, sous les projecteurs.",
+      "width": 1024,
+      "height": 341,
+      "src": "/bd/mangas/c-est-bien-moi/case-15.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "C’est la vidéo de la répète. Je l’ai publiée hier soir.",
+      "cote": "gauche"
+    },
+    {
+      "type": "case",
+      "alt": "Camille arrive, téléphone en main. Lina se retourne. Milo est en retrait.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-16.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "Lina. Tu veux vraiment que je fasse le virement ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "message",
+      "format": "vocal",
+      "expediteur": "« Lina », nom affiché",
+      "text": "Le technicien nous lâche. Fais l’avance au remplaçant. 480 €. Il me faut la confirmation tout de suite."
+    },
+    {
+      "type": "case",
+      "alt": "Sur le seuil de la salle, Lina se tient devant Camille et lui montre son propre téléphone.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-17.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Camille. Regarde-moi. Je suis là. J’ai rien demandé.",
+      "cote": "droite"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "J’ai rien validé. Mais j’avais déjà ouvert l’appli de la banque.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Ils ont dit à Nabil de rester chez lui. Pour qu’on croie au remplaçant.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Camille baisse les yeux, le poing près de la bouche. Lina tire une chaise pour s’asseoir près d’elle.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-18.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "Pour la liste… Il avait sa photo. Et quand j’ai entendu sa voix…",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Moi aussi, j’aurais reconnu sa voix.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Lina passe un appel. Assis à côté d’elle, Milo prend des notes.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-19.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Inès ? C’est Lina. Le concert a lieu. Je t’explique. T’as deux minutes ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "message",
+      "format": "sms",
+      "expediteur": "Lina, au groupe des bénévoles",
+      "text": "Un faux vocal circule.\nAucun virement à faire.\nSi vous avez reçu un message, gardez-le et appelez-moi."
+    },
+    {
+      "type": "case",
+      "alt": "Derrière la vitre, Lina observe les personnes qui attendent dehors.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-20.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Tu crois qu’ils vont revenir ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "case",
+      "alt": "Camille accueille Jules. Il tend un carton de billets. Les deux sourient.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-21.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "Jules. Je croyais que tu venais plus.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Jules",
+      "text": "J’allais pas te laisser porter ça.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Les amis préparent la salle. Milo s’occupe des câbles, Yasmine et Camille du matériel. D’autres installent les chaises.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-22.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "Jules à la billetterie. Nabil à la sono. Il manque juste Inès à l’accueil.",
+      "cote": "droite"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Elle arrive. Je viens de l’avoir.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Les virements, on les vérifie au téléphone, même si c’est moi.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Yasmine",
+      "text": "Et les numéros qui ont circulé ?",
+      "cote": "droite"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "La présidente appelle chacun. On lui a donné les messages.",
+      "cote": "gauche"
+    },
+    {
+      "type": "case",
+      "alt": "Lina accorde sa guitare. Milo se retourne en réglant un projecteur.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-23.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Au fond ?",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Au fond.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "La salle est pleine. Lina chante et joue sous la lumière dorée. Milo la regarde depuis le fond.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-24.webp"
+    },
+    {
+      "type": "scene",
+      "text": "Après le concert"
+    },
+    {
+      "type": "case",
+      "alt": "Les chaises sont empilées. Lina range sa guitare et Camille termine de vider la salle.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-25.webp"
+    },
+    {
+      "type": "case",
+      "alt": "Assises côte à côte devant la salle, Lina tend un café à Camille.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-26.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Camille",
+      "text": "J’entends encore son « je te dois un café ». C’était tellement lui.",
+      "cote": "gauche"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Lina",
+      "text": "Tu pouvais pas le deviner.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "En fermant la porte, Milo se retourne vers les deux amies avec un sourire.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-27.webp"
+    },
+    {
+      "type": "bulle",
+      "personnage": "Milo",
+      "text": "Par contre… celui-là, c’est vraiment moi qui le paie.",
+      "cote": "droite"
+    },
+    {
+      "type": "case",
+      "alt": "Lina, Milo et Camille s’éloignent ensemble sur le quai, une tasse à la main. Le jour se lève.",
+      "width": 1024,
+      "height": 380,
+      "src": "/bd/mangas/c-est-bien-moi/case-28.webp"
+    },
+    {
+      "type": "regard-octet",
+      "question": "Qu’est-ce qui t’aurait mis la puce à l’oreille ?",
+      "conseil": "Une voix familière peut être imitée. Si un vocal te demande de l’argent ou des infos sur d’autres personnes, rappelle ton contact au numéro que tu connais pour vérifier la demande.",
+      "source": {
+        "titre": "Ministère de l’Économie",
+        "url": "https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/deepfakes-hypertrucage-et-arnaques-lintelligence-artificielle-comment-les-reperer-et-vous-en-proteger"
+      }
+    }
+  ],
+  "pdf": "/bd/mangas/c-est-bien-moi/c-est-bien-moi.pdf"
+}
