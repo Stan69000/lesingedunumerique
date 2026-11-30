@@ -147,7 +147,7 @@
     },
     {
       "type": "scene",
-      "text": "Le lendemain · Avant l’ouverture"
+      "text": "Le lendemain, à la salle · Ouverture dans une heure"
     },
     {
       "type": "case",
@@ -167,6 +167,10 @@
       "personnage": "Lina",
       "text": "Non. Pourquoi ?",
       "cote": "droite"
+    },
+    {
+      "type": "scene",
+      "text": "Dans la salle · Trois bénévoles manquent à l’appel"
     },
     {
       "type": "case",
@@ -203,7 +207,7 @@
     {
       "type": "bulle",
       "personnage": "Yasmine",
-      "text": "Ils ont tous reçu un message différent.",
+      "text": "Inès croit que l’heure a changé. Jules pense qu’il est remplacé. Et Nabil ne vient plus.",
       "cote": "gauche"
     },
     {
@@ -233,6 +237,10 @@
       "cote": "gauche"
     },
     {
+      "type": "scene",
+      "text": "Peu après · Milo rejoint Lina en coulisses"
+    },
+    {
       "type": "case",
       "alt": "Assis côte à côte en coulisses, Lina et Milo se penchent sur le téléphone qu’elle tient.",
       "width": 1024,
@@ -242,7 +250,7 @@
     {
       "type": "bulle",
       "personnage": "Lina",
-      "text": "Écoute. Elle a cru que c’était toi.",
+      "text": "Écoute le vocal d’hier. Camille a cru que c’était toi.",
       "cote": "gauche"
     },
     {
@@ -272,16 +280,20 @@
     },
     {
       "type": "case",
-      "alt": "Sur le téléphone tenu à la verticale, la vidéo montre Lina à la guitare et Milo assis à côté d’elle, sous les projecteurs.",
+      "alt": "Le téléphone est posé à la verticale entre Lina et Milo. La vidéo montre Lina à la guitare et son frère assis à côté, sous les projecteurs.",
       "width": 1024,
       "height": 341,
-      "src": "/bd/mangas/c-est-bien-moi/case-15.webp"
+      "src": "/bd/mangas/c-est-bien-moi/case-15-revue.webp"
     },
     {
       "type": "bulle",
       "personnage": "Lina",
-      "text": "C’est la vidéo de la répète. Je l’ai publiée hier soir.",
+      "text": "Ces deux notes, elles sont dans la vidéo de la répète. Celle que j’ai publiée hier.",
       "cote": "gauche"
+    },
+    {
+      "type": "scene",
+      "text": "Quelques minutes plus tard · Un deuxième vocal arrive"
     },
     {
       "type": "case",
@@ -293,7 +305,7 @@
     {
       "type": "bulle",
       "personnage": "Camille",
-      "text": "Lina. Tu veux vraiment que je fasse le virement ?",
+      "text": "Lina, je viens de recevoir un vocal de toi. Tu veux vraiment que je fasse le virement ?",
       "cote": "gauche"
     },
     {
@@ -324,7 +336,7 @@
     {
       "type": "bulle",
       "personnage": "Lina",
-      "text": "Ils ont dit à Nabil de rester chez lui. Pour qu’on croie au remplaçant.",
+      "text": "Ils ont demandé à Nabil de rester chez lui. Le vocal que tu viens de recevoir te demande de payer son remplaçant. C’est le même piège.",
       "cote": "droite"
     },
     {
@@ -345,6 +357,10 @@
       "personnage": "Lina",
       "text": "Moi aussi, j’aurais reconnu sa voix.",
       "cote": "droite"
+    },
+    {
+      "type": "scene",
+      "text": "Avant l’ouverture · Lina rappelle les bénévoles"
     },
     {
       "type": "case",
@@ -454,6 +470,10 @@
       "cote": "droite"
     },
     {
+      "type": "scene",
+      "text": "Le concert commence"
+    },
+    {
       "type": "case",
       "alt": "La salle est pleine. Lina chante et joue sous la lumière dorée. Milo la regarde depuis le fond.",
       "width": 1024,
@@ -473,10 +493,10 @@
     },
     {
       "type": "case",
-      "alt": "Assises côte à côte devant la salle, Lina tend un café à Camille.",
+      "alt": "Assises devant la salle, Camille et Lina se sourient. Deux cafés fument entre elles.",
       "width": 1024,
       "height": 380,
-      "src": "/bd/mangas/c-est-bien-moi/case-26.webp"
+      "src": "/bd/mangas/c-est-bien-moi/case-26-revue.webp"
     },
     {
       "type": "bulle",
@@ -520,5 +540,5 @@
       }
     }
   ],
-  "pdf": "/bd/mangas/c-est-bien-moi/c-est-bien-moi.pdf"
+  "pdf": "/bd/mangas/c-est-bien-moi/c-est-bien-moi-revu.pdf"
 }
