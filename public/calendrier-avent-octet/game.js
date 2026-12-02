@@ -1558,7 +1558,8 @@ function renderCalendar(focusDay) {
     const inside = h('span', { class: 'inside' });
     if (done) inside.innerHTML = ornamentSvg(ORNAMENTS[(day - 1) % ORNAMENTS.length]);
     btn.append(inside, h('span', { class: 'shutter l' }), h('span', { class: 'shutter r' }), h('span', { class: 'num', 'aria-hidden': 'true', text: String(day) }));
-    if (tag) btn.append(h('span', { class: 'tag', 'aria-hidden': 'true', text: tag }));
+    // L'espace sépare le numéro de l'étiquette dans le texte lu (« 2 Ouvre-moi ! » et non « 2Ouvre-moi ! »).
+    if (tag) btn.append(' ', h('span', { class: 'tag', 'aria-hidden': 'true', text: tag }));
     if (spoken) btn.append(icon('voice', 'voice-mark'));
     btn.addEventListener('click', () => {
       if (!open) {
