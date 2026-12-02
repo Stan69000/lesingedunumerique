@@ -107,4 +107,44 @@ const atelier = defineCollection({
   }),
 });
 
-export const collections = { blog, bd, briefs, atelier };
+const mangaText = z.string().trim().min(1);
+const mangaImage = z.object({
+  src: z.string().regex(/^\/bd\/mangas\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/),
+  alt: mangaText,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+const mangaBlock = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('scene'), text: mangaText }),
+  mangaImage.extend({ type: z.literal('case') }),
+  z.object({
+    type: z.literal('bulle'), personnage: mangaText, text: mangaText,
+    cote: z.enum(['gauche', 'droite']),
+  }),
+  z.object({
+    type: z.literal('message'), format: z.enum(['vocal', 'sms', 'appel', 'fichier', 'notification']),
+    expediteur: mangaText, text: mangaText,
+  }),
+  z.object({
+    type: z.literal('regard-octet'), question: mangaText, conseil: mangaText,
+    source: z.object({ titre: mangaText, url: z.string().url().startsWith('https://') }),
+  }),
+]);
+
+const mangas = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/mangas' }),
+  schema: z.object({
+    title: mangaText,
+    description: mangaText,
+    pubDate: z.coerce.date(),
+    tags: z.array(mangaText).default([]),
+    draft: z.boolean().default(true),
+    cover: mangaImage,
+    pdf: z.string().regex(/^\/bd\/mangas\/[a-z0-9-]+\/[a-z0-9-]+\.pdf$/).optional(),
+    elements: z.array(mangaBlock).min(1),
+  }).refine((manga) => manga.elements.some((block) => block.type === 'case'), {
+    message: 'Un manga doit contenir au moins une case.', path: ['elements'],
+  }),
+});
+
+export const collections = { blog, bd, briefs, atelier, mangas };

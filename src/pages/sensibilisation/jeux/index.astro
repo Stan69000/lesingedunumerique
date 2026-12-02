@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../../lib/markdown-sur.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import GameCard from '../../../components/GameCard.astro';
 import { jeux, facetteUtile, optionsUtilisees, nombreDeThemes, type Facette } from '../../../lib/jeux';
@@ -51,8 +52,8 @@ const itemListSchema = {
   accent="des jeux"
   intro="Tous nos jeux de sensibilisation au numérique et à la cybersécurité, à jouer en famille, en atelier ou en classe."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(itemListSchema)} />
 
   <div class="hub">
     <section class="hub-card reveal reveal-0" aria-labelledby="catalogue-titre">

@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/markdown-sur.mjs';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { lexique } from '../lib/lexique';
 import LexiqueExplorer from '../components/LexiqueExplorer.astro';
@@ -24,7 +25,7 @@ const schema = {
   accent="d’Octet"
   intro="Un SMS de livraison douteux, des photos qui disparaissent, une appli trop curieuse… Octet part de votre quotidien pour mettre des mots sur ce qui se passe. De MCP aux faux colis, des titres HTML au clavier : piochez les mots qui vous sont utiles, sans avoir à tout connaître."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
 
   <aside class="octet-intro"><strong>🐒 « Les mots compliqués, on les débrouille ensemble. »</strong><p>Pour chaque mot : une explication, une situation qui vous parle et un réflexe à emporter. Vous pouvez aussi chercher « colis », « photos » ou « association ».</p></aside>
 

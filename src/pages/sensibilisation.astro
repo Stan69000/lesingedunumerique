@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/markdown-sur.mjs';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import GameCard from '../components/GameCard.astro';
 import {
@@ -50,7 +51,7 @@ const breadcrumbSchema = {
   accent="pour comprendre le numérique"
   intro="Des supports courts et concrets pour parler numérique et cybersécurité en famille, en atelier ou en classe."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
 
   <div class="hub">
     <section class="hub-card reveal reveal-0" aria-labelledby="demarche-titre">

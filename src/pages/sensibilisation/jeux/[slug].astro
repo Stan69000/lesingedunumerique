@@ -1,5 +1,5 @@
 ---
-import { marked } from 'marked';
+import { markdownSur, jsonLd } from '../../../lib/markdown-sur.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuTitle, jeuDescription, enPhrase, libelles, type Jeu } from '../../../lib/jeux';
 import { siteSettings } from '../../../config/site';
@@ -33,7 +33,7 @@ const publics = libelles(jeu, 'public');
 const formats = libelles(jeu, 'format');
 const [duree] = libelles(jeu, 'duree');
 
-const bodyHtml = jeu.bodyMd ? marked.parse(jeu.bodyMd) : '';
+const bodyHtml = markdownSur(jeu.bodyMd);
 
 // Les avis partent vers l'admin qui héberge le jeu (même origine que l'iframe),
 // comme les compteurs anonymes du jeu lui-même.
@@ -48,7 +48,7 @@ const avisEndpoint = `${new URL(jeu.embedUrl).origin}/api/games/${encodeURICompo
   accent="jeu interactif"
   intro={jeu.intro || jeu.description}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
 
   <section class="game-host" aria-labelledby="game-title">
     <article class="game-intro-card reveal reveal-0">
