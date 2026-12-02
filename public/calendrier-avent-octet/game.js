@@ -1542,15 +1542,18 @@ function renderCalendar(focusDay) {
     const spoken = VOICES.has('case-' + pad(day) + '-');
     const classes = ['win', 'c' + ((day * 7) % 4)];
     let tag = '';
-    let label = 'Case ' + day + ', ' + weekday(day) + ' ' + day + ' décembre';
-    if (spoken) label += ', avec une scène à écouter';
+    let etat = '';
     if (day === 24) classes.push('big24');
-    if (done) { classes.push('done'); label += ', terminée : ' + TITLES[day]; }
-    else if (!open) { classes.push('locked', 'snowy'); label += ', s’ouvrira à 7 heures'; }
-    else if (!playable) { classes.push('locked'); tag = day === state.day ? 'Aujourd’hui' : 'À écrire'; label += ', pas encore écrite dans la maquette'; }
-    else if (day === state.day) { classes.push('today'); tag = 'Ouvre-moi !'; label += ', à ouvrir aujourd’hui'; }
-    else if (day > state.day) { classes.push('testopen'); label += ', ouverte en mode test'; }
-    else { classes.push('catch'); tag = 'À rattraper'; label += ', à rattraper'; }
+    if (done) { classes.push('done'); etat = ', terminée : ' + TITLES[day]; }
+    else if (!open) { classes.push('locked', 'snowy'); etat = ', s’ouvrira à 7 heures'; }
+    else if (!playable) { classes.push('locked'); tag = day === state.day ? 'Aujourd’hui' : 'À écrire'; etat = ', pas encore écrite dans la maquette'; }
+    else if (day === state.day) { classes.push('today'); tag = 'Ouvre-moi !'; etat = ', à ouvrir aujourd’hui'; }
+    else if (day > state.day) { classes.push('testopen'); etat = ', ouverte en mode test'; }
+    else { classes.push('catch'); tag = 'À rattraper'; }
+    // Le nom lu commence par le texte affiché (« 2 Ouvre-moi ! ») : une personne
+    // qui pilote à la voix dit ce qu'elle voit (RGAA 7.1).
+    let label = 'Case ' + day + (tag ? ' ' + tag : '') + ', ' + weekday(day) + ' ' + day + ' décembre' + etat;
+    if (spoken) label += ', avec une scène à écouter';
     const btn = h('button', { type: 'button', class: classes.join(' '), 'data-day': String(day), 'aria-label': label });
     const inside = h('span', { class: 'inside' });
     if (done) inside.innerHTML = ornamentSvg(ORNAMENTS[(day - 1) % ORNAMENTS.length]);
