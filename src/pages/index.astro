@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/markdown-sur.mjs';
 import AudienceBeacon from '../components/AudienceBeacon.astro';
 import SearchDiscovery from '../components/SearchDiscovery.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -156,8 +157,8 @@ const currentPath = Astro.url.pathname;
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)}></script>
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
+    <script type="application/ld+json" set:html={jsonLd(organizationSchema)}></script>
+    <script type="application/ld+json" set:html={jsonLd(websiteSchema)}></script>
     <AudienceBeacon />
   </head>
 
