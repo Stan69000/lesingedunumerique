@@ -1,6 +1,6 @@
 ---
 import { Code } from 'astro:components';
-import { marked } from 'marked';
+import { markdownSur } from '../../../lib/markdown-sur.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { getFiches, fichePath, etagere, niveauLabel, donneesInfo, scriptFor, splitBody, statutFiche } from '../../../lib/atelier';
 import { formatBriefDate } from '../../../lib/briefs';
@@ -14,7 +14,7 @@ const { fiche, fiches } = Astro.props;
 const { data } = fiche;
 const script = scriptFor(fiche);
 const [avant, apres] = splitBody(fiche.body ?? '');
-const html = (md: string) => (md.trim() ? marked.parse(md.trim(), { async: false }) : '');
+const html = markdownSur;
 const etag = etagere(data.etagere);
 const donnees = data.donnees ? donneesInfo[data.donnees] : undefined;
 const automatique = Boolean(data.declencheur && !/menu|main/i.test(data.declencheur));

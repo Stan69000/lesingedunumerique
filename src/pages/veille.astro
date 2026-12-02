@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/markdown-sur.mjs';
 import BackToTop from '../components/BackToTop.astro';
 import ProjectRelated from '../components/ProjectRelated.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -191,7 +192,7 @@ Ici, le Singe Du Numérique rassemble ces alertes pour que chacun puisse les rep
 La page se met à jour automatiquement plusieurs fois par jour.`}
   showShare={false}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" set:html={jsonLd(structuredData)} />
   <section id="actions-rapides" class="action-strip" aria-labelledby="actions-title">
     <h2 id="actions-title">Un doute ou déjà victime ? Les bons contacts</h2>
     <ul class="action-strip-grid">
