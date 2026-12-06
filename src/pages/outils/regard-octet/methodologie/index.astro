@@ -1,7 +1,42 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { jsonLd } from '../../../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../../../config/site';
+
+const pageUrl = `${siteSettings.siteUrl}/outils/regard-octet/methodologie/`;
+const description = 'Comment Le Regard d’Octet analyse un contenu numérique : grille de lecture, quatre types de constats, outils, place de l’IA, relecture humaine, confidentialité et limites.';
+const organization = { '@type': 'NGO', name: siteSettings.siteName, url: siteSettings.siteUrl, logo: { '@type': 'ImageObject', url: `${siteSettings.siteUrl}/logo.svg` } };
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Méthodologie du Regard d’Octet : audit éditorial et accessibilité',
+    description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'fr-FR',
+    version: '2.0',
+    datePublished: '2026-12-06',
+    dateModified: '2026-12-06',
+    author: organization,
+    publisher: organization,
+    about: ['Accessibilité numérique', 'RGAA', 'Rédaction web', 'SEO', 'GEO', 'Inclusion numérique'],
+    isPartOf: { '@type': 'WebPage', name: 'Le Regard d’Octet', url: `${siteSettings.siteUrl}/outils/regard-octet/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Nos outils', item: `${siteSettings.siteUrl}/outils/` },
+      { '@type': 'ListItem', position: 3, name: 'Le Regard d’Octet', item: `${siteSettings.siteUrl}/outils/regard-octet/` },
+      { '@type': 'ListItem', position: 4, name: 'Méthodologie', item: pageUrl },
+    ],
+  },
+];
 ---
-<SiteLayout title="Le Regard d’Octet : méthodologie de l’audit éditorial | Le Singe Du Numérique" description="Découvrez comment Le Regard d’Octet analyse un contenu numérique : critères, outils, intelligence artificielle, relecture humaine, confidentialité et limites." eyebrow="Accompagnement éditorial" headline="Notre" accent="méthodologie" intro="Un regard bienveillant pour un numérique plus accessible. Notre démarche vise à aider les auteurs à rendre leurs contenus plus clairs, utiles et accessibles, sans les noter ni les juger.">
+<SiteLayout title="Le Regard d’Octet : méthodologie de l’audit éditorial | Le Singe Du Numérique" description={description} eyebrow="Accompagnement éditorial" headline="Notre" accent="méthodologie" intro="Un regard bienveillant pour un numérique plus accessible. Notre démarche vise à aider les auteurs à rendre leurs contenus plus clairs, utiles et accessibles, sans les noter ni les juger.">
+  {schemas.map((schema) => <script type="application/ld+json" set:html={jsonLd(schema)} />)}
   <section class="prose-block">
     <h2>Pourquoi cette démarche ?</h2><p><a href="/outils/regard-octet/">Découvrir le Regard d’Octet</a></p>
     <p>Un contenu peut être exact et pourtant difficile à comprendre. Un site peut être bien référencé et rester difficile à utiliser. Nous cherchons à rapprocher qualité éditoriale, pédagogie, inclusion et accessibilité, en tenant compte du public et des moyens de l’auteur.</p>
@@ -54,7 +89,7 @@ import SiteLayout from '../../../../layouts/SiteLayout.astro';
     <h2>Indépendance et limites</h2>
     <p>Nous ne promettons ni conformité RGAA, ni validation juridique, ni amélioration du référencement. Si une expertise spécialisée est nécessaire, nous le signalons. Un éventuel soutien financier ou une rémunération ne doit jamais acheter une appréciation favorable. La phase pilote ne constitue pas encore une offre tarifaire publique.</p>
     <p>Pour comprendre les référentiels et bonnes pratiques : <a href="https://accessibilite.numerique.gouv.fr/">le RGAA</a>, <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">les WCAG du W3C</a>, <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">le guide SEO de Google</a> et <a href="https://www.w3.org/WAI/tips/writing/">les conseils de rédaction accessible du W3C</a>.</p>
-    <p>Méthodologie version 2.0 — démarche pilote, décembre 2026.</p>
+    <p>Méthodologie version 2.0 — démarche pilote, mise à jour le <time datetime="2026-12-06">6 décembre 2026</time>.</p>
     <p><a href="/contact/">Nous contacter pour échanger sur cette démarche ou signaler une erreur.</a></p>
   </section>
 </SiteLayout>

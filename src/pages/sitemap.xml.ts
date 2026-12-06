@@ -30,6 +30,8 @@ export async function GET() {
     '/lexique/',
     '/outils/',
     '/outils/boussole/',
+    '/outils/regard-octet/',
+    '/outils/regard-octet/methodologie/',
     '/calendrier-avent-octet/',
     // L'atelier n'entre dans le sitemap qu'avec sa première fiche publiée.
     ...(fiches.length ? ['/outils/atelier/'] : []),
