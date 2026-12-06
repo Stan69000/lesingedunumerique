@@ -1,63 +1,14 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="Le Regard d’Octet : méthodologie de l’audit éditorial | Le Singe Du Numérique" description="Découvrez comment Le Regard d’Octet analyse un contenu numérique : critères, outils, intelligence artificielle, relecture humaine, confidentialité et limites." eyebrow="Accompagnement éditorial" headline="Le Regard" accent="d’Octet" intro="Un regard bienveillant pour un numérique plus accessible. Notre démarche vise à aider les auteurs à rendre leurs contenus plus clairs, utiles et accessibles, sans les noter ni les juger.">
-  <section class="prose-block">
-    <h2>Pourquoi cette démarche ?</h2>
-    <p>Un contenu peut être exact et pourtant difficile à comprendre. Un site peut être bien référencé et rester difficile à utiliser. Nous cherchons à rapprocher qualité éditoriale, pédagogie, inclusion et accessibilité, en tenant compte du public et des moyens de l’auteur.</p>
-    <p><strong>Le Regard d’Octet est actuellement en phase pilote.</strong> Il s’agit d’un accompagnement indépendant, pas d’une certification, d’un label ni d’un audit réglementaire complet. Aucun résultat commercial, juridique ou technique n’est garanti.</p>
-  </section>
-  <section class="prose-block">
-    <h2>Comment se déroule un audit ?</h2>
-    <ol>
-      <li><strong>Définir le périmètre.</strong> Identifier le contenu, son objectif, son public et la date de consultation. Si le public n’est pas connu, nos hypothèses sont signalées.</li>
-      <li><strong>Recueillir le contenu.</strong> Importer une page publique, un PDF ou un texte fourni. Vérifier que l’extraction n’a pas supprimé de passages importants. Un PDF scanné peut nécessiter une reconnaissance de caractères, avec un risque d’erreur.</li>
-      <li><strong>Relever les indices techniques.</strong> Examiner le HTML et, lorsqu’ils sont disponibles, les résultats des outils de pré-audit. Les contrôles impossibles sont signalés, jamais considérés comme réussis.</li>
-      <li><strong>Analyser le contenu.</strong> Examiner chaque axe de la grille, relever les exemples et proposer des améliorations proportionnées.</li>
-      <li><strong>Relire et vérifier.</strong> Contrôler les affirmations importantes, les citations, la pertinence des recommandations et les limites. Aucun rapport n’est destiné à être partagé sans validation humaine.</li>
-      <li><strong>Restituer et échanger.</strong> Fournir un rapport confidentiel et un plan d’action. L’auteur peut signaler une erreur, apporter du contexte ou demander une clarification.</li>
-    </ol>
-  </section>
-  <section class="prose-block">
-    <h2>Notre grille de lecture</h2>
-    <dl>
-      <dt>Lisibilité et compréhension</dt><dd>Vocabulaire, longueur des phrases, structure, progression et repères pour le lecteur.</dd>
-      <dt>Pédagogie et passage à l’action</dt><dd>Objectifs, exemples, consignes compréhensibles, exercices et gestes réalisables.</dd>
-      <dt>Langue et inclusion numérique</dt><dd>Adéquation au public, traduction si nécessaire, contraintes de matériel, de connexion, de handicap, de compétences et de budget. Une langue étrangère n’est pas un défaut en soi.</dd>
-      <dt>Fiabilité et neutralité</dt><dd>Distinction entre faits, opinions, recommandations et sources ; contexte, dates, incertitudes et intérêts éventuels.</dd>
-      <dt>Expérience utilisateur et accessibilité</dt><dd>Structure du document et indices techniques ; contrôles visuels, clavier ou lecteur d’écran seulement lorsqu’ils ont réellement été réalisés.</dd>
-      <dt>Visibilité SEO et GEO</dt><dd>Qualité des titres, métadonnées, structure et facilité à comprendre ou citer le contenu. Aucun classement ni citation par une IA ne peut être garanti.</dd>
-    </dl>
-  </section>
-  <section class="prose-block">
-    <h2>Quatre types de constats</h2>
-    <ul>
-      <li><strong>Observation directe :</strong> élément réellement présent dans le texte.</li>
-      <li><strong>Mesure technique :</strong> résultat d’un outil, avec son périmètre et ses limites.</li>
-      <li><strong>Appréciation argumentée :</strong> analyse éditoriale qui explique son raisonnement.</li>
-      <li><strong>Point à vérifier :</strong> information ou hypothèse qui nécessite un contrôle supplémentaire.</li>
-    </ul>
-    <p>Par exemple, constater qu’une image possède un attribut alternatif ne permet pas de dire que son texte alternatif est pertinent. De même, un tableau aplati à l’import ne prouve pas qu’il est mal présenté sur le site.</p>
-  </section>
-  <section class="prose-block">
-    <h2>Nos outils et la place de l’intelligence artificielle</h2>
-    <p>Nous utilisons des outils d’extraction et de mesure, dont <a href="/outils/boussole/">la Boussole d’Octet</a> pour le pré-audit SEO/GEO et <a href="https://stan69000.github.io/rgaa-audit/">RGAA Audit</a> pour des observations d’accessibilité lorsque des résultats sont disponibles.</p>
-    <p>Claude, fourni par Anthropic, peut aider à analyser un contenu et rédiger un brouillon. L’IA peut se tromper : elle n’est ni le décideur final ni une preuve. La personne chargée de la relecture reste responsable de ce qui est remis. Une source citée par l’auteur n’est pas automatiquement une source vérifiée par nous.</p>
-    <p>Le texte n’est transmis à Claude que lorsqu’une analyse assistée est lancée. Nous privilégions les documents publics ou dont le partage est autorisé. N’envoyez pas de mots de passe, données sensibles ou documents confidentiels sans accord préalable sur leur traitement. Les conditions du prestataire peuvent être consultées dans sa <a href="https://www.anthropic.com/legal/privacy">politique de confidentialité</a>.</p>
-  </section>
-  <section class="prose-block">
-    <h2>Ce que contient le rapport</h2>
-    <p>Le rapport présente le périmètre, les points forts, les constats par axe, les recommandations et les limites. Chaque recommandation prioritaire doit préciser sa justification, son bénéfice, l’effort estimé, un exemple concret et une manière de vérifier l’amélioration. Nous ne délivrons pas de note globale : les besoins et les conséquences ne se résument pas à un chiffre.</p>
-    <p>Les rapports sont conservés dans notre espace d’administration et peuvent être transmis via un lien individuel protégé par un code, avec expiration et révocation. L’auteur peut enregistrer une copie PDF. L’expiration du lien ne signifie pas automatiquement la suppression du dossier : contactez-nous pour toute demande concernant sa conservation ou sa suppression.</p>
-  </section>
-  <section class="prose-block">
-    <h2>Indépendance et limites</h2>
-    <p>Nous ne promettons ni conformité RGAA, ni validation juridique, ni amélioration du référencement. Si une expertise spécialisée est nécessaire, nous le signalons. Un éventuel soutien financier ou une rémunération ne doit jamais acheter une appréciation favorable. La phase pilote ne constitue pas encore une offre tarifaire publique.</p>
-    <p>Pour comprendre les référentiels et bonnes pratiques : <a href="https://accessibilite.numerique.gouv.fr/">le RGAA</a>, <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">les WCAG du W3C</a>, <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">le guide SEO de Google</a> et <a href="https://www.w3.org/WAI/tips/writing/">les conseils de rédaction accessible du W3C</a>.</p>
-    <p>Méthodologie version 2.0 — démarche pilote, décembre 2026.</p>
-    <p><a href="/contact/">Nous contacter pour échanger sur cette démarche ou signaler une erreur.</a></p>
-  </section>
+<SiteLayout title="Le Regard d’Octet | Le Singe Du Numérique" description="Un accompagnement éditorial indépendant pour rendre vos contenus numériques plus clairs, utiles et accessibles." eyebrow="Accompagnement éditorial" headline="Le Regard" accent="d’Octet" intro="Un regard bienveillant pour un numérique plus accessible.">
+<section class="prose-block"><h2>Et si nous regardions vos contenus autrement ?</h2><p>Créer un contenu numérique, transmettre des connaissances ou partager une information demande du temps et de l’engagement. Pourtant, même avec les meilleures intentions, certains obstacles peuvent empêcher une partie du public d’en profiter pleinement.</p><p>Un vocabulaire complexe, une information difficile à retrouver, une interface peu accessible ou des explications qui manquent de repères peuvent suffire à décourager un lecteur.</p><p>Avec Le Regard d’Octet, l’association Le Singe du Numérique souhaite accompagner les personnes qui produisent des contenus numériques pour les rendre plus clairs, accessibles et utiles. Notre ambition n’est pas de juger votre travail, mais de vous aider à le faire évoluer.</p></section>
+<section class="prose-block"><h2>À qui s’adresse cette démarche ?</h2><ul><li>Associations et structures de l’économie sociale et solidaire.</li><li>Auteurs, blogueurs et créateurs de contenus.</li><li>Enseignants, formateurs et acteurs de la médiation numérique.</li><li>Collectivités, entreprises et porteurs de projets.</li><li>Toute personne souhaitant rendre ses contenus accessibles au plus grand nombre.</li></ul></section>
+<section class="prose-block"><h2>Que regardons-nous ?</h2><p>Lisibilité, compréhension, pédagogie, langue, inclusion, fiabilité des sources, neutralité, expérience utilisateur, accessibilité technique, visibilité dans les moteurs et assistants IA, et capacité à aider le lecteur à agir.</p><p>Nos recommandations tiennent compte de l’objectif, du public et des moyens de l’auteur.</p></section>
+<section class="prose-block"><h2>Comment travaillons-nous ?</h2><p>Notre démarche combine des outils techniques, une analyse éditoriale assistée par intelligence artificielle et une relecture humaine. Nous distinguons ce qui est observé, mesuré, apprécié et ce qui reste à vérifier. Une affirmation de l’IA ne constitue pas une preuve.</p><p><a class="cta-button" href="/outils/regard-octet/methodologie/">Lire notre méthodologie détaillée</a></p></section>
+<section class="prose-block"><h2>Ce que vous recevez</h2><p>Un rapport personnalisé présentant les points forts, les difficultés identifiées, des exemples concrets et un plan d’action priorisé. Il est accessible dans un espace confidentiel, avec téléchargement PDF et Markdown. Selon les analyses réalisées, une annexe technique RGAA peut être remise.</p></section>
+<section class="prose-block"><h2>Nos engagements</h2><dl><dt>Bienveillance</dt><dd>Respecter votre travail, vos intentions et vos contraintes.</dd><dt>Indépendance</dt><dd>Aucun soutien financier ne doit influencer nos conclusions.</dd><dt>Transparence</dt><dd>Expliquer les méthodes, les outils et leurs limites.</dd><dt>Confidentialité</dt><dd>Ne pas rendre votre rapport public sans votre autorisation.</dd><dt>Honnêteté</dt><dd>Signaler ce que nous ne savons pas ou n’avons pas vérifié.</dd><dt>Utilité</dt><dd>Privilégier les recommandations concrètes aux notes et classements.</dd></dl></section>
+<section class="prose-block"><h2>Ce que Le Regard d’Octet n’est pas</h2><p>Ni une certification RGAA, ni un avis juridique, ni une garantie de référencement. Notre démarche vise l’amélioration continue. Nous préférons reconnaître les limites de notre travail plutôt que promettre des résultats que nous ne pouvons pas garantir.</p></section>
+<section class="prose-block"><h2>Construisons ensemble un numérique plus accessible</h2><p>Le Regard d’Octet s’inscrit dans la mission associative du Singe du Numérique : permettre à chacun de mieux comprendre, utiliser et s’approprier le numérique.</p><p><strong>Cette démarche est actuellement en phase pilote.</strong> Vous souhaitez en savoir plus ou échanger sur votre projet ?</p><p><a class="cta-button" href="/contact/">Contacter l’association</a></p></section>
 </SiteLayout>
-<style>
-dt{font-weight:700;margin-top:1rem}dd{margin:0 0 .75rem;line-height:1.7}
-</style>
+<style>dt{font-weight:700;margin-top:1rem}dd{margin:0 0 .75rem;line-height:1.7}</style>
