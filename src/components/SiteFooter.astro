@@ -98,67 +98,42 @@ import { footerNav, linkAttrs } from '../config/nav';
   </div>
 </footer>
 <script>
-const serviceStatusDot = document.getElementById('service-status-dot');
-            const serviceStatusText = document.getElementById('service-status-text');
+  const dot = document.getElementById('service-status-dot');
+  const label = document.getElementById('service-status-text');
+  const states = {
+    operational: ['status-ok', 'Statut : opérationnel'],
+    degraded: ['status-checking', 'Statut : service dégradé'],
+    downtime: ['status-ko', 'Statut : incident détecté'],
+    maintenance: ['status-checking', 'Statut : maintenance'],
+    unknown: ['status-local', 'Statut : non vérifié'],
+    local: ['status-local', 'Statut : vérif en production'],
+  } as const;
 
-            function setServiceStatus(state: 'ok' | 'ko' | 'local' | 'checking') {
-              if (!serviceStatusDot || !serviceStatusText) return;
+  function setStatus(state: keyof typeof states) {
+    if (!dot || !label) return;
+    dot.classList.remove('status-checking', 'status-ok', 'status-ko', 'status-local');
+    dot.classList.add(states[state][0]);
+    label.textContent = states[state][1];
+  }
 
-              serviceStatusDot.classList.remove('status-checking', 'status-ok', 'status-ko', 'status-local');
-
-              if (state === 'ok') {
-                serviceStatusDot.classList.add('status-ok');
-                serviceStatusText.textContent = 'Statut : opérationnel';
-                return;
-              }
-
-              if (state === 'ko') {
-                serviceStatusDot.classList.add('status-ko');
-                serviceStatusText.textContent = 'Statut : incident détecté';
-                return;
-              }
-
-              if (state === 'local') {
-                serviceStatusDot.classList.add('status-local');
-                serviceStatusText.textContent = 'Statut : vérif en production';
-                return;
-              }
-
-              serviceStatusDot.classList.add('status-checking');
-              serviceStatusText.textContent = 'Statut : vérification...';
-            }
-
-            async function refreshServiceStatus() {
-              if (
-                location.hostname === 'localhost'
-                || location.hostname === '127.0.0.1'
-                || location.hostname.endsWith('.local')
-              ) {
-                setServiceStatus('local');
-                return;
-              }
-
-              setServiceStatus('checking');
-
-              try {
-                const response = await fetch('/contact-health.php', {
-                  method: 'GET',
-                  cache: 'no-store',
-                  credentials: 'same-origin',
-                });
-                const body = (await response.text()).trim();
-                if (response.ok && body === 'OK') {
-                  setServiceStatus('ok');
-                  return;
-                }
-              } catch (error) {}
-
-              setServiceStatus('ko');
-            }
-
-            if (serviceStatusDot && serviceStatusText) {
-              refreshServiceStatus();
-            }
+  async function refreshStatus() {
+    if (['localhost', '127.0.0.1'].includes(location.hostname) || location.hostname.endsWith('.local')) {
+      setStatus('local');
+      return;
+    }
+    try {
+      const response = await fetch('/service-status.php', { credentials: 'omit', signal: AbortSignal.timeout(6000) });
+      if (!response.ok) throw new Error('Statut inaccessible');
+      const data = await response.json();
+      const state = data?.state;
+      if (state === 'operational' || state === 'degraded' || state === 'downtime' || state === 'maintenance') {
+        setStatus(state);
+        return;
+      }
+    } catch { /* Une erreur de supervision ne prouve pas une panne. */ }
+    setStatus('unknown');
+  }
+  if (dot && label) void refreshStatus();
 </script>
 <style>
   .site-footer { border-top: 1px solid var(--border-color); padding: 28px 0 40px; }
