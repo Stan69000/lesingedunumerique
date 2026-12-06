@@ -1,14 +1,84 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { jsonLd } from '../../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../../config/site';
+
+const pageUrl = `${siteSettings.siteUrl}/outils/regard-octet/`;
+const description = 'Faites relire vos contenus numériques par une association : lisibilité, pédagogie, accessibilité, SEO et GEO. Rapport confidentiel, preuves et plan d’action concret.';
+
+// Une seule source pour la FAQ affichée et ses données structurées.
+const faq = [
+  {
+    q: 'Qu’est-ce que Le Regard d’Octet ?',
+    a: 'Un accompagnement éditorial indépendant proposé par l’association Le Singe du Numérique. Nous relisons un contenu numérique (article, page web, guide, support de formation) pour le rendre plus clair, utile et accessible, sans le noter ni le juger. La démarche est en phase pilote.',
+  },
+  {
+    q: 'Est-ce un audit de conformité RGAA ?',
+    a: 'Non. Nous pouvons joindre un pré-audit automatique réalisé avec RGAA Audit, l’outil libre de l’association, mais il ne couvre qu’une partie des critères et signale des points à vérifier. La conformité au RGAA se confirme par un audit humain complet. Le Regard d’Octet n’est ni une certification, ni un label.',
+  },
+  {
+    q: 'Quels contenus pouvez-vous relire ?',
+    a: 'Une page web publique, un document PDF (avec texte sélectionnable ou scanné) ou un texte que vous nous transmettez. Nous privilégions les contenus publics ou dont le partage est autorisé.',
+  },
+  {
+    q: 'Que contient le rapport ?',
+    a: 'Le périmètre et le public visé, les points forts à préserver, les constats par axe (lisibilité, pédagogie, langue et inclusion, fiabilité, accessibilité, SEO et GEO), un plan d’action avec des exemples avant/après, et les limites de l’analyse. Il peut être rédigé en français, en anglais ou dans les deux langues, et se télécharge en PDF ou en Markdown.',
+  },
+  {
+    q: 'Quelle est la place de l’intelligence artificielle ?',
+    a: 'Claude, l’assistant d’Anthropic, aide à préparer un brouillon à partir du texte et des mesures techniques. Une personne relit chaque rapport et reste responsable de ce qui est remis. Une affirmation de l’IA ne vaut jamais preuve, et le texte n’est transmis que lorsqu’une analyse est lancée.',
+  },
+  {
+    q: 'Mon rapport sera-t-il rendu public ?',
+    a: 'Non. Il est accessible par un lien individuel protégé par un code, avec une date d’expiration et une révocation possible. Nous ne le publions jamais sans votre autorisation.',
+  },
+  {
+    q: 'Comment demander une relecture ?',
+    a: 'Écrivez-nous via la page contact en décrivant votre contenu, son public et ce que vous aimeriez améliorer. Pendant la phase pilote, nous étudions chaque demande au cas par cas.',
+  },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Le Regard d’Octet',
+    serviceType: 'Audit éditorial et accessibilité des contenus numériques',
+    description,
+    url: pageUrl,
+    inLanguage: 'fr-FR',
+    availableLanguage: ['fr', 'en'],
+    areaServed: { '@type': 'Country', name: 'France' },
+    audience: { '@type': 'Audience', audienceType: 'Associations, auteurs, formateurs, collectivités et porteurs de projets' },
+    provider: { '@type': 'NGO', name: siteSettings.siteName, url: siteSettings.siteUrl, logo: `${siteSettings.siteUrl}/logo.svg` },
+    subjectOf: { '@type': 'WebPage', name: 'Méthodologie du Regard d’Octet', url: `${pageUrl}methodologie/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Nos outils', item: `${siteSettings.siteUrl}/outils/` },
+      { '@type': 'ListItem', position: 3, name: 'Le Regard d’Octet', item: pageUrl },
+    ],
+  },
+];
 ---
-<SiteLayout title="Le Regard d’Octet | Le Singe Du Numérique" description="Un accompagnement éditorial indépendant pour rendre vos contenus numériques plus clairs, utiles et accessibles." eyebrow="Accompagnement éditorial" headline="Le Regard" accent="d’Octet" intro="Un regard bienveillant pour un numérique plus accessible.">
+<SiteLayout title="Audit éditorial et accessibilité : Le Regard d’Octet | Le Singe Du Numérique" description={description} eyebrow="Accompagnement éditorial" headline="Le Regard" accent="d’Octet" intro="Un regard bienveillant pour un numérique plus accessible : nous relisons vos contenus pour les rendre plus clairs, utiles et accessibles.">
+{schemas.map((schema) => <script type="application/ld+json" set:html={jsonLd(schema)} />)}
 <section class="prose-block"><h2>Et si nous regardions vos contenus autrement ?</h2><p>Créer un contenu numérique, transmettre des connaissances ou partager une information demande du temps et de l’engagement. Pourtant, même avec les meilleures intentions, certains obstacles peuvent empêcher une partie du public d’en profiter pleinement.</p><p>Un vocabulaire complexe, une information difficile à retrouver, une interface peu accessible ou des explications qui manquent de repères peuvent suffire à décourager un lecteur.</p><p>Avec Le Regard d’Octet, l’association Le Singe du Numérique souhaite accompagner les personnes qui produisent des contenus numériques pour les rendre plus clairs, accessibles et utiles. Notre ambition n’est pas de juger votre travail, mais de vous aider à le faire évoluer.</p></section>
 <section class="prose-block"><h2>À qui s’adresse cette démarche ?</h2><ul><li>Associations et structures de l’économie sociale et solidaire.</li><li>Auteurs, blogueurs et créateurs de contenus.</li><li>Enseignants, formateurs et acteurs de la médiation numérique.</li><li>Collectivités, entreprises et porteurs de projets.</li><li>Toute personne souhaitant rendre ses contenus accessibles au plus grand nombre.</li></ul></section>
 <section class="prose-block"><h2>Que regardons-nous ?</h2><p>Lisibilité, compréhension, pédagogie, langue, inclusion, fiabilité des sources, neutralité, expérience utilisateur, accessibilité technique, visibilité dans les moteurs et assistants IA, et capacité à aider le lecteur à agir.</p><p>Nos recommandations tiennent compte de l’objectif, du public et des moyens de l’auteur.</p></section>
-<section class="prose-block"><h2>Comment travaillons-nous ?</h2><p>Notre démarche combine des outils techniques, une analyse éditoriale assistée par intelligence artificielle et une relecture humaine. Nous distinguons ce qui est observé, mesuré, apprécié et ce qui reste à vérifier. Une affirmation de l’IA ne constitue pas une preuve.</p><p><a class="cta-button" href="/outils/regard-octet/methodologie/">Lire notre méthodologie détaillée</a></p></section>
+<section class="prose-block"><h2>Comment travaillons-nous ?</h2><p>Notre démarche combine des outils techniques, une analyse éditoriale assistée par intelligence artificielle et une relecture humaine. Nous distinguons ce qui est observé, mesuré, apprécié et ce qui reste à vérifier. Une affirmation de l’IA ne constitue pas une preuve.</p><p>Côté technique, nous nous appuyons sur deux outils libres de l’association : <a href="/outils/boussole/">la Boussole d’Octet</a> pour le pré-audit SEO et GEO, et <a href="https://stan69000.github.io/rgaa-audit/">RGAA Audit</a> pour le pré-audit d’accessibilité.</p><p><a class="cta-button" href="/outils/regard-octet/methodologie/">Lire notre méthodologie détaillée</a></p></section>
 <section class="prose-block"><h2>Ce que vous recevez</h2><p>Un rapport personnalisé présentant les points forts, les difficultés identifiées, des exemples concrets et un plan d’action priorisé. Il est accessible dans un espace confidentiel, avec téléchargement PDF et Markdown. Selon les analyses réalisées, une annexe technique RGAA peut être remise.</p></section>
 <section class="prose-block"><h2>Nos engagements</h2><dl><dt>Bienveillance</dt><dd>Respecter votre travail, vos intentions et vos contraintes.</dd><dt>Indépendance</dt><dd>Aucun soutien financier ne doit influencer nos conclusions.</dd><dt>Transparence</dt><dd>Expliquer les méthodes, les outils et leurs limites.</dd><dt>Confidentialité</dt><dd>Ne pas rendre votre rapport public sans votre autorisation.</dd><dt>Honnêteté</dt><dd>Signaler ce que nous ne savons pas ou n’avons pas vérifié.</dd><dt>Utilité</dt><dd>Privilégier les recommandations concrètes aux notes et classements.</dd></dl></section>
 <section class="prose-block"><h2>Ce que Le Regard d’Octet n’est pas</h2><p>Ni une certification RGAA, ni un avis juridique, ni une garantie de référencement. Notre démarche vise l’amélioration continue. Nous préférons reconnaître les limites de notre travail plutôt que promettre des résultats que nous ne pouvons pas garantir.</p></section>
+<section class="prose-block faq" aria-labelledby="faq-titre"><h2 id="faq-titre">Questions fréquentes</h2>{faq.map(({ q, a }) => <details><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</section>
 <section class="prose-block"><h2>Construisons ensemble un numérique plus accessible</h2><p>Le Regard d’Octet s’inscrit dans la mission associative du Singe du Numérique : permettre à chacun de mieux comprendre, utiliser et s’approprier le numérique.</p><p><strong>Cette démarche est actuellement en phase pilote.</strong> Vous souhaitez en savoir plus ou échanger sur votre projet ?</p><p><a class="cta-button" href="/contact/">Contacter l’association</a></p></section>
 </SiteLayout>
-<style>dt{font-weight:700;margin-top:1rem}dd{margin:0 0 .75rem;line-height:1.7}</style>
+<style>dt{font-weight:700;margin-top:1rem}dd{margin:0 0 .75rem;line-height:1.7}.faq details{border-top:1px solid var(--border-color);padding:.75rem 0}.faq summary{cursor:pointer}.faq summary h3{display:inline;font-size:1.05rem;margin:0}.faq details p{margin:.75rem 0 0;line-height:1.7}</style>

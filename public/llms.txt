@@ -1,0 +1,25 @@
+# Le Singe Du Numérique
+
+> Association loi 1901 qui aide chacun à mieux comprendre, utiliser et s’approprier le numérique : guides, BD, alertes arnaques, jeux de sensibilisation, lexique et outils libres. Ton bienveillant, sans jugement, contenus vérifiés.
+
+## Outils
+
+- [Le Regard d’Octet](https://lesingedunumerique.fr/outils/regard-octet/): accompagnement éditorial indépendant (phase pilote) pour rendre un contenu numérique plus clair, utile et accessible. Rapport confidentiel avec preuves, plan d’action et exemples avant/après. Ni certification RGAA, ni avis juridique, ni garantie de référencement.
+- [Méthodologie du Regard d’Octet](https://lesingedunumerique.fr/outils/regard-octet/methodologie/): grille de lecture, quatre types de constats (observation, mesure, appréciation, point à vérifier), outils, place de l’IA, relecture humaine, confidentialité et limites.
+- [La Boussole d’Octet](https://lesingedunumerique.fr/outils/boussole/): pré-audit SEO et GEO gratuit d’une page publique, avec explications et plan d’action.
+- [RGAA Audit](https://stan69000.github.io/rgaa-audit/): pré-audit d’accessibilité RGAA 4.1.2 open source (extension Chrome et ligne de commande), développé par l’association.
+- [Tous nos outils](https://lesingedunumerique.fr/outils/)
+
+## Ressources
+
+- [Articles et guides](https://lesingedunumerique.fr/blog/)
+- [BD](https://lesingedunumerique.fr/bd/)
+- [Alertes arnaques et veille](https://lesingedunumerique.fr/veille/)
+- [Jeux de sensibilisation](https://lesingedunumerique.fr/sensibilisation/)
+- [Lexique du numérique](https://lesingedunumerique.fr/lexique/)
+
+## L’association
+
+- [Présentation](https://lesingedunumerique.fr/asso/)
+- [Contact](https://lesingedunumerique.fr/contact/)
+- [Plan du site](https://lesingedunumerique.fr/plan-du-site/)
