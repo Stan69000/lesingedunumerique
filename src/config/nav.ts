@@ -25,6 +25,7 @@ export const footerNav: NavItem[] = [
   ...mainNav,
   navCta,
   { href: '/outils/boussole/', label: 'La Boussole d’Octet' },
+  { href: '/outils/regard-octet/', label: 'Le Regard d’Octet' },
   { href: '/flux/', label: 'Flux RSS' },
   { href: '/plan-du-site/', label: 'Plan du site' },
   { href: '/mentions-legales/', label: 'Mentions légales' },
