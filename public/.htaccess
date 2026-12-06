@@ -6,6 +6,9 @@ RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://lesingedunumerique.fr%{REQUEST_URI} [L,R=301]
 
+# Consultation confidentielle (pas de rapport dans le site statique).
+RewriteRule ^mes-audits/([a-f0-9-]{36})/?$ audit-prive.php?id=$1 [L]
+
 # Ancienne page « Projets », remplacée par l'association.
 RewriteRule ^projets/?$ /asso/ [L,R=301]
 
