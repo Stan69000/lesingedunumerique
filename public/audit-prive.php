@@ -20,25 +20,38 @@ if ($method === 'POST' && isset($_SERVER['HTTP_ORIGIN']) && $_SERVER['HTTP_ORIGI
 $ch = curl_init('https://admin.stan-bouchet.fr/audits/'.$id);
 if ($ch === false) unavailable(503);
 $body = '';
+$format = 'html';
 curl_setopt_array($ch, [
     CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
     CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 12,
     CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
     CURLOPT_WRITEFUNCTION => static function ($ch, string $chunk) use (&$body): int {
-        if (strlen($body)+strlen($chunk)>600000) return 0;
+        if (strlen($body)+strlen($chunk)>6*1024*1024) return 0;
         $body .= $chunk; return strlen($chunk);
     },
 ]);
 if ($method === 'POST') {
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0)>2048) unavailable(413);
     $code = $_POST['code'] ?? '';
+    $format = $_POST['format'] ?? 'html';
+    if (!is_string($format) || !in_array($format, ['html','markdown','rgaa'], true)) unavailable(400);
     if (!is_string($code) || strlen($code)>64) unavailable(403);
-    curl_setopt_array($ch, [CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query(['code'=>$code]),CURLOPT_HTTPHEADER=>['Content-Type: application/x-www-form-urlencoded','Origin: https://lesingedunumerique.fr']]);
+    curl_setopt_array($ch, [CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query(['code'=>$code,'format'=>$format]),CURLOPT_HTTPHEADER=>['Content-Type: application/x-www-form-urlencoded','Origin: https://lesingedunumerique.fr']]);
 }
 $ok = curl_exec($ch);
 $status = (int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);
 $type = (string)curl_getinfo($ch,CURLINFO_CONTENT_TYPE);
 curl_close($ch);
+if ($ok !== false && $status === 200 && $method === 'POST' && $format === 'markdown' && str_starts_with($type,'text/markdown')) {
+    header('Content-Type: text/markdown; charset=utf-8');
+    header('Content-Disposition: attachment; filename="regard-octet.md"');
+    echo $body; exit;
+}
+if ($ok !== false && $status === 200 && $method === 'POST' && $format === 'rgaa' && str_starts_with($type,'application/json')) {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Content-Disposition: attachment; filename="pre-audit-rgaa.json"');
+    echo $body; exit;
+}
 if ($ok === false || !in_array($status,[200,403],true) || !str_starts_with($type,'text/html') || !str_contains($body,'Le Regard d’Octet')) unavailable(503);
 http_response_code($status);
 // Les seuls documents acceptés proviennent du gestionnaire d'audit dédié.
