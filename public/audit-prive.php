@@ -23,7 +23,7 @@ $body = '';
 $format = 'html';
 curl_setopt_array($ch, [
     CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
-    CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 12,
+    CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 35,
     CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
     CURLOPT_WRITEFUNCTION => static function ($ch, string $chunk) use (&$body): int {
         if (strlen($body)+strlen($chunk)>6*1024*1024) return 0;
@@ -34,7 +34,7 @@ if ($method === 'POST') {
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0)>2048) unavailable(413);
     $code = $_POST['code'] ?? '';
     $format = $_POST['format'] ?? 'html';
-    if (!is_string($format) || !in_array($format, ['html','markdown','rgaa'], true)) unavailable(400);
+    if (!is_string($format) || !in_array($format, ['html','markdown','rgaa','pdf'], true)) unavailable(400);
     if (!is_string($code) || strlen($code)>64) unavailable(403);
     curl_setopt_array($ch, [CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query(['code'=>$code,'format'=>$format]),CURLOPT_HTTPHEADER=>['Content-Type: application/x-www-form-urlencoded','Origin: https://lesingedunumerique.fr']]);
 }
@@ -42,6 +42,11 @@ $ok = curl_exec($ch);
 $status = (int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);
 $type = (string)curl_getinfo($ch,CURLINFO_CONTENT_TYPE);
 curl_close($ch);
+if ($ok !== false && $status === 200 && $method === 'POST' && $format === 'pdf' && str_starts_with($type,'application/pdf') && str_starts_with($body,'%PDF-')) {
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="regard-octet.pdf"');
+    echo $body; exit;
+}
 if ($ok !== false && $status === 200 && $method === 'POST' && $format === 'markdown' && str_starts_with($type,'text/markdown')) {
     header('Content-Type: text/markdown; charset=utf-8');
     header('Content-Disposition: attachment; filename="regard-octet.md"');
