@@ -4,7 +4,8 @@ declare(strict_types=1);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: private, no-store, max-age=0');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-header('Referrer-Policy: no-referrer');
+// same-origin et non no-referrer : avec no-referrer, le navigateur envoie « Origin: null » au POST du code, refusé plus bas.
+header('Referrer-Policy: same-origin');
 header('X-Content-Type-Options: nosniff');
 function unavailable(int $status): never {
     http_response_code($status);
