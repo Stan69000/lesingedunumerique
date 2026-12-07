@@ -6,7 +6,11 @@ import source from '../../../public/calendrier-avent-octet/index.html?raw';
 const head = source.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
 const body = source.match(/<body>([\s\S]*?)<\/body>/i)?.[1];
 if (!head || !body) throw new Error('Structure du calendrier de l’Avent invalide');
-const content = body.replace(/<footer class="foot">[\s\S]*?<\/footer>/, '');
+const content = body
+  .replace(/<footer class="foot">[\s\S]*?<\/footer>/, '')
+  .replace('<a class="skip" href="#maison">', '<main class="avent-main"><a class="skip" href="#maison">')
+  .replace('<main>', '<div class="avent-content">')
+  .replace('</main>', '</div></main>');
 ---
 <!doctype html>
 <html lang="fr">
@@ -19,7 +23,7 @@ const content = body.replace(/<footer class="foot">[\s\S]*?<\/footer>/, '');
   </body>
 </html>
 <style is:global>
-body:has(.site-header) { --border-color:#475569; --text-main:#182b4a; --text-muted:#4f5d75; --brand-green:#0f766e; --brand-orange:#e8590c; --brand-blue:#2563eb; }
-.site-footer { background:#fff7e8; color:#182b4a; }
+.avent-page { --border-color:#475569; --text-main:#182b4a; --text-muted:#4f5d75; --brand-green:#0f766e; --brand-orange:#e8590c; --brand-blue:#2563eb; }
+.avent-page .site-footer { background:#fff7e8; color:#182b4a; }
 .avent-page .site-header .site-event { display:none; }
-</style>
+.avent-page .avent-main { max-width:none; padding:0; margin:0; }\n.avent-page .avent-content { max-width:72rem; margin:0 auto; padding:0 1rem 2rem; }\n.avent-page .skip:focus { z-index:150; }\n</style>
