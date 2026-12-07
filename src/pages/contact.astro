@@ -425,3 +425,13 @@ const hasTurnstileSiteKey = turnstileSiteKey !== '';
     }
   }
 </style>
+
+<script>
+const subject = document.querySelector<HTMLInputElement>('input[name="subject"]');
+const message = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+const preset = new URLSearchParams(location.search).get('subject');
+if(subject && preset?.startsWith('Exploratoire - ')) subject.value=preset.slice(0,150);
+if(message && preset==='Exploratoire - Proposition'){
+ try{const proposal=sessionStorage.getItem('exploratoire-proposition');if(proposal){message.value=proposal;sessionStorage.removeItem('exploratoire-proposition');}}catch{}
+}
+</script>

@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Proposer une ressource | L’Exploratoire d’Octet" headline="Proposer" accent="une ressource" intro="Partagez une découverte ou votre propre création. Rien n’est publié automatiquement.">
+<section class="prose-block"><h2>Votre découverte</h2><form id="proposal"><label>Titre <input name="title" required maxlength="150"/></label><label>Lien <input name="url" type="url" required maxlength="1000"/></label><label>Auteur ou organisme <input name="author" required maxlength="150"/></label><label>Format <select name="format"><option>Test</option><option>Jeu</option><option>Guide</option><option>Vidéo</option><option>Cours</option><option>Autre</option></select></label><label>Licence et conditions d’accès (si connues) <input name="license" maxlength="300"/></label><label>Pourquoi la partager ? <textarea name="why" required maxlength="1500" rows="5"></textarea></label><label><input type="checkbox" required/> J’ai compris que cette proposition sera examinée avant publication.</label><p>À l’étape suivante, le formulaire de contact sécurisé permet de transmettre votre proposition à l’association.</p><button type="submit" class="cta-button">Continuer vers le formulaire de contact</button></form><p><a href="/ressources/charte/">Lire notre charte</a></p></section>
+</SiteLayout>
+<script>
+document.querySelector<HTMLFormElement>('#proposal')?.addEventListener('submit',event=>{
+ event.preventDefault();const form=new FormData(event.currentTarget as HTMLFormElement);
+ const link=String(form.get('url'));try{if(new URL(link).protocol!=='https:')throw new Error();}catch{alert('Merci de fournir un lien HTTPS.');return;}
+ const message=['Titre : '+form.get('title'),'Lien : '+link,'Auteur : '+form.get('author'),'Format : '+form.get('format'),'Licence / accès : '+form.get('license'),'Intérêt pédagogique : '+form.get('why')].join('\n');
+ try{sessionStorage.setItem('exploratoire-proposition',message);}catch{alert('Le stockage temporaire est indisponible. Copiez votre proposition dans le formulaire de contact.');return;}
+ location.href='/contact/?subject=Exploratoire%20-%20Proposition';
+});
+</script>
+<style>
+form{display:grid;gap:16px}label{display:block}input:not([type=checkbox]),textarea,select{display:block;width:100%;padding:10px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;margin-top:6px}
+</style>

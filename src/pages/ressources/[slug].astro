@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { resources } from '../../lib/exploratoire';
+export function getStaticPaths(){return resources.map(resource=>({params:{slug:resource.slug},props:{resource}}));}
+const {resource:r}=Astro.props;
+---
+<SiteLayout title={r.title+' | L’Exploratoire d’Octet'} headline={r.title} eyebrow="Ressource externe" intro={r.description}>
+<section class="prose-block"><h2>Pourquoi nous la partageons</h2><p>{r.why}</p><dl>{[['Auteur',r.author],['Format',r.format],['Thème',r.theme],['Public',r.audience],['Langue',r.language],['Accès',r.access],['Licence',r.license],['Dernière vérification',r.checkedAt]].map(([label,value])=><><dt>{label}</dt><dd>{value}</dd></>)}</dl><h2>Vous allez quitter notre site</h2><p>Cette ressource est éditée par un tiers. Sa sélection ne constitue ni une certification ni une garantie. Ses conditions et sa politique de confidentialité lui sont propres.</p><a class="cta-button" href={r.url}>Accéder à la ressource externe ↗</a><p><a href="/contact/?subject=Exploratoire%20-%20Signalement">Signaler un problème</a> · <a href="/ressources/">Retour au catalogue</a></p></section>
+</SiteLayout>
