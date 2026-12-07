@@ -1,3 +1,4 @@
+import { resources } from '../lib/exploratoire';
 import { getCollection } from 'astro:content';
 import { siteSettings } from '../config/site';
 import { getPublishedBriefs } from '../lib/briefs';
@@ -12,6 +13,10 @@ export async function GET() {
 
   const staticPaths = [
     '/',
+    '/ressources/',
+    '/ressources/proposer/',
+    '/ressources/charte/',
+    ...resources.map(r => '/ressources/'+r.slug+'/'),
     '/asso/',
     '/adhesion/',
     '/contact/',

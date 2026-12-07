@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { resources } from '../../lib/exploratoire';
+const formats = [...new Set(resources.map(r => r.format))];
+---
+<SiteLayout title="L’Exploratoire d’Octet | Le Singe Du Numérique" headline="L’Exploratoire" accent="d’Octet" eyebrow="Découvrir · Partager" intro="Des ressources externes sélectionnées pour comprendre le numérique, développer son autonomie et partager ses découvertes." image="/images/exploratoire-octet.webp">
+  <section class="explore-intro">
+    <img src="/images/exploratoire-octet.webp" alt="Octet explore une bibliothèque numérique avec une loupe." width="1000" height="563" />
+    <div><h2>Des découvertes à partager</h2><p>Les ressources présentées ici sont créées par d’autres personnes ou organisations. L’association les examine avant de les référencer.</p><a class="cta-button" href="/ressources/proposer/">Proposer une ressource</a> <a href="/ressources/charte/">Notre charte</a></div>
+  </section>
+  <section class="prose-block">
+    <h2>Explorer les ressources</h2>
+    <label for="resource-search">Rechercher un sujet</label>
+    <input id="resource-search" type="search" placeholder="Autonomie, IA, cybersécurité…"/>
+    <label for="resource-format">Format</label>
+    <select id="resource-format"><option value="">Tous les formats</option>{formats.map(format => <option>{format}</option>)}</select>
+    <p id="resource-count" aria-live="polite">{resources.length} ressource(s)</p>
+    {resources.length === 0 && <p>Notre sélection est en préparation. Vous pouvez déjà proposer une découverte à l’association.</p>}
+    <div class="resource-grid">{resources.map(r => <article data-resource data-format={r.format} data-search={r.title+' '+r.description+' '+r.theme+' '+r.author}><p class="external">Ressource externe · {r.format}</p><h3><a href={'/ressources/'+r.slug+'/'}>{r.title}</a></h3><p>{r.description}</p><p>{r.author} · {r.audience}</p></article>)}</div>
+  </section>
+  <section class="prose-block"><h2>Les créations du Singe</h2><p>Retrouvez nos propres contenus dans leurs rubriques : <a href="/sensibilisation/">jeux</a>, <a href="/blog/">articles</a>, <a href="/bd/">BD</a> et <a href="/outils/">outils</a>.</p></section>
+</SiteLayout>
+<script>
+const search = document.querySelector<HTMLInputElement>('#resource-search');
+const format = document.querySelector<HTMLSelectElement>('#resource-format');
+const count = document.getElementById('resource-count');
+const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-resource]'));
+function filter(){const q=search?.value.toLocaleLowerCase('fr')??'';let n=0;for(const card of cards){const visible=(!format?.value||card.dataset.format===format.value)&&(card.dataset.search??'').toLocaleLowerCase('fr').includes(q);card.hidden=!visible;if(visible)n++;}if(count)count.textContent=n+' ressource(s)';}
+search?.addEventListener('input',filter);format?.addEventListener('change',filter);
+</script>
+<style>
+.explore-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-bottom:2rem}.explore-intro img{width:100%;height:auto;border-radius:16px}.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.resource-grid article{border:1px solid var(--border-color);border-radius:12px;padding:16px}.external{color:var(--brand-green);font-weight:600}input,select{display:block;width:100%;padding:10px;margin:8px 0 16px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px}@media(max-width:700px){.explore-intro{grid-template-columns:1fr}}
+</style>

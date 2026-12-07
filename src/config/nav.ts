@@ -27,6 +27,11 @@ export const navGroups: NavGroup[] = [
     { href: '/outils/boussole/', label: 'La Boussole d’Octet' },
     { href: '/outils/regard-octet/', label: 'Le Regard d’Octet' },
   ] },
+  { label: 'L’Exploratoire', items: [
+    { href: '/ressources/', label: 'Découvrir les ressources' },
+    { href: '/ressources/proposer/', label: 'Proposer une ressource' },
+    { href: '/ressources/charte/', label: 'Notre charte de sélection' },
+  ] },
   { label: 'L’association', items: [
     { href: '/asso/', label: 'Qui sommes-nous ?' },
     { href: '/contact/', label: 'Contact' },
