@@ -34,3 +34,15 @@ body :is(.boussole, .article-content, .brief-detail, .prose-block) a:any-link:no
   color: var(--link-hover);
   text-decoration-thickness: .14em;
 }
+
+/* Le lien d’évitement doit rester au-dessus du header commun, même sur les anciens gabarits. */
+body .skip-link:focus, body.avent-page .skip:focus {
+  position: fixed;
+  z-index: 1000 !important;
+  top: 16px;
+  left: 16px;
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+  background: #fff;
+  color: #07131d;
+}

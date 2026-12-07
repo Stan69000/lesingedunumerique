@@ -1,13 +1,15 @@
 ---
 import '../styles/links.css';
 import SearchTrigger from './SearchTrigger.astro';
-import { ariaCurrent, linkAttrs, mainNav, navCta } from '../config/nav';
+import { ariaCurrent, linkAttrs, navGroups, navCta } from '../config/nav';
+import { AVENT_HREF, AVENT_FIN, aventEnAvant } from '../config/avent';
 const currentPath = Astro.url.pathname;
 ---
 <header class="site-header" data-site-header>
+  {aventEnAvant() && <div class="site-event" data-event-end={AVENT_FIN}><a href={AVENT_HREF} target="_blank" rel="noopener">Le calendrier de l’Avent d’Octet — découvrir les défis <span>↗</span><span class="event-sr"> (nouvel onglet)</span></a></div>}
   <div class="site-header-inner">
     <a class="site-header-brand" href="/" aria-label="Le Singe Du Numérique, accueil"><img src="/logo.svg" width="36" height="44" alt="" /></a>
-    <nav class="site-header-nav" aria-label="Navigation principale"><ul>{mainNav.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></nav>
+    <nav class="site-header-nav" aria-label="Navigation principale"><ul>{navGroups.map(group => <li class="nav-group"><details><summary>{group.label}</summary><ul class="nav-submenu">{group.items.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></details></li>)}</ul></nav>
     <div class="site-header-actions">
       <a class="site-header-join" href={navCta.href} aria-current={ariaCurrent(navCta, currentPath)}>{navCta.label}</a>
       <button class="site-header-theme" id="theme-toggle" type="button" aria-label="Activer le thème clair" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
@@ -17,7 +19,7 @@ const currentPath = Astro.url.pathname;
   </div>
   <dialog class="site-header-dialog" id="mobile-menu" aria-labelledby="site-menu-title">
     <div class="site-header-dialog-top"><h2 id="site-menu-title">Explorer le site</h2><button type="button" data-site-menu-close aria-label="Fermer le menu principal">✕</button></div>
-    <nav aria-label="Navigation mobile"><ul>{mainNav.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}<li><a href={navCta.href} class="site-header-join" aria-current={ariaCurrent(navCta, currentPath)}>{navCta.label}</a></li></ul></nav>
+    <nav aria-label="Navigation mobile"><ul>{navGroups.map(group => <li class="nav-group"><details><summary>{group.label}</summary><ul class="nav-submenu">{group.items.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></details></li>)}<li><a href={navCta.href} class="site-header-join" aria-current={ariaCurrent(navCta, currentPath)}>{navCta.label}</a></li></ul></nav>
     <button class="site-header-mobile-theme" id="mobile-theme-btn" type="button" aria-pressed="false">Activer le thème clair</button>
   </dialog>
 </header>
@@ -33,4 +35,5 @@ const currentPath = Astro.url.pathname;
 @media(max-width:1100px){.site-header-nav,.site-header-actions>.site-header-join{display:none}.site-header-menu{display:inline-flex}.site-header-inner{gap:16px;justify-content:space-between}.site-header-actions{gap:10px}}
 @media(max-width:600px){.site-header{padding:12px 0}.site-header-inner{padding-inline:16px;gap:12px}.site-header-actions{gap:8px}.site-header-theme{width:40px;height:40px}.site-header-menu{padding-inline:10px}.site-header-dialog{margin-top:80px}}
 @media print{.site-header{display:none}}
+.site-header .nav-group{position:relative}.site-header summary{cursor:pointer;list-style:none;padding:12px 6px;font-weight:600;white-space:nowrap}.site-header summary::-webkit-details-marker{display:none}.site-header summary::after{content:' ▾';color:var(--header-accent)}.site-header summary:focus-visible{outline:3px solid var(--header-accent);outline-offset:3px}.site-header-nav .nav-submenu{position:absolute;top:100%;left:0;display:grid;gap:0;min-width:220px;padding:8px;border:1px solid var(--header-border);border-radius:12px;background:var(--header-surface);box-shadow:0 12px 30px #0004}.site-header details:not([open])>.nav-submenu{display:none}.site-header-nav .nav-submenu a{padding:10px 12px;white-space:normal}.site-header-dialog .nav-submenu{padding-left:12px}.site-event{text-align:center;background:var(--header-surface);padding:8px 16px;margin:-16px 0 12px}.site-event a{color:var(--header-accent);font-weight:600;text-decoration:underline}.event-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.site-event[hidden]{display:none}@media(max-width:600px){.site-event{margin-top:-12px}}
 </style>

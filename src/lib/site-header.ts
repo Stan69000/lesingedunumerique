@@ -4,6 +4,20 @@ if (header) {
   const mobileTheme = header.querySelector<HTMLButtonElement>('#mobile-theme-btn')!;
   const trigger = header.querySelector<HTMLButtonElement>('#burger-btn')!;
   const menu = header.querySelector<HTMLDialogElement>('#mobile-menu')!;
+  const dropdowns = Array.from(header.querySelectorAll<HTMLDetailsElement>('.site-header-nav details'));
+  dropdowns.forEach(dropdown => dropdown.addEventListener('toggle', () => {
+    if (dropdown.open) dropdowns.forEach(other => { if (other !== dropdown) other.open = false; });
+  }));
+  document.addEventListener('click', event => {
+    dropdowns.forEach(dropdown => { if (!dropdown.contains(event.target as Node)) dropdown.open = false; });
+  });
+  header.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = dropdowns.find(dropdown => dropdown.open);
+    if (open) { open.open = false; open.querySelector('summary')?.focus(); }
+  });
+  const banner = header.querySelector<HTMLElement>('[data-event-end]');
+  if (banner?.dataset.eventEnd && new Date().toLocaleDateString('sv-SE', {timeZone:'Europe/Paris'}) > banner.dataset.eventEnd) banner.hidden = true;
   let savedTheme: string | null = null;
   try { savedTheme = localStorage.getItem('theme'); } catch { /* Navigation privée ou stockage indisponible. */ }
   if (savedTheme === 'light' || (!savedTheme && matchMedia('(prefers-color-scheme: light)').matches)) document.body.classList.add('light-mode');
