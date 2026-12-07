@@ -1,6 +1,6 @@
 ---
 import FooterProjects from './FooterProjects.astro';
-import { footerNav, linkAttrs } from '../config/nav';
+import { footerNav, navGroups, linkAttrs } from '../config/nav';
 ---
 <footer class="footer site-footer">
   <div class="container footer-container">
@@ -10,14 +10,10 @@ import { footerNav, linkAttrs } from '../config/nav';
         <span>Le Singe Du Numérique</span>
       </div>
       <FooterProjects />
-      <div class="footer-line">
-        <h2 class="footer-line-label">Menu</h2>
-        <ul class="footer-line-content footer-links">
-{footerNav.map((item) => (
-<li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>
-))}
-        </ul>
-      </div>
+      <nav class="footer-navigation" aria-label="Navigation de pied de page">
+        {navGroups.map(group => <section><h2>{group.label}</h2><ul>{group.items.map(item => <li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></section>)}
+        <section><h2>Informations</h2><ul>{footerNav.filter(item => !navGroups.some(group => group.items.some(link => link.href === item.href))).map(item => <li><a href={item.href} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></section>
+      </nav>
       <div class="footer-line">
         <h2 class="footer-line-label">Statut</h2>
         <ul class="footer-line-content footer-status">
@@ -160,4 +156,5 @@ import { footerNav, linkAttrs } from '../config/nav';
     .site-footer .footer-container { padding: 0 16px; }
     .site-footer .footer-line { grid-template-columns: 1fr; gap: 6px; }
   }
+  .footer-navigation{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:20px;padding:16px 0}.footer-navigation h2{font-size:1rem;color:var(--text-main);margin:0 0 8px}.footer-navigation ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.footer-navigation a{color:var(--text-muted);text-decoration:underline;text-underline-offset:3px}
 </style>

@@ -7,25 +7,36 @@ export interface NavItem {
   newTab?: boolean;
 }
 
-export const mainNav: NavItem[] = [
-  { href: '/blog/', label: 'Articles et guides', matchPrefix: true },
-  { href: '/bd/', label: 'BD', matchPrefix: true },
-  { href: '/veille/', label: 'Alertes arnaques', matchPrefix: true },
-  { href: '/sensibilisation/', label: 'Jeux', matchPrefix: true },
-  { href: '/lexique/', label: 'Lexique' },
-  { href: '/outils/', label: 'Nos outils', matchPrefix: true },
-  { href: '/asso/', label: 'L’association' },
-  { href: '/contact/', label: 'Contact' },
-  ...(aventEnAvant() ? [{ href: AVENT_HREF, label: 'Calendrier de l’Avent', newTab: true }] : []),
+export interface NavGroup { label: string; items: NavItem[] }
+
+export const navGroups: NavGroup[] = [
+  { label: 'Comprendre', items: [
+    { href: '/blog/', label: 'Articles et guides', matchPrefix: true },
+    { href: '/bd/', label: 'BD d’Octet', matchPrefix: true },
+    { href: '/bd/mangas/', label: 'Mangas du Singe', matchPrefix: true },
+    { href: '/lexique/', label: 'Lexique d’Octet' },
+  ] },
+  { label: 'S’informer', items: [
+    { href: '/veille/', label: 'Alertes arnaques', matchPrefix: true },
+    { href: 'https://lesignalclair.fr/', label: 'Le Signal Clair', newTab: true },
+  ] },
+  { label: 'Expérimenter', items: [
+    { href: '/sensibilisation/', label: 'Jeux et simulations', matchPrefix: true },
+    { href: '/outils/', label: 'Nos outils', matchPrefix: true },
+    { href: '/outils/boussole/', label: 'La Boussole d’Octet' },
+    { href: '/outils/regard-octet/', label: 'Le Regard d’Octet' },
+  ] },
+  { label: 'L’association', items: [
+    { href: '/asso/', label: 'Qui sommes-nous ?' },
+    { href: '/contact/', label: 'Contact' },
+  ] },
 ];
 
+export const mainNav = navGroups.flatMap(group => group.items);
 export const navCta: NavItem = { href: '/adhesion/', label: 'Rejoindre' };
-
 export const footerNav: NavItem[] = [
-  ...mainNav,
-  navCta,
-  { href: '/outils/boussole/', label: 'La Boussole d’Octet' },
-  { href: '/outils/regard-octet/', label: 'Le Regard d’Octet' },
+  ...mainNav, navCta,
+  ...(aventEnAvant() ? [{ href: AVENT_HREF, label: 'Calendrier de l’Avent', newTab: true }] : []),
   { href: '/flux/', label: 'Flux RSS' },
   { href: '/plan-du-site/', label: 'Plan du site' },
   { href: '/mentions-legales/', label: 'Mentions légales' },
