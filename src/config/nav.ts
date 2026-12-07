@@ -13,6 +13,7 @@ export const navGroups: NavGroup[] = [
   { label: 'Comprendre', items: [
     { href: '/blog/', label: 'Articles et guides', matchPrefix: true },
     { href: '/bd/', label: 'BD d’Octet', matchPrefix: true },
+    { href: "/blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/", label: "Les livres d’Octet" },
     { href: '/bd/mangas/', label: 'Mangas du Singe', matchPrefix: true },
     { href: '/lexique/', label: 'Lexique d’Octet' },
   ] },

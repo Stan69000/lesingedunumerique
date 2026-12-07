@@ -1,0 +1,25 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import CommandPalette from '../../components/CommandPalette.astro';
+import source from '../../../public/calendrier-avent-octet/index.html?raw';
+const head = source.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
+const body = source.match(/<body>([\s\S]*?)<\/body>/i)?.[1];
+if (!head || !body) throw new Error('Structure du calendrier de l’Avent invalide');
+const content = body.replace(/<footer class="foot">[\s\S]*?<\/footer>/, '');
+---
+<!doctype html>
+<html lang="fr">
+  <head><Fragment set:html={head} /></head>
+  <body class="avent-page">
+    <CommandPalette />
+    <SiteHeader />
+    <Fragment set:html={content} />
+    <SiteFooter />
+  </body>
+</html>
+<style is:global>
+body:has(.site-header) { --border-color:#475569; --text-main:#182b4a; --text-muted:#4f5d75; --brand-green:#0f766e; --brand-orange:#e8590c; --brand-blue:#2563eb; }
+.site-footer { background:#fff7e8; color:#182b4a; }
+.avent-page .site-header .site-event { display:none; }
+</style>
