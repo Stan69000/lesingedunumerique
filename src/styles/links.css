@@ -36,7 +36,7 @@ body :is(.boussole, .article-content, .brief-detail, .prose-block) a:any-link:no
 }
 
 /* Le lien d’évitement doit rester au-dessus du header commun, même sur les anciens gabarits. */
-body .skip-link:focus, body .avent-page .skip:focus {
+body .skip-link:focus, body.avent-page .skip:focus {
   position: fixed;
   z-index: 1000 !important;
   top: 16px;
