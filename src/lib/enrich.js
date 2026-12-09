@@ -172,6 +172,20 @@ export async function writeEnrichedCache(cache) {
   await writeFile(CACHE_FILE, `${JSON.stringify(cache, null, 2)}\n`, 'utf-8');
 }
 
+// Les modèles à réflexion adaptative refusent `temperature` (400) et comptent
+// leur réflexion dans `max_tokens` : on retire l'un et on élargit l'autre.
+function usesAdaptiveThinking(model) {
+  return /^claude-(haiku-5|sonnet-5|opus-5|opus-4-[678]|fable|mythos)/.test(model);
+}
+
+export function buildClaudeRequest(model, system, prompt) {
+  const base = { model, system, messages: [{ role: 'user', content: prompt }] };
+  if (usesAdaptiveThinking(model)) {
+    return { ...base, max_tokens: 2048, output_config: { effort: 'low' } };
+  }
+  return { ...base, temperature: 0.2, max_tokens: 1024 };
+}
+
 async function callClaudeForEnrichment(article) {
   const apiKey = getEnv('ANTHROPIC_API_KEY');
   if (!apiKey) {
@@ -179,7 +193,7 @@ async function callClaudeForEnrichment(article) {
   }
 
   const configuredModel = getEnv('ANTHROPIC_MODEL');
-  const fallbackModels = ['claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-sonnet-4-5-20250929'];
+  const fallbackModels = ['claude-haiku-5-5', 'claude-haiku-4-5'];
   const modelsToTry = [...new Set([configuredModel, ...fallbackModels].filter(Boolean))];
   const apiUrl = getEnv('ANTHROPIC_API_URL') || 'https://api.anthropic.com/v1/messages';
   const systemPrompt = await loadFlashSystemPrompt();
@@ -207,13 +221,7 @@ async function callClaudeForEnrichment(article) {
         'anthropic-version': '2023-06-01',
         'content-type': 'application/json',
       },
-      body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        max_tokens: 1024,
-        system: systemPrompt,
-        messages: [{ role: 'user', content: prompt }],
-      }),
+      body: JSON.stringify(buildClaudeRequest(model, systemPrompt, prompt)),
     });
 
     if (!response.ok) {
