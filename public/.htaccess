@@ -20,6 +20,11 @@ RewriteRule ^projets/?$ /asso/ [L,R=301]
 RewriteRule ^jeux/pixel-safe-v3_1\.html$ /sensibilisation/jeux/pixel-safe/ [L,R=301]
 RewriteRule ^jeux/sentinel\.html$ /sensibilisation/jeux/sentinel/ [L,R=301]
 
+# BD S01E06 (QR codes) publiée sous le slug d'une autre BD. La condition garde
+# l'ancienne adresse en ligne tant que le slug n'a pas été changé dans l'admin.
+RewriteCond %{DOCUMENT_ROOT}/bd/qr-codes-avant-de-scanner-verifie/index.html -f
+RewriteRule ^bd/extensions-de-navigateur-choisir-verifier-et-faire-le-menage/?$ /bd/qr-codes-avant-de-scanner-verifie/ [L,R=301]
+
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://admin.stan-bouchet.fr; media-src 'self' https://admin.stan-bouchet.fr; frame-src 'self' https://admin.stan-bouchet.fr https://www.openstreetmap.org https://challenges.cloudflare.com; upgrade-insecure-requests"

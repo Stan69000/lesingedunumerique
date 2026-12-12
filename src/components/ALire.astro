@@ -1,0 +1,42 @@
+---
+import { getArticlesDeFond } from '../lib/articles-de-fond';
+
+interface Props {
+  /** Identifiant du titre, unique dans la page. */
+  id: string;
+  titre: string;
+  intro?: string;
+  articles: readonly string[];
+  /** Articles déjà présentés ailleurs sur la page. */
+  sauf?: readonly string[];
+}
+
+const { id, titre, intro, articles, sauf = [] } = Astro.props;
+const posts = (await getArticlesDeFond(articles)).filter((post) => !sauf.includes(post.id));
+---
+{posts.length > 0 && (
+  <section class="a-lire" aria-labelledby={id}>
+    <h2 id={id}>{titre}</h2>
+    {intro && <p class="a-lire-intro">{intro}</p>}
+    <ul class="a-lire-list">
+      {posts.map((post) => (
+        <li class="a-lire-card">
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .a-lire { margin: 2rem 0; text-align: left; }
+  .a-lire h2 { margin: 0 0 0.5rem; font-size: 1.35rem; line-height: 1.3; color: var(--text-main); }
+  .a-lire-intro { margin: 0 0 1rem; max-width: 68ch; color: var(--text-muted); line-height: 1.65; }
+  .a-lire-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .a-lire-card { position: relative; padding: 18px 20px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-color, var(--border)); border-left: 4px solid var(--brand-green, var(--accent)); }
+  .a-lire-card:hover, .a-lire-card:focus-within { border-color: var(--brand-green, var(--accent)); }
+  .a-lire-card a { display: block; margin: 0 0 0.4rem; font-weight: 700; line-height: 1.35; color: var(--text-main); text-decoration: underline; text-decoration-color: var(--brand-green, var(--accent)); text-underline-offset: 4px; }
+  .a-lire-card a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+  .a-lire-card a:focus-visible { outline: 3px solid var(--brand-green, var(--accent)); outline-offset: 4px; border-radius: 4px; }
+  .a-lire-card p { margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+</style>

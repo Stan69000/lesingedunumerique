@@ -1,6 +1,8 @@
 ---
 import AssociationProjects from '../components/AssociationProjects.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { jsonLd } from '../lib/markdown-sur.mjs';
+import { organizationSchema } from '../lib/schema-org';
 ---
 
 <SiteLayout
@@ -11,6 +13,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   accent="rendre le numérique plus accessible"
   intro="Le Singe Du Numérique agit pour la démocratisation et l’inclusion numérique pour tous les publics, et soutient aussi la transformation numérique du tissu associatif local."
 >
+  <script type="application/ld+json" set:html={jsonLd(organizationSchema)} />
   <section class="prose-block">
     <h2>Notre objet</h2>
     <p>L’association a pour objet la démocratisation et l’inclusion numérique pour tous les publics, ainsi que le soutien à la transformation numérique du tissu associatif local.</p>
@@ -34,6 +37,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       </div>
       <p>IT manager (responsable informatique)</p>
       <ul class="team-links">
+        <li><a href="https://stan-bouchet.com/" target="_blank" rel="noopener" aria-label="Son site, stan-bouchet.com (ouvre un nouvel onglet)">Son site</a></li>
         <li><a href="https://www.linkedin.com/in/stanislas-bouchet/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Stanislas (ouvre un nouvel onglet)">LinkedIn</a></li>
         <li><a href="https://github.com/Stan69000" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Stanislas (ouvre un nouvel onglet)">GitHub</a></li>
       </ul>

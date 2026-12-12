@@ -3,6 +3,9 @@ import { jsonLd } from '../lib/markdown-sur.mjs';
 import BackToTop from '../components/BackToTop.astro';
 import ProjectRelated from '../components/ProjectRelated.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import ALire from '../components/ALire.astro';
+import { ARTICLES_DE_FOND } from '../config/articles-de-fond';
+import { publisherRef } from '../lib/schema-org';
 import BriefCard from '../components/BriefCard.astro';
 import { getPublishedBriefs } from '../lib/briefs';
 import { getVeilleData } from '../lib/veille.js';
@@ -113,9 +116,9 @@ const allTags = [
   ),
 ].sort((a, b) => a.localeCompare(b, 'fr'));
 
-const pageTitle = 'Alertes arnaques et fuites de données | Le Singe Du Numérique';
+const pageTitle = 'Veille arnaques et fuites de données | Le Singe Du Numérique';
 const pageDescription =
-  'La veille du Singe Du Numérique, association d’inclusion numérique : les arnaques qui circulent et les fuites de données récentes, avec les bons réflexes et les contacts utiles, sans jargon.';
+  'La veille d’une association d’inclusion numérique : arnaques et fuites de données signalées, décryptage d’Octet chaque dimanche, bons réflexes et numéros utiles.';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -125,11 +128,7 @@ const structuredData = {
   url: 'https://lesingedunumerique.fr/veille/',
   inLanguage: 'fr-FR',
   about: ['Arnaques en ligne', 'Fuites de données', 'Prévention numérique'],
-  publisher: {
-    '@type': 'Organization',
-    name: 'Le Singe Du Numérique',
-    url: 'https://lesingedunumerique.fr/',
-  },
+  publisher: publisherRef,
 };
 
 const hasMissingInoreaderAuthWarning = (veille.warnings || []).some((warning) =>
@@ -211,6 +210,28 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
       <li><span>Opposition carte bancaire</span> <a href="tel:0892705705">0 892 705 705</a></li>
       <li><span>SMS ou appel frauduleux</span> <strong>à transférer au 33700</strong></li>
     </ul>
+  </section>
+
+  <section class="veille-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Comment se servir de cette veille</h2>
+    <p>
+      <strong>Ce que vous trouvez ici.</strong> Des alertes sur les arnaques et les fuites de données, publiées
+      récemment par d’autres sites&nbsp;: médias, organismes officiels, sites spécialisés. La page les rassemble
+      automatiquement et chaque carte renvoie vers l’article d’origine, à lire sur son site
+      (<a href="/veille-sources/">voir nos sources</a>).
+    </p>
+    <p>
+      <strong>Pour qui.</strong> Pour tout le monde, sans connaissance technique&nbsp;: vous vous demandez si un message
+      reçu ressemble à une arnaque connue, vous êtes client d’un site touché par une fuite, ou vous aidez un proche à
+      garder les bons réflexes.
+    </p>
+    <p>
+      <strong>Comment s’en servir.</strong> Parcourez les titres, ou cherchez un mot avec «&nbsp;Filtrer les
+      alertes&nbsp;» (une banque, un transporteur, un site dont vous êtes client). Si une alerte vous concerne, lisez la
+      source, puis prenez le temps de vérifier par un autre moyen, en contactant vous-même l’organisme. Chaque
+      dimanche, le décryptage d’Octet, relu par l’association avant publication, fait le point sur les arnaques de la
+      semaine.
+    </p>
   </section>
 
   {latestBrief && <BriefCard brief={latestBrief} />}
@@ -339,6 +360,18 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
       );
     })
   }
+
+  <ALire
+    id="fond-title"
+    titre="Pour se protéger durablement"
+    intro="Les alertes changent chaque jour, les bons réflexes restent. Des guides de l’association pour aller plus loin, à votre rythme."
+    articles={[
+      ARTICLES_DE_FOND.securiser,
+      ARTICLES_DE_FOND.ingenierieSociale,
+      ARTICLES_DE_FOND.seniors,
+      ARTICLES_DE_FOND.enfants,
+    ]}
+  />
 
   <ProjectRelated project="signal-clair" />
 
@@ -527,6 +560,32 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
 
   .veille-controls[open] summary {
     margin-bottom: 0.75rem;
+  }
+
+  .veille-guide {
+    margin: 0 0 1.75rem;
+    max-width: 75ch;
+  }
+
+  .veille-guide h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+  }
+
+  .veille-guide p {
+    margin: 0 0 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .veille-guide strong {
+    color: var(--text-main);
+  }
+
+  .veille-guide a {
+    color: var(--brand-green);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .veille-more {

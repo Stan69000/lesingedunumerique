@@ -1,5 +1,8 @@
 ---
 import { jsonLd } from '../lib/markdown-sur.mjs';
+import { organizationSchema, websiteSchema } from '../lib/schema-org';
+import ALire from '../components/ALire.astro';
+import { ORDRE_ARTICLES_DE_FOND } from '../config/articles-de-fond';
 import AudienceBeacon from '../components/AudienceBeacon.astro';
 import SearchDiscovery from '../components/SearchDiscovery.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -113,28 +116,6 @@ const canonicalUrl = new URL('/', siteSettings.siteUrl).toString();
 const pageTitle = 'Comprendre le numérique, sans jargon | Le Singe Du Numérique';
 const pageDescription =
   'Articles et guides simples, alertes arnaques et jeux pour comprendre le numérique et se protéger. Une association d’inclusion numérique, pour les particuliers et les associations locales.';
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: siteSettings.siteName,
-  url: siteSettings.siteUrl,
-  logo: `${siteSettings.siteUrl}/logo.svg`,
-  telephone: '+33771680601',
-  areaServed: 'Fleurieux-sur-l’Arbresle et environs',
-  sameAs: ['https://www.facebook.com/profile.php?id=61596450785542', 'https://www.instagram.com/lesingedunumerique/'],
-};
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: siteSettings.siteName,
-  url: siteSettings.siteUrl,
-  inLanguage: 'fr-FR',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${siteSettings.siteUrl}/blog?search={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
-};
 const currentPath = Astro.url.pathname;
 ---
 
@@ -329,6 +310,14 @@ const currentPath = Astro.url.pathname;
               </li>
             ))}
           </ul>
+
+          <ALire
+            id="fond-title"
+            titre="Les guides de fond"
+            intro="Des articles plus longs, à lire à son rythme ou à partager avec un proche."
+            articles={ORDRE_ARTICLES_DE_FOND}
+            sauf={startGuides.map((post) => post.id)}
+          />
         </div>
       </section>
     </main>
