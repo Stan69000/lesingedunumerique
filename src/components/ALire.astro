@@ -37,7 +37,6 @@ const posts = (await getArticlesDeFond(articles)).filter((post) => !sauf.include
   .a-lire-card:hover, .a-lire-card:focus-within { border-color: var(--brand-green, var(--accent)); }
   .a-lire-card a { display: block; margin: 0 0 0.4rem; font-weight: 700; line-height: 1.35; color: var(--text-main); text-decoration: underline; text-decoration-color: var(--brand-green, var(--accent)); text-underline-offset: 4px; }
   .a-lire-card a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
-  .a-lire-card a:focus-visible { outline: none; }
-  .a-lire-card:has(a:focus-visible) { outline: 2px solid var(--brand-green, var(--accent)); outline-offset: 3px; }
+  .a-lire-card a:focus-visible { outline: 3px solid var(--brand-green, var(--accent)); outline-offset: 4px; border-radius: 4px; }
   .a-lire-card p { margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
 </style>
