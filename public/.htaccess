@@ -1,3 +1,6 @@
+# Pas de liste des fichiers sur les dossiers sans page d'accueil (/jeux/, /images/…).
+Options -Indexes
+
 ErrorDocument 404 /404.html
 
 RewriteEngine On
