@@ -46,3 +46,14 @@ test('le sitemap ne liste que des URL avec slash final', { skip: !existsSync(joi
     assert.ok(existsSync(join(dist, path, 'index.html')) || path === '/', `page absente du build : ${u}`);
   }
 });
+
+test('le sitemap ne liste aucune page en noindex', { skip: !existsSync(join(dist, 'sitemap.xml')) && 'sitemap absent' }, () => {
+  const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  const enNoindex = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => new URL(m[1]).pathname)
+    .filter((path) => {
+      const file = join(dist, path, 'index.html');
+      return existsSync(file) && /<meta name="robots" content="noindex/.test(readFileSync(file, 'utf8'));
+    });
+  assert.deepEqual(enNoindex, []);
+});

@@ -2,6 +2,8 @@
 import { jsonLd } from '../lib/markdown-sur.mjs';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import GameCard from '../components/GameCard.astro';
+import ALire from '../components/ALire.astro';
+import { ARTICLES_DE_FOND } from '../config/articles-de-fond';
 import {
   jeux, jeuxALaUne, nouveautes, nombreDeThemes, optionsUtilisees, lienCatalogue, valeurs, type Facette,
 } from '../lib/jeux';
@@ -153,6 +155,18 @@ const breadcrumbSchema = {
         </ol>
       </section>
     </div>
+
+    <ALire
+      id="a-lire-titre"
+      titre="À lire avant ou après une partie"
+      intro="Pour prolonger la discussion, des guides de l’association pensés pour les familles, les proches et tous ceux qui les accompagnent."
+      articles={[
+        ARTICLES_DE_FOND.enfants,
+        ARTICLES_DE_FOND.seniors,
+        ARTICLES_DE_FOND.securiser,
+        ARTICLES_DE_FOND.aiAct,
+      ]}
+    />
 
     <section class="hub-card reveal reveal-3" aria-labelledby="suite-titre">
       <h2 id="suite-titre">Et la suite ?</h2>

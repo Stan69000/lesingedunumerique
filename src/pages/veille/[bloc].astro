@@ -48,6 +48,8 @@ const blocMeta = {
 };
 const meta = blocMeta[bloc] || blocMeta[normalizedBloc];
 
+// Ces pages ne listent que des titres d’autres sites, sans texte propre : noindex,follow
+// et absentes du sitemap, pour ne pas ressortir sur les requêtes visant ces sites.
 const veille = await getVeilleData();
 const sections =
   normalizedBloc === 'actu-generaliste'
@@ -90,8 +92,9 @@ const visibleArticles = sortedArticles.filter((article) => bypassGeoFilter || is
 ---
 
 <SiteLayout
-  title={`${meta.title} | Actu`}
+  title={`${meta.title} | Le Singe Du Numérique`}
   description={meta.description}
+  noindex
   eyebrow="Alertes arnaques"
   headline={meta.title}
   intro={meta.intro}
