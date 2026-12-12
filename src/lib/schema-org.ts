@@ -28,6 +28,12 @@ export const organizationSchema = {
   },
   telephone: '+33771680601',
   areaServed: 'Fleurieux-sur-l’Arbresle et environs',
+  founder: {
+    '@type': 'Person',
+    name: 'Stanislas Bouchet',
+    url: 'https://stan-bouchet.com/',
+    sameAs: ['https://www.linkedin.com/in/stanislas-bouchet/', 'https://github.com/Stan69000'],
+  },
   sameAs,
 };
 
