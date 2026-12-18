@@ -52,6 +52,7 @@ const schema = {
   partOfSeries: { '@type': 'PodcastSeries', name: podcastSettings.title, url: `${siteSettings.siteUrl}/podcast/` },
   publisher: { '@type': 'Organization', name: siteSettings.siteName, url: siteSettings.siteUrl },
 };
+import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 ---
 
 <SiteLayout
@@ -111,6 +112,14 @@ const schema = {
     )}
   </nav>
 
+  {(podcastSettings.plateformes.apple || podcastSettings.plateformes.spotify) && (
+    <section class="ep-abonnement" aria-labelledby="ep-abonnement-title">
+      <h2 id="ep-abonnement-title">Ne ratez pas les prochaines histoires</h2>
+      <p>Abonnez-vous au podcast d’Octet dans votre application : chaque nouvel épisode arrive tout seul.</p>
+      <PodcastPlatforms apple={podcastSettings.plateformes.apple} spotify={podcastSettings.plateformes.spotify} label="Écouter le podcast d’Octet sur une plateforme" />
+    </section>
+  )}
+
   <p class="ep-feedback">Cet épisode vous a plu, ou pas du tout ? <a href="/contact/">Dites-le-nous</a>.</p>
 </SiteLayout>
 
@@ -137,6 +146,9 @@ const schema = {
   .ep-nav-next { text-align: right; }
   .ep-nav-label { color: var(--text-muted); font-size: .85rem; }
   .ep-nav-title { font-weight: 700; }
+  .ep-abonnement { margin: 40px 0 0; padding: 24px 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-card); }
+  .ep-abonnement h2 { margin: 0 0 8px; font-size: 1.3rem; }
+  .ep-abonnement p { margin: 0 0 16px; color: var(--text-muted); }
   .ep-feedback { margin-top: 32px; text-align: center; color: var(--text-muted); }
   .ep-feedback a { color: var(--accent); }
   a:focus-visible, audio:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
