@@ -3,7 +3,7 @@ import { jsonLd } from '../../lib/markdown-sur.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../config/site';
 import { podcastSettings } from '../../config/podcast';
-import { dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
+import { audioEcoute, dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
 import { getPointDuJour, POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../../lib/point-du-jour.mjs';
 import PodcastPlatforms from '../../components/PodcastPlatforms.astro';
 
@@ -86,7 +86,7 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
           <li class="pod-card">
             <h3><a href={episodePath(episode)}>{episode.data.title}</a></h3>
             <p class="pod-card-desc">{episode.data.description}</p>
-            <audio controls preload="none" src={episode.data.audio} aria-label={`Écouter l’épisode « ${episode.data.title} »`}></audio>
+            <audio controls preload="none" src={audioEcoute(episode.data.audio)} aria-label={`Écouter l’épisode « ${episode.data.title} »`}></audio>
             <p class="pod-card-meta">
               <span>{dureeLisible(episode.data.duree)}</span>
               <span aria-hidden="true">·</span>

@@ -60,3 +60,16 @@ export function dureeFlux(secondes: number): string {
 export function dureeIso(secondes: number): string {
   return `PT${Math.floor(secondes / 60)}M${secondes % 60}S`;
 }
+
+/**
+ * Adresse d'écoute d'un MP3 : en production, le lien de comptage de l'admin
+ * (compte la première requête d'une écoute puis renvoie vers le fichier du
+ * site, cf. Admin-Sites-Astro core/lsdn/podcast-stats.ts). En dev, le fichier.
+ */
+const COMPTAGE = import.meta.env.DEV
+  ? null
+  : (import.meta.env.PUBLIC_LSDN_PODCAST_ENDPOINT ?? 'https://admin.stan-bouchet.fr/api/public/lsdn/podcast/');
+
+export function audioEcoute(audio: string): string {
+  return COMPTAGE ? `${COMPTAGE}${audio.split('/').pop()}` : audio;
+}
