@@ -11,9 +11,9 @@ export const associationProjects = [
   {
     id: 'signal-clair', name: 'Le Signal Clair', icon: '📡',
     href: 'https://lesignalclair.fr/',
-    promise: 'Comprendre ce qui se passe aujourd’hui',
-    description: 'Actualités tech, cybersécurité et arnaques regroupées par sujet, avec les liens vers les sources pour approfondir.',
-    note: 'Une veille automatisée pour explorer l’actualité numérique.',
+    promise: 'Notre fil d’actualité, chaque jour',
+    description: 'Le fil d’actualité de l’association : actualités tech, cybersécurité et arnaques regroupées par sujet, avec leurs sources, et chaque matin « Le point du jour » à écouter.',
+    note: 'Une veille en partie automatique pour suivre l’actualité numérique.',
     cta: 'Explorer l’actualité',
   },
   {

@@ -4,7 +4,7 @@ export const podcastSettings = {
   title: 'Le Singe du Numérique, le podcast',
   slogan: 'Un réflexe à la fois',
   description:
-    'De courtes histoires immersives pour apprendre, avec Octet, les bons réflexes face aux arnaques et aux pièges du numérique. Histoires fictives, voix générées par IA. Un podcast proposé par l’association Le Singe du Numérique (lesingedunumerique.fr).',
+    'De courtes histoires immersives pour apprendre, avec Octet, les bons réflexes face aux arnaques et aux pièges du numérique. Histoires fictives, voix générées par IA. Un podcast proposé par l’association Le Singe du Numérique (lesingedunumerique.fr). L’actualité, elle, est dans Le point du jour du Signal Clair, le fil d’actualité de l’association.',
   // Mention validée le 18/12/2026 : le scénario est écrit avec l'aide de l'IA,
   // l'audio ne le dit pas (il ne parle que des voix), l'écrit le précise.
   mentionIa:
