@@ -20,6 +20,8 @@ interface Props {
   image?: string;
   /** Page à exclure de l'index (404, pages techniques). */
   noindex?: boolean;
+  /** Flux RSS annoncé aux navigateurs, lecteurs et applications de podcast. */
+  feed?: { title: string; href: string };
 }
 
 const {
@@ -33,6 +35,7 @@ const {
   shareTitle = accent ? `${headline} ${accent}` : headline,
   image,
   noindex = false,
+  feed,
 } = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonicalUrl = new URL(currentPath, siteSettings.siteUrl).toString();
@@ -60,6 +63,7 @@ const isVeillePage = currentPath.startsWith('/veille');
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
+    {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={new URL(feed.href, siteSettings.siteUrl).toString()} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

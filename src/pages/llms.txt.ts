@@ -3,6 +3,11 @@ import { getPlanches, planchePath } from '../lib/bd';
 import { jeux, jeuPath } from '../lib/jeux';
 import { associationProjects } from '../config/projects';
 import { siteSettings } from '../config/site';
+import { podcastSettings } from '../config/podcast';
+import { dureeLisible, episodePath, getEpisodes } from '../lib/podcast';
+import { POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../lib/point-du-jour.mjs';
+import { getPublishedMangas, mangaPath } from '../lib/mangas';
+import { AVENT_HREF } from '../config/avent';
 
 const url = (path: string) => new URL(path, siteSettings.siteUrl).toString();
 const uneLigne = (text: string) => text.replace(/\s+/g, ' ').trim();
@@ -11,6 +16,9 @@ const lien = (titre: string, href: string, texte: string) => `- [${uneLigne(titr
 export async function GET() {
   const articles = await getArticlesDeFond();
   const planches = await getPlanches();
+  const episodes = await getEpisodes();
+  const mangas = await getPublishedMangas();
+  const { apple, spotify } = podcastSettings.plateformes;
   const signalClair = associationProjects.find((project) => project.id === 'signal-clair');
   const astroA11y = associationProjects.find((project) => project.id === 'astro-a11y');
 
@@ -31,6 +39,19 @@ ${articles.map((post) => lien(post.data.title, url(`/blog/${post.id}/`), post.da
 - [Les décryptages d’Octet](${url('/veille/briefs/')}): chaque dimanche, les arnaques de la semaine expliquées simplement, avec les réflexes pour les reconnaître et les sources.
 ${signalClair ? lien(signalClair.name, signalClair.href, `veille arnaques et cybersécurité de l’association. ${signalClair.description}`) : ''}
 
+## Podcast
+
+Le podcast d’Octet (« ${podcastSettings.title} ») : de courtes histoires audio, d’une à trois minutes, pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Histoires fictives, sujets choisis et vérifiés par l’association, scénarios écrits avec l’aide de l’IA, voix générées par IA. Chaque épisode a sa transcription. Tous les épisodes sont sur le site ; sur les plateformes, un nouvel épisode sort chaque jeudi.
+
+- [Le podcast d’Octet](${url('/podcast/')}): tous les épisodes, à écouter sur le site avec leur transcription.
+- [Flux RSS du podcast](${url(podcastSettings.feedPath)})
+${apple ? `- [Le podcast d’Octet sur Apple Podcasts](${apple})` : ''}
+${spotify ? `- [Le podcast d’Octet sur Spotify](${spotify})` : ''}
+${episodes.map((e) => lien(e.data.title, url(episodePath(e)), `${e.data.description} (${dureeLisible(e.data.duree)}, transcription incluse)`)).join('\n')}
+- [Le point du jour du Signal Clair](${POINT_DU_JOUR_URL}): l’actualité du numérique et des arnaques, chaque matin du lundi au samedi, en quelques minutes à deux voix. Texte écrit par une IA à partir des sujets publiés, voix générées par IA.
+- [Le point du jour sur Apple Podcasts](${POINT_DU_JOUR_APPLE})
+- [Le point du jour sur Spotify](${POINT_DU_JOUR_SPOTIFY})
+
 ## Jeux de sensibilisation
 
 Jeux gratuits, sans compte, qui se jouent dans le navigateur.
@@ -44,6 +65,7 @@ Les BD d’Octet : une nouvelle planche chaque lundi pour comprendre le numériq
 
 ${planches.map((planche) => `- [${uneLigne(planche.data.title)}](${url(planchePath(planche))})`).join('\n')}
 - [Toutes les BD](${url('/bd/')})
+${mangas.length ? `\nMangas d’Octet, à lire dans le navigateur :\n\n${mangas.map((m) => lien(m.data.title, url(mangaPath(m)), m.data.description ?? '')).join('\n')}` : ''}
 
 ## Outils
 
@@ -52,11 +74,13 @@ ${planches.map((planche) => `- [${uneLigne(planche.data.title)}](${url(planchePa
 - [La Boussole d’Octet](${url('/outils/boussole/')}): pré-audit SEO et GEO gratuit d’une page publique, avec explications et plan d’action.
 - [RGAA Audit](https://stan69000.github.io/rgaa-audit/): pré-audit d’accessibilité RGAA 4.1.2 open source (extension Chrome et ligne de commande), développé par l’association.
 ${astroA11y ? lien(astroA11y.name, astroA11y.href, astroA11y.description) : ''}
+- [L’atelier d’Octet](${url('/outils/atelier/')}): fiches pas à pas pour automatiser les tâches d’une association sans être développeur.
 - [Tous nos outils](${url('/outils/')})
 
 ## Ressources
 
 - [Lexique du numérique](${url('/lexique/')})
+- [Le calendrier de l’Avent d’Octet](${url(AVENT_HREF)}): en décembre, une case par jour avec un petit défi numérique à faire en famille.
 
 ## L’association
 

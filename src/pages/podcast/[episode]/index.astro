@@ -58,6 +58,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 <SiteLayout
   title={`${data.title} | Le podcast d’Octet`}
   description={`${data.description} Une histoire de ${dureeLisible(data.duree)} à écouter, avec sa transcription.`}
+  feed={{ title: podcastSettings.title, href: podcastSettings.feedPath }}
   eyebrow={data.noel ? 'Podcast · Spécial Noël' : 'Podcast'}
   headline={data.title}
   intro={data.description}
