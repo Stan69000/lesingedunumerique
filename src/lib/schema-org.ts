@@ -5,10 +5,13 @@ export const ORGANIZATION_ID = `${siteSettings.siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteSettings.siteUrl}/#website`;
 
 /** Seulement des profils déjà liés depuis le site (pied de page, page /asso/). */
+// Les plateformes du podcast décrivent l’émission (sameAs de PodcastSeries) et AI Lounge
+// le profil de Stan : aucun n’est un profil de l’association.
+const autreQueAssociation = /^https:\/\/(podcasts\.apple\.com|open\.spotify\.com|ai\.lounge\.ai)\//;
 const sameAs = [
   'https://www.facebook.com/profile.php?id=61596450785542',
   'https://www.instagram.com/lesingedunumerique/',
-  ...externalPresence.map((item) => item.url),
+  ...externalPresence.map((item) => item.url).filter((href) => !autreQueAssociation.test(href)),
 ];
 
 export const organizationSchema = {
@@ -32,7 +35,7 @@ export const organizationSchema = {
     '@type': 'Person',
     name: 'Stanislas Bouchet',
     url: 'https://stan-bouchet.com/',
-    sameAs: ['https://www.linkedin.com/in/stanislas-bouchet/', 'https://github.com/Stan69000'],
+    sameAs: ['https://www.linkedin.com/in/stanislas-bouchet/', 'https://github.com/Stan69000', 'https://ai.lounge.ai/@stan69000'],
   },
   sameAs,
 };

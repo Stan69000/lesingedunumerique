@@ -46,7 +46,8 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
 
 <SiteLayout
   title="Le podcast d’Octet : un réflexe à la fois | Le Singe Du Numérique"
-  description="De courtes histoires audio de deux minutes pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Le podcast de l’association Le Singe Du Numérique."
+  description="Le podcast d’Octet : de courtes histoires audio pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Gratuit, sur le site, Apple Podcasts et Spotify."
+  feed={{ title: podcastSettings.title, href: podcastSettings.feedPath }}
   eyebrow="Podcast"
   headline="Le podcast"
   accent="d’Octet"
