@@ -7,7 +7,7 @@ noel: false
 audio: "/podcast/audio/le-velo-vendu.mp3"
 audioBytes: 2318354
 duree: 138
-sortie: "2026-12-19T06:02:00+01:00"
+sortie: "2026-12-18T06:02:00+01:00"
 bd: "achats-en-ligne-acheter-sans-tomber-dans-le-piege"
 carnet: "Dans mon carnet, à la page du vélo, je note : un acheteur me demande mes codes pour me payer ? Je refuse, et je vérifie la vente moi-même."
 defi: "Ce soir, posez la question à un proche : « Pour te payer, je t’envoie un lien. Tu fais quoi ? »"

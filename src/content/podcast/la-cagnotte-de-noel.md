@@ -7,7 +7,7 @@ noel: true
 audio: "/podcast/audio/la-cagnotte-de-noel.mp3"
 audioBytes: 1783797
 duree: 105
-sortie: "2026-12-19T06:03:00+01:00"
+sortie: "2026-12-18T06:03:00+01:00"
 bd: "faux-mail-reperer-les-signes-d-une-tentative-d-hameconnage"
 carnet: "Dans mon carnet, à la page de la cagnotte, je note : je donne par le chemin que j’ai choisi, pas par le lien qu’on m’envoie."
 defi: "Choisissez à table une association, et vérifiez son site officiel."
