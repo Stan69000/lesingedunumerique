@@ -1,7 +1,7 @@
 import { siteSettings } from '../config/site';
 import { podcastSettings } from '../config/podcast';
 import { escapeXml } from '../lib/rss';
-import { dureeFlux, episodePath, getEpisodesDuFlux } from '../lib/podcast';
+import { audioEcoute, dureeFlux, episodePath, getEpisodesDuFlux } from '../lib/podcast';
 
 /**
  * Flux du podcast pour Apple Podcasts, Spotify et les autres applications.
@@ -30,7 +30,7 @@ export async function GET() {
       <link>${escapeXml(page)}</link>
       <guid isPermaLink="false">lesingedunumerique-podcast-e${String(data.numero).padStart(2, '0')}</guid>
       <pubDate>${data.sortie.toUTCString()}</pubDate>
-      <enclosure url="${escapeXml(abs(data.audio))}" length="${data.audioBytes}" type="audio/mpeg"/>
+      <enclosure url="${escapeXml(abs(audioEcoute(data.audio)))}" length="${data.audioBytes}" type="audio/mpeg"/>
       <itunes:title>${escapeXml(data.title)}</itunes:title>
       <itunes:summary>${escapeXml(resume)}</itunes:summary>
       <itunes:duration>${dureeFlux(data.duree)}</itunes:duration>

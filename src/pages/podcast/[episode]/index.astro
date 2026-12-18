@@ -4,7 +4,7 @@ import { jsonLd } from '../../../lib/markdown-sur.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../../config/site';
 import { podcastSettings } from '../../../config/podcast';
-import { dureeIso, dureeLisible, episodePath, getEpisodes } from '../../../lib/podcast';
+import { audioEcoute, dureeIso, dureeLisible, episodePath, getEpisodes } from '../../../lib/podcast';
 import { planchePath } from '../../../lib/bd';
 import { mangaPath } from '../../../lib/mangas';
 
@@ -71,7 +71,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 
   <section class="ep-player" aria-labelledby="ep-player-title">
     <h2 id="ep-player-title" class="sr-only">Écouter l’épisode</h2>
-    <audio controls preload="metadata" src={data.audio} aria-label={`Écouter l’épisode « ${data.title} »`}></audio>
+    <audio controls preload="none" src={audioEcoute(data.audio)} aria-label={`Écouter l’épisode « ${data.title} »`}></audio>
     <p class="ep-meta">
       <span>Durée : {dureeLisible(data.duree)}</span>
       <a href={data.audio} download>Télécharger le MP3<span class="sr-only"> de « {data.title} »</span></a>
