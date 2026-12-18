@@ -7,7 +7,7 @@ noel: false
 audio: "/podcast/audio/le-meme-mot-de-passe.mp3"
 audioBytes: 1785472
 duree: 105
-sortie: "2026-12-19T06:01:00+01:00"
+sortie: "2026-12-18T06:01:00+01:00"
 bd: "mots-de-passe-les-bons-reflexes"
 carnet: "Dans mon carnet, à la page du mot de passe, je note : un compte, un mot de passe. Et un gestionnaire pour les retenir."
 defi: "Changez aujourd’hui le mot de passe de votre messagerie, s’il sert ailleurs."

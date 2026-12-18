@@ -7,7 +7,7 @@ noel: true
 audio: "/podcast/audio/la-console-introuvable.mp3"
 audioBytes: 1897881
 duree: 112
-sortie: "2026-12-19T06:04:00+01:00"
+sortie: "2026-12-18T06:04:00+01:00"
 bd: "achats-en-ligne-acheter-sans-tomber-dans-le-piege"
 carnet: "Dans mon carnet, à la page de la console, je note : un prix trop beau ? Je cherche qui vend avant de payer."
 defi: "Avant d’acheter dans une boutique inconnue, trouvez son nom et son adresse."

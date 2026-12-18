@@ -7,7 +7,7 @@ noel: false
 audio: "/podcast/audio/le-code-a-six-chiffres.mp3"
 audioBytes: 1600320
 duree: 93
-sortie: "2026-12-19T06:00:00+01:00"
+sortie: "2026-12-18T06:00:00+01:00"
 bd: "la-double-authentification-une-seconde-cle-pour-te-proteger"
 carnet: "Dans mon carnet, à la page du code à six chiffres, je note : un code reçu ne se partage avec personne, même pas avec une amie."
 defi: "Activez la double authentification sur un compte important."
