@@ -13,10 +13,10 @@ const selected = associationProjects.filter((item) => project ? item.id === proj
 ---
 {selected.map((item) => (
   <aside class="project-related" aria-label={`Pour aller plus loin avec ${item.name}`}>
-    <p class="related-kicker">Pour aller plus loin · Un projet de l’association</p>
+    <p class="related-kicker">Pour aller plus loin · {item.id === 'signal-clair' ? 'Notre fil d’actualité' : 'Un projet de l’association'}</p>
     <h2>{item.id === 'signal-clair' ? 'Du bon réflexe à l’actualité' : 'Passer à la pratique avec RGAA Audit'}</h2>
     <p>{item.id === 'signal-clair'
-      ? 'Ici, vous apprenez à reconnaître les pièges et à vous protéger. Le Signal Clair vous permet d’explorer les arnaques signalées et l’actualité numérique, avec leurs sources.'
+      ? 'Ici, vous apprenez à reconnaître les pièges et à vous protéger. Le Signal Clair, le fil d’actualité de l’association, vous permet de suivre les arnaques signalées et l’actualité numérique, avec leurs sources.'
       : 'Vous gérez un site ? Notre outil de pré-audit aide à repérer des problèmes d’accessibilité et à prioriser les améliorations. Il complète les vérifications humaines et ne constitue pas une certification de conformité.'}</p>
     <a href={item.id === 'signal-clair' ? signalHref : item.href}>{item.id === 'signal-clair' ? signalCta : 'Découvrir RGAA Audit'} <span aria-hidden="true">↗</span></a>
   </aside>

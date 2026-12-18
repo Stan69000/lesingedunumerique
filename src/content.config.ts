@@ -147,4 +147,30 @@ const mangas = defineCollection({
   }),
 });
 
-export const collections = { blog, bd, briefs, atelier, mangas };
+// Le podcast d'Octet. Tout le catalogue est visible sur le site dès sa mise en
+// ligne ; `sortie` ne règle que l'apparition dans le flux des plateformes
+// (Apple Podcasts, Spotify), le site se reconstruisant plusieurs fois par jour.
+// `numero` sert d'identifiant stable dans le flux : ne jamais le réattribuer.
+// `ordre` décide de l'affichage sur le site, numéros jamais montrés.
+// Le corps Markdown porte la transcription intégrale.
+const podcast = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/podcast' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    numero: z.number().int().min(1),
+    ordre: z.number().int().min(1),
+    noel: z.boolean().default(false),
+    audio: z.string().regex(/^\/podcast\/audio\/[a-z0-9-]+\.mp3$/),
+    audioBytes: z.number().int().positive(),
+    duree: z.number().int().positive(),
+    sortie: z.coerce.date(),
+    bd: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    manga: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    carnet: z.string().min(1),
+    defi: z.string().min(1),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, bd, briefs, atelier, mangas, podcast };

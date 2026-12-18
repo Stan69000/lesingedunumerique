@@ -1,0 +1,183 @@
+---
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteSettings } from '../../config/site';
+import { podcastSettings } from '../../config/podcast';
+import { dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
+import { getPointDuJour, POINT_DU_JOUR_URL } from '../../lib/point-du-jour.mjs';
+
+const episodes = await getEpisodes();
+const fetes = enPeriodeDeNoel();
+const noel = fetes ? episodes.filter((e) => e.data.noel) : [];
+const autres = fetes ? episodes.filter((e) => !e.data.noel) : episodes;
+const { apple, spotify } = podcastSettings.plateformes;
+const feedUrl = new URL(podcastSettings.feedPath, siteSettings.siteUrl).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: podcastSettings.title,
+  description: podcastSettings.description,
+  url: `${siteSettings.siteUrl}/podcast/`,
+  image: new URL(podcastSettings.image, siteSettings.siteUrl).toString(),
+  webFeed: feedUrl,
+  inLanguage: 'fr-FR',
+  publisher: { '@type': 'Organization', name: siteSettings.siteName, url: siteSettings.siteUrl },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Podcast', item: `${siteSettings.siteUrl}/podcast/` },
+  ],
+};
+
+const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[] = [
+  ...(noel.length ? [{ id: 'noel', titre: 'Spécial Noël', intro: 'Cadeaux, boutiques en ligne et appels aux dons : deux histoires pour passer les fêtes sans se faire piéger.', liste: noel }] : []),
+  { id: 'episodes', titre: noel.length ? 'Les autres épisodes' : 'Tous les épisodes', liste: autres },
+];
+const pointDuJour = await getPointDuJour();
+const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' });
+---
+
+<SiteLayout
+  title="Le podcast d’Octet : un réflexe à la fois | Le Singe Du Numérique"
+  description="De courtes histoires audio de deux minutes pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Le podcast de l’association Le Singe Du Numérique."
+  eyebrow="Podcast"
+  headline="Le podcast"
+  accent="d’Octet"
+  intro="Deux minutes pour vivre une arnaque de l’intérieur, et repartir avec le bon réflexe. Écoutez dans l’ordre que vous voulez."
+  image="/podcast/jaquette-1400.jpg"
+  shareTitle="Le podcast d’Octet — Le Singe Du Numérique"
+>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
+
+  <section class="pod-presentation" aria-labelledby="pod-presentation-title">
+    <img class="pod-cover" src="/podcast/jaquette-1400.jpg" alt={podcastSettings.imageAlt} width="1400" height="1400" decoding="async" fetchpriority="high" />
+    <div>
+      <h2 id="pod-presentation-title">Comment ça marche ?</h2>
+      <p>Chaque épisode commence au pire moment : le compte qui se vide, le colis qui coince, la voix qui supplie. Octet rembobine, vous pose une question, puis vous laisse un silence pour répondre.</p>
+      <p>À la fin, il note le réflexe à garder dans son carnet et vous lance un petit défi à faire chez vous.</p>
+      <p class="pod-mention"><strong>À savoir :</strong> {podcastSettings.mentionIa} Les histoires sont inventées, les pièges, eux, existent.</p>
+      <div class="pod-subscribe">
+        <p class="pod-subscribe-title">S’abonner</p>
+        <ul role="list">
+          {apple && <li><a href={apple}>Apple Podcasts</a></li>}
+          {spotify && <li><a href={spotify}>Spotify</a></li>}
+          <li><a href={podcastSettings.feedPath}>Flux RSS du podcast</a></li>
+          <li><button type="button" class="pod-copy" data-copy={feedUrl}>Copier l’adresse du flux</button></li>
+        </ul>
+        {!(apple && spotify) && <p class="pod-subscribe-help">Bientôt sur Apple Podcasts et Spotify. En attendant, collez l’adresse du flux dans votre application de podcast.</p>}
+      </div>
+    </div>
+  </section>
+
+  {sections.map((section) => (
+    <section class="pod-section" aria-labelledby={`pod-${section.id}-title`}>
+      <h2 id={`pod-${section.id}-title`}>{section.titre} <span class="pod-count">({section.liste.length})</span></h2>
+      {section.intro && <p class="pod-section-intro">{section.intro}</p>}
+      <ul class="pod-list" role="list">
+        {section.liste.map((episode) => (
+          <li class="pod-card">
+            <h3><a href={episodePath(episode)}>{episode.data.title}</a></h3>
+            <p class="pod-card-desc">{episode.data.description}</p>
+            <audio controls preload="none" src={episode.data.audio} aria-label={`Écouter l’épisode « ${episode.data.title} »`}></audio>
+            <p class="pod-card-meta">
+              <span>{dureeLisible(episode.data.duree)}</span>
+              <span aria-hidden="true">·</span>
+              <a href={`${episodePath(episode)}#transcription`}>Lire la transcription<span class="sr-only"> de « {episode.data.title} »</span></a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="pod-actu" aria-labelledby="pod-actu-title">
+    <p class="pod-actu-kicker">Notre fil d’actualité</p>
+    <h2 id="pod-actu-title">Chaque matin, Le point du jour du Signal Clair</h2>
+    <p>Le Signal Clair est le fil d’actualité de l’association : ce qui se passe dans le numérique et les arnaques du moment, avec leurs sources. Du lundi au samedi, son point du jour les résume en quelques minutes, à deux voix. Le texte est écrit par une IA à partir des sujets publiés et les voix sont générées par IA.</p>
+    {pointDuJour && (
+      <div class="pod-actu-episode">
+        <p class="pod-actu-title"><a href={pointDuJour.url}>{pointDuJour.title}</a></p>
+        <p class="pod-card-meta"><span>Épisode du {jourPoint}</span>{pointDuJour.durationSec && <><span aria-hidden="true">·</span><span>{dureeLisible(pointDuJour.durationSec)}</span></>}</p>
+        <audio controls preload="none" src={pointDuJour.audioUrl} aria-label={`Écouter le point du jour du ${jourPoint}`}></audio>
+      </div>
+    )}
+    <p><a href={POINT_DU_JOUR_URL}>Tous les épisodes du point du jour, sur Le Signal Clair <span aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <p class="pod-feedback">Un épisode vous a plu, ou pas du tout ? <a href="/contact/">Dites-le-nous</a> : vos retours nous aident à préparer les suivants.</p>
+</SiteLayout>
+
+<script>
+  // Un seul épisode à la fois : lancer un lecteur met les autres en pause.
+  document.addEventListener('play', (event) => {
+    for (const audio of document.querySelectorAll('audio')) {
+      if (audio !== event.target) audio.pause();
+    }
+  }, true);
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.pod-copy')) {
+    button.addEventListener('click', async () => {
+      const url = button.dataset.copy;
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        const avant = button.textContent;
+        button.textContent = 'Adresse copiée';
+        window.setTimeout(() => { button.textContent = avant; }, 1500);
+      } catch {
+        window.prompt('Copiez l’adresse du flux :', url);
+      }
+    });
+  }
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .pod-presentation { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 36px; align-items: start; margin-bottom: 56px; padding: 32px; border: 1px solid var(--border); border-radius: 24px; background: var(--bg-card); }
+  .pod-cover { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .pod-presentation h2 { margin: 0 0 16px; font-size: 1.5rem; }
+  .pod-presentation p { margin: 0 0 14px; line-height: 1.6; }
+  .pod-mention { padding: 14px 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--code-bg); font-size: .95rem; }
+  .pod-subscribe { margin-top: 20px; }
+  .pod-subscribe-title { margin: 0 0 8px !important; font-weight: 700; }
+  .pod-subscribe ul { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin: 0; padding: 0; list-style: none; }
+  .pod-subscribe a { color: var(--accent); text-underline-offset: 4px; }
+  .pod-copy { padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .pod-copy:hover { border-color: var(--accent); }
+  .pod-subscribe-help { margin-top: 12px !important; color: var(--text-muted); font-size: .9rem; }
+  .pod-section { margin-bottom: 48px; }
+  .pod-actu { margin: 0 0 48px; padding: 24px; border: 1px solid var(--border); border-left: 4px solid var(--brand-green, var(--accent)); border-radius: 16px; background: var(--bg-card); }
+  .pod-actu h2 { margin: 0 0 12px; font-size: 1.4rem; }
+  .pod-actu p { margin: 0 0 12px; line-height: 1.6; }
+  .pod-actu a { color: var(--accent); text-underline-offset: 4px; }
+  .pod-actu-kicker { font-size: .8rem; font-weight: 700; color: var(--brand-green, var(--accent)); }
+  .pod-actu-episode { margin: 16px 0; }
+  .pod-actu-title { font-weight: 700; }
+  .pod-actu audio { width: 100%; margin-top: 4px; }
+  .pod-section h2 { margin: 0 0 12px; font-size: 1.75rem; }
+  .pod-count { color: var(--text-muted); font-size: 1rem; font-weight: 400; }
+  .pod-section-intro { margin: 0 0 20px; color: var(--text-muted); }
+  .pod-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .pod-card { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); }
+  .pod-card:focus-within { border-color: var(--accent); }
+  .pod-card h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+  .pod-card h3 a { color: inherit; text-underline-offset: 4px; }
+  .pod-card-desc { margin: 0; color: var(--text-muted); line-height: 1.5; flex-grow: 1; }
+  .pod-card audio { width: 100%; }
+  .pod-card-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; color: var(--text-muted); font-size: .9rem; }
+  .pod-card-meta a { color: var(--accent); text-underline-offset: 4px; }
+  .pod-feedback { margin-top: 24px; text-align: center; color: var(--text-muted); }
+  .pod-feedback a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, audio:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 720px) {
+    .pod-presentation { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+    .pod-cover { max-width: 220px; }
+    .pod-list { grid-template-columns: 1fr; }
+  }
+</style>

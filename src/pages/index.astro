@@ -17,6 +17,7 @@ import ShareButtons from '../components/ShareButtons.astro';
 import { siteSettings } from '../config/site';
 import { estimateReadingTimeMinutes } from '../lib/reading-time';
 import { getPlanches, planchePath } from '../lib/bd';
+import { enPeriodeDeNoel, getEpisodes } from '../lib/podcast';
 import { getPublishedBriefs } from '../lib/briefs';
 import aLaUne from '../data/a-la-une.json';
 import { lexique } from '../lib/lexique';
@@ -27,6 +28,7 @@ const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
 
 const latestBrief = (await getPublishedBriefs()).find((brief) => !brief.data.demo);
 const planches = await getPlanches();
+const episodes = await getEpisodes();
 const latestBd = [...planches].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())[0];
 const latestPost = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())[0];
 const formatNewsDate = (date: Date) => date.toLocaleDateString('fr-FR', {
@@ -57,6 +59,16 @@ const spaces = [
     what: 'Chaque lundi, retrouvez Octet dans une nouvelle planche pour comprendre le numérique d’un coup d’œil. Chaque BD est aussi transcrite en texte.',
     meta: `${planches.length} planches à lire`,
     cta: 'Lire les BD',
+  },
+  {
+    href: '/podcast/',
+    icon: '🎧',
+    tone: 'blue',
+    name: 'Le podcast d’Octet',
+    ...(enPeriodeDeNoel() ? { badge: 'Deux épisodes spécial Noël' } : {}),
+    what: 'Deux minutes pour vivre une arnaque de l’intérieur, et repartir avec le bon réflexe. Des histoires inventées, chacune avec sa transcription.',
+    meta: `${episodes.length} épisodes à écouter`,
+    cta: 'Écouter le podcast',
   },
   {
     href: '/veille/',
