@@ -2,6 +2,8 @@
 // épisode, lu dans le flux public au moment du build (le site se reconstruit 3 fois par
 // jour). Sans flux, la page Podcast garde un simple lien.
 export const POINT_DU_JOUR_URL = 'https://lesignalclair.fr/podcast';
+export const POINT_DU_JOUR_APPLE = 'https://podcasts.apple.com/fr/podcast/le-point-du-jour-du-signal-clair/id6849104658';
+export const POINT_DU_JOUR_SPOTIFY = 'https://open.spotify.com/show/2YmLHFfqGSqi1RZjwR1Ih7';
 const FEED_URL = 'https://lesignalclair.fr/podcast/rss.xml';
 const ORIGIN = 'https://lesignalclair.fr/';
 const TIMEOUT_MS = 8000;

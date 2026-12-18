@@ -4,7 +4,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../config/site';
 import { podcastSettings } from '../../config/podcast';
 import { dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
-import { getPointDuJour, POINT_DU_JOUR_URL } from '../../lib/point-du-jour.mjs';
+import { getPointDuJour, POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../../lib/point-du-jour.mjs';
+import PodcastPlatforms from '../../components/PodcastPlatforms.astro';
 
 const episodes = await getEpisodes();
 const fetes = enPeriodeDeNoel();
@@ -21,6 +22,7 @@ const schema = {
   url: `${siteSettings.siteUrl}/podcast/`,
   image: new URL(podcastSettings.image, siteSettings.siteUrl).toString(),
   webFeed: feedUrl,
+  sameAs: [apple, spotify].filter(Boolean),
   inLanguage: 'fr-FR',
   publisher: { '@type': 'Organization', name: siteSettings.siteName, url: siteSettings.siteUrl },
 };
@@ -64,9 +66,8 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
       <p class="pod-mention"><strong>À savoir :</strong> {podcastSettings.mentionIa} Les histoires sont inventées, les pièges, eux, existent.</p>
       <div class="pod-subscribe">
         <p class="pod-subscribe-title">S’abonner</p>
-        <ul role="list">
-          {apple && <li><a href={apple}>Apple Podcasts</a></li>}
-          {spotify && <li><a href={spotify}>Spotify</a></li>}
+        <PodcastPlatforms apple={apple} spotify={spotify} label="Écouter le podcast d’Octet sur une plateforme" />
+        <ul role="list" class="pod-subscribe-autres">
           <li><a href={podcastSettings.feedPath}>Flux RSS du podcast</a></li>
           <li><button type="button" class="pod-copy" data-copy={feedUrl}>Copier l’adresse du flux</button></li>
         </ul>
@@ -107,6 +108,9 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
         <audio controls preload="none" src={pointDuJour.audioUrl} aria-label={`Écouter le point du jour du ${jourPoint}`}></audio>
       </div>
     )}
+    <div class="pod-actu-pf">
+      <PodcastPlatforms apple={POINT_DU_JOUR_APPLE} spotify={POINT_DU_JOUR_SPOTIFY} size="petit" label="Écouter Le point du jour sur une plateforme" />
+    </div>
     <p><a href={POINT_DU_JOUR_URL}>Tous les épisodes du point du jour, sur Le Signal Clair <span aria-hidden="true">↗</span></a></p>
   </section>
 
@@ -145,7 +149,9 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
   .pod-presentation p { margin: 0 0 14px; line-height: 1.6; }
   .pod-mention { padding: 14px 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--code-bg); font-size: .95rem; }
   .pod-subscribe { margin-top: 20px; }
-  .pod-subscribe-title { margin: 0 0 8px !important; font-weight: 700; }
+  .pod-subscribe-title { margin: 0 0 12px !important; font-weight: 700; }
+  .pod-actu-pf { margin: 18px 0; }
+  .pod-subscribe-autres { margin-top: 14px !important; }
   .pod-subscribe ul { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin: 0; padding: 0; list-style: none; }
   .pod-subscribe a { color: var(--accent); text-underline-offset: 4px; }
   .pod-copy { padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
