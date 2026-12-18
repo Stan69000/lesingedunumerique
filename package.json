@@ -22,8 +22,8 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
-    "marked": "^18.3.0",
+    "astro": "^7.5.0",
+    "marked": "^18.4.1",
     "tailwindcss": "^4.2.4"
   }
 }
