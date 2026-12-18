@@ -1,3 +1,5 @@
+import plateformes from '../data/podcast-plateformes.json';
+
 export const podcastSettings = {
   title: 'Le Singe du Numérique, le podcast',
   slogan: 'Un réflexe à la fois',
@@ -15,9 +17,7 @@ export const podcastSettings = {
   // Catégories Apple Podcasts (liste fermée, en anglais).
   categories: [{ category: 'Education', sub: 'How To' }, { category: 'Technology' }],
   feedPath: '/podcast.xml',
-  // Liens d'écoute, à remplir une fois le flux validé par chaque plateforme.
-  plateformes: {
-    apple: '',
-    spotify: '',
-  },
+  // Liens d'écoute, remplis depuis l'admin une fois le flux validé par chaque
+  // plateforme (src/data/podcast-plateformes.json).
+  plateformes: plateformes as { apple: string; spotify: string },
 } as const;
