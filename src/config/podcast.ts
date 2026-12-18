@@ -1,0 +1,23 @@
+export const podcastSettings = {
+  title: 'Le Singe du Numérique, le podcast',
+  slogan: 'Un réflexe à la fois',
+  description:
+    'De courtes histoires immersives pour apprendre, avec Octet, les bons réflexes face aux arnaques et aux pièges du numérique. Un podcast proposé par l’association Le Singe du Numérique (lesingedunumerique.fr).',
+  // Mention validée le 18/12/2026 : le scénario est écrit avec l'aide de l'IA,
+  // l'audio ne le dit pas (il ne parle que des voix), l'écrit le précise.
+  mentionIa:
+    'Sujet choisi, vérifié et validé par l’association Le Singe du Numérique. Scénario écrit avec l’aide de l’IA. Voix générées par IA.',
+  appelPlateformes: 'Abonnez-vous et dites-nous ce que vous en avez pensé sur lesingedunumerique.fr.',
+  author: 'Le Singe du Numérique',
+  ownerEmail: 'contact@lesingedunumerique.fr',
+  image: '/podcast/jaquette.png',
+  imageAlt: 'Jaquette du podcast : un carnet où Octet note le réflexe à garder en tête, et un crayon jaune.',
+  // Catégories Apple Podcasts (liste fermée, en anglais).
+  categories: [{ category: 'Education', sub: 'How To' }, { category: 'Technology' }],
+  feedPath: '/podcast.xml',
+  // Liens d'écoute, à remplir une fois le flux validé par chaque plateforme.
+  plateformes: {
+    apple: '',
+    spotify: '',
+  },
+} as const;

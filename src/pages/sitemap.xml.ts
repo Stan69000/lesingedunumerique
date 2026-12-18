@@ -3,12 +3,14 @@ import { siteSettings } from '../config/site';
 import { getPublishedBriefs } from '../lib/briefs';
 import { jeux, jeuPath } from '../lib/jeux';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
+import { episodePath, getEpisodes } from '../lib/podcast';
 
 export async function GET() {
   const posts = await getCollection('blog');
   const briefs = (await getPublishedBriefs()).filter((brief) => !brief.data.demo);
   const planches = (await getCollection('bd')).filter((planche) => !planche.data.draft);
   const fiches = await getFichesPubliees();
+  const episodes = await getEpisodes();
 
   const staticPaths = [
     '/',
@@ -17,6 +19,7 @@ export async function GET() {
     '/contact/',
     '/blog/',
     '/bd/',
+    '/podcast/',
     '/veille/',
     '/veille/briefs/',
     '/sensibilisation/',
@@ -40,6 +43,7 @@ export async function GET() {
     ...staticPaths.map((path) => new URL(path, siteSettings.siteUrl).toString()),
     ...posts.map((post) => new URL(`/blog/${post.id}/`, siteSettings.siteUrl).toString()),
     ...planches.map((planche) => new URL(`/bd/${planche.id}/`, siteSettings.siteUrl).toString()),
+    ...episodes.map((episode) => new URL(episodePath(episode), siteSettings.siteUrl).toString()),
     ...jeux.map((jeu) => new URL(jeuPath(jeu.slug), siteSettings.siteUrl).toString()),
     ...fiches.map((fiche) => new URL(fichePath(fiche), siteSettings.siteUrl).toString()),
     ...briefs.map((brief) => new URL(`/veille/briefs/${brief.id}/`, siteSettings.siteUrl).toString()),
