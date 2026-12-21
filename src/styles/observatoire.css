@@ -383,3 +383,311 @@
 .obs-form[hidden] {
   display: none;
 }
+
+/* --- Mode atelier : page animateur --- */
+
+.obs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.obs-promesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obs-promesses li {
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.obs-promesses li::before {
+  content: '✓ ';
+  color: var(--brand-green);
+}
+
+.obs-etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.obs-etapes li {
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-card);
+}
+
+.obs-etapes h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.obs-etapes h3::before {
+  counter-increment: etape;
+  content: counter(etape) '. ';
+  color: var(--brand-green);
+}
+
+.obs-etapes p {
+  margin: 0;
+}
+
+.obs-jeux {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obs-jeu {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.obs-jeu:has(input:checked) {
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 1px var(--brand-green);
+}
+
+.obs-jeu label {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 12px 8px 12px 14px;
+  cursor: pointer;
+}
+
+.obs-jeu input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--brand-green);
+}
+
+.obs-jeu input:focus-visible {
+  outline: 3px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+.obs-jeu-texte {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obs-jeu-nom {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.obs-jeu-details,
+.obs-jeu-live {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.obs-jeu-live {
+  color: var(--brand-green);
+}
+
+.prose-block a.obs-jeu-tester {
+  flex: none;
+  align-self: center;
+  margin-right: 12px;
+  padding: 6px 4px;
+  font-size: 0.9rem;
+}
+
+.obs-reprise {
+  margin: 1.2rem 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--brand-green);
+  border-radius: 14px;
+}
+
+.obs-reprise h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.obs-reprise p {
+  margin: 0 0 0.6rem;
+}
+
+.obs-reprise .obs-note {
+  margin: 0.6rem 0 0;
+}
+
+.obs-tableau > h2 {
+  margin-top: 1.6rem;
+}
+
+[data-panneau-ouvert] > .obs-actions {
+  margin-top: 0.4rem;
+}
+
+[data-panneau-ouvert] > .obs-statut {
+  margin-top: 0.8rem;
+}
+
+.obs-qui {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.obs-qui div {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-card);
+}
+
+.obs-qui dt {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.obs-qui dd {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.obs-faq details {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.obs-faq summary {
+  padding: 14px 0;
+  color: var(--text-main);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.obs-faq summary:focus-visible {
+  outline: 3px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+.obs-faq details p {
+  margin: 0 0 14px;
+}
+
+/* Code projeté en grand : lisible du fond d'une salle. */
+.obs-projection {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b1120;
+  color: #f8fafc;
+}
+
+.obs-projection::backdrop {
+  background: #0b1120;
+}
+
+.obs-projection-contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  min-height: 100%;
+  padding: 4vh 4vw;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.obs-projection-titre {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 800;
+}
+
+.obs-projection-jeu {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+}
+
+.obs-projection-corps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+}
+
+.obs-projection-etape {
+  margin: 0.4rem 0;
+  font-size: clamp(1.1rem, 2.4vw, 2rem);
+}
+
+.obs-projection-code {
+  margin: 0.4rem 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(3.5rem, 13vw, 11rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: #2dd4bf;
+}
+
+.obs-projection-qr img {
+  display: block;
+  width: min(38vh, 70vw);
+  height: auto;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.obs-projection-note {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+}
+
+.obs-projection .obs-bouton.obs-secondaire {
+  color: #f8fafc;
+  border-color: rgba(248, 250, 252, 0.4);
+}

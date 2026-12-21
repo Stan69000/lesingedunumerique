@@ -107,6 +107,33 @@ export function codeAtelier(saisie) {
 }
 
 /**
+ * Lien de reprise de l'animateur : la clé voyage après le « # », partie de
+ * l'adresse que le navigateur n'envoie jamais au serveur ni aux autres sites.
+ */
+export function lienReprise(origine, code, cle) {
+  return `${origine}/atelier/#reprise=${code}.${cle}`;
+}
+
+/** Lit un fragment « #reprise=CODE.CLE » ; null s'il est absent ou mal formé. */
+export function lireReprise(fragment) {
+  if (typeof fragment !== 'string') return null;
+  const m = /^#?reprise=([A-Za-z0-9]{6})\.([A-Za-z0-9_-]{20,200})$/.exec(fragment.trim());
+  if (!m) return null;
+  const code = codeAtelier(m[1]);
+  return code ? { code, cle: m[2] } : null;
+}
+
+/**
+ * État d'une session vu par l'animateur : ouverte, terminée par lui, ou code
+ * expiré. Dates en millisecondes ou en texte ISO.
+ */
+export function etatSession(synthese, maintenant = Date.now()) {
+  if (synthese?.endedAt !== null && synthese?.endedAt !== undefined && synthese.endedAt !== '') return 'termine';
+  const fin = new Date(synthese?.expiresAt ?? NaN).getTime();
+  return Number.isFinite(fin) && fin <= maintenant ? 'expire' : 'ouvert';
+}
+
+/**
  * Contrôle du QR code reçu de l'admin avant affichage : un SVG simple, sans
  * script, sans gestionnaire d'événement ni contenu étranger.
  */
