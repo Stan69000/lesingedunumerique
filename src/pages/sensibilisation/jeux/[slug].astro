@@ -291,6 +291,10 @@ const questionsFin = [
       });
     };
 
+    const idAvis = (() => {
+      try { return `avis${crypto.randomUUID().replace(/-/g, '')}`; } catch { return `avis${Date.now()}${Math.random().toString(36).slice(2, 12)}`; }
+    })();
+
     fin?.querySelectorAll<HTMLElement>('[data-question]').forEach((question) => {
       const id = question.dataset.question ?? '';
       const cleQuestion = `lsdn-fin-${slug}-${id}`;
@@ -305,7 +309,10 @@ const questionsFin = [
         ecrireLocal(cleQuestion, choix);
         marquer(question, choix);
         if (finStatut) finStatut.textContent = choix === 'passe' ? 'Question passée.' : 'Merci, votre réponse est enregistrée.';
-        const evenement: Evenement = { v: 2, type: 'feedback_submit', value, embed: 'site' };
+        // Identifiant aléatoire de la page, en mémoire seulement : l'admin garde une
+        // réponse par question et par page, sans confondre les élèves d'une classe
+        // qui partagent la même connexion et les mêmes postes.
+        const evenement: Evenement = { v: 2, type: 'feedback_submit', value, embed: 'site', play: idAvis };
         if (versionJeu) evenement.gv = versionJeu;
         relayer(evenement);
       }));
