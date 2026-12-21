@@ -1,0 +1,435 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { jeux } from '../../lib/jeux';
+import '../../styles/observatoire.css';
+
+const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+---
+
+<SiteLayout
+  title="Mode atelier : jouer en groupe | Le Singe Du Numérique"
+  description="Animez une séance avec un jeu du Singe Du Numérique : un code temporaire pour le groupe, une synthèse anonyme pour l'animateur. Aucun compte, aucune identité."
+  eyebrow="Atelier"
+  headline="Jouer en groupe"
+  accent="avec un code d’atelier"
+  intro="Vous animez une séance en classe, en médiathèque ou en formation ? Créez un code temporaire : les participants rejoignent le jeu depuis leur appareil, et vous suivez une synthèse anonyme de la séance."
+  showShare={false}
+>
+  <div class="info-grid">
+    <article class="info-card">
+      <h2>Comment ça marche</h2>
+      <ol>
+        <li>Choisissez un jeu et créez l’atelier.</li>
+        <li>Affichez le code ou le QR code au groupe.</li>
+        <li>Chacun joue sur son appareil. Vous suivez la synthèse sur cette page.</li>
+      </ol>
+    </article>
+    <article class="info-card">
+      <h2>Ce qui est mesuré</h2>
+      <p>Aucun compte, aucune identité des participants. Les statistiques sont anonymes et agrégées : nombre de parties, durées, réussite globale par compétence. Pas de classement individuel.</p>
+    </article>
+  </div>
+
+  <section class="prose-block" aria-labelledby="creer-titre" data-creation>
+    <h2 id="creer-titre">Créer un atelier</h2>
+    <form class="obs-form" novalidate data-creer>
+      <div class="obs-field">
+        <label for="a-jeu">Jeu <span class="obs-requis" aria-hidden="true">*</span></label>
+        <select id="a-jeu" name="game" required aria-describedby="a-jeu-err">
+          <option value="">Choisir un jeu…</option>
+          {jeuxTries.map((jeu) => <option value={jeu.slug}>{jeu.name}</option>)}
+        </select>
+        <p class="obs-erreur" id="a-jeu-err"></p>
+      </div>
+      <div class="obs-pair">
+        <div class="obs-field">
+          <label for="a-libelle">Libellé (facultatif)</label>
+          <input id="a-libelle" name="label" type="text" maxlength="60" autocomplete="off" aria-describedby="a-libelle-aide" />
+          <p class="obs-aide" id="a-libelle-aide">Par exemple « Séance du mardi ». Sans nom de personne ni d’établissement.</p>
+        </div>
+        <div class="obs-field">
+          <label for="a-heures">Durée de validité du code (heures)</label>
+          <input id="a-heures" name="hours" type="number" inputmode="numeric" min="1" max="8" step="1" value="4" aria-describedby="a-heures-aide a-heures-err" />
+          <p class="obs-aide" id="a-heures-aide">De 1 à 8 heures.</p>
+          <p class="obs-erreur" id="a-heures-err"></p>
+        </div>
+      </div>
+      <div class="obs-pot" aria-hidden="true">
+        <label for="a-hp">Ne pas remplir ce champ</label>
+        <input id="a-hp" type="text" name="hp" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="obs-actions">
+        <button type="submit" class="obs-bouton" data-creer-bouton>Créer l’atelier</button>
+      </div>
+      <p class="obs-statut" role="status" aria-live="polite" data-creer-statut></p>
+    </form>
+  </section>
+
+  <section class="prose-block" aria-labelledby="session-titre" data-session hidden>
+    <h2 id="session-titre" tabindex="-1">Votre atelier est ouvert</h2>
+    <div class="obs-session">
+      <div>
+        <p class="obs-note">Code à communiquer au groupe :</p>
+        <p class="obs-code" data-session-code></p>
+        <p>Jeu : <strong data-session-jeu></strong></p>
+        <p>Lien direct : <a class="obs-lien" data-session-lien href="/atelier/rejoindre/"></a></p>
+        <p>Les participants peuvent aussi saisir le code sur <a href="/atelier/rejoindre/">lesingedunumerique.fr/atelier/rejoindre/</a>.</p>
+        <p data-session-expiration></p>
+      </div>
+      <div class="obs-qr" data-session-qr></div>
+    </div>
+    <p class="obs-avertissement">Gardez cet onglet ouvert : l’accès à la synthèse n’est conservé que dans cet onglet. Le fermer fait perdre l’accès à la synthèse de l’atelier.</p>
+
+    <section class="obs-tableau" aria-labelledby="synthese-titre">
+      <h2 id="synthese-titre">Synthèse de la séance</h2>
+      <p class="obs-note" data-maj>Chargement de la synthèse…</p>
+      <div data-synthese></div>
+      <div class="obs-actions">
+        <button type="button" class="obs-bouton obs-secondaire" data-rapport>Rapport imprimable</button>
+        <button type="button" class="obs-bouton" data-terminer>Terminer l’atelier</button>
+        <button type="button" class="obs-bouton obs-secondaire" data-nouveau>Créer un autre atelier</button>
+      </div>
+      <p class="obs-statut" role="status" aria-live="polite" data-session-statut></p>
+    </section>
+  </section>
+
+  <section class="prose-block" aria-labelledby="rejoindre-titre">
+    <h2 id="rejoindre-titre">Rejoindre un atelier</h2>
+    <form class="obs-form" action="/atelier/rejoindre/" method="get">
+      <div class="obs-field">
+        <label for="r-code">Code de l’atelier</label>
+        <input id="r-code" name="code" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" pattern="[A-Za-z0-9 -]{6,8}" aria-describedby="r-code-aide" />
+        <p class="obs-aide" id="r-code-aide">Six lettres ou chiffres, donnés par la personne qui anime.</p>
+      </div>
+      <div class="obs-actions">
+        <button type="submit" class="obs-bouton">Rejoindre</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="prose-block" aria-labelledby="atelier-declarer">
+    <h2 id="atelier-declarer">Un atelier sans code ?</h2>
+    <p>Vous avez utilisé nos jeux avec un groupe sans passer par le mode atelier ? <a href="/atelier/declarer/">Déclarez votre atelier</a> en deux minutes, sans compte ni nom.</p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { svgSur } from '../../lib/observatoire.mjs';
+  import { API_ATELIER_SESSION } from '../../lib/observatoire-api';
+
+  type Session = { code: string; organizerKey: string; joinUrl: string; expiresAt: string | number; qrSvg?: string; game: string; gameName: string };
+  type Synthese = {
+    gameName?: string; label?: string | null; expiresAt?: string | number; endedAt?: string | number | null;
+    activeNow?: number | null; peakActive?: number | null; starts?: number | null; completes?: number | null;
+    completionRate?: number | null; avgDuration?: number | null; medianDuration?: number | null; avgScore?: number | null;
+    hints?: number | null;
+    byCompetence?: Array<{ id: string; label?: string; attempts: number | null; firstTrySuccessRate: number | null }> | null;
+    hardestQuestions?: Array<{ id: string; attempts: number | null; errorRate: number | null }> | null;
+    stepsAbandon?: Array<{ step: string; count: number | null }> | null;
+    learned?: Record<string, number | null> | null; contexts?: Record<string, number | null> | null;
+    smallSample?: boolean; notes?: string[] | null;
+  };
+
+  const CLE = 'lsdn-atelier-animateur';
+  const RAFRAICHIR_MS = 15_000;
+
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel);
+  const creation = $('[data-creation]');
+  const form = $<HTMLFormElement>('[data-creer]');
+  const creerBouton = $<HTMLButtonElement>('[data-creer-bouton]');
+  const creerStatut = $('[data-creer-statut]');
+  const blocSession = $('[data-session]');
+  const synthese = $('[data-synthese]');
+  const maj = $('[data-maj]');
+  const sessionStatut = $('[data-session-statut]');
+  const jeux = new Map([...document.querySelectorAll<HTMLOptionElement>('#a-jeu option')].filter((o) => o.value).map((o) => [o.value, o.textContent ?? o.value]));
+  const affiche = Date.now();
+  let minuteur: number | undefined;
+  let courante: Session | null = null;
+
+  const statut = (el: HTMLElement | null, texte: string, type: '' | 'is-error' | 'is-success' = '') => {
+    if (!el) return;
+    el.textContent = texte;
+    el.className = `obs-statut ${type}`.trim();
+  };
+
+  const lireSession = (): Session | null => {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(CLE) ?? 'null') as Session | null;
+      return s && typeof s.code === 'string' && typeof s.organizerKey === 'string' ? s : null;
+    } catch { return null; }
+  };
+
+  const enDate = (v: string | number | null | undefined) => {
+    if (v === null || v === undefined || v === '') return null;
+    const d = new Date(v);
+    return Number.isNaN(d.getTime()) ? null : d;
+  };
+  const heure = (v: string | number | null | undefined) => {
+    const d = enDate(v);
+    return d ? d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '';
+  };
+
+  // --- Affichage des valeurs : null = « non mesuré », jamais 0 -------------
+  const NM = 'non mesuré';
+  const nombre = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('fr-FR') : NM);
+  // Taux transmis en proportion (0 à 1) ; un taux déjà en pourcentage est accepté.
+  const taux = (v: number | null | undefined) => {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return NM;
+    const pct = v <= 1 ? v * 100 : v;
+    return `${Math.round(pct)} %`;
+  };
+  const duree = (s: number | null | undefined) => {
+    if (typeof s !== 'number' || !Number.isFinite(s)) return NM;
+    const min = Math.floor(s / 60);
+    const sec = Math.round(s % 60);
+    return min ? `${min} min ${sec ? `${sec} s` : ''}`.trim() : `${sec} s`;
+  };
+  const score = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? `${Math.round(v)} %` : NM);
+
+  const el = (tag: string, texte?: string, classe?: string) => {
+    const e = document.createElement(tag);
+    if (texte !== undefined) e.textContent = texte;
+    if (classe) e.className = classe;
+    return e;
+  };
+
+  const chiffres = (paires: Array<[string, string]>) => {
+    const dl = el('dl', undefined, 'obs-chiffres');
+    for (const [terme, val] of paires) {
+      const div = el('div');
+      div.append(el('dt', terme), el('dd', val, val === NM ? 'obs-nm' : undefined));
+      dl.append(div);
+    }
+    return dl;
+  };
+
+  const tableau = (titre: string, entetes: string[], lignes: string[][]) => {
+    const frag = document.createDocumentFragment();
+    frag.append(el('h3', titre));
+    if (!lignes.length) { frag.append(el('p', 'Non mesuré pour le moment.', 'obs-note')); return frag; }
+    const wrap = el('div', undefined, 'obs-table-wrap');
+    const table = el('table', undefined, 'obs-table');
+    const thead = el('thead');
+    const tr = el('tr');
+    entetes.forEach((h, i) => { const th = el('th', h, i ? 'obs-num' : undefined); th.setAttribute('scope', 'col'); tr.append(th); });
+    thead.append(tr);
+    const tbody = el('tbody');
+    for (const ligne of lignes) {
+      const r = el('tr');
+      ligne.forEach((c, i) => r.append(el('td', c, i ? 'obs-num' : undefined)));
+      tbody.append(r);
+    }
+    table.append(thead, tbody);
+    wrap.append(table);
+    frag.append(wrap);
+    return frag;
+  };
+
+  const LIBELLES_APPRIS: Record<string, string> = { beaucoup: 'Oui, beaucoup', un_peu: 'Oui, un peu', deja: 'Connaissaient déjà', pas_compris: 'Pas bien compris' };
+  const LIBELLES_CADRE: Record<string, string> = { classe: 'En classe', maison: 'À la maison', mediatheque: 'En médiathèque', atelier: 'Pendant un atelier', travail: 'Au travail', autre: 'Autre' };
+  const repartition = (titre: string, donnees: Record<string, number | null> | null | undefined, libelles: Record<string, string>) =>
+    tableau(titre, ['Réponse', 'Nombre'], donnees ? Object.entries(libelles).map(([k, l]) => [l, nombre(donnees[k] ?? null)]) : []);
+
+  const afficherSynthese = (s: Synthese) => {
+    if (!synthese) return;
+    synthese.replaceChildren();
+    const titre = document.getElementById('session-titre');
+    if (titre) titre.textContent = s.endedAt ? 'Votre atelier est terminé' : 'Votre atelier est ouvert';
+    if (s.endedAt) synthese.append(el('p', `Atelier terminé à ${heure(s.endedAt)}.`, 'obs-statut is-success'));
+    if (s.smallSample) synthese.append(el('p', 'Petit groupe : les pourcentages sont à lire avec prudence.', 'obs-note'));
+    synthese.append(chiffres([
+      ['Joueurs actifs maintenant', nombre(s.activeNow)],
+      ['Joueurs actifs au plus fort', nombre(s.peakActive)],
+      ['Parties commencées', nombre(s.starts)],
+      ['Parties terminées', nombre(s.completes)],
+      ['Taux de parties terminées', taux(s.completionRate)],
+      ['Durée moyenne', duree(s.avgDuration)],
+      ['Durée médiane', duree(s.medianDuration)],
+      ['Score moyen', score(s.avgScore)],
+      ['Indices utilisés', nombre(s.hints)],
+    ]));
+    synthese.append(tableau('Réussite par compétence', ['Compétence', 'Tentatives', 'Réussi du premier coup'],
+      (s.byCompetence ?? []).map((c) => [c.label || c.id, nombre(c.attempts), taux(c.firstTrySuccessRate)])));
+    synthese.append(tableau('Questions les plus difficiles', ['Question', 'Tentatives', 'Taux d’erreur'],
+      (s.hardestQuestions ?? []).map((q) => [q.id, nombre(q.attempts), taux(q.errorRate)])));
+    synthese.append(tableau('Étapes où des parties se sont arrêtées', ['Étape', 'Parties'],
+      (s.stepsAbandon ?? []).map((e) => [e.step, nombre(e.count)])));
+    synthese.append(repartition('« As-tu appris quelque chose ? »', s.learned, LIBELLES_APPRIS));
+    synthese.append(repartition('Cadre de jeu déclaré', s.contexts, LIBELLES_CADRE));
+    if (s.notes?.length) {
+      synthese.append(el('h3', 'À savoir'));
+      const ul = el('ul');
+      s.notes.forEach((n) => ul.append(el('li', n)));
+      synthese.append(ul);
+    }
+  };
+
+  const enTetes = (session: Session) => ({ 'X-Organizer-Key': session.organizerKey });
+
+  const arreter = () => { if (minuteur) window.clearInterval(minuteur); minuteur = undefined; };
+
+  const rafraichir = async (session: Session) => {
+    try {
+      const reponse = await fetch(`${API_ATELIER_SESSION}/${session.code}`, { headers: enTetes(session), cache: 'no-store' });
+      if (reponse.status === 401 || reponse.status === 403 || reponse.status === 404) {
+        arreter();
+        if (maj) maj.textContent = 'La synthèse n’est plus accessible (atelier expiré ou accès perdu).';
+        return;
+      }
+      if (!reponse.ok) throw new Error(String(reponse.status));
+      const s = await reponse.json() as Synthese;
+      afficherSynthese(s);
+      if (maj) maj.textContent = `Mise à jour automatique toutes les 15 secondes. Dernière : ${new Date().toLocaleTimeString('fr-FR')}.`;
+      if (s.endedAt) arreter();
+    } catch {
+      if (maj) maj.textContent = 'La synthèse n’a pas pu être mise à jour. Nouvel essai dans 15 secondes.';
+    }
+  };
+
+  const lienRejoindre = (session: Session) => {
+    try {
+      const u = new URL(session.joinUrl);
+      if (u.protocol === 'https:' || (import.meta.env.DEV && u.protocol === 'http:')) return u.toString();
+    } catch { /* lien absent ou illisible */ }
+    return new URL(`/atelier/rejoindre/?code=${session.code}`, location.origin).toString();
+  };
+
+  const montrerSession = (session: Session, focus: boolean) => {
+    if (!blocSession) return;
+    courante = session;
+    if (creation) creation.hidden = true;
+    blocSession.hidden = false;
+    $('[data-session-code]')!.textContent = session.code;
+    $('[data-session-jeu]')!.textContent = session.gameName || jeux.get(session.game) || session.game;
+    const lien = $<HTMLAnchorElement>('[data-session-lien]')!;
+    lien.href = lienRejoindre(session);
+    lien.textContent = lien.href;
+    const h = heure(session.expiresAt);
+    $('[data-session-expiration]')!.textContent = h ? `Le code expire à ${h}.` : '';
+    const qr = $('[data-session-qr]')!;
+    qr.replaceChildren();
+    if (session.qrSvg && svgSur(session.qrSvg)) {
+      // Affiché comme image : même contrôlé, le SVG ne peut rien exécuter.
+      let svg = session.qrSvg.trim();
+      if (!/xmlns=/.test(svg)) svg = svg.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+      const img = document.createElement('img');
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      img.alt = `QR code pour rejoindre l’atelier ${session.code}`;
+      qr.append(img);
+    }
+    if (focus) $('#session-titre')?.focus();
+    arreter();
+    rafraichir(session);
+    minuteur = window.setInterval(() => rafraichir(session), RAFRAICHIR_MS);
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const jeu = (form.elements.namedItem('game') as HTMLSelectElement).value;
+    const label = (form.elements.namedItem('label') as HTMLInputElement).value.trim();
+    const heuresBrut = (form.elements.namedItem('hours') as HTMLInputElement).value.trim();
+    const heures = heuresBrut ? Number(heuresBrut) : 4;
+    const erreurJeu = document.getElementById('a-jeu-err');
+    const erreurHeures = document.getElementById('a-heures-err');
+    const champJeu = document.getElementById('a-jeu');
+    const champHeures = document.getElementById('a-heures');
+    let premier: HTMLElement | null = null;
+    if (erreurJeu && champJeu) {
+      const ok = jeux.has(jeu);
+      erreurJeu.textContent = ok ? '' : 'Choisissez un jeu.';
+      champJeu.setAttribute('aria-invalid', String(!ok));
+      if (!ok) premier = champJeu;
+    }
+    if (erreurHeures && champHeures) {
+      const ok = Number.isInteger(heures) && heures >= 1 && heures <= 8;
+      erreurHeures.textContent = ok ? '' : 'Indiquez une durée entre 1 et 8 heures.';
+      champHeures.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !premier) premier = champHeures;
+    }
+    if (premier) { statut(creerStatut, 'Un champ est à corriger.', 'is-error'); premier.focus(); return; }
+
+    const corps: Record<string, unknown> = { game: jeu, hours: heures, hp: (form.elements.namedItem('hp') as HTMLInputElement).value, t: Date.now() - affiche };
+    if (label) corps.label = label;
+    if (creerBouton) { creerBouton.disabled = true; creerBouton.textContent = 'Création en cours…'; }
+    statut(creerStatut, '');
+    try {
+      const reponse = await fetch(API_ATELIER_SESSION, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+      if (reponse.status === 429) { statut(creerStatut, 'Plusieurs ateliers viennent d’être créés depuis cette connexion. Merci de réessayer dans quelques minutes.', 'is-error'); return; }
+      const d = await reponse.json().catch(() => null) as Partial<Session> & { error?: string } | null;
+      if (!reponse.ok || !d?.code || !d.organizerKey) {
+        statut(creerStatut, d?.error ? `La création n’a pas abouti : ${d.error}` : 'La création n’a pas abouti. Merci de réessayer.', 'is-error');
+        return;
+      }
+      const session: Session = {
+        code: d.code, organizerKey: d.organizerKey, joinUrl: d.joinUrl ?? '', expiresAt: d.expiresAt ?? '',
+        qrSvg: d.qrSvg, game: jeu, gameName: jeux.get(jeu) ?? jeu,
+      };
+      try { sessionStorage.setItem(CLE, JSON.stringify(session)); } catch { /* onglet sans stockage : la synthèse reste visible tant que la page est ouverte */ }
+      montrerSession(session, true);
+    } catch {
+      statut(creerStatut, 'La création n’a pas abouti (connexion interrompue ?). Merci de réessayer.', 'is-error');
+    } finally {
+      if (creerBouton) { creerBouton.disabled = false; creerBouton.textContent = 'Créer l’atelier'; }
+    }
+  });
+
+  const sessionCourante = () => courante;
+
+  $('[data-terminer]')?.addEventListener('click', async () => {
+    const session = sessionCourante();
+    if (!session) return;
+    if (!window.confirm('Terminer l’atelier ? Le code ne permettra plus de rejoindre le jeu. La synthèse reste consultable.')) return;
+    try {
+      const reponse = await fetch(`${API_ATELIER_SESSION}/${session.code}/end`, { method: 'POST', headers: enTetes(session) });
+      if (!reponse.ok) throw new Error(String(reponse.status));
+      statut(sessionStatut, 'L’atelier est terminé. Merci !', 'is-success');
+      rafraichir(session);
+    } catch {
+      statut(sessionStatut, 'L’atelier n’a pas pu être terminé. Merci de réessayer.', 'is-error');
+    }
+  });
+
+  $('[data-rapport]')?.addEventListener('click', async () => {
+    const session = sessionCourante();
+    if (!session) return;
+    // Fenêtre ouverte tout de suite (geste de l'utilisateur), remplie une fois
+    // le rapport reçu : sinon les navigateurs bloquent l'ouverture.
+    const fenetre = window.open('', '_blank');
+    try {
+      const reponse = await fetch(`${API_ATELIER_SESSION}/${session.code}/rapport`, { headers: enTetes(session) });
+      if (!reponse.ok) throw new Error(String(reponse.status));
+      const html = await reponse.text();
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+      if (fenetre) {
+        fenetre.opener = null;
+        fenetre.location.href = url;
+      } else {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `atelier-${session.code}.html`;
+        a.click();
+      }
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      statut(sessionStatut, '');
+    } catch {
+      fenetre?.close();
+      statut(sessionStatut, 'Le rapport n’a pas pu être chargé. Merci de réessayer.', 'is-error');
+    }
+  });
+
+  $('[data-nouveau]')?.addEventListener('click', () => {
+    if (!window.confirm('Créer un autre atelier ? L’accès à la synthèse de celui-ci sera perdu.')) return;
+    arreter();
+    courante = null;
+    try { sessionStorage.removeItem(CLE); } catch { /* rien à effacer */ }
+    if (blocSession) blocSession.hidden = true;
+    if (creation) creation.hidden = false;
+    form?.reset();
+    document.getElementById('creer-titre')?.setAttribute('tabindex', '-1');
+    document.getElementById('creer-titre')?.focus();
+  });
+
+  const existante = lireSession();
+  if (existante) montrerSession(existante, false);
+</script>

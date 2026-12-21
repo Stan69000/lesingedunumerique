@@ -1,26 +1,63 @@
 ---
 // Mesure d'audience sans cookie : une page vue = un signal envoyé à la
 // super-admin (admin.stan-bouchet.fr), qui ne garde que des compteurs par jour.
-// Rien n'est stocké dans le navigateur. Pour exclure ses propres visites :
-// localStorage.setItem('lsdn-no-stats', '1') dans la console du site.
-const endpoint = import.meta.env.DEV
-  ? (import.meta.env.PUBLIC_LSDN_STATS_ENDPOINT ?? 'http://localhost:3000/api/public/audience/nav')
-  : 'https://admin.stan-bouchet.fr/api/public/audience/nav';
-const dev = import.meta.env.DEV;
+// Seule la provenance de la visite est retenue, dans le stockage de session
+// de l'onglet (30 min d'inactivité au plus, jamais au-delà du jour). Un
+// navigateur exclu (page /statistiques/) n'envoie qu'un signal « trafic
+// interne », compté à part et jamais dans l'audience.
 ---
 
-<script is:inline define:vars={{ endpoint, dev }}>
-  (() => {
-    if (navigator.webdriver || !navigator.sendBeacon) return;
-    if (!dev && !/^(www\.)?lesingedunumerique\.fr$/.test(location.hostname)) return;
-    try {
-      if (localStorage.getItem('lsdn-no-stats')) return;
-    } catch {}
-    const body = JSON.stringify({
-      p: location.pathname,
-      r: document.referrer,
-      u: new URLSearchParams(location.search).get('utm_source'),
-    });
-    navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }));
+<script>
+  import { attribuer, CLE_EXCLUSION, CLE_VISITE } from '../lib/observatoire.mjs';
+
+  const endpoint = import.meta.env.DEV
+    ? (import.meta.env.PUBLIC_LSDN_STATS_ENDPOINT ?? 'http://localhost:3000/api/public/audience/nav')
+    : 'https://admin.stan-bouchet.fr/api/public/audience/nav';
+
+  let visite: string | null = null;
+  // Relais des jeux : provenance de la visite à joindre aux événements.
+  (window as unknown as { lsdnVisite: () => string | null }).lsdnVisite = () => visite;
+
+  const exclu = (() => {
+    try { return Boolean(localStorage.getItem(CLE_EXCLUSION)); } catch { return false; }
   })();
+
+  const params = new URLSearchParams(location.search);
+  const utm = params.get('utm_source');
+
+  if (!exclu) {
+    try {
+      const { a, visite: aRetenir } = attribuer({
+        referrer: document.referrer,
+        utm,
+        hoteCourant: location.hostname,
+        stocke: sessionStorage.getItem(CLE_VISITE),
+        maintenant: Date.now(),
+      });
+      if (aRetenir) sessionStorage.setItem(CLE_VISITE, JSON.stringify(aRetenir));
+      else sessionStorage.removeItem(CLE_VISITE);
+      visite = a;
+    } catch {
+      // Stockage bloqué : pas d'attribution.
+      visite = null;
+    }
+  }
+
+  const envoyer = () => {
+    if (navigator.webdriver || !navigator.sendBeacon) return;
+    if (!import.meta.env.DEV && !/^(www\.)?lesingedunumerique\.fr$/.test(location.hostname)) return;
+    let corps: Record<string, unknown>;
+    if (exclu) {
+      corps = { p: location.pathname, x: 1 };
+    } else {
+      corps = { p: location.pathname, r: document.referrer, u: utm };
+      if (visite) corps.a = visite;
+      try {
+        const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        if (nav?.type === 'reload') corps.rl = 1;
+      } catch { /* API absente */ }
+    }
+    navigator.sendBeacon(endpoint, new Blob([JSON.stringify(corps)], { type: 'text/plain' }));
+  };
+  envoyer();
 </script>

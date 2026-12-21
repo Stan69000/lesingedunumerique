@@ -38,9 +38,35 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <p>Le code source du site, sa configuration technique, le logo, le nom de l’association et l’identité visuelle restent protégés et ne sont pas réutilisables sans autorisation préalable.</p>
   </section>
 
-  <section class="prose-block">
-    <h2>Cookies et traceurs</h2>
-    <p>Le site ne dépose aucun cookie et n’utilise aucun traceur publicitaire.</p>
-    <p>Pour savoir quelles pages sont lues, chaque page consultée envoie un signal à notre propre outil de statistiques, hébergé sur notre serveur (aucun service tiers). Il ne conserve que des totaux par jour : pages vues, nombre de visiteurs, site de provenance et type d’appareil (mobile, tablette, ordinateur). Votre adresse IP n’est pas conservée par cet outil. Pour compter les visiteurs, une empreinte anonyme est calculée et effacée le lendemain : elle ne permet ni de vous identifier, ni de vous suivre d’un jour à l’autre. Ces données ne sont ni partagées, ni croisées avec d’autres. Cette mesure respecte les conditions fixées par la CNIL pour être dispensée de consentement.</p>
+  <section class="prose-block" id="mesure-audience">
+    <h2>Cookies, traceurs et mesure d’audience</h2>
+    <p>Le site ne dépose aucun cookie et n’utilise aucun traceur publicitaire ni service de statistiques tiers.</p>
+
+    <h3>Finalité</h3>
+    <p>Pour savoir quelles pages et quels jeux sont utiles, et améliorer nos ressources, chaque page consultée envoie un signal à notre propre outil de statistiques, hébergé sur notre serveur. Les jeux signalent aussi des étapes anonymes (partie commencée, terminée, réussite aux questions, durée de jeu).</p>
+
+    <h3>Données traitées</h3>
+    <ul>
+      <li>Des totaux par jour : pages vues, visiteurs du jour, site de provenance (le nom du site seulement, jamais l’adresse précise de la page), type d’appareil (mobile, tablette, ordinateur) et étapes de jeu.</li>
+      <li>Une empreinte anonyme valable un jour, calculée à partir d’un nombre aléatoire changé chaque jour, pour ne pas compter deux fois le même visiteur dans la journée. L’adresse IP sert à ce calcul et à limiter les abus, sur le moment : elle n’est pas conservée.</li>
+      <li>Dans votre navigateur, un stockage de session retient la provenance de la visite pour rattacher les pages suivantes à cette provenance. Un stockage local retient vos réponses aux avis facultatifs (pour ne pas vous les redemander) et, si vous l’avez demandé, l’exclusion de votre navigateur.</li>
+      <li>Les avis facultatifs sous les jeux (note, « As-tu appris quelque chose ? », cadre de jeu) sont anonymes et comptés de façon globale.</li>
+    </ul>
+
+    <h3>Base et cadre</h3>
+    <p>Cette mesure est conçue pour entrer dans le cadre des traceurs de mesure d’audience que la CNIL dispense de consentement, sous conditions : finalité limitée à la mesure de l’audience du site, données agrégées, pas de recoupement avec d’autres traitements ni de transmission à des tiers, information des visiteurs et possibilité de s’y opposer.</p>
+
+    <h3>Durées de conservation</h3>
+    <ul>
+      <li>Empreintes du jour : supprimées chaque nuit.</li>
+      <li>Stockage de session : effacé à la fermeture de l’onglet, après 30 minutes sans activité, ou au changement de jour.</li>
+      <li>Compteurs agrégés (totaux par jour) : conservés, car ils ne se rapportent à aucune personne.</li>
+    </ul>
+
+    <h3>Vous opposer à la mesure</h3>
+    <p>La page <a href="/statistiques/">Mesure d’audience</a> permet d’exclure votre navigateur des statistiques et indique si l’exclusion est active sur votre appareil. Le réglage est à faire sur chaque navigateur et chaque appareil.</p>
+
+    <h3>Déclarations d’ateliers et mode atelier</h3>
+    <p>Le formulaire de déclaration d’atelier et le mode atelier ne demandent aucun compte, aucun nom, aucune adresse e-mail ni aucun nom d’établissement. Les réponses sont facultatives (sauf la date, le type de structure, le contexte et le nombre de participants) et non nominatives. Merci de ne saisir aucune information sur une personne dans les zones de texte libre. Les statistiques d’un atelier sont anonymes et agrégées, sans classement individuel.</p>
   </section>
 </SiteLayout>
