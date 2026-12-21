@@ -24,6 +24,8 @@ export async function GET() {
     '/veille/briefs/',
     '/sensibilisation/',
     '/sensibilisation/jeux/',
+    '/atelier/',
+    '/atelier/declarer/',
     '/flux/',
     '/lexique/',
     '/outils/',
@@ -37,6 +39,7 @@ export async function GET() {
     '/plan-du-site/',
     '/accessibilite/',
     '/mentions-legales/',
+    '/statistiques/',
   ];
 
   const urls = [

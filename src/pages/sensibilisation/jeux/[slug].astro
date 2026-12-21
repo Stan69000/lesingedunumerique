@@ -37,7 +37,37 @@ const bodyHtml = markdownSur(jeu.bodyMd);
 
 // Les avis partent vers l'admin qui héberge le jeu (même origine que l'iframe),
 // comme les compteurs anonymes du jeu lui-même.
-const avisEndpoint = `${new URL(jeu.embedUrl).origin}/api/games/${encodeURIComponent(jeu.slug)}/event`;
+// En développement, PUBLIC_LSDN_ADMIN_URL envoie ces compteurs vers une admin locale.
+const origineAdmin = (import.meta.env.DEV && import.meta.env.PUBLIC_LSDN_ADMIN_URL) || new URL(jeu.embedUrl).origin;
+const avisEndpoint = `${origineAdmin}/api/games/${encodeURIComponent(jeu.slug)}/event`;
+const declarerHref = `/atelier/declarer/?jeu=${encodeURIComponent(jeu.slug)}`;
+
+// Questions facultatives de fin de partie : valeurs fermées du contrat v2
+// (feedback_submit, learned:* et context:*), formulations neutres.
+const questionsFin = [
+  {
+    id: 'learned',
+    titre: 'As-tu appris quelque chose ?',
+    choix: [
+      { valeur: 'beaucoup', texte: 'Oui, beaucoup.', icone: '' },
+      { valeur: 'un_peu', texte: 'Oui, un peu.', icone: '' },
+      { valeur: 'deja', texte: 'Je connaissais déjà.', icone: '' },
+      { valeur: 'pas_compris', texte: 'Je n’ai pas bien compris.', icone: '' },
+    ],
+  },
+  {
+    id: 'context',
+    titre: 'Dans quel cadre as-tu joué ?',
+    choix: [
+      { valeur: 'classe', texte: 'En classe.', icone: '🏫' },
+      { valeur: 'maison', texte: 'À la maison.', icone: '🏠' },
+      { valeur: 'mediatheque', texte: 'En médiathèque.', icone: '📚' },
+      { valeur: 'atelier', texte: 'Pendant un atelier.', icone: '👥' },
+      { valeur: 'travail', texte: 'Au travail.', icone: '💼' },
+      { valeur: 'autre', texte: 'Autre.', icone: '' },
+    ],
+  },
+];
 ---
 
 <SiteLayout
@@ -78,6 +108,8 @@ const avisEndpoint = `${new URL(jeu.embedUrl).origin}/api/games/${encodeURICompo
       </div>
     </article>
 
+    <p class="atelier-bandeau" data-atelier-bandeau role="status" aria-live="polite" hidden></p>
+
     <div id="jouer-maintenant" class="frame-shell reveal reveal-1">
       <iframe
         src={jeu.embedUrl}
@@ -99,33 +131,127 @@ const avisEndpoint = `${new URL(jeu.embedUrl).origin}/api/games/${encodeURICompo
         <button type="button" data-note="rate_down"><span aria-hidden="true">🙁</span> Pas aimé</button>
       </div>
       <p class="avis-merci" role="status" aria-live="polite" data-avis-statut></p>
-      <p class="avis-confidentialite">Avis anonyme : aucun cookie, aucune donnée personnelle.</p>
+
+      <div class="fin-avis" data-fin>
+        <button type="button" class="fin-ouvrir" aria-expanded="false" aria-controls="fin-questions" data-fin-ouvrir>
+          Donner mon avis
+        </button>
+        <div id="fin-questions" class="fin-questions" data-fin-questions hidden>
+          {questionsFin.map((question) => (
+            <div class="fin-question" data-question={question.id}>
+              <h3 id={`fin-${question.id}`}>{question.titre}</h3>
+              <div class="fin-choix" role="group" aria-labelledby={`fin-${question.id}`}>
+                {question.choix.map((choix) => (
+                  <button type="button" data-choix={choix.valeur} aria-pressed="false">
+                    {choix.icone && <span aria-hidden="true">{choix.icone}</span>} {choix.texte}
+                  </button>
+                ))}
+                <button type="button" class="fin-passer" data-choix="passe" aria-pressed="false">Passer</button>
+              </div>
+            </div>
+          ))}
+          <p class="fin-statut" aria-live="polite" data-fin-statut></p>
+        </div>
+        <p class="fin-groupe" data-fin-groupe hidden>
+          <a href={declarerHref}>Vous utilisez nos ressources avec un groupe ?</a>
+        </p>
+      </div>
+
+      <p class="avis-confidentialite">Réponses anonymes : aucun cookie, aucune donnée personnelle.</p>
     </section>
 
-    {bodyHtml && (
+    {bodyHtml ? (
       <article class="game-description reveal reveal-2">
         <div set:html={bodyHtml} />
         <p>
           Vous animez un atelier de prévention numérique ? Retrouvez toute la
           <a href="/sensibilisation/jeux/"> bibliothèque de jeux de sensibilisation</a>.
         </p>
+        <p><a href={declarerHref}>Vous utilisez nos ressources avec un groupe ?</a> Dites-le-nous en deux minutes, sans compte ni nom.</p>
       </article>
+    ) : (
+      <p class="game-groupe reveal reveal-2">
+        <a href={declarerHref}>Vous utilisez nos ressources avec un groupe ?</a> Dites-le-nous en deux minutes, sans compte ni nom.
+      </p>
     )}
   </section>
 </SiteLayout>
 
 <script>
-  // Note 😀 😐 🙁 sous le jeu : un avis par jeu et par navigateur (retenu dans le
-  // navigateur, sans cookie), envoyé en texte brut pour éviter toute requête préalable.
-  // Même endpoint pour les compteurs anonymes relayés depuis le jeu.
+  import { codeAtelier, evenementARelayer, limiteur, valeurReponse } from '../../../lib/observatoire.mjs';
+  import { API_ATELIER_SESSION } from '../../../lib/observatoire-api';
+
+  type Evenement = Record<string, unknown> & { v: 2; type: string };
+
   const bloc = document.querySelector<HTMLElement>('[data-avis]');
   const frame = document.querySelector<HTMLIFrameElement>('[data-game-frame]');
+  const slug = bloc?.dataset.slug ?? '';
+  const endpoint = bloc?.dataset.endpoint ?? '';
+
+  const lireLocal = (cle: string) => { try { return localStorage.getItem(cle); } catch { return null; } };
+  const ecrireLocal = (cle: string, valeur: string) => { try { localStorage.setItem(cle, valeur); } catch { /* navigation privée : tant pis */ } };
+  const provenance = () => (window as unknown as { lsdnVisite?: () => string | null }).lsdnVisite?.() ?? null;
+
+  // Texte brut : pas de requête préalable (CORS), et l'admin lit le corps elle-même.
+  const poster = (corps: object) => {
+    if (!endpoint) return;
+    fetch(endpoint, { method: 'POST', body: JSON.stringify(corps), keepalive: true }).catch(() => {});
+  };
+
+  // --- Mode atelier : ?atelier=CODE ----------------------------------------
+  const bandeau = document.querySelector<HTMLElement>('[data-atelier-bandeau]');
+  const montrerBandeau = (texte: string, actif: boolean) => {
+    if (!bandeau) return;
+    bandeau.textContent = texte;
+    bandeau.classList.toggle('atelier-actif', actif);
+    bandeau.hidden = false;
+  };
+
+  const verifierAtelier = async (): Promise<string | null> => {
+    const brut = new URLSearchParams(location.search).get('atelier');
+    if (brut === null) return null;
+    const code = codeAtelier(brut);
+    if (!code) {
+      montrerBandeau('Ce code d’atelier n’est pas reconnu. Vous pouvez jouer normalement.', false);
+      return null;
+    }
+    try {
+      const signal = 'timeout' in AbortSignal ? AbortSignal.timeout(6000) : undefined;
+      const reponse = await fetch(`${API_ATELIER_SESSION}/${code}/join`, { signal });
+      const donnees = reponse.ok ? await reponse.json() as { ok?: boolean; game?: string } : null;
+      if (donnees?.ok && donnees.game === slug) {
+        montrerBandeau(`Vous participez à l’atelier ${code}.`, true);
+        return code;
+      }
+      montrerBandeau(
+        donnees?.ok
+          ? 'Ce code d’atelier concerne un autre jeu. Vous pouvez jouer normalement.'
+          : 'Ce code d’atelier n’est plus actif. Vous pouvez jouer normalement.',
+        false,
+      );
+    } catch {
+      montrerBandeau('Le code d’atelier n’a pas pu être vérifié. Vous pouvez jouer normalement.', false);
+    }
+    return null;
+  };
+  const atelier = verifierAtelier();
+
+  // Dernière version du jeu annoncée par ses événements, reprise par les réponses.
+  let versionJeu: string | null = null;
+
+  const relayer = (evenement: Evenement) => {
+    atelier.then((ws) => {
+      const corps = evenementARelayer(evenement, { src: provenance(), ws });
+      if (corps) poster(corps);
+    });
+  };
+
   if (bloc) {
-    const cle = `lsdn-avis-${bloc.dataset.slug}`;
+    // --- Note 😀 😐 🙁 : un avis par jeu et par navigateur ------------------
+    const cle = `lsdn-avis-${slug}`;
     const statut = bloc.querySelector<HTMLElement>('[data-avis-statut]');
     const aide = bloc.querySelector<HTMLElement>('[data-avis-aide]');
     const boutons = [...bloc.querySelectorAll<HTMLButtonElement>('[data-note]')];
-    const lire = () => { try { return localStorage.getItem(cle); } catch { return null; } };
     const merci = (note: string | null) => {
       boutons.forEach((b) => {
         b.disabled = true;
@@ -133,31 +259,98 @@ const avisEndpoint = `${new URL(jeu.embedUrl).origin}/api/games/${encodeURICompo
       });
       if (statut) statut.textContent = 'Merci ! Votre avis est bien noté.';
     };
-    const deja = lire();
+    const deja = lireLocal(cle);
     if (deja) merci(deja);
-
-    const envoyer = (type: string) => {
-      fetch(bloc.dataset.endpoint ?? '', { method: 'POST', body: JSON.stringify({ type }), keepalive: true }).catch(() => {});
-    };
 
     boutons.forEach((bouton) => bouton.addEventListener('click', () => {
       const note = bouton.dataset.note ?? '';
-      try { localStorage.setItem(cle, note); } catch { /* navigation privée : tant pis */ }
+      ecrireLocal(cle, note);
       merci(note);
-      envoyer(note);
+      poster({ type: note });
     }));
 
-    // Le jeu tourne en bac à sable : il prévient la page de ses étapes (ouverture,
-    // départ, fin) et c'est la page qui transmet ces compteurs anonymes à l'admin.
+    // --- Questions de fin de partie (facultatives) ---------------------------
+    const fin = bloc.querySelector<HTMLElement>('[data-fin]');
+    const ouvrir = bloc.querySelector<HTMLButtonElement>('[data-fin-ouvrir]');
+    const panneau = bloc.querySelector<HTMLElement>('[data-fin-questions]');
+    const finStatut = bloc.querySelector<HTMLElement>('[data-fin-statut]');
+    const groupe = bloc.querySelector<HTMLElement>('[data-fin-groupe]');
+
+    const deplier = (oui: boolean) => {
+      if (!panneau || !ouvrir) return;
+      panneau.hidden = !oui;
+      ouvrir.setAttribute('aria-expanded', String(oui));
+    };
+    ouvrir?.addEventListener('click', () => deplier(panneau?.hidden ?? false));
+
+    const marquer = (question: HTMLElement, choix: string) => {
+      question.dataset.repondu = 'oui';
+      question.querySelectorAll<HTMLButtonElement>('[data-choix]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.choix === choix));
+        b.setAttribute('aria-disabled', 'true');
+      });
+    };
+
+    const idAvis = (() => {
+      try { return `avis${crypto.randomUUID().replace(/-/g, '')}`; } catch { return `avis${Date.now()}${Math.random().toString(36).slice(2, 12)}`; }
+    })();
+
+    fin?.querySelectorAll<HTMLElement>('[data-question]').forEach((question) => {
+      const id = question.dataset.question ?? '';
+      const cleQuestion = `lsdn-fin-${slug}-${id}`;
+      const dejaRepondu = lireLocal(cleQuestion);
+      if (dejaRepondu) marquer(question, dejaRepondu);
+
+      question.querySelectorAll<HTMLButtonElement>('[data-choix]').forEach((bouton) => bouton.addEventListener('click', () => {
+        if (question.dataset.repondu) return;
+        const choix = bouton.dataset.choix ?? '';
+        const value = valeurReponse(id, choix);
+        if (!value) return;
+        ecrireLocal(cleQuestion, choix);
+        marquer(question, choix);
+        if (finStatut) finStatut.textContent = choix === 'passe' ? 'Question passée.' : 'Merci, votre réponse est enregistrée.';
+        // Identifiant aléatoire de la page, en mémoire seulement : l'admin garde une
+        // réponse par question et par page, sans confondre les élèves d'une classe
+        // qui partagent la même connexion et les mêmes postes.
+        const evenement: Evenement = { v: 2, type: 'feedback_submit', value, embed: 'site', play: idAvis };
+        if (versionJeu) evenement.gv = versionJeu;
+        relayer(evenement);
+      }));
+    });
+
+    const finDePartie = () => {
+      bloc.classList.add('avis-invite');
+      if (aide && !lireLocal(cle)) aide.textContent = 'Partie terminée ! Ce jeu vous a plu ?';
+      deplier(true);
+      if (groupe) groupe.hidden = false;
+    };
+
+    // --- Relais des événements du jeu ---------------------------------------
+    // Le jeu tourne en bac à sable : il prévient la page de ses étapes et c'est
+    // la page qui transmet ces compteurs anonymes à l'admin.
     const ETAPES = ['visit', 'start', 'complete'];
+    const battement = limiteur(30_000);
     window.addEventListener('message', (event) => {
       if (!frame || event.source !== frame.contentWindow) return;
-      const data = event.data as { source?: string; type?: string } | null;
-      if (data?.source !== 'lsdn-game' || !data.type || !ETAPES.includes(data.type)) return;
-      envoyer(data.type);
-      if (data.type !== 'complete' || lire()) return;
-      bloc.classList.add('avis-invite');
-      if (aide) aide.textContent = 'Partie terminée ! Ce jeu vous a plu ?';
+      const data = event.data as { source?: unknown; v?: unknown; type?: unknown; event?: unknown } | null;
+      if (!data || typeof data !== 'object' || data.source !== 'lsdn-game') return;
+
+      if (data.v === 2) {
+        // Contrat v2 : l'admin en déduit aussi les anciens compteurs, on ne
+        // relaie donc pas l'ancien type en plus.
+        const evenement = data.event as Evenement | null;
+        if (!evenement || typeof evenement !== 'object' || evenement.v !== 2 || typeof evenement.type !== 'string') return;
+        if (evenement.type === 'heartbeat' && !battement()) return;
+        if (typeof evenement.gv === 'string') versionJeu = evenement.gv;
+        relayer(evenement);
+        if (evenement.type === 'game_complete') finDePartie();
+        return;
+      }
+      if (data.v !== undefined) return;
+
+      if (typeof data.type !== 'string' || !ETAPES.includes(data.type)) return;
+      poster({ type: data.type });
+      if (data.type === 'complete') finDePartie();
     });
   }
 </script>
@@ -168,13 +361,26 @@ const avisEndpoint = `${new URL(jeu.embedUrl).origin}/api/games/${encodeURICompo
   .game-rating h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
   .avis-aide, .avis-confidentialite { color: var(--text-muted); margin: 0 0 1rem; }
   .avis-confidentialite { margin: .8rem 0 0; font-size: .85rem; }
-  .avis-choix { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
-  .avis-choix button { display: inline-flex; align-items: center; gap: .45rem; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--border-color); border-radius: 999px; background: transparent; color: var(--text-main); font: inherit; font-weight: 600; cursor: pointer; }
+  .avis-choix, .fin-choix { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+  .avis-choix button, .fin-choix button, .fin-ouvrir { display: inline-flex; align-items: center; gap: .45rem; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--border-color); border-radius: 999px; background: transparent; color: var(--text-main); font: inherit; font-weight: 600; cursor: pointer; }
   .avis-choix button span { font-size: 1.35rem; }
-  .avis-choix button:hover:not(:disabled) { border-color: var(--brand-green); }
-  .avis-choix button:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .fin-choix button span { font-size: 1.15rem; }
+  .avis-choix button:hover:not(:disabled), .fin-choix button:hover:not([aria-disabled="true"]), .fin-ouvrir:hover { border-color: var(--brand-green); }
+  .avis-choix button:focus-visible, .fin-choix button:focus-visible, .fin-ouvrir:focus-visible, .fin-groupe a:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
   .avis-choix button:disabled { cursor: default; opacity: .55; }
-  .avis-choix button[aria-pressed="true"] { opacity: 1; border-color: var(--brand-green); background: color-mix(in srgb, var(--brand-green) 14%, transparent); }
+  .fin-choix button[aria-disabled="true"] { cursor: default; opacity: .55; }
+  .avis-choix button[aria-pressed="true"], .fin-choix button[aria-pressed="true"] { opacity: 1; border-color: var(--brand-green); background: color-mix(in srgb, var(--brand-green) 14%, transparent); }
   .avis-merci { min-height: 1.5em; margin: .8rem 0 0; color: var(--brand-green); font-weight: 600; }
+  .fin-avis { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border-color); }
+  .fin-questions { margin-top: 1rem; }
+  .fin-question + .fin-question { margin-top: 1.2rem; }
+  .fin-question h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+  .fin-choix .fin-passer { color: var(--text-muted); font-weight: 500; }
+  .fin-statut { min-height: 1.5em; margin: .8rem 0 0; color: var(--text-muted); }
+  .fin-groupe { margin: 1rem 0 0; }
+  .fin-groupe a, .game-groupe a { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px; }
+  .game-groupe { margin: 1rem 0 0; color: var(--text-muted); text-align: center; }
+  .atelier-bandeau { margin: 0 0 .8rem; padding: .7rem 1rem; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); color: var(--text-muted); }
+  .atelier-bandeau.atelier-actif { border-color: var(--brand-green); color: var(--text-main); font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .game-rating { transition: none; } }
 </style>

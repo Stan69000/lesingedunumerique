@@ -1,0 +1,91 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { jeux } from '../../lib/jeux';
+import '../../styles/observatoire.css';
+
+const slugs = jeux.map((jeu) => jeu.slug).join(' ');
+---
+
+<SiteLayout
+  title="Rejoindre un atelier | Le Singe Du Numérique"
+  description="Saisissez le code d'atelier donné par la personne qui anime pour rejoindre le jeu. Aucun compte, aucune identité."
+  eyebrow="Atelier"
+  headline="Rejoindre"
+  accent="un atelier"
+  intro="Saisissez le code donné par la personne qui anime. Aucun compte, aucune identité : les statistiques de l’atelier sont anonymes et agrégées."
+  showShare={false}
+  noindex
+>
+  <section class="prose-block" aria-labelledby="rejoindre-titre">
+    <h2 id="rejoindre-titre">Votre code d’atelier</h2>
+    <form class="obs-form" novalidate data-rejoindre data-jeux={slugs}>
+      <div class="obs-field">
+        <label for="code">Code de l’atelier</label>
+        <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" aria-describedby="code-aide code-err" />
+        <p class="obs-aide" id="code-aide">Six lettres ou chiffres.</p>
+        <p class="obs-erreur" id="code-err"></p>
+      </div>
+      <div class="obs-actions">
+        <button type="submit" class="obs-bouton" data-rejoindre-bouton>Rejoindre le jeu</button>
+      </div>
+      <p class="obs-statut" role="status" aria-live="polite" data-rejoindre-statut></p>
+    </form>
+    <p class="obs-note">Vous animez une séance ? <a href="/atelier/">Créez un atelier</a>.</p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { codeAtelier } from '../../lib/observatoire.mjs';
+  import { API_ATELIER_SESSION } from '../../lib/observatoire-api';
+
+  const form = document.querySelector<HTMLFormElement>('[data-rejoindre]');
+  const champ = document.querySelector<HTMLInputElement>('#code');
+  const erreur = document.querySelector<HTMLElement>('#code-err');
+  const statut = document.querySelector<HTMLElement>('[data-rejoindre-statut]');
+  const bouton = document.querySelector<HTMLButtonElement>('[data-rejoindre-bouton]');
+  const jeuxConnus = new Set((form?.dataset.jeux ?? '').split(' ').filter(Boolean));
+
+  const signaler = (message: string) => {
+    if (erreur) erreur.textContent = message;
+    champ?.setAttribute('aria-invalid', message ? 'true' : 'false');
+  };
+
+  const rejoindre = async (saisie: string) => {
+    signaler('');
+    if (statut) statut.textContent = '';
+    const code = codeAtelier(saisie);
+    if (!code) {
+      signaler('Le code compte six lettres ou chiffres.');
+      champ?.focus();
+      return;
+    }
+    if (bouton) { bouton.disabled = true; bouton.textContent = 'Vérification…'; }
+    try {
+      const reponse = await fetch(`${API_ATELIER_SESSION}/${code}/join`);
+      const d = reponse.ok ? await reponse.json() as { ok?: boolean; game?: string } : null;
+      if (d?.ok && typeof d.game === 'string' && jeuxConnus.has(d.game)) {
+        if (statut) statut.textContent = 'Code reconnu, ouverture du jeu…';
+        location.assign(`/sensibilisation/jeux/${d.game}/?atelier=${code}`);
+        return;
+      }
+      signaler((reponse.status === 404 || d) ? 'Ce code ne correspond à aucun atelier en cours. Vérifiez-le auprès de la personne qui anime.' : 'Le code n’a pas pu être vérifié. Merci de réessayer.');
+      champ?.focus();
+    } catch {
+      signaler('Le code n’a pas pu être vérifié (connexion interrompue ?). Merci de réessayer.');
+      champ?.focus();
+    } finally {
+      if (bouton) { bouton.disabled = false; bouton.textContent = 'Rejoindre le jeu'; }
+    }
+  };
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    rejoindre(champ?.value ?? '');
+  });
+
+  const depuisLien = new URLSearchParams(location.search).get('code');
+  if (depuisLien && champ) {
+    champ.value = depuisLien.slice(0, 8);
+    rejoindre(depuisLien);
+  }
+</script>

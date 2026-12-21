@@ -1,0 +1,287 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { jeux } from '../../lib/jeux';
+import '../../styles/observatoire.css';
+
+const structures = [
+  ['ecole_primaire', 'École primaire'],
+  ['college', 'Collège'],
+  ['lycee', 'Lycée'],
+  ['enseignement_superieur', 'Enseignement supérieur'],
+  ['mediatheque', 'Médiathèque'],
+  ['mediation_numerique', 'Lieu de médiation numérique'],
+  ['association', 'Association'],
+  ['entreprise', 'Entreprise'],
+  ['collectivite', 'Collectivité'],
+  ['autre', 'Autre'],
+];
+const contextes = [
+  ['classe', 'En classe'],
+  ['atelier', 'Atelier'],
+  ['formation', 'Formation'],
+  ['evenement', 'Événement'],
+  ['accompagnement', 'Accompagnement individuel ou en petit groupe'],
+  ['autre', 'Autre'],
+];
+const ages = [
+  ['', 'Ne pas préciser'],
+  ['moins_10', 'Moins de 10 ans'],
+  ['10_14', '10 à 14 ans'],
+  ['15_18', '15 à 18 ans'],
+  ['adultes', 'Adultes'],
+  ['seniors', 'Seniors'],
+  ['mixte', 'Groupe mixte'],
+];
+const pays = [
+  ['', 'Autre / ne pas préciser'],
+  ['FR', 'France'],
+  ['BE', 'Belgique'],
+  ['CH', 'Suisse'],
+  ['LU', 'Luxembourg'],
+  ['CA', 'Canada'],
+  ['MA', 'Maroc'],
+  ['TN', 'Tunisie'],
+  ['DZ', 'Algérie'],
+  ['SN', 'Sénégal'],
+  ['CI', 'Côte d’Ivoire'],
+];
+const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+---
+
+<SiteLayout
+  title="Déclarer un atelier | Le Singe Du Numérique"
+  description="Vous utilisez les jeux du Singe Du Numérique avec un groupe ? Dites-le-nous en deux minutes, sans compte, sans nom et sans adresse e-mail."
+  eyebrow="Atelier"
+  headline="Vous utilisez nos ressources"
+  accent="avec un groupe ?"
+  intro="Enseignants, médiateurs, formateurs, animateurs : ce court formulaire nous aide à savoir où et comment nos jeux sont utilisés. Aucun compte, aucun nom, aucune adresse e-mail."
+  showShare={false}
+>
+  <section class="prose-block" aria-labelledby="declarer-titre">
+    <h2 id="declarer-titre">Votre atelier en quelques réponses</h2>
+    <p class="obs-note">Les champs marqués <span class="obs-requis" aria-hidden="true">*</span> sont obligatoires. Tous les autres sont facultatifs.</p>
+
+    <p class="obs-statut" role="status" aria-live="polite" data-statut></p>
+
+    <form class="obs-form" novalidate data-declaration>
+      <div class="obs-pair">
+        <div class="obs-field">
+          <label for="d-date">Date de l’atelier <span class="obs-requis" aria-hidden="true">*</span></label>
+          <input id="d-date" name="date" type="date" required aria-describedby="d-date-err" />
+          <p class="obs-erreur" id="d-date-err"></p>
+        </div>
+        <div class="obs-field">
+          <label for="d-participants">Nombre de participants <span class="obs-requis" aria-hidden="true">*</span></label>
+          <input id="d-participants" name="participants" type="number" inputmode="numeric" min="1" max="500" step="1" required aria-describedby="d-participants-aide d-participants-err" />
+          <p class="obs-aide" id="d-participants-aide">Entre 1 et 500.</p>
+          <p class="obs-erreur" id="d-participants-err"></p>
+        </div>
+      </div>
+
+      <div class="obs-pair">
+        <div class="obs-field">
+          <label for="d-structure">Type de structure <span class="obs-requis" aria-hidden="true">*</span></label>
+          <select id="d-structure" name="structure" required aria-describedby="d-structure-err">
+            <option value="">Choisir…</option>
+            {structures.map(([valeur, libelle]) => <option value={valeur}>{libelle}</option>)}
+          </select>
+          <p class="obs-erreur" id="d-structure-err"></p>
+        </div>
+        <div class="obs-field">
+          <label for="d-context">Contexte <span class="obs-requis" aria-hidden="true">*</span></label>
+          <select id="d-context" name="context" required aria-describedby="d-context-err">
+            <option value="">Choisir…</option>
+            {contextes.map(([valeur, libelle]) => <option value={valeur}>{libelle}</option>)}
+          </select>
+          <p class="obs-erreur" id="d-context-err"></p>
+        </div>
+      </div>
+
+      <fieldset class="obs-field">
+        <legend>Jeux utilisés</legend>
+        <p class="obs-aide">Cochez ceux que le groupe a utilisés, si vous le souhaitez.</p>
+        <ul class="obs-cases">
+          {jeuxTries.map((jeu) => (
+            <li><label><input type="checkbox" name="games" value={jeu.slug} /> {jeu.name}</label></li>
+          ))}
+        </ul>
+      </fieldset>
+
+      <div class="obs-pair">
+        <div class="obs-field">
+          <label for="d-age">Tranche d’âge du groupe</label>
+          <select id="d-age" name="ageBand">
+            {ages.map(([valeur, libelle]) => <option value={valeur}>{libelle}</option>)}
+          </select>
+        </div>
+        <div class="obs-field">
+          <label for="d-duree">Durée approximative (minutes)</label>
+          <input id="d-duree" name="durationMin" type="number" inputmode="numeric" min="1" max="600" step="1" aria-describedby="d-duree-err" />
+          <p class="obs-erreur" id="d-duree-err"></p>
+        </div>
+        <div class="obs-field">
+          <label for="d-pays">Pays</label>
+          <select id="d-pays" name="country">
+            {pays.map(([valeur, libelle]) => <option value={valeur}>{libelle}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="obs-field">
+        <legend>Satisfaction générale</legend>
+        <p class="obs-aide">De 1 (pas satisfait) à 5 (très satisfait). Facultatif.</p>
+        <ul class="obs-cases obs-cases-ligne">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <li><label><input type="radio" name="satisfaction" value={n} /> {n}</label></li>
+          ))}
+          <li><label><input type="radio" name="satisfaction" value="" checked /> Ne pas répondre</label></li>
+        </ul>
+      </fieldset>
+
+      <div class="obs-field">
+        <label for="d-souhaits">Ressources complémentaires souhaitées</label>
+        <textarea id="d-souhaits" name="wishes" maxlength="1000" rows="3" aria-describedby="d-libre"></textarea>
+      </div>
+
+      <div class="obs-field">
+        <label for="d-retour">Retour pédagogique</label>
+        <textarea id="d-retour" name="feedback" maxlength="2000" rows="4" aria-describedby="d-libre"></textarea>
+        <p class="obs-aide" id="d-libre">Merci de n’y écrire ni nom, ni coordonnées, ni nom d’établissement.</p>
+      </div>
+
+      <div class="obs-pot" aria-hidden="true">
+        <label for="d-hp">Ne pas remplir ce champ</label>
+        <input id="d-hp" type="text" name="hp" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="obs-actions">
+        <button type="submit" class="obs-bouton" data-envoyer>Envoyer la déclaration</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="prose-block" aria-labelledby="declarer-confidentialite">
+    <h2 id="declarer-confidentialite">Ce que nous faisons de ces réponses</h2>
+    <p>Rien dans ce formulaire n’identifie votre établissement ni les participants : nous ne demandons ni nom, ni adresse, ni e-mail, et aucun compte n’est nécessaire. Les réponses servent uniquement à compter, de façon globale, les ateliers menés avec nos ressources et à améliorer nos jeux.</p>
+    <p>Les zones de texte libre ne doivent contenir ni nom, ni coordonnées, ni information sur une personne.</p>
+    <p>Vous souhaitez être recontacté, nous proposer un partenariat ou poser une question ? Passez plutôt par la <a href="/contact/">page Contact</a>.</p>
+    <p>Pour suivre en direct un atelier avec un code temporaire, voir le <a href="/atelier/">mode atelier</a>.</p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { API_DECLARATION_ATELIER } from '../../lib/observatoire-api';
+
+  const form = document.querySelector<HTMLFormElement>('[data-declaration]');
+  const statut = document.querySelector<HTMLElement>('[data-statut]');
+  const bouton = document.querySelector<HTMLButtonElement>('[data-envoyer]');
+  const affiche = Date.now();
+
+  if (form) {
+    const jeu = new URLSearchParams(location.search).get('jeu');
+    if (jeu) {
+      form.querySelectorAll<HTMLInputElement>('input[name="games"]').forEach((c) => {
+        if (c.value === jeu) c.checked = true;
+      });
+    }
+
+    const champ = <T extends HTMLElement = HTMLInputElement>(nom: string) => form.elements.namedItem(nom) as T | null;
+    const valeur = (nom: string) => (champ<HTMLInputElement>(nom)?.value ?? '').trim();
+
+    const signaler = (id: string, message: string) => {
+      const el = document.getElementById(id);
+      const erreur = document.getElementById(`${id}-err`);
+      if (el) el.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (erreur) erreur.textContent = message;
+    };
+
+    const montrer = (texte: string, type: 'is-error' | 'is-success' | '') => {
+      if (!statut) return;
+      statut.textContent = texte;
+      statut.className = `obs-statut ${type}`.trim();
+    };
+
+    const entier = (texte: string) => (/^\d+$/.test(texte) ? Number(texte) : NaN);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      montrer('', '');
+
+      const erreurs: Array<[string, string]> = [];
+      const date = valeur('date');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) erreurs.push(['d-date', 'Indiquez la date de l’atelier.']);
+      const participants = entier(valeur('participants'));
+      if (!(participants >= 1 && participants <= 500)) erreurs.push(['d-participants', 'Indiquez un nombre de participants entre 1 et 500.']);
+      const structure = valeur('structure');
+      if (!structure) erreurs.push(['d-structure', 'Choisissez un type de structure.']);
+      const context = valeur('context');
+      if (!context) erreurs.push(['d-context', 'Choisissez un contexte.']);
+      const dureeBrute = valeur('durationMin');
+      const duree = dureeBrute ? entier(dureeBrute) : null;
+      if (duree !== null && !(duree >= 1 && duree <= 600)) erreurs.push(['d-duree', 'Indiquez une durée entre 1 et 600 minutes, ou laissez vide.']);
+
+      for (const id of ['d-date', 'd-participants', 'd-structure', 'd-context', 'd-duree']) signaler(id, '');
+      for (const [id, message] of erreurs) signaler(id, message);
+      if (erreurs.length) {
+        montrer(erreurs.length === 1 ? 'Un champ est à compléter.' : `${erreurs.length} champs sont à compléter.`, 'is-error');
+        document.getElementById(erreurs[0][0])?.focus();
+        return;
+      }
+
+      const satisfaction = (form.querySelector<HTMLInputElement>('input[name="satisfaction"]:checked')?.value) ?? '';
+      const corps: Record<string, unknown> = {
+        date,
+        structure,
+        context,
+        games: [...form.querySelectorAll<HTMLInputElement>('input[name="games"]:checked')].map((c) => c.value),
+        participants,
+        ageBand: valeur('ageBand'),
+        country: valeur('country'),
+        hp: valeur('hp'),
+        t: Date.now() - affiche,
+      };
+      if (duree !== null) corps.durationMin = duree;
+      if (satisfaction) corps.satisfaction = Number(satisfaction);
+      const wishes = valeur('wishes');
+      if (wishes) corps.wishes = wishes;
+      const feedback = valeur('feedback');
+      if (feedback) corps.feedback = feedback;
+
+      if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
+      try {
+        const reponse = await fetch(API_DECLARATION_ATELIER, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(corps),
+        });
+        if (reponse.status === 201 || reponse.ok) {
+          form.hidden = true;
+          montrer('Merci ! Votre atelier est bien enregistré. Il sera compté de façon anonyme avec les autres ateliers.', 'is-success');
+          statut?.setAttribute('tabindex', '-1');
+          statut?.focus();
+          return;
+        }
+        if (reponse.status === 429) {
+          montrer('Beaucoup d’envois viennent d’arriver depuis cette connexion. Merci de réessayer dans quelques minutes.', 'is-error');
+        } else {
+          const donnees = await reponse.json().catch(() => null) as { error?: string } | null;
+          montrer(donnees?.error ? `L’envoi n’a pas abouti : ${donnees.error}` : 'L’envoi n’a pas abouti. Vérifiez les champs puis réessayez.', 'is-error');
+        }
+      } catch {
+        montrer('L’envoi n’a pas abouti (connexion interrompue ?). Vos réponses sont conservées : vous pouvez réessayer.', 'is-error');
+      } finally {
+        if (bouton) { bouton.disabled = false; bouton.textContent = 'Envoyer la déclaration'; }
+      }
+      statut?.setAttribute('tabindex', '-1');
+      statut?.focus();
+    });
+  }
+</script>
+
+<style>
+  .obs-cases-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+</style>

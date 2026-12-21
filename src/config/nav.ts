@@ -42,6 +42,7 @@ export const footerNav: NavItem[] = [
   { href: '/flux/', label: 'Flux RSS' },
   { href: '/plan-du-site/', label: 'Plan du site' },
   { href: '/mentions-legales/', label: 'Mentions légales' },
+  { href: '/statistiques/', label: 'Mesure d’audience' },
 ];
 
 export const linkAttrs = (item: NavItem) =>
