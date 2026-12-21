@@ -8,6 +8,7 @@ import { dureeLisible, episodePath, getEpisodes } from '../lib/podcast';
 import { POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../lib/point-du-jour.mjs';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
 import { AVENT_HREF } from '../config/avent';
+import { resources as exploratoire, byline } from '../lib/exploratoire';
 
 const url = (path: string) => new URL(path, siteSettings.siteUrl).toString();
 const uneLigne = (text: string) => text.replace(/\s+/g, ' ').trim();
@@ -76,6 +77,15 @@ ${mangas.length ? `\nMangas d’Octet, à lire dans le navigateur :\n\n${mangas.
 ${astroA11y ? lien(astroA11y.name, astroA11y.href, astroA11y.description) : ''}
 - [L’atelier d’Octet](${url('/outils/atelier/')}): fiches pas à pas pour automatiser les tâches d’une association sans être développeur.
 - [Tous nos outils](${url('/outils/')})
+
+## L’Exploratoire d’Octet
+
+Ressources pédagogiques d’autres acteurs de la médiation numérique, vérifiées par une personne de l’association selon six critères (fiabilité, intérêt pédagogique, accessibilité, vie privée, transparence commerciale, valeurs). Elles restent sous la responsabilité de leurs éditeurs.
+
+${exploratoire.map((r) => lien(r.title, url(`/ressources/${r.slug}/`), `${r.description} (${r.format}, ${byline(r)}, ${r.access.toLowerCase()}, vérifiée le ${r.checkedAt})`)).join('\n')}
+- [Toutes les ressources de l’Exploratoire](${url('/ressources/')})
+- [Charte de sélection](${url('/ressources/charte/')})
+- [Proposer une ressource](${url('/ressources/proposer/')})
 
 ## Ressources
 

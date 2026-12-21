@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 const LSDN_CONTACT_RELAY = true;
 require_once __DIR__ . '/contact-relay.php';
+require_once __DIR__ . '/exploratoire-proposition.php';
+
+// Le formulaire de proposition de l'Exploratoire passe par les mêmes contrôles et revient sur sa page.
+$isExploratoire = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['form_kind'] ?? '') === 'exploratoire';
 
 function env_value(string $key, string $default = ''): string
 {
@@ -80,8 +84,9 @@ function sanitize_mail_header_value(string $value): string
 
 function redirect_with_status(string $status): never
 {
+    $page = ($GLOBALS['isExploratoire'] ?? false) ? '/ressources/proposer/' : '/contact/';
     header('Cache-Control: no-store');
-    header('Location: /contact/?status=' . rawurlencode($status), true, 303);
+    header('Location: ' . $page . '?status=' . rawurlencode($status), true, 303);
     exit;
 }
 
@@ -319,6 +324,17 @@ $email = trim((string) ($_POST['email'] ?? ''));
 $phone = trim((string) ($_POST['phone'] ?? ''));
 $subject = trim((string) ($_POST['subject'] ?? ''));
 $message = trim((string) ($_POST['message'] ?? ''));
+$proposal = null;
+
+if ($isExploratoire) {
+    $proposal = exploratoire_proposal_from_post($_POST);
+    if (!$proposal['ok']) {
+        redirect_with_status($proposal['status']);
+    }
+    $subject = EXPLORATOIRE_SUBJECT;
+    $message = $proposal['message'];
+    $phone = '';
+}
 
 if ($firstName === '' || $lastName === '' || $email === '' || $subject === '' || $message === '') {
     redirect_with_status('missing');
@@ -371,7 +387,7 @@ $relayed = relay_contact_to_admin(
         'phone' => $safePhone,
         'subject' => $safeSubject,
         'message' => str_replace("\0", '', $message),
-    ],
+    ] + ($proposal !== null ? ['resource' => $proposal['resource']] : []),
     env_value('CONTACT_ADMIN_ENDPOINT'),
     env_value('CONTACT_ADMIN_SECRET')
 );

@@ -1,33 +1,250 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { resources } from '../../lib/exploratoire';
-const formats = [...new Set(resources.map(r => r.format))];
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../config/site';
+import { publisherRef } from '../../lib/schema-org';
+import { resources, taxonomies, byline, originLabel, frDate, cle } from '../../lib/exploratoire';
+import '../../styles/exploratoire.css';
+
+const url = `${siteSettings.siteUrl}/ressources/`;
+const utilisees = (valeurs: string[], liste: string[]) => liste.filter((v) => valeurs.includes(v));
+const facettes = [
+  { id: 'theme', label: 'Thématique', options: utilisees(resources.map((r) => r.theme), taxonomies.themes) },
+  { id: 'public', label: 'Public', options: utilisees(resources.flatMap((r) => r.audience), taxonomies.audiences) },
+  { id: 'format', label: 'Format', options: utilisees(resources.map((r) => r.format), taxonomies.formats) },
+  { id: 'acces', label: 'Accès', options: utilisees(resources.map((r) => r.access), taxonomies.access) },
+].filter((f) => f.options.length > 1);
+
+const description = 'Des ressources pédagogiques gratuites sur le numérique, repérées chez d’autres acteurs de la médiation et vérifiées par une personne de l’association Le Singe Du Numérique.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#page`,
+      url,
+      name: 'L’Exploratoire d’Octet',
+      description,
+      inLanguage: 'fr-FR',
+      publisher: publisherRef,
+      ...(resources.length > 0 && {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: resources.length,
+          itemListElement: resources.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${url}${r.slug}/`, name: r.title })),
+        },
+      }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'L’Exploratoire d’Octet', item: url },
+      ],
+    },
+  ],
+};
 ---
-<SiteLayout title="L’Exploratoire d’Octet | Le Singe Du Numérique" headline="L’Exploratoire" accent="d’Octet" eyebrow="Découvrir · Partager" intro="Des ressources externes sélectionnées pour comprendre le numérique, développer son autonomie et partager ses découvertes." image="/images/exploratoire-octet.webp">
-  <section class="explore-intro">
-    <img src="/images/exploratoire-octet.webp" alt="Octet explore une bibliothèque numérique avec une loupe." width="1000" height="563" />
-    <div><h2>Des découvertes à partager</h2><p>Les ressources présentées ici sont créées par d’autres personnes ou organisations. L’association les examine avant de les référencer.</p><a class="cta-button" href="/ressources/proposer/">Proposer une ressource</a> <a href="/ressources/charte/">Notre charte</a></div>
+
+<SiteLayout
+  title="L’Exploratoire d’Octet : ressources pédagogiques sur le numérique | Le Singe Du Numérique"
+  description={description}
+  headline="L’Exploratoire"
+  accent="d’Octet"
+  eyebrow="Découvrir · Partager"
+  intro="Des ressources créées par d’autres acteurs de la médiation numérique, repérées et vérifiées par l’association pour vous aider à comprendre le numérique et gagner en autonomie."
+  image="/images/exploratoire-octet.webp"
+>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+
+  <section class="prose-block explo-intro" aria-labelledby="explo-presentation">
+    <img src="/images/exploratoire-octet.webp" alt="Octet, le singe mascotte, explore une bibliothèque numérique à la loupe." width="1000" height="563" loading="eager" />
+    <div>
+      <h2 id="explo-presentation">Des découvertes à partager</h2>
+      <p>
+        Des tests, des guides, des jeux ou des vidéos repérés chez d’autres associations, médiathèques, services publics ou passionnés.
+        Chaque ressource est examinée par une personne de l’association avant d’apparaître ici.
+      </p>
+      <p>Vous connaissez une ressource utile, ou vous en avez créé une ? Proposez-la : elle sera relue, jamais publiée automatiquement.</p>
+      <ul class="explo-actions">
+        <li><a class="cta-button" href="/ressources/proposer/">Proposer une ressource</a></li>
+        <li><a href="/ressources/charte/">Comment nous choisissons</a></li>
+      </ul>
+    </div>
   </section>
-  <section class="prose-block">
-    <h2>Explorer les ressources</h2>
-    <label for="resource-search">Rechercher un sujet</label>
-    <input id="resource-search" type="search" placeholder="Autonomie, IA, cybersécurité…"/>
-    <label for="resource-format">Format</label>
-    <select id="resource-format"><option value="">Tous les formats</option>{formats.map(format => <option>{format}</option>)}</select>
-    <p id="resource-count" aria-live="polite">{resources.length} ressource(s)</p>
-    {resources.length === 0 && <p>Notre sélection est en préparation. Vous pouvez déjà proposer une découverte à l’association.</p>}
-    <div class="resource-grid">{resources.map(r => <article data-resource data-format={r.format} data-search={r.title+' '+r.description+' '+r.theme+' '+r.author}><p class="external">Ressource externe · {r.format}</p><h3><a href={'/ressources/'+r.slug+'/'}>{r.title}</a></h3><p>{r.description}</p><p>{r.author} · {r.audience}</p></article>)}</div>
+
+  <section class="prose-block" aria-labelledby="explo-catalogue">
+    <h2 id="explo-catalogue">Explorer les ressources</h2>
+
+    {resources.length === 0 ? (
+      <div class="explo-empty">
+        <p>Notre première sélection est en cours de vérification.</p>
+        <p><a href="/ressources/proposer/">Proposez dès maintenant une découverte</a> à l’association.</p>
+      </div>
+    ) : (
+      <>
+        <div class="explo-filters" data-explo-filtres>
+          <label class="explo-search" for="explo-recherche">
+            Rechercher une ressource
+            <input id="explo-recherche" type="search" autocomplete="off" placeholder="Mot de passe, arnaque, intelligence artificielle…" aria-describedby="explo-recherche-aide" />
+          </label>
+          <p id="explo-recherche-aide" class="explo-hint">La recherche porte sur le titre, la description, l’auteur et la thématique.</p>
+          {facettes.length > 0 && (
+            <div class="explo-facets">
+              {facettes.map((f) => (
+                <fieldset class="explo-group" data-facette={f.id}>
+                  <legend>{f.label}</legend>
+                  {f.options.map((o) => (
+                    <button type="button" class="explo-chip" aria-pressed="false" data-valeur={cle(o)}>{o}</button>
+                  ))}
+                </fieldset>
+              ))}
+            </div>
+          )}
+          <p class="explo-status">
+            <span id="explo-compte" role="status">{resources.length} ressource{resources.length > 1 ? 's' : ''}</span>
+            <button type="button" class="explo-chip" data-reinitialiser hidden>Effacer les filtres</button>
+          </p>
+        </div>
+
+        <ul class="explo-grid" aria-label="Ressources de l’Exploratoire">
+          {resources.map((r) => (
+            <li
+              class="explo-card"
+              data-ressource
+              data-theme={cle(r.theme)}
+              data-public={r.audience.map(cle).join(' ')}
+              data-format={cle(r.format)}
+              data-acces={cle(r.access)}
+              data-texte={`${r.title} ${r.description} ${r.author} ${r.organization} ${r.theme} ${r.subtheme} ${r.format}`}
+            >
+              <ul class="explo-badges" aria-label="Caractéristiques">
+                <li class={`explo-badge ${r.origin === 'interne' ? 'is-interne' : 'is-externe'}`}>{originLabel(r)}</li>
+                <li class={`explo-badge ${r.access === 'Gratuit' ? 'is-gratuit' : ''}`}>{r.access}</li>
+                <li class="explo-badge">{r.format}</li>
+              </ul>
+              <h3><a href={`/ressources/${r.slug}/`}>{r.title}</a></h3>
+              <p>{r.description}</p>
+              <p class="explo-meta">
+                {byline(r)} · {r.theme}<br />
+                Pour : {r.audience.join(', ')}<br />
+                Vérifiée le <time datetime={r.checkedAt}>{frDate(r.checkedAt)}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div class="explo-empty" id="explo-vide" hidden>
+          <p>Aucune ressource ne correspond à ces critères.</p>
+          <button type="button" class="explo-chip" data-reinitialiser>Effacer les filtres</button>
+        </div>
+      </>
+    )}
   </section>
-  <section class="prose-block"><h2>Les créations du Singe</h2><p>Retrouvez nos propres contenus dans leurs rubriques : <a href="/sensibilisation/">jeux</a>, <a href="/blog/">articles</a>, <a href="/bd/">BD</a> et <a href="/outils/">outils</a>.</p></section>
+
+  <section class="prose-block explo-notice" aria-labelledby="explo-avertissement">
+    <h2 id="explo-avertissement">Bon à savoir</h2>
+    <p>
+      Les ressources externes restent sous la responsabilité de leurs éditeurs. Leur présence dans l’Exploratoire signifie qu’elles nous
+      ont paru utiles le jour de notre vérification : ce n’est ni une certification, ni un partenariat, ni une garantie que leur contenu
+      restera le même.
+    </p>
+    <p>
+      Un lien ne fonctionne plus, une ressource a changé ? Signalez-le depuis sa fiche : nous la revérifions.
+      <a href="/ressources/charte/">Lire notre charte de sélection</a>.
+    </p>
+  </section>
+
+  <section class="prose-block" aria-labelledby="explo-singe">
+    <h2 id="explo-singe">Les créations du Singe</h2>
+    <p>
+      Nos propres contenus ont leurs rubriques : <a href="/sensibilisation/">jeux et simulations</a>, <a href="/blog/">articles et guides</a>,
+      <a href="/bd/">BD d’Octet</a>, <a href="/podcast/">podcast</a> et <a href="/outils/">outils</a>.
+    </p>
+  </section>
 </SiteLayout>
+
 <script>
-const search = document.querySelector<HTMLInputElement>('#resource-search');
-const format = document.querySelector<HTMLSelectElement>('#resource-format');
-const count = document.getElementById('resource-count');
-const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-resource]'));
-function filter(){const q=search?.value.toLocaleLowerCase('fr')??'';let n=0;for(const card of cards){const visible=(!format?.value||card.dataset.format===format.value)&&(card.dataset.search??'').toLocaleLowerCase('fr').includes(q);card.hidden=!visible;if(visible)n++;}if(count)count.textContent=n+' ressource(s)';}
-search?.addEventListener('input',filter);format?.addEventListener('change',filter);
+  import { correspond, envoyer, rechercheMesurable } from '../../lib/exploratoire-client.mjs';
+  import { CLE_EXCLUSION } from '../../lib/observatoire.mjs';
+  import { ADMIN_URL } from '../../lib/observatoire-api';
+
+  const racine = document.querySelector<HTMLElement>('[data-explo-filtres]');
+  if (racine) {
+    const recherche = racine.querySelector<HTMLInputElement>('#explo-recherche')!;
+    const groupes = Array.from(racine.querySelectorAll<HTMLFieldSetElement>('[data-facette]'));
+    const cartes = Array.from(document.querySelectorAll<HTMLElement>('[data-ressource]'));
+    const compte = document.getElementById('explo-compte')!;
+    const vide = document.getElementById('explo-vide')!;
+    const reinit = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-reinitialiser]'));
+    const endpoint = `${ADMIN_URL}/api/public/lsdn/exploratoire-stats`;
+    const exclu = (() => { try { return Boolean(localStorage.getItem(CLE_EXCLUSION)); } catch { return false; } })();
+
+    const choix = () => groupes.map((g) => ({
+      id: g.dataset.facette!,
+      valeurs: Array.from(g.querySelectorAll<HTMLButtonElement>('[aria-pressed="true"]')).map((b) => b.dataset.valeur!),
+    })).filter((c) => c.valeurs.length > 0);
+
+    function appliquer() {
+      const q = recherche.value.trim();
+      const actifs = choix();
+      let n = 0;
+      for (const carte of cartes) {
+        const ok = (!q || correspond(q, carte.dataset.texte ?? ''))
+          && actifs.every((c) => {
+            const propres = (carte.dataset[c.id] ?? '').split(' ');
+            return c.valeurs.some((v) => propres.includes(v));
+          });
+        carte.hidden = !ok;
+        if (ok) n++;
+      }
+      compte.textContent = `${n} ressource${n > 1 ? 's' : ''}${n === cartes.length ? '' : ` sur ${cartes.length}`}`;
+      vide.hidden = n > 0;
+      const filtre = Boolean(q) || actifs.length > 0;
+      reinit.forEach((b) => { if (b.closest('#explo-vide') === null) b.hidden = !filtre; });
+
+      const params = new URLSearchParams();
+      for (const c of actifs) params.set(c.id, c.valeurs.join(','));
+      const suite = params.toString();
+      history.replaceState(null, '', suite ? `?${suite}` : location.pathname);
+    }
+
+    groupes.forEach((g) => g.addEventListener('click', (e) => {
+      const bouton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-valeur]');
+      if (!bouton) return;
+      bouton.setAttribute('aria-pressed', String(bouton.getAttribute('aria-pressed') !== 'true'));
+      appliquer();
+    }));
+
+    let minuteur: number | undefined;
+    let derniere = '';
+    recherche.addEventListener('input', () => {
+      appliquer();
+      window.clearTimeout(minuteur);
+      // Une recherche n'est comptée qu'une fois la saisie posée, pas à chaque lettre.
+      minuteur = window.setTimeout(() => {
+        const q = rechercheMesurable(recherche.value);
+        if (!q || q === derniere) return;
+        derniere = q;
+        envoyer(endpoint, { e: 'recherche', q }, { exclu, hote: location.hostname, dev: import.meta.env.DEV });
+      }, 1500);
+    });
+
+    reinit.forEach((b) => b.addEventListener('click', () => {
+      recherche.value = '';
+      groupes.forEach((g) => g.querySelectorAll('[aria-pressed]').forEach((c) => c.setAttribute('aria-pressed', 'false')));
+      appliquer();
+      recherche.focus();
+    }));
+
+    // Filtres repris de l'adresse (lien partagé).
+    const params = new URLSearchParams(location.search);
+    for (const g of groupes) {
+      const voulues = (params.get(g.dataset.facette ?? '') ?? '').split(',').filter(Boolean);
+      g.querySelectorAll<HTMLButtonElement>('button[data-valeur]').forEach((b) => {
+        if (voulues.includes(b.dataset.valeur!)) b.setAttribute('aria-pressed', 'true');
+      });
+    }
+    if (choix().length) appliquer();
+  }
 </script>
-<style>
-.explore-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-bottom:2rem}.explore-intro img{width:100%;height:auto;border-radius:16px}.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.resource-grid article{border:1px solid var(--border-color);border-radius:12px;padding:16px}.external{color:var(--brand-green);font-weight:600}input,select{display:block;width:100%;padding:10px;margin:8px 0 16px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px}@media(max-width:700px){.explore-intro{grid-template-columns:1fr}}
-</style>

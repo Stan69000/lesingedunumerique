@@ -1,6 +1,6 @@
-import { resources } from '../lib/exploratoire';
 import { getCollection } from 'astro:content';
 import { siteSettings } from '../config/site';
+import { resources } from '../lib/exploratoire';
 import { getPublishedBriefs } from '../lib/briefs';
 import { jeux, jeuPath } from '../lib/jeux';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
@@ -15,10 +15,6 @@ export async function GET() {
 
   const staticPaths = [
     '/',
-    '/ressources/',
-    '/ressources/proposer/',
-    '/ressources/charte/',
-    ...resources.map(r => '/ressources/'+r.slug+'/'),
     '/asso/',
     '/adhesion/',
     '/contact/',
@@ -37,6 +33,9 @@ export async function GET() {
     '/outils/boussole/',
     '/outils/regard-octet/',
     '/outils/regard-octet/methodologie/',
+    '/ressources/',
+    '/ressources/charte/',
+    '/ressources/proposer/',
     '/calendrier-avent-octet/',
     // L'atelier n'entre dans le sitemap qu'avec sa première fiche publiée.
     ...(fiches.length ? ['/outils/atelier/'] : []),
@@ -55,6 +54,7 @@ export async function GET() {
     ...jeux.map((jeu) => new URL(jeuPath(jeu.slug), siteSettings.siteUrl).toString()),
     ...fiches.map((fiche) => new URL(fichePath(fiche), siteSettings.siteUrl).toString()),
     ...briefs.map((brief) => new URL(`/veille/briefs/${brief.id}/`, siteSettings.siteUrl).toString()),
+    ...resources.map((r) => new URL(`/ressources/${r.slug}/`, siteSettings.siteUrl).toString()),
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,18 +1,230 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { taxonomies } from '../../lib/exploratoire';
+import '../../styles/exploratoire.css';
+
+const turnstileSiteKey = (
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
+  ?? import.meta.env.PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY
+  ?? import.meta.env.TURNSTILE_SITE_KEY
+  ?? ''
+).trim();
+const hasTurnstileSiteKey = turnstileSiteKey !== '';
+// « Je ne sais pas » : accepté par contact.php, laissé vide pour la relecture.
+const acces = [...taxonomies.access, 'Je ne sais pas'];
 ---
-<SiteLayout title="Proposer une ressource | L’Exploratoire d’Octet" headline="Proposer" accent="une ressource" intro="Partagez une découverte ou votre propre création. Rien n’est publié automatiquement.">
-<section class="prose-block"><h2>Votre découverte</h2><form id="proposal"><label>Titre <input name="title" required maxlength="150"/></label><label>Lien <input name="url" type="url" required maxlength="1000"/></label><label>Auteur ou organisme <input name="author" required maxlength="150"/></label><label>Format <select name="format"><option>Test</option><option>Jeu</option><option>Guide</option><option>Vidéo</option><option>Cours</option><option>Autre</option></select></label><label>Licence et conditions d’accès (si connues) <input name="license" maxlength="300"/></label><label>Pourquoi la partager ? <textarea name="why" required maxlength="1500" rows="5"></textarea></label><label><input type="checkbox" required/> J’ai compris que cette proposition sera examinée avant publication.</label><p>À l’étape suivante, le formulaire de contact sécurisé permet de transmettre votre proposition à l’association.</p><button type="submit" class="cta-button">Continuer vers le formulaire de contact</button></form><p><a href="/ressources/charte/">Lire notre charte</a></p></section>
+
+<SiteLayout
+  title="Proposer une ressource | L’Exploratoire d’Octet"
+  description="Proposez à l’association Le Singe Du Numérique une ressource pédagogique gratuite sur le numérique. Chaque proposition est relue par une personne avant toute publication."
+  headline="Proposer"
+  accent="une ressource"
+  eyebrow="L’Exploratoire d’Octet"
+  intro="Un test, un guide, un jeu ou une vidéo qui aide à comprendre le numérique ? Partagez votre découverte ou votre propre création. Rien n’est publié automatiquement."
+>
+  <section class="prose-block" aria-labelledby="proposer-titre">
+    <h2 id="proposer-titre">Votre proposition</h2>
+    <p>
+      Une personne de l’association ouvrira la ressource et vérifiera les six points de notre <a href="/ressources/charte/">charte de sélection</a>.
+      Si elle est retenue, nous rédigerons sa fiche : votre nom et vos coordonnées n’y apparaîtront pas.
+    </p>
+
+    <div id="proposer-statut" class="explo-alert" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+    <form
+      class="explo-form"
+      action="/contact.php"
+      method="post"
+      data-proposer-form
+      data-turnstile-enabled={hasTurnstileSiteKey ? 'true' : 'false'}
+      aria-describedby="proposer-obligatoire"
+    >
+      <input type="hidden" name="form_kind" value="exploratoire" />
+      <input type="hidden" name="form_started_at" value="" />
+      <input type="hidden" name="csrf_token" value="" />
+      <p id="proposer-obligatoire" class="explo-hint"><span class="explo-required" aria-hidden="true">*</span> Champ obligatoire.</p>
+
+      <fieldset>
+        <legend>La ressource</legend>
+        <label class="explo-field">
+          <span>Titre <strong aria-hidden="true">*</strong></span>
+          <input type="text" name="resource_title" maxlength="160" required autocomplete="off" />
+        </label>
+        <label class="explo-field">
+          <span>Adresse (lien commençant par https://) <strong aria-hidden="true">*</strong></span>
+          <input type="url" name="resource_url" maxlength="1000" required inputmode="url" placeholder="https://" pattern="https://.+" autocomplete="url" aria-describedby="aide-url" />
+          <span id="aide-url" class="explo-hint">Le lien direct vers la ressource, pas vers une page d’accueil générale.</span>
+        </label>
+        <div class="explo-pair">
+          <label class="explo-field">
+            <span>Auteur</span>
+            <input type="text" name="resource_author" maxlength="160" autocomplete="off" aria-describedby="aide-auteur" />
+          </label>
+          <label class="explo-field">
+            <span>Organisme</span>
+            <input type="text" name="resource_organization" maxlength="160" autocomplete="off" aria-describedby="aide-auteur" />
+          </label>
+        </div>
+        <p id="aide-auteur" class="explo-hint">Au moins l’un des deux : la personne ou la structure qui publie la ressource.</p>
+        <label class="explo-field">
+          <span>Description <strong aria-hidden="true">*</strong></span>
+          <textarea name="resource_description" rows="3" maxlength="600" required aria-describedby="aide-description"></textarea>
+          <span id="aide-description" class="explo-hint">Ce que l’on y trouve, en deux ou trois phrases (600 caractères au plus).</span>
+        </label>
+        <label class="explo-field">
+          <span>Intérêt pédagogique <strong aria-hidden="true">*</strong></span>
+          <textarea name="resource_interest" rows="4" maxlength="1500" required aria-describedby="aide-interet"></textarea>
+          <span id="aide-interet" class="explo-hint">Pourquoi elle aide à comprendre ou à agir, et dans quelle situation vous l’avez utilisée.</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pour qui, sous quelle forme</legend>
+        <fieldset class="explo-checks" aria-describedby="aide-public">
+          <legend class="explo-field">Public concerné <strong aria-hidden="true">*</strong></legend>
+          {taxonomies.audiences.map((a) => (
+            <label><input type="checkbox" name="resource_audience[]" value={a} /> {a}</label>
+          ))}
+        </fieldset>
+        <p id="aide-public" class="explo-hint">Cochez un ou plusieurs publics.</p>
+        <div class="explo-pair">
+          <label class="explo-field">
+            <span>Thématique <strong aria-hidden="true">*</strong></span>
+            <select name="resource_theme" required>
+              <option value="">Choisir…</option>
+              {taxonomies.themes.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </label>
+          <label class="explo-field">
+            <span>Format <strong aria-hidden="true">*</strong></span>
+            <select name="resource_format" required>
+              <option value="">Choisir…</option>
+              {taxonomies.formats.map((f) => <option value={f}>{f}</option>)}
+            </select>
+          </label>
+          <label class="explo-field">
+            <span>Conditions d’accès <strong aria-hidden="true">*</strong></span>
+            <select name="resource_access" required>
+              <option value="">Choisir…</option>
+              {acces.map((a) => <option value={a}>{a}</option>)}
+            </select>
+          </label>
+        </div>
+        <label class="explo-field">
+          <span>Licence ou droits d’utilisation</span>
+          <input type="text" name="resource_license" maxlength="200" autocomplete="off" placeholder="Par exemple : CC BY-SA, libre de diffusion, inconnue" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Vos coordonnées</legend>
+        <p class="explo-hint">
+          Elles servent uniquement à vous répondre ou à vous poser une question. Elles restent dans l’espace privé de l’association, ne sont jamais
+          publiées et sont effacées au plus tard un an après notre décision.
+        </p>
+        <div class="explo-pair">
+          <label class="explo-field">
+            <span>Prénom <strong aria-hidden="true">*</strong></span>
+            <input type="text" name="first_name" autocomplete="given-name" maxlength="80" required />
+          </label>
+          <label class="explo-field">
+            <span>Nom <strong aria-hidden="true">*</strong></span>
+            <input type="text" name="last_name" autocomplete="family-name" maxlength="80" required />
+          </label>
+        </div>
+        <label class="explo-field">
+          <span>Adresse mail <strong aria-hidden="true">*</strong></span>
+          <input type="email" name="email" autocomplete="email" maxlength="254" required />
+        </label>
+      </fieldset>
+
+      <label class="explo-consent">
+        <input type="checkbox" name="consent" required />
+        <span>J’ai compris que ma proposition sera relue par l’association avant toute publication, et qu’elle peut ne pas être retenue. <strong aria-hidden="true">*</strong></span>
+      </label>
+
+      {hasTurnstileSiteKey && (
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-theme="auto"
+          data-size="normal"
+          data-appearance="always"
+          data-action="exploratoire_form"
+        ></div>
+      )}
+
+      <div class="explo-honeypot" aria-hidden="true">
+        <label for="proposer-website">Ne pas remplir ce champ</label>
+        <input id="proposer-website" type="text" name="website" autocomplete="off" tabindex="-1" />
+      </div>
+
+      <p><button type="submit" class="cta-button">Envoyer ma proposition</button></p>
+    </form>
+  </section>
+
+  {hasTurnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </SiteLayout>
+
 <script>
-document.querySelector<HTMLFormElement>('#proposal')?.addEventListener('submit',event=>{
- event.preventDefault();const form=new FormData(event.currentTarget as HTMLFormElement);
- const link=String(form.get('url'));try{if(new URL(link).protocol!=='https:')throw new Error();}catch{alert('Merci de fournir un lien HTTPS.');return;}
- const message=['Titre : '+form.get('title'),'Lien : '+link,'Auteur : '+form.get('author'),'Format : '+form.get('format'),'Licence / accès : '+form.get('license'),'Intérêt pédagogique : '+form.get('why')].join('\n');
- try{sessionStorage.setItem('exploratoire-proposition',message);}catch{alert('Le stockage temporaire est indisponible. Copiez votre proposition dans le formulaire de contact.');return;}
- location.href='/contact/?subject=Exploratoire%20-%20Proposition';
-});
+  const form = document.querySelector<HTMLFormElement>('[data-proposer-form]');
+  const statut = document.getElementById('proposer-statut');
+
+  const MESSAGES: Record<string, { texte: string; ok?: boolean }> = {
+    sent: { texte: 'Merci ! Votre proposition est bien arrivée. Une personne de l’association va la relire ; nous vous écrirons si nous avons une question.', ok: true },
+    missing: { texte: 'Il manque une information obligatoire : titre, lien, auteur ou organisme, description, intérêt pédagogique, public, thématique, format, accès ou vos coordonnées.' },
+    url: { texte: 'Le lien doit être une adresse publique complète, commençant par https://.' },
+    invalid: { texte: 'Certaines informations sont trop longues ou n’ont pas pu être vérifiées. Rechargez la page et réessayez.' },
+    captcha: { texte: 'La vérification anti-robot n’a pas abouti. Réessayez dans un instant.' },
+    captcha_missing: { texte: 'La vérification anti-robot n’a pas été faite. Attendez qu’elle se termine avant d’envoyer.' },
+  };
+
+  const code = new URLSearchParams(location.search).get('status');
+  if (statut && code) {
+    const m = MESSAGES[code] ?? { texte: 'L’envoi n’a pas abouti. Réessayez plus tard, ou écrivez-nous depuis la page Contact.' };
+    statut.textContent = m.texte;
+    statut.classList.add(m.ok ? 'is-success' : 'is-error');
+    statut.hidden = false;
+    statut.focus();
+    if (m.ok) form?.setAttribute('hidden', '');
+  }
+
+  if (form) {
+    const started = form.querySelector<HTMLInputElement>('input[name="form_started_at"]');
+    if (started) started.value = String(Date.now());
+
+    // Même jeton CSRF (double cookie) que la page Contact : contact.php compare les deux.
+    const csrf = form.querySelector<HTMLInputElement>('input[name="csrf_token"]');
+    if (csrf) {
+      const lu = document.cookie.split('; ').find((c) => c.startsWith('contact_csrf='))?.split('=')[1] ?? '';
+      let jeton = /^[a-f0-9]{64}$/.test(lu) ? lu : '';
+      if (!jeton) {
+        const octets = new Uint8Array(32);
+        crypto.getRandomValues(octets);
+        jeton = Array.from(octets, (o) => o.toString(16).padStart(2, '0')).join('');
+        document.cookie = `contact_csrf=${jeton}; Path=/; SameSite=Strict${location.protocol === 'https:' ? '; Secure' : ''}`;
+      }
+      csrf.value = jeton;
+    }
+
+    form.addEventListener('submit', (event) => {
+      const publics = form.querySelectorAll<HTMLInputElement>('input[name="resource_audience[]"]:checked');
+      const auteur = form.querySelector<HTMLInputElement>('input[name="resource_author"]')!;
+      const organisme = form.querySelector<HTMLInputElement>('input[name="resource_organization"]')!;
+      let erreur = '';
+      if (publics.length === 0) erreur = 'Cochez au moins un public concerné.';
+      else if (!auteur.value.trim() && !organisme.value.trim()) erreur = 'Indiquez l’auteur ou l’organisme de la ressource.';
+      const turnstileActif = form.dataset.turnstileEnabled === 'true';
+      const jetonTurnstile = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]')?.value.trim() ?? '';
+      if (!erreur && turnstileActif && !jetonTurnstile) erreur = 'La vérification anti-robot n’est pas encore terminée : patientez un instant puis renvoyez.';
+      if (erreur && statut) {
+        event.preventDefault();
+        statut.textContent = erreur;
+        statut.classList.remove('is-success');
+        statut.classList.add('is-error');
+        statut.hidden = false;
+        statut.focus();
+      }
+    });
+  }
 </script>
-<style>
-form{display:grid;gap:16px}label{display:block}input:not([type=checkbox]),textarea,select{display:block;width:100%;padding:10px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;margin-top:6px}
-</style>

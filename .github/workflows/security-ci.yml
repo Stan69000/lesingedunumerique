@@ -38,6 +38,9 @@ jobs:
       - name: L’atelier d’Octet (scripts Apps Script)
         run: npm run test:atelier
 
+      - name: L’Exploratoire d’Octet (recherche, catalogue public, proposition)
+        run: npm run test:exploratoire && npm run test:contact
+
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
 
