@@ -41,6 +41,9 @@ const bodyHtml = markdownSur(jeu.bodyMd);
 const origineAdmin = (import.meta.env.DEV && import.meta.env.PUBLIC_LSDN_ADMIN_URL) || new URL(jeu.embedUrl).origin;
 const avisEndpoint = `${origineAdmin}/api/games/${encodeURIComponent(jeu.slug)}/event`;
 const declarerHref = `/atelier/declarer/?jeu=${encodeURIComponent(jeu.slug)}`;
+// Commentaire libre : circuit à part, lu dans l'admin et jamais mêlé aux statistiques.
+const commentaireEndpoint = `${origineAdmin}/api/public/lsdn/jeux/${encodeURIComponent(jeu.slug)}/commentaire`;
+const atelierLiveHref = `/atelier/?jeu=${encodeURIComponent(jeu.slug)}`;
 
 // Questions facultatives de fin de partie : valeurs fermées du contrat v2
 // (feedback_submit, learned:* et context:*), formulations neutres.
@@ -105,7 +108,13 @@ const questionsFin = [
         <a href={jeu.embedUrl} class="cta-button cta-secondary" target="_blank" rel="noopener noreferrer">
           Ouvrir en plein écran
         </a>
+        {jeu.live && (
+          <a href={atelierLiveHref} class="cta-button cta-secondary">Animer un atelier connecté</a>
+        )}
       </div>
+      {jeu.live && (
+        <p class="game-live">En atelier, projetez le jeu : chacun vote sur son téléphone avec Octet Live, sans compte ni nom.</p>
+      )}
     </article>
 
     <p class="atelier-bandeau" data-atelier-bandeau role="status" aria-live="polite" hidden></p>
@@ -119,10 +128,11 @@ const questionsFin = [
         allow="fullscreen"
         sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock"
         data-game-frame
+        data-slug={jeu.slug}
       ></iframe>
     </div>
 
-    <section class="game-rating reveal reveal-2" aria-labelledby="avis-titre" data-avis data-slug={jeu.slug} data-endpoint={avisEndpoint}>
+    <section id="avis" class="game-rating reveal reveal-2" aria-labelledby="avis-titre" data-avis data-slug={jeu.slug} data-endpoint={avisEndpoint}>
       <h2 id="avis-titre">Ce jeu vous a plu ?</h2>
       <p class="avis-aide" data-avis-aide>Votre avis aide Octet à améliorer ses jeux.</p>
       <div class="avis-choix" role="group" aria-labelledby="avis-titre">
@@ -157,6 +167,17 @@ const questionsFin = [
         </p>
       </div>
 
+      <form class="avis-commentaire" data-commentaire data-endpoint={commentaireEndpoint} novalidate>
+        <label for="avis-texte">Un commentaire pour l’équipe ? <span>(facultatif)</span></label>
+        <textarea id="avis-texte" name="text" rows="3" maxlength="1000" aria-describedby="avis-texte-aide"></textarea>
+        <p id="avis-texte-aide" class="avis-texte-aide">Lu seulement par l’association, effacé après 90 jours. N’indiquez ni nom, ni adresse, ni information sur une personne.</p>
+        <div class="avis-hp" aria-hidden="true">
+          <label>Ne pas remplir <input name="hp" type="text" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <button type="submit" data-commentaire-bouton>Envoyer le commentaire</button>
+        <p class="avis-merci" role="status" aria-live="polite" data-commentaire-statut></p>
+      </form>
+
       <p class="avis-confidentialite">Réponses anonymes : aucun cookie, aucune donnée personnelle.</p>
     </section>
 
@@ -180,6 +201,7 @@ const questionsFin = [
 <script>
   import { codeAtelier, evenementARelayer, limiteur, valeurReponse } from '../../../lib/observatoire.mjs';
   import { API_ATELIER_SESSION } from '../../../lib/observatoire-api';
+  import { bonjour, repondre } from '../../../lib/hote-jeu.mjs';
 
   type Evenement = Record<string, unknown> & { v: 2; type: string };
 
@@ -245,6 +267,50 @@ const questionsFin = [
       if (corps) poster(corps);
     });
   };
+
+  // --- Page hôte du jeu (cf. lib/hote-jeu.mjs) ----------------------------
+  const stockageOnglet = (() => { try { return sessionStorage; } catch { return null; } })();
+  // Origine opaque (bac à sable) : impossible de la nommer. Rien de secret ici.
+  const versJeu = (message: object) => frame?.contentWindow?.postMessage(message, '*');
+  // À chaque chargement du jeu, et tout de suite au cas où il serait déjà chargé.
+  frame?.addEventListener('load', () => versJeu(bonjour()));
+  versJeu(bonjour());
+  window.addEventListener('message', (event) => {
+    if (!frame || !stockageOnglet || event.source !== frame.contentWindow) return;
+    const reponse = repondre(event.data, { slug: frame.dataset.slug ?? slug, stockage: stockageOnglet });
+    if (reponse) versJeu(reponse);
+  });
+
+  // --- Commentaire libre ------------------------------------------------------
+  const formCommentaire = document.querySelector<HTMLFormElement>('[data-commentaire]');
+  formCommentaire?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const statutCommentaire = formCommentaire.querySelector<HTMLElement>('[data-commentaire-statut]');
+    const bouton = formCommentaire.querySelector<HTMLButtonElement>('[data-commentaire-bouton]');
+    const champ = formCommentaire.elements.namedItem('text') as HTMLTextAreaElement;
+    const texte = champ.value.trim();
+    if (texte.length < 3) {
+      if (statutCommentaire) statutCommentaire.textContent = 'Écrivez au moins quelques mots.';
+      champ.focus();
+      return;
+    }
+    if (bouton) bouton.disabled = true;
+    try {
+      const reponse = await fetch(formCommentaire.dataset.endpoint ?? '', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: texte, hp: (formCommentaire.elements.namedItem('hp') as HTMLInputElement).value }),
+      });
+      const d = await reponse.json().catch(() => null) as { ok?: boolean; error?: string } | null;
+      if (!reponse.ok || !d?.ok) throw new Error(d?.error || 'Le commentaire n’a pas pu être envoyé. Merci de réessayer.');
+      champ.value = '';
+      champ.disabled = true;
+      if (statutCommentaire) statutCommentaire.textContent = 'Merci, votre commentaire a bien été transmis.';
+    } catch (erreur) {
+      if (bouton) bouton.disabled = false;
+      if (statutCommentaire) statutCommentaire.textContent = erreur instanceof Error ? erreur.message : 'Le commentaire n’a pas pu être envoyé.';
+    }
+  });
 
   if (bloc) {
     // --- Note 😀 😐 🙁 : un avis par jeu et par navigateur ------------------
@@ -380,6 +446,18 @@ const questionsFin = [
   .fin-groupe { margin: 1rem 0 0; }
   .fin-groupe a, .game-groupe a { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px; }
   .game-groupe { margin: 1rem 0 0; color: var(--text-muted); text-align: center; }
+  .avis-commentaire { display: grid; gap: .5rem; max-width: 36rem; margin: 1.2rem auto 0; padding-top: 1.2rem; border-top: 1px solid var(--border-color); text-align: left; }
+  .avis-commentaire label { font-weight: 600; }
+  .avis-commentaire label span { color: var(--text-muted); font-weight: 400; }
+  .avis-commentaire textarea { width: 100%; min-height: 5.5rem; padding: .7rem .8rem; border: 1px solid var(--border-color); border-radius: 12px; background: transparent; color: var(--text-main); font: inherit; resize: vertical; }
+  .avis-commentaire textarea:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 2px; }
+  .avis-texte-aide { margin: 0; color: var(--text-muted); font-size: .85rem; }
+  .avis-commentaire button { justify-self: start; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--border-color); border-radius: 999px; background: transparent; color: var(--text-main); font: inherit; font-weight: 600; cursor: pointer; }
+  .avis-commentaire button:hover:not(:disabled) { border-color: var(--brand-green); }
+  .avis-commentaire button:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .avis-commentaire button:disabled { cursor: default; opacity: .55; }
+  .avis-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .game-live { margin: .8rem 0 0; color: var(--text-muted); }
   .atelier-bandeau { margin: 0 0 .8rem; padding: .7rem 1rem; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); color: var(--text-muted); }
   .atelier-bandeau.atelier-actif { border-color: var(--brand-green); color: var(--text-main); font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .game-rating { transition: none; } }

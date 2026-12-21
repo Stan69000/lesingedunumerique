@@ -4,6 +4,7 @@ import { jeux } from '../../lib/jeux';
 import '../../styles/observatoire.css';
 
 const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const jeuxLive = jeux.filter((jeu) => jeu.live).map((jeu) => jeu.slug).join(' ');
 ---
 
 <SiteLayout
@@ -65,7 +66,7 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     </form>
   </section>
 
-  <section class="prose-block" aria-labelledby="session-titre" data-session hidden>
+  <section class="prose-block" aria-labelledby="session-titre" data-session data-jeux-live={jeuxLive} hidden>
     <h2 id="session-titre" tabindex="-1">Votre atelier est ouvert</h2>
     <div class="obs-session">
       <div>
@@ -77,6 +78,14 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
         <p data-session-expiration></p>
       </div>
       <div class="obs-qr" data-session-qr></div>
+    </div>
+    <div class="obs-live" data-live hidden>
+      <h3>Octet Live : voter sur les téléphones</h3>
+      <p>Ouvrez l’écran à projeter : le jeu s’y affiche avec le QR code de la salle. Les participants scannent le même code d’atelier et votent sur leur téléphone. Les résultats restent anonymes.</p>
+      <div class="obs-actions">
+        <button type="button" class="obs-bouton" data-live-ouvrir>Projeter avec Octet Live</button>
+      </div>
+      <p class="obs-statut" role="status" aria-live="polite" data-live-statut></p>
     </div>
     <p class="obs-avertissement">Gardez cet onglet ouvert : l’accès à la synthèse n’est conservé que dans cet onglet. Le fermer fait perdre l’accès à la synthèse de l’atelier.</p>
 
@@ -115,7 +124,7 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
 <script>
   import { svgSur } from '../../lib/observatoire.mjs';
-  import { API_ATELIER_SESSION } from '../../lib/observatoire-api';
+  import { ADMIN_URL, API_ATELIER_SESSION } from '../../lib/observatoire-api';
 
   type Session = { code: string; organizerKey: string; joinUrl: string; expiresAt: string | number; qrSvg?: string; game: string; gameName: string };
   type Synthese = {
@@ -318,6 +327,8 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       img.alt = `QR code pour rejoindre l’atelier ${session.code}`;
       qr.append(img);
     }
+    const blocLive = $('[data-live]');
+    if (blocLive) blocLive.hidden = !jeuxLive.has(session.game);
     if (focus) $('#session-titre')?.focus();
     arreter();
     rafraichir(session);
@@ -376,6 +387,36 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
   const sessionCourante = () => courante;
 
+  // --- Octet Live -------------------------------------------------------------
+  // L'admin rend l'adresse de l'écran animateur avec un jeton court dans le
+  // fragment : la clé organisateur reste ici, le service Live ne la voit jamais.
+  const jeuxLive = new Set((blocSession?.dataset.jeuxLive ?? '').split(' ').filter(Boolean));
+  const liveStatut = $('[data-live-statut]');
+  $('[data-live-ouvrir]')?.addEventListener('click', async () => {
+    const session = sessionCourante();
+    if (!session) return;
+    const fenetre = window.open('', '_blank');
+    statut(liveStatut, 'Ouverture de la salle…');
+    try {
+      const reponse = await fetch(`${API_ATELIER_SESSION}/${session.code}/live`, { method: 'POST', headers: enTetes(session) });
+      const d = await reponse.json().catch(() => null) as { url?: string; error?: string } | null;
+      const attendu = `${ADMIN_URL}/octet-live/animer/#ticket=`;
+      if (!reponse.ok || typeof d?.url !== 'string' || !d.url.startsWith(attendu)) {
+        throw new Error(d?.error || 'La salle n’a pas pu être ouverte. Vous pouvez faire voter à main levée.');
+      }
+      if (fenetre) {
+        fenetre.opener = null;
+        fenetre.location.href = d.url;
+        statut(liveStatut, 'L’écran à projeter est ouvert dans un nouvel onglet.', 'is-success');
+      } else {
+        location.assign(d.url);
+      }
+    } catch (erreur) {
+      fenetre?.close();
+      statut(liveStatut, erreur instanceof Error ? erreur.message : 'La salle n’a pas pu être ouverte.', 'is-error');
+    }
+  });
+
   $('[data-terminer]')?.addEventListener('click', async () => {
     const session = sessionCourante();
     if (!session) return;
@@ -432,4 +473,9 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
   const existante = lireSession();
   if (existante) montrerSession(existante, false);
+
+  // Lien depuis la fiche d'un jeu (« Animer un atelier connecté ») : jeu présélectionné.
+  const jeuDemande = new URLSearchParams(location.search).get('jeu');
+  const choixJeu = document.querySelector<HTMLSelectElement>('#a-jeu');
+  if (!existante && jeuDemande && choixJeu && jeux.has(jeuDemande)) choixJeu.value = jeuDemande;
 </script>
