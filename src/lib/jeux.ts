@@ -28,6 +28,8 @@ export type Jeu = {
   themes: string[];
   /** Première mise en ligne, 'YYYY-MM-DD' (vide si le catalogue ne la fournit pas). */
   publishedAt: string;
+  /** Le jeu sait jouer avec Octet Live : votes sur les téléphones en atelier. */
+  live: boolean;
 };
 
 export type Option = { key: string; label: string; hint?: string };
@@ -101,6 +103,7 @@ function normaliser(jeu: CatalogueBrut['games'][number]): Jeu {
     duration: typeof jeu.duration === 'string' ? jeu.duration : null,
     themes: liste(jeu.themes),
     publishedAt: typeof jeu.publishedAt === 'string' ? jeu.publishedAt : '',
+    live: jeu.live === true,
   };
 }
 

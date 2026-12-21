@@ -219,6 +219,22 @@
   overflow-wrap: anywhere;
 }
 
+.obs-live {
+  margin: 1.2rem 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+
+.obs-live h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.obs-live p {
+  margin: 0 0 0.6rem;
+}
+
 .obs-avertissement {
   margin: 1rem 0 0;
   padding: 12px 14px;
