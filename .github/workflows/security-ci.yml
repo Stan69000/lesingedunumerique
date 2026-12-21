@@ -46,6 +46,9 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
 
+      - name: Recherche rapide (index et destinations)
+        run: npm run test:palette
+
       - name: Liens internes et sitemap
         run: npm run test:liens
 

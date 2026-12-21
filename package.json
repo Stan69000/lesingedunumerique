@@ -18,6 +18,7 @@
     "test:liens": "node --test tests/liens-internes.test.mjs",
     "test:briefs": "node --test tests/brief-layout.test.mjs",
     "test:atelier": "node --test tests/atelier.test.mjs tests/hote-jeu.test.mjs",
+    "test:palette": "node --test tests/command-palette.test.ts",
     "test:podcast": "node --test tests/point-du-jour.test.mjs",
     "test:observatoire": "node --test tests/observatoire.test.mjs"
   },
