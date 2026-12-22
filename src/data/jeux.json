@@ -440,6 +440,38 @@
       "publishedAt": "2026-11-14"
     },
     {
+      "slug": "vrai-ou-viral",
+      "name": "Vrai ou viral ?",
+      "description": "Des affirmations qui circulent : vrai, faux, ou vrai mais incomplet ? À jouer seul ou en famille (2 à 6 joueurs), avec la méthode pour vérifier et les sources.",
+      "intro": "Le café donne le cancer ? Supprimer ses mails sauve la planète ? Débattez, votez en secret, puis découvrez ce que disent les sources.",
+      "ageRange": "Familles, ados et adultes",
+      "tags": [
+        "désinformation",
+        "esprit critique",
+        "famille",
+        "sources"
+      ],
+      "bodyMd": "**Vrai, faux, ou vrai mais incomplet ?**\n\n## Seul ou en famille\n\nSeul, vous tranchez affirmation après affirmation. En famille, de 2 à 6 joueurs, chacun vote en secret, puis on révèle les votes ensemble et on débat avant de découvrir la réponse.\n\n## Des réponses sourcées\n\nSanté, argent, écologie, technologie : chaque affirmation est suivie de son explication et de ses sources, pour apprendre la méthode autant que la réponse. Qui affirme ? D'où vient le chiffre ? Que disent les autres sources ?\n\n**Sans inscription · Sans publicité · Informations vérifiées le 11/11/2026**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/vrai-ou-viral",
+      "cover": "/jeux/covers/vrai-ou-viral.webp",
+      "seoTitle": "Vrai ou viral ? Le jeu pour démêler le vrai du faux en famille | Le Singe Du Numerique",
+      "seoDescription": "Un jeu gratuit pour s'entraîner à vérifier les informations qui circulent, seul ou en famille, avec des explications sourcées.",
+      "audiences": [
+        "ados",
+        "adultes",
+        "parents"
+      ],
+      "formats": [
+        "solo",
+        "groupe"
+      ],
+      "duration": "moyen",
+      "themes": [
+        "desinfo"
+      ],
+      "publishedAt": "2026-12-22"
+    },
+    {
       "slug": "qui-controle-internet",
       "name": "Qui contrôle Internet ?",
       "description": "Suivez le trajet d'une vidéo jusqu'à votre écran, découvrez les acteurs qui font fonctionner, régulent ou surveillent Internet, puis testez-vous avec un quiz.",
