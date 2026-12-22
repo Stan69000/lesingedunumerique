@@ -1,0 +1,128 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/observatoire.css';
+---
+
+<SiteLayout title="Gérer mon abonnement | La Lettre d’Octet" description="Gérer son abonnement à La Lettre d’Octet." eyebrow="La Lettre d’Octet" headline="Votre" accent="abonnement" showShare={false} noindex>
+  <div data-preferences>
+    <p class="obs-statut" role="status" tabindex="-1" data-statut></p>
+    <noscript><section class="prose-block"><p>Cette page a besoin de JavaScript. Vous pouvez aussi <a href="/contact/">nous écrire</a>.</p></section></noscript>
+
+    <div data-contenu hidden>
+      <section class="prose-block">
+        <h2>Ce que nous savons de vous</h2>
+        <dl class="lettre-infos">
+          <div><dt>Adresse</dt><dd data-email></dd></div>
+          <div><dt>Abonnement</dt><dd data-etat></dd></div>
+          <div><dt>Demandé le</dt><dd data-demande></dd></div>
+          <div><dt>Confirmé le</dt><dd data-confirme></dd></div>
+        </dl>
+        <details><summary>Le texte que vous avez accepté</summary><p data-texte></p></details>
+        <p>C’est tout : ni nom, ni profil, ni historique de lecture.</p>
+      </section>
+
+      <section class="prose-block" data-si-actif>
+        <h2>Changer d’adresse</h2>
+        <form class="obs-form" novalidate data-changer>
+          <div class="obs-field">
+            <label for="pref-email">Nouvelle adresse e-mail</label>
+            <input id="pref-email" name="email" type="email" autocomplete="email" required aria-describedby="pref-aide pref-erreur" />
+            <p class="obs-aide" id="pref-aide">Vous recevrez un message pour la confirmer. L’ancienne reste active d’ici là.</p>
+            <p class="obs-erreur" id="pref-erreur" data-erreur></p>
+          </div>
+          <div class="obs-actions"><button type="submit" class="obs-bouton">Changer mon adresse</button></div>
+        </form>
+      </section>
+
+      <section class="prose-block" data-si-actif>
+        <h2>Ne plus recevoir la lettre</h2>
+        <p>Votre adresse est effacée. Nous gardons seulement une empreinte illisible, le temps de prouver votre accord puis votre départ.</p>
+        <p><button type="button" class="obs-bouton obs-secondaire" data-desinscrire>Me désinscrire</button></p>
+      </section>
+
+      <section class="prose-block">
+        <h2>Tout effacer</h2>
+        <p>Votre abonnement prend fin et toutes les traces sont supprimées, y compris l’empreinte. C’est définitif.</p>
+        <p><button type="button" class="obs-bouton obs-secondaire" aria-expanded="false" aria-controls="pref-effacer" data-effacer>Effacer toutes mes données</button></p>
+        <div id="pref-effacer" data-confirmer hidden>
+          <p>Confirmez-vous l’effacement ?</p>
+          <p class="obs-actions"><button type="button" class="obs-bouton" data-effacer-oui>Oui, tout effacer</button> <button type="button" class="obs-bouton obs-secondaire" data-effacer-non>Non, garder</button></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</SiteLayout>
+
+<script>
+  import { API_LETTRE_GESTION, appelLettre } from '../../lib/newsletter-api';
+  import { lireFragment } from '../../lib/newsletter.mjs';
+
+  type Abonnement = { email: string; status: string; requestedAt: number; confirmedAt: number | null; consentText: string };
+  const bloc = document.querySelector<HTMLElement>('[data-preferences]')!;
+  const trouver = <T extends HTMLElement>(s: string) => bloc.querySelector<T>(s)!;
+  const statut = trouver('[data-statut]');
+  const contenu = trouver('[data-contenu]');
+  const { jeton } = lireFragment(location.hash);
+  history.replaceState(null, '', location.pathname);
+
+  const ETATS: Record<string, string> = { active: 'En cours', pending: 'À confirmer', unsubscribed: 'Terminé', bounced: 'Suspendu, votre messagerie a refusé nos messages', complained: 'Terminé' };
+  const jour = (ts: number | null) => (ts ? new Date(ts).toLocaleDateString('fr-FR', { dateStyle: 'long' }) : 'pas encore');
+  const dire = (texte: string, reussi: boolean) => {
+    statut.textContent = texte;
+    statut.className = texte ? `obs-statut ${reussi ? 'is-success' : 'is-error'}` : 'obs-statut';
+    if (texte) statut.focus();
+  };
+
+  async function lire() {
+    const r = await appelLettre<{ subscription?: Abonnement }>(API_LETTRE_GESTION, { token: jeton, action: 'lire' });
+    const a = r.donnees.subscription;
+    if (!r.ok || !a) return dire(r.message, false);
+    trouver('[data-email]').textContent = a.email;
+    trouver('[data-etat]').textContent = ETATS[a.status] ?? a.status;
+    trouver('[data-demande]').textContent = jour(a.requestedAt);
+    trouver('[data-confirme]').textContent = jour(a.confirmedAt);
+    trouver('[data-texte]').textContent = a.consentText;
+    bloc.querySelectorAll<HTMLElement>('[data-si-actif]').forEach((s) => { s.hidden = a.status !== 'active'; });
+    contenu.hidden = false;
+  }
+
+  if (!jeton) dire('Ouvrez cette page depuis le lien « Gérer mon abonnement » d’une lettre reçue.', false);
+  else void lire();
+
+  trouver<HTMLFormElement>('[data-changer]').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const champ = trouver<HTMLInputElement>('#pref-email');
+    const erreur = trouver('[data-erreur]');
+    const r = await appelLettre(API_LETTRE_GESTION, { token: jeton, action: 'changer', email: champ.value.trim() });
+    erreur.textContent = r.ok ? '' : r.message;
+    champ.setAttribute('aria-invalid', String(!r.ok));
+    if (r.ok) { champ.value = ''; dire(r.message, true); } else champ.focus();
+  });
+  trouver('[data-desinscrire]').addEventListener('click', async () => {
+    const r = await appelLettre(API_LETTRE_GESTION, { token: jeton, action: 'desinscrire' });
+    if (r.ok) await lire();
+    dire(r.ok ? 'C’est fait : vous ne recevrez plus La Lettre d’Octet.' : r.message, r.ok);
+  });
+  const effacer = trouver('[data-effacer]');
+  const confirmer = trouver('[data-confirmer]');
+  const deplier = (ouvert: boolean) => {
+    confirmer.hidden = !ouvert;
+    effacer.setAttribute('aria-expanded', String(ouvert));
+    (ouvert ? trouver('[data-effacer-oui]') : effacer).focus();
+  };
+  effacer.addEventListener('click', () => deplier(Boolean(confirmer.hidden)));
+  trouver('[data-effacer-non]').addEventListener('click', () => deplier(false));
+  trouver('[data-effacer-oui]').addEventListener('click', async () => {
+    const r = await appelLettre(API_LETTRE_GESTION, { token: jeton, action: 'effacer' });
+    if (r.ok) contenu.hidden = true;
+    dire(r.ok ? 'Toutes vos données liées à La Lettre d’Octet sont effacées.' : r.message, r.ok);
+  });
+</script>
+
+<style>
+  .lettre-infos { display: grid; gap: 10px; margin: 0 0 16px; }
+  .lettre-infos div { display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr); gap: 12px; }
+  .lettre-infos dt { color: var(--text-muted); }
+  .lettre-infos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  [data-si-actif][hidden] { display: none; }
+</style>

@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LettreInvitation from '../../components/newsletter/LettreInvitation.astro';
+import { inscriptionsOuvertes } from '../../config/newsletter';
+import { editions } from '../../lib/newsletter-editions';
+import { adresseEdition, moisEdition, numero } from '../../lib/newsletter.mjs';
+
+const dernieres = editions.slice(0, 3);
+---
+
+<SiteLayout
+  title="La Lettre d’Octet : la newsletter gratuite | Le Singe Du Numérique"
+  description="Une fois par mois, des conseils pratiques, des jeux, des histoires et des ressources gratuites pour mieux comprendre le numérique. Sans publicité et sans jargon."
+  eyebrow="La newsletter du Singe Du Numérique"
+  headline="La Lettre"
+  accent="d’Octet"
+  intro="Un peu de numérique, beaucoup de bon sens."
+  noindex={!inscriptionsOuvertes && editions.length === 0}
+>
+  {!inscriptionsOuvertes && (
+    <section class="prose-block">
+      <h2>Bientôt dans votre boîte mail</h2>
+      <p>Octet prépare sa lettre. Les inscriptions ouvriront ici très prochainement.</p>
+    </section>
+  )}
+  <LettreInvitation source="page" />
+
+  <section class="prose-block">
+    <h2>Ce que vous y trouverez</h2>
+    <ul>
+      <li>un sujet du moment, expliqué simplement ;</li>
+      <li>un réflexe à adopter tout de suite ;</li>
+      <li>une BD, un podcast, un jeu ou un article à découvrir ;</li>
+      <li>un mot du numérique, sans jargon ;</li>
+      <li>des ressources pour les familles, les enseignants et les médiateurs.</li>
+    </ul>
+    <p>Comptez trois à cinq minutes de lecture, en général le premier mercredi du mois.</p>
+  </section>
+
+  {inscriptionsOuvertes && (
+    <section class="prose-block" id="protection">
+      <h2>Octet protège aussi vos données</h2>
+      <ul>
+        <li>Votre adresse e-mail est chiffrée dans notre base de données.</li>
+        <li>Elle sert à vous transmettre notre newsletter.</li>
+        <li>Nous ne la vendons pas et ne la louons pas.</li>
+        <li>Aucun pistage individuel des ouvertures.</li>
+        <li>Vous pouvez vous désinscrire à tout moment.</li>
+      </ul>
+      <p><a href="/mentions-legales/#newsletter">Tout savoir sur vos données et vos droits</a></p>
+    </section>
+  )}
+
+  {dernieres.length > 0 && (
+    <section class="prose-block">
+      <h2>Les derniers numéros</h2>
+      <ul>{dernieres.map((e) => <li><a href={adresseEdition(e)}>{numero(e)}, {moisEdition(e)} : {e.title}</a></li>)}</ul>
+      <p><a href="/newsletter/archives/">Voir toutes les lettres</a></p>
+    </section>
+  )}
+</SiteLayout>

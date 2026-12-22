@@ -10,6 +10,7 @@ import CommandPalette from '../components/CommandPalette.astro';
 import BackToTop from '../components/BackToTop.astro';
 import AssociationProjects from '../components/AssociationProjects.astro';
 import AventBanner from '../components/AventBanner.astro';
+import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getCollection } from 'astro:content';
 import MaintenanceContent from '../components/MaintenanceContent.astro';
@@ -336,6 +337,7 @@ const currentPath = Astro.url.pathname;
 
     <section class="content-section">
       <div class="container">
+        <LettreInvitation source="accueil" />
         <ShareButtons title="Le Singe Du Numérique" label="Partager le site" />
       </div>
     </section>

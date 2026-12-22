@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import { jsonLd } from '../../../lib/markdown-sur.mjs';
+import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../../config/site';
 import { podcastSettings } from '../../../config/podcast';
@@ -122,6 +123,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
   )}
 
   <p class="ep-feedback">Cet épisode vous a plu, ou pas du tout ? <a href="/contact/">Dites-le-nous</a>.</p>
+  <LettreInvitation source="podcast" />
 </SiteLayout>
 
 <style>

@@ -21,6 +21,7 @@
     "test:palette": "node --test tests/command-palette.test.ts tests/recherche-rapide.test.ts",
     "test:podcast": "node --test tests/point-du-jour.test.mjs",
     "test:observatoire": "node --test tests/observatoire.test.mjs",
+    "test:newsletter": "node --test tests/newsletter.test.mjs",
     "test:exploratoire": "node --test tests/exploratoire.test.mjs"
   },
   "devDependencies": {

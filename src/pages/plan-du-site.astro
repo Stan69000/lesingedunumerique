@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { inscriptionsOuvertes } from '../config/newsletter';
+import { editions } from '../lib/newsletter-editions';
 import { getFichesPubliees } from '../lib/atelier';
 const atelierOuvert = (await getFichesPubliees()).length > 0;
 ---
@@ -27,6 +29,8 @@ const atelierOuvert = (await getFichesPubliees()).length > 0;
       <li><a href="/asso/">L’association</a></li>
       <li><a href="/adhesion/">Rejoindre</a></li>
       <li><a href="/contact/">Contact</a></li>
+      {(inscriptionsOuvertes || editions.length > 0) && <li><a href="/newsletter/">La Lettre d’Octet : la newsletter</a></li>}
+      {editions.length > 0 && <li><a href="/newsletter/archives/">Les archives de La Lettre d’Octet</a></li>}
       <li><a href="/lexique/">Lexique : les mots du numérique</a></li>
       <li><a href="/outils/">Nos outils gratuits</a></li>
       <li><a href="/outils/boussole/">La Boussole d’Octet : audit SEO et GEO</a></li>

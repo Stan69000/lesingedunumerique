@@ -1,0 +1,50 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/observatoire.css';
+---
+
+<SiteLayout title="Se désinscrire | La Lettre d’Octet" description="Ne plus recevoir La Lettre d’Octet." eyebrow="La Lettre d’Octet" headline="Se" accent="désinscrire" showShare={false} noindex>
+  <section class="prose-block" data-desinscription>
+    <h2>Ne plus recevoir la lettre</h2>
+    <p data-intro>Un clic suffit. Vous ne recevrez plus La Lettre d’Octet, et votre adresse sera effacée de notre base.</p>
+    <p data-action><button type="button" class="obs-bouton">Me désinscrire</button></p>
+    <p class="obs-statut" role="status" tabindex="-1" data-statut></p>
+    <p data-aide hidden>Le lien ne fonctionne pas ? <a href="/contact/">Écrivez-nous</a>, nous vous désinscrirons.</p>
+    <noscript><p>Cette page a besoin de JavaScript. Vous pouvez aussi <a href="/contact/">nous écrire</a> : nous vous désinscrirons.</p></noscript>
+  </section>
+</SiteLayout>
+
+<script>
+  import { API_LETTRE_GESTION, appelLettre } from '../../lib/newsletter-api';
+  import { lireFragment } from '../../lib/newsletter.mjs';
+
+  const bloc = document.querySelector<HTMLElement>('[data-desinscription]')!;
+  const trouver = <T extends HTMLElement>(s: string) => bloc.querySelector<T>(s)!;
+  const statut = trouver('[data-statut]');
+  const { jeton, campagne } = lireFragment(location.hash);
+  history.replaceState(null, '', location.pathname);
+
+  const finir = (texte: string, reussi: boolean) => {
+    statut.textContent = texte;
+    statut.className = `obs-statut ${reussi ? 'is-success' : 'is-error'}`;
+    trouver('[data-aide]').hidden = reussi;
+    statut.focus();
+  };
+
+  if (!jeton) {
+    trouver('[data-action]').hidden = true;
+    trouver('[data-intro]').hidden = true;
+    finir('Ce lien est incomplet. Ouvrez-le depuis une lettre reçue.', false);
+  }
+  trouver<HTMLButtonElement>('button').addEventListener('click', async (event) => {
+    const bouton = event.currentTarget as HTMLButtonElement;
+    bouton.disabled = true;
+    const r = await appelLettre(API_LETTRE_GESTION, { token: jeton, action: 'desinscrire', ...(campagne ? { campaign: campagne } : {}) });
+    bouton.disabled = false;
+    if (r.ok) {
+      trouver('[data-action]').hidden = true;
+      trouver('[data-intro]').hidden = true;
+    }
+    finir(r.ok ? 'C’est fait : vous ne recevrez plus La Lettre d’Octet. Merci de l’avoir lue.' : r.message, r.ok);
+  });
+</script>

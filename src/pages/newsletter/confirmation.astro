@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/observatoire.css';
+---
+
+<SiteLayout title="Confirmer mon inscription | La Lettre d’Octet" description="Confirmez votre inscription à La Lettre d’Octet." eyebrow="La Lettre d’Octet" headline="Plus qu’un" accent="clic" showShare={false} noindex>
+  <section class="prose-block" data-confirmation>
+    <h2>Confirmer votre inscription</h2>
+    <p data-intro>Appuyez sur le bouton pour recevoir La Lettre d’Octet, une fois par mois.</p>
+    <p data-action><button type="button" class="obs-bouton">Je confirme mon inscription</button></p>
+    <p class="obs-statut" role="status" tabindex="-1" data-statut></p>
+    <p data-suite hidden><a href="/newsletter/" data-lien>Découvrir La Lettre d’Octet</a></p>
+    <noscript><p>Cette page a besoin de JavaScript. Vous pouvez aussi <a href="/contact/">nous écrire</a>.</p></noscript>
+  </section>
+</SiteLayout>
+
+<script>
+  import { API_LETTRE_CONFIRMATION, appelLettre } from '../../lib/newsletter-api';
+  import { ADRESSE_EDITION, lireFragment } from '../../lib/newsletter.mjs';
+
+  const bloc = document.querySelector<HTMLElement>('[data-confirmation]')!;
+  const trouver = <T extends HTMLElement>(s: string) => bloc.querySelector<T>(s)!;
+  const statut = trouver('[data-statut]');
+  const lien = trouver<HTMLAnchorElement>('[data-lien]');
+  const { jeton } = lireFragment(location.hash);
+  // Le jeton ne reste ni dans la barre d'adresse ni dans l'historique.
+  history.replaceState(null, '', location.pathname);
+
+  const finir = (texte: string, reussi: boolean) => {
+    statut.textContent = texte;
+    statut.className = `obs-statut ${reussi ? 'is-success' : 'is-error'}`;
+    trouver('[data-suite]').hidden = false;
+    statut.focus();
+  };
+
+  if (!jeton) {
+    trouver('[data-action]').hidden = true;
+    trouver('[data-intro]').hidden = true;
+    finir('Ce lien est incomplet. Ouvrez-le depuis le message reçu, ou refaites une demande.', false);
+  }
+  trouver<HTMLButtonElement>('button').addEventListener('click', async (event) => {
+    const bouton = event.currentTarget as HTMLButtonElement;
+    bouton.disabled = true;
+    const r = await appelLettre<{ latest?: { slug: string; title: string } | null }>(API_LETTRE_CONFIRMATION, { token: jeton });
+    bouton.disabled = false;
+    if (r.ok || r.statut === 410) {
+      trouver('[data-action]').hidden = true;
+      trouver('[data-intro]').hidden = true;
+    }
+    const derniere = r.donnees.latest;
+    if (r.ok && derniere && ADRESSE_EDITION.test(derniere.slug)) {
+      lien.href = `/newsletter/${derniere.slug}/`;
+      lien.textContent = `Lire la dernière lettre : ${derniere.title}`;
+    }
+    finir(r.ok ? 'C’est confirmé, bienvenue ! Un message de bienvenue arrive dans votre boîte.' : r.message, r.ok);
+  });
+</script>

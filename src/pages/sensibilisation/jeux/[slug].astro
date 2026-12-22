@@ -1,5 +1,6 @@
 ---
 import { markdownSur, jsonLd } from '../../../lib/markdown-sur.mjs';
+import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuTitle, jeuDescription, enPhrase, libelles, type Jeu } from '../../../lib/jeux';
 import { siteSettings } from '../../../config/site';
@@ -182,6 +183,7 @@ const questionsFin = [
 
       <p class="avis-confidentialite">Réponses anonymes : aucun cookie, aucune donnée personnelle.</p>
     </section>
+    <LettreInvitation source="jeu" masquee />
 
     {bodyHtml ? (
       <article class="game-description reveal reveal-2">
@@ -391,6 +393,8 @@ const questionsFin = [
       if (aide && !lireLocal(cle)) aide.textContent = 'Partie terminée ! Ce jeu vous a plu ?';
       deplier(true);
       if (groupe) groupe.hidden = false;
+      const invitation = document.querySelector<HTMLElement>('[data-lettre-invitation]');
+      if (invitation) invitation.hidden = false;
     };
 
     // --- Relais des événements du jeu ---------------------------------------
