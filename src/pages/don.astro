@@ -5,41 +5,37 @@ import { siteSettings } from '../config/site';
 
 <SiteLayout
   title="Faire un don | Le Singe Du Numérique"
-  description="Soutenez Le Singe Du Numérique par un don, du montant de votre choix, via HelloAsso. Nos ressources sont gratuites pour tous."
+  description="Soutenez Le Singe Du Numérique par un don ponctuel ou mensuel, du montant de votre choix, via HelloAsso. Nos ressources sont gratuites pour tous."
   eyebrow="Nous soutenir"
   headline="Faire un don"
   accent="à l’association"
   intro="Nos articles, BD, jeux et alertes sont gratuits. Si vous en avez l’envie et les moyens, un don nous aide à continuer."
 >
-  <section class="prose-block">
-    <h2>Donner avec HelloAsso</h2>
-    <p>Vous choisissez librement le montant. Le paiement se fait sur le site de HelloAsso, la plateforme que nous utilisons pour recevoir les dons.</p>
-    <ul class="cta-row">
-      <li><a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" class="cta-button" aria-label="Faire un don sur HelloAsso (ouvre un nouvel onglet)">Faire un don sur HelloAsso</a></li>
-    </ul>
-  </section>
+  <div class="don-grid">
+    <section class="prose-block don-form" aria-labelledby="don-title">
+      <h2 id="don-title" tabindex="-1">Donner en ligne</h2>
+      <div data-don-intro>
+        <p>Une fois, ou chaque mois&nbsp;: vous choisissez librement le montant.</p>
+        <button type="button" class="cta-button" data-don-open hidden>Afficher le formulaire de don</button>
+        <p class="don-note" data-don-note hidden>Le formulaire est fourni par HelloAsso, qui peut déposer ses propres cookies. Rien n’est chargé avant votre clic.</p>
+      </div>
+      <p role="status" data-don-status></p>
+      <div class="don-frame" data-don-frame data-src={`${siteSettings.donUrl}/widget?view=form`} hidden></div>
+      <p><a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" aria-label="Donner sur le site de HelloAsso (ouvre un nouvel onglet)">Donner sur le site de HelloAsso</a></p>
+    </section>
 
-  <section aria-labelledby="savoir-title">
-    <h2 id="savoir-title" class="section-title">Bon à savoir avant de donner</h2>
-    <div class="info-grid">
-      <article class="info-card">
-        <h3>À quoi sert votre don</h3>
-        <p>À faire vivre le site et ses outils, et à créer de nouvelles ressources gratuites pour comprendre le numérique et se protéger.</p>
-      </article>
-      <article class="info-card">
-        <h3>La contribution à HelloAsso</h3>
-        <p>Au moment de payer, HelloAsso propose d’ajouter une contribution pour son propre fonctionnement. Elle est facultative&nbsp;: vous pouvez la modifier ou la mettre à zéro.</p>
-      </article>
-      <article class="info-card">
-        <h3>Pas de reçu fiscal pour le moment</h3>
-        <p>L’association ne délivre pas de reçu fiscal aujourd’hui. Votre don n’ouvre donc pas droit à une réduction d’impôt.</p>
-      </article>
-      <article class="info-card">
-        <h3>Vérifiez l’adresse du site</h3>
-        <p>La page de paiement doit commencer par <strong>https://www.helloasso.com/</strong>. Nous ne vous demanderons jamais vos coordonnées bancaires par message ou par téléphone.</p>
-      </article>
-    </div>
-  </section>
+    <section class="don-infos" aria-labelledby="savoir-title">
+      <h2 id="savoir-title">Bon à savoir avant de donner</h2>
+      <h3>À quoi sert votre don</h3>
+      <p>À payer les frais d’hébergement et d’abonnement IA, à faire vivre le site et ses outils, et à créer de nouvelles ressources gratuites.</p>
+      <h3>La contribution à HelloAsso</h3>
+      <p>Au moment de payer, HelloAsso propose d’ajouter une contribution pour son propre fonctionnement. Elle est facultative&nbsp;: vous pouvez la modifier ou la mettre à zéro.</p>
+      <h3>Pas de reçu fiscal pour le moment</h3>
+      <p>L’association ne délivre pas de reçu fiscal aujourd’hui. Votre don n’ouvre donc pas droit à une réduction d’impôt.</p>
+      <h3>Restez prudent</h3>
+      <p>Nous ne vous demanderons jamais vos coordonnées bancaires par message ou par téléphone.</p>
+    </section>
+  </div>
 
   <section class="prose-block">
     <h2>Vous pouvez aussi aider sans donner</h2>
@@ -51,13 +47,127 @@ import { siteSettings } from '../config/site';
   </section>
 </SiteLayout>
 
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('[data-don-open]');
+  const note = document.querySelector<HTMLElement>('[data-don-note]');
+  const intro = document.querySelector<HTMLElement>('[data-don-intro]');
+  const statut = document.querySelector<HTMLElement>('[data-don-status]');
+  const cadre = document.querySelector<HTMLElement>('[data-don-frame]');
+
+  if (bouton && note && intro && statut && cadre?.dataset.src) {
+    const src = cadre.dataset.src;
+    bouton.hidden = false;
+    note.hidden = false;
+
+    bouton.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.title = 'Formulaire de don HelloAsso';
+      iframe.allow = "payment 'self' https://paymenthub.helloassopay.com https://helloasso.com";
+
+      window.addEventListener('message', (event) => {
+        if (event.source !== iframe.contentWindow || event.origin !== new URL(src).origin) return;
+        if (event.data?.scrollToTop && cadre.getBoundingClientRect().top < 0) cadre.scrollIntoView();
+        const hauteur = Number(event.data?.height);
+        if (!(hauteur > 0)) return;
+        iframe.style.height = `${Math.ceil(hauteur)}px`;
+        statut.textContent = '';
+      });
+
+      statut.textContent = 'Chargement du formulaire… S’il ne s’affiche pas, utilisez le lien ci-dessous.';
+      iframe.src = src;
+      cadre.append(iframe);
+      cadre.hidden = false;
+      intro.hidden = true;
+      document.getElementById('don-title')?.focus({ preventScroll: true });
+    }, { once: true });
+  }
+</script>
+
 <style>
-  .info-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  .don-grid {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 2rem;
   }
 
-  .section-title {
-    margin: 2.5rem 0 1rem;
+  .don-form button {
+    width: 100%;
+    margin: 1rem 0;
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .don-form [hidden] {
+    display: none;
+  }
+
+  .don-form button:focus-visible {
+    outline: 3px solid var(--brand-green);
+    outline-offset: 3px;
+  }
+
+  .don-form h2:focus {
+    outline: none;
+  }
+
+  .don-note {
+    font-size: 0.95rem;
+  }
+
+  /* Fond blanc dans les deux thèmes : le formulaire HelloAsso n’a pas de version sombre. */
+  .don-frame {
+    margin: 1rem 0;
+    scroll-margin-top: 110px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .don-frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 800px;
+    border: 0;
+  }
+
+  .don-infos h2 {
+    margin: 0 0 1rem;
     font-size: 1.5rem;
+  }
+
+  .don-infos h3 {
+    margin: 1.2rem 0 0.3rem;
+    font-size: 1.1rem;
+  }
+
+  .don-infos p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  @media (min-width: 900px) {
+    .don-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    }
+
+    .don-form {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .don-infos {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .don-form {
+      padding: 20px 14px;
+    }
   }
 </style>
