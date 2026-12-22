@@ -24,6 +24,8 @@
 
   const params = new URLSearchParams(location.search);
   const utm = params.get('utm_source');
+  // Lettre d'Octet : campagne et rubrique, les mêmes pour tous les lecteurs.
+  const lettre = utm === 'newsletter' ? `${params.get('utm_campaign') ?? ''}/${params.get('utm_content') ?? ''}` : '';
 
   if (!exclu) {
     try {
@@ -52,6 +54,7 @@
     } else {
       corps = { p: location.pathname, r: document.referrer, u: utm };
       if (visite) corps.a = visite;
+      if (/^octet_[a-z0-9_]{1,40}\/[a-z]{1,20}$/.test(lettre)) corps.nl = lettre;
       try {
         const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
         if (nav?.type === 'reload') corps.rl = 1;

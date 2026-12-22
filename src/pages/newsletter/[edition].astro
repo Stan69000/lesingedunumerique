@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LettreInvitation from '../../components/newsletter/LettreInvitation.astro';
+import { siteSettings } from '../../config/site';
+import { editions, type Edition } from '../../lib/newsletter-editions';
+import { adresseEdition, lienSur, moisEdition, numero, texteLettre } from '../../lib/newsletter.mjs';
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+
+export function getStaticPaths() {
+  return editions.map((edition, i) => ({ params: { edition: edition.slug }, props: { edition, suivante: editions[i - 1], precedente: editions[i + 1] } }));
+}
+
+interface Props { edition: Edition; suivante?: Edition; precedente?: Edition; }
+const { edition, suivante, precedente } = Astro.props;
+const entete = edition.blocks.find((b) => b.kind === 'entete');
+const blocs = edition.blocks.filter((b) => b.kind !== 'entete' && b.kind !== 'pied');
+const datePubliee = new Date(`${edition.date}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const donnees = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: edition.title, description: edition.description,
+  datePublished: edition.date, inLanguage: 'fr', url: new URL(adresseEdition(edition), siteSettings.siteUrl).toString(),
+  isPartOf: { '@type': 'Periodical', name: 'La Lettre d’Octet' }, publisher: { '@type': 'Organization', name: 'Le Singe Du Numérique' },
+};
+---
+
+<SiteLayout
+  title={`${edition.title} | La Lettre d’Octet, ${moisEdition(edition).toLowerCase()}`}
+  description={edition.description || `La Lettre d’Octet de ${moisEdition(edition).toLowerCase()}.`}
+  eyebrow={`La Lettre d’Octet · ${numero(edition)}`}
+  headline={edition.title}
+  intro={`${moisEdition(edition)}, ${edition.minutes} min de lecture`}
+>
+  <script type="application/ld+json" is:inline set:html={jsonLd(donnees)} />
+  <article class="edition">
+    <p class="edition-date">Publiée le <time datetime={edition.date}>{datePubliee}</time></p>
+    {entete?.text && <div class="edition-texte" set:html={texteLettre(entete.text)} />}
+    {blocs.map((b) => (
+      <section aria-labelledby={b.title ? `bloc-${b.id}` : undefined}>
+        {b.kicker && <p class="edition-rubrique">{b.kicker}</p>}
+        {b.title && <h2 id={`bloc-${b.id}`}>{b.title}</h2>}
+        {b.image && <img src={b.image} alt={b.decorative ? '' : b.alt} loading="lazy" decoding="async" />}
+        {b.text && <div class="edition-texte" set:html={texteLettre(b.text)} />}
+        {b.url && lienSur(b.url) && <p><a class="cta-button edition-lien" href={b.url}>{b.linkLabel}</a></p>}
+      </section>
+    ))}
+  </article>
+  <nav class="edition-nav" aria-label="Autres lettres">
+    {precedente && <a href={adresseEdition(precedente)}>Lettre précédente : {precedente.title}</a>}
+    {suivante && <a href={adresseEdition(suivante)}>Lettre suivante : {suivante.title}</a>}
+    <a href="/newsletter/archives/">Toutes les lettres</a>
+  </nav>
+  <LettreInvitation source="edition" />
+</SiteLayout>
+
+<style>
+  .edition { max-width: 720px; margin: 0 auto; font-size: 1.06rem; line-height: 1.7; }
+  .edition-date { color: var(--text-muted); }
+  .edition section { margin: 28px 0; padding: 28px; border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); }
+  .edition-rubrique { margin: 0 0 6px; color: var(--brand-orange); font-weight: 700; }
+  .edition h2 { margin: 0 0 14px; font-size: 1.5rem; line-height: 1.3; }
+  .edition img { display: block; max-width: 100%; height: auto; max-height: 620px; margin: 0 auto 18px; border-radius: 14px; }
+  .edition-texte :global(p), .edition-texte :global(ul), .edition-texte :global(ol) { margin: 0 0 14px; }
+  .edition-texte :global(li) { margin-bottom: 6px; }
+  .edition-lien { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; background: var(--action-bg); font-weight: 700; }
+  .edition-nav { display: flex; flex-wrap: wrap; gap: 12px 28px; max-width: 720px; margin: 28px auto; }
+  @media (max-width: 480px) { .edition section { padding: 20px; } }
+</style>

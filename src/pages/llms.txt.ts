@@ -7,6 +7,9 @@ import { podcastSettings } from '../config/podcast';
 import { dureeLisible, episodePath, getEpisodes } from '../lib/podcast';
 import { POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../lib/point-du-jour.mjs';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
+import { inscriptionsOuvertes } from '../config/newsletter';
+import { editions } from '../lib/newsletter-editions';
+import { adresseEdition } from '../lib/newsletter.mjs';
 import { AVENT_HREF } from '../config/avent';
 import { resources as exploratoire, byline } from '../lib/exploratoire';
 
@@ -92,6 +95,13 @@ ${exploratoire.map((r) => lien(r.title, url(`/ressources/${r.slug}/`), `${r.desc
 - [Lexique du numérique](${url('/lexique/')})
 - [Le calendrier de l’Avent d’Octet](${url(AVENT_HREF)}): en décembre, une case par jour avec un petit défi numérique à faire en famille.
 
+${inscriptionsOuvertes || editions.length ? `## La Lettre d’Octet
+
+La newsletter mensuelle et gratuite de l’association : « Un peu de numérique, beaucoup de bon sens. »
+
+- [S’inscrire à La Lettre d’Octet](${url('/newsletter/')})
+${editions.map((e) => lien(e.title, url(adresseEdition(e)), e.description)).join('\n')}
+` : ''}
 ## L’association
 
 - [Présentation](${url('/asso/')})

@@ -1,5 +1,6 @@
 ---
 import AssociationProjects from '../components/AssociationProjects.astro';
+import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { jsonLd } from '../lib/markdown-sur.mjs';
 import { organizationSchema } from '../lib/schema-org';
@@ -103,6 +104,7 @@ import { organizationSchema } from '../lib/schema-org';
       <li><strong>Comment participer&nbsp;?</strong> Écrivez-nous via la page <a href="/contact/">Contact</a>. Les adhésions ne sont pas encore ouvertes&nbsp;: la page <a href="/adhesion/">Rejoindre</a> explique comment aider dès maintenant.</li>
     </ul>
   </section>
+  <LettreInvitation source="asso" />
 </SiteLayout>
 
 <style>

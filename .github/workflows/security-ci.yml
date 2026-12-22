@@ -41,6 +41,9 @@ jobs:
       - name: L’Exploratoire d’Octet (recherche, catalogue public, proposition)
         run: npm run test:exploratoire && npm run test:contact
 
+      - name: La Lettre d’Octet (formulaire, éditions, mesure)
+        run: npm run test:newsletter
+
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
 
