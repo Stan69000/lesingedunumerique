@@ -42,5 +42,29 @@
       "Payant"
     ]
   },
-  "resources": []
+  "resources": [
+    {
+      "slug": "test-de-liberte-numerique",
+      "title": "Le test de liberté numérique",
+      "url": "https://therebelmarketer00.wixsite.com/the-rebel-marketer/post/test-de-liberte-numerique",
+      "author": "Jacques-Louis Kreiss",
+      "organization": "The Rebel Marketer",
+      "description": "Si votre compte principal (messagerie, téléphone, stockage en ligne) devenait inaccessible pendant trente jours, que pourriez-vous encore faire ? Cinq vérifications : ouvrir vos fichiers essentiels, joindre vos proches, utiliser les services indispensables, récupérer vos contenus ailleurs, contester une décision. Le test se fait dans la page, sans rien envoyer, puis propose un petit pas concret pour chaque dépendance repérée.",
+      "interest": "Part d’une situation vécue, un compte qui ne s’ouvre plus, sans dramatiser. Distingue « Non » et « Je ne sais pas » : on vérifie avant de conclure, et le score n’est pas présenté comme une mesure du risque. Ne demande ni de désactiver quoi que ce soit ni de partager ses réponses. Chaque lacune débouche sur une action à sa portée, en rappelant que manquer de moyens n’est pas une faute. Sources officielles citées (aide Google, NCSC britannique, RGPD, DSA). Utilisable en atelier ou en accompagnement individuel pour parler sauvegarde, récupération de compte, portabilité et recours.",
+      "audience": [
+        "Grand public",
+        "Aidants et médiateurs numériques"
+      ],
+      "theme": "Autonomie numérique",
+      "subtheme": "Sécurisation et récupération des comptes",
+      "format": "Test interactif",
+      "access": "Gratuit",
+      "accessDetails": "Sans inscription. Le blog qui l’héberge affiche un bandeau de cookies publicitaires, refusables.",
+      "license": "Non précisée",
+      "language": "Français",
+      "origin": "externe",
+      "checkedAt": "2026-12-21",
+      "publishedAt": "2026-12-22"
+    }
+  ]
 }
