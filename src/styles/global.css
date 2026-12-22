@@ -48,7 +48,7 @@ a:hover {
 
 /* Style des titres pour qu'ils ressortent bien */
 h1, h2, h3 {
-  color: #ffffff;
+  color: var(--text-main, #ffffff);
   font-weight: 800;
   letter-spacing: -0.025em;
 }

@@ -99,6 +99,8 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
     <div class="ep-transcription-body"><Content /></div>
   </section>
 
+  <LettreInvitation source="podcast" />
+
   <nav class="ep-nav" aria-label="Autres épisodes">
     {precedent ? (
       <a href={episodePath(precedent)} class="ep-nav-link">
@@ -123,7 +125,6 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
   )}
 
   <p class="ep-feedback">Cet épisode vous a plu, ou pas du tout ? <a href="/contact/">Dites-le-nous</a>.</p>
-  <LettreInvitation source="podcast" />
 </SiteLayout>
 
 <style>

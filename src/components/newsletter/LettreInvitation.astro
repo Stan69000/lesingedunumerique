@@ -8,8 +8,10 @@ interface Props {
   source: 'page' | 'accueil' | 'article' | 'bd' | 'manga' | 'podcast' | 'jeu' | 'asso' | 'archives' | 'edition';
   /** Masquée jusqu'à ce que la page la révèle (fin de partie). */
   masquee?: boolean;
+  /** Fond coloré, pour se détacher des cartes voisines. */
+  accent?: boolean;
 }
-const { source, masquee = false } = Astro.props;
+const { source, masquee = false, accent = false } = Astro.props;
 const ACCROCHES: Record<string, string> = {
   article: 'Cet article vous a aidé ? Octet en choisit d’autres pour vous, une fois par mois.',
   bd: 'Vous aimez les histoires d’Octet ? Retrouvez-en une dans sa lettre, une fois par mois.',
@@ -21,7 +23,7 @@ const ACCROCHES: Record<string, string> = {
 ---
 
 {inscriptionsOuvertes && (
-  <section class="lettre-invitation" aria-labelledby="lettre-titre" data-lettre-invitation hidden={masquee}>
+  <section id="lettre" class:list={['lettre-invitation', accent && 'lettre-accent']} aria-labelledby="lettre-titre" data-lettre-invitation hidden={masquee}>
     <img src="/newsletter/octet.png" alt="" width="96" height="96" loading="lazy" decoding="async" />
     <div class="lettre-corps">
       <h2 id="lettre-titre">Une petite place pour Octet dans votre boîte mail ?</h2>
@@ -35,10 +37,12 @@ const ACCROCHES: Record<string, string> = {
 
 <style>
   .lettre-invitation { position: relative; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; margin: 40px 0; padding: 28px; border: 1px solid var(--border-color, var(--border)); border-radius: 22px; background: var(--bg-card); color: var(--text-main); text-align: left; }
+  .lettre-invitation { scroll-margin-top: 24px; }
+  .lettre-accent { margin: 0 0 32px; border: 2px solid var(--brand-green, var(--accent)); background: color-mix(in srgb, var(--brand-green, var(--accent)) 12%, var(--bg-card)); }
   .lettre-invitation[hidden] { display: none; }
   .lettre-invitation img { width: 96px; height: 96px; border-radius: 50%; }
   .lettre-corps { min-width: 0; }
-  .lettre-corps h2 { margin: 0 0 12px; font-size: clamp(1.3rem, 3.5vw, 1.7rem); line-height: 1.25; }
+  .lettre-corps h2 { margin: 0 0 12px; color: var(--text-main); font-size: clamp(1.3rem, 3.5vw, 1.7rem); line-height: 1.25; }
   .lettre-corps p { margin: 0 0 12px; line-height: 1.6; }
   .lettre-gratuit { font-weight: 700; }
   @media (max-width: 640px) {

@@ -3,10 +3,14 @@ import '../styles/links.css';
 import SearchTrigger from './SearchTrigger.astro';
 import { ariaCurrent, linkAttrs, navGroups, navCta } from '../config/nav';
 import { AVENT_HREF, AVENT_FIN, aventEnAvant } from '../config/avent';
+import { inscriptionsOuvertes } from '../config/newsletter';
 const currentPath = Astro.url.pathname;
+// Le bandeau revient à la lettre une fois le calendrier de l’Avent terminé.
+const bandeauLettre = !aventEnAvant() && inscriptionsOuvertes && !currentPath.startsWith('/newsletter');
 ---
 <header class="site-header" data-site-header>
   {aventEnAvant() && <div class="site-event" data-event-end={AVENT_FIN}><a href={AVENT_HREF} target="_blank" rel="noopener">Le calendrier de l’Avent d’Octet — découvrir les défis <span>↗</span><span class="event-sr"> (nouvel onglet)</span></a></div>}
+  {bandeauLettre && <div class="site-event"><a href="/newsletter/">La Lettre d’Octet, une fois par mois dans votre boîte mail : s’inscrire</a></div>}
   <div class="site-header-inner">
     <a class="site-header-brand" href="/" aria-label="Le Singe Du Numérique, accueil"><img src="/logo.svg" width="36" height="44" alt="" /></a>
     <nav class="site-header-nav" aria-label="Navigation principale"><ul>{navGroups.map(group => <li class="nav-group"><details><summary>{group.label}</summary><ul class="nav-submenu">{group.items.map(item => <li><a href={item.href} aria-current={ariaCurrent(item, currentPath)} {...linkAttrs(item)}>{item.label}</a></li>)}</ul></details></li>)}</ul></nav>
