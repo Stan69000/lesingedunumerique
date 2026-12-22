@@ -503,6 +503,36 @@
       "publishedAt": "2026-11-14"
     },
     {
+      "slug": "attaque-contre-defense",
+      "name": "Attaque contre défense : l'exercice cyber",
+      "description": "Un exercice d'atelier : une équipe attaque une petite structure, l'autre la défend, sur les quatre étapes d'une cyberattaque. Jouable seul contre l'ordinateur, avec un lexique.",
+      "intro": "Comment se déroule vraiment une cyberattaque contre une association ou une TPE, et quelles défenses font la différence ?",
+      "ageRange": "Ateliers : associations, TPE, adultes curieux",
+      "tags": [
+        "cybersécurité",
+        "associations",
+        "rançongiciel",
+        "atelier"
+      ],
+      "bodyMd": "**Comprendre une cyberattaque en la jouant des deux côtés.**\n\n## Un exercice d'atelier\n\nUne équipe attaque une petite structure, l'autre la défend, sur les quatre étapes d'une cyberattaque : le repérage, l'intrusion, la propagation dans le réseau, puis le vol ou le blocage des données. Chaque camp choisit sa carte en secret, puis on révèle et on compare.\n\n## Seul ou à deux\n\nÀ deux, on se passe l'appareil sans regarder le choix de l'autre. Seul, on défend contre l'ordinateur. Un lexique explique chaque terme en mots simples.\n\n## Les cinq réflexes\n\nLa partie se termine sur cinq réflexes concrets pour une association ou une TPE, et sur 17Cyber pour savoir qui contacter en cas d'attaque.\n\n**Sans inscription · Sans publicité · Rien n'est envoyé**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/attaque-contre-defense",
+      "cover": "/jeux/covers/attaque-contre-defense.webp",
+      "seoTitle": "Attaque contre défense : un exercice cyber pour associations et TPE | Le Singe Du Numerique",
+      "seoDescription": "Un exercice gratuit, à deux ou en solo, pour comprendre les étapes d'une cyberattaque et les cinq réflexes qui protègent une petite structure.",
+      "audiences": [
+        "adultes"
+      ],
+      "formats": [
+        "solo",
+        "atelier"
+      ],
+      "duration": "long",
+      "themes": [
+        "structures"
+      ],
+      "publishedAt": "2026-12-22"
+    },
+    {
       "slug": "phrase-de-passe",
       "name": "Dessinez votre phrase de passe",
       "description": "Tirez au hasard une phrase de passe de 6 ou 7 mots, imaginez la scène qu'elle raconte pour la retenir, et comprenez pourquoi elle est plus solide qu'un mot de passe « compliqué ».",
