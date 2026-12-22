@@ -28,6 +28,7 @@ const atelierOuvert = (await getFichesPubliees()).length > 0;
       <li><a href="/atelier/declarer/">Déclarer un atelier</a></li>
       <li><a href="/asso/">L’association</a></li>
       <li><a href="/adhesion/">Rejoindre</a></li>
+      <li><a href="/don/">Faire un don</a></li>
       <li><a href="/contact/">Contact</a></li>
       {(inscriptionsOuvertes || editions.length > 0) && <li><a href="/newsletter/">La Lettre d’Octet : la newsletter</a></li>}
       {editions.length > 0 && <li><a href="/newsletter/archives/">Les archives de La Lettre d’Octet</a></li>}

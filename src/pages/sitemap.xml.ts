@@ -20,6 +20,7 @@ export async function GET() {
     '/',
     '/asso/',
     '/adhesion/',
+    '/don/',
     '/contact/',
     '/blog/',
     '/bd/',

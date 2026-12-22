@@ -105,6 +105,7 @@ ${editions.map((e) => lien(e.title, url(adresseEdition(e)), e.description)).join
 ## L’association
 
 - [Présentation](${url('/asso/')})
+- [Faire un don](${url('/don/')}): don du montant de son choix, via HelloAsso. Pas de reçu fiscal pour le moment.
 - [Contact](${url('/contact/')})
 - [Plan du site](${url('/plan-du-site/')})
 `;

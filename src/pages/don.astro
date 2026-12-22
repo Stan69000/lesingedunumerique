@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteSettings } from '../config/site';
+---
+
+<SiteLayout
+  title="Faire un don | Le Singe Du Numérique"
+  description="Soutenez Le Singe Du Numérique par un don, du montant de votre choix, via HelloAsso. Nos ressources sont gratuites pour tous."
+  eyebrow="Nous soutenir"
+  headline="Faire un don"
+  accent="à l’association"
+  intro="Nos articles, BD, jeux et alertes sont gratuits. Si vous en avez l’envie et les moyens, un don nous aide à continuer."
+>
+  <section class="prose-block">
+    <h2>Donner avec HelloAsso</h2>
+    <p>Vous choisissez librement le montant. Le paiement se fait sur le site de HelloAsso, la plateforme que nous utilisons pour recevoir les dons.</p>
+    <ul class="cta-row">
+      <li><a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" class="cta-button" aria-label="Faire un don sur HelloAsso (ouvre un nouvel onglet)">Faire un don sur HelloAsso</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="savoir-title">
+    <h2 id="savoir-title" class="section-title">Bon à savoir avant de donner</h2>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>À quoi sert votre don</h3>
+        <p>À faire vivre le site et ses outils, et à créer de nouvelles ressources gratuites pour comprendre le numérique et se protéger.</p>
+      </article>
+      <article class="info-card">
+        <h3>La contribution à HelloAsso</h3>
+        <p>Au moment de payer, HelloAsso propose d’ajouter une contribution pour son propre fonctionnement. Elle est facultative&nbsp;: vous pouvez la modifier ou la mettre à zéro.</p>
+      </article>
+      <article class="info-card">
+        <h3>Pas de reçu fiscal pour le moment</h3>
+        <p>L’association ne délivre pas de reçu fiscal aujourd’hui. Votre don n’ouvre donc pas droit à une réduction d’impôt.</p>
+      </article>
+      <article class="info-card">
+        <h3>Vérifiez l’adresse du site</h3>
+        <p>La page de paiement doit commencer par <strong>https://www.helloasso.com/</strong>. Nous ne vous demanderons jamais vos coordonnées bancaires par message ou par téléphone.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="prose-block">
+    <h2>Vous pouvez aussi aider sans donner</h2>
+    <p>Partager un article, nous signaler une arnaque ou relire un contenu compte tout autant. Une question sur les dons&nbsp;? Écrivez-nous.</p>
+    <ul class="cta-row">
+      <li><a href="/adhesion/" class="cta-button cta-secondary">Voir comment aider</a></li>
+      <li><a href="/contact/" class="cta-button cta-secondary">Nous écrire</a></li>
+    </ul>
+  </section>
+</SiteLayout>
+
+<style>
+  .info-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  }
+
+  .section-title {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.5rem;
+  }
+</style>

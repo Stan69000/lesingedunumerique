@@ -37,6 +37,7 @@ export const navGroups: NavGroup[] = [
   ] },
   { label: 'L’association', items: [
     { href: '/asso/', label: 'Qui sommes-nous ?' },
+    { href: '/don/', label: 'Faire un don' },
     { href: '/contact/', label: 'Contact' },
     ...(inscriptionsOuvertes ? [{ href: '/newsletter/', label: 'La Lettre d’Octet', matchPrefix: true }] : []),
   ] },
