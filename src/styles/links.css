@@ -23,6 +23,15 @@ body a:focus-visible {
   outline-offset: 4px;
   border-radius: 2px;
 }
+/* Les boutons pleins gardent leur couleur : celle des liens est illisible sur leur fond. */
+body a:is(.cta-button:not(.cta-secondary), .spotlight-primary):any-link {
+  color: var(--action-text);
+  text-decoration: none;
+}
+/* currentColor y serait presque blanc, donc invisible autour du bouton en thème clair. */
+body a:is(.cta-button:not(.cta-secondary), .spotlight-primary):focus-visible {
+  outline-color: var(--link-color);
+}
 /* Text containers must also reach Markdown and dynamically inserted report links. */
 body :is(.boussole, .article-content, .brief-detail, .prose-block) a:any-link:not(.cta-button) {
   color: var(--link-color);
