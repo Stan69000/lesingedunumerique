@@ -54,17 +54,18 @@ const ENRICHED_LABEL_SUGGESTED = 'site-asso-enrichi';
 
 function decodeHtmlEntities(input = '') {
   return input
-    .replaceAll('&amp;', '&')
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
     .replaceAll('&quot;', '"')
     .replaceAll('&#39;', "'")
     .replaceAll('&nbsp;', ' ')
-    .replaceAll('&#160;', ' ');
+    .replaceAll('&#160;', ' ')
+    // En dernier : sinon « &amp;lt; » serait décodé deux fois.
+    .replaceAll('&amp;', '&');
 }
 
 function stripHtml(input = '') {
-  return decodeHtmlEntities(String(input).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  return decodeHtmlEntities(String(input).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
 function unwrapGoogleRedirect(url = '') {
@@ -129,7 +130,7 @@ function normalizeSourceLabel(rawSource = '', articleUrl = '', blockKey = '') {
     .trim();
   const domain = domainFromUrl(articleUrl);
 
-  if (blockKey === 'failles' && domain.includes('bonjourlafuite.eu.org')) {
+  if (blockKey === 'failles' && (domain === 'bonjourlafuite.eu.org' || domain.endsWith('.bonjourlafuite.eu.org'))) {
     return 'bonjourlafuite.eu.org';
   }
 
@@ -354,13 +355,14 @@ function keepOnlyScamArticles(articles) {
 
 function decodeXmlEntities(input = '') {
   return String(input)
-    .replaceAll('&amp;', '&')
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
     .replaceAll('&quot;', '"')
     .replaceAll('&apos;', "'")
     .replaceAll('&nbsp;', ' ')
-    .replaceAll('&#160;', ' ');
+    .replaceAll('&#160;', ' ')
+    // En dernier : sinon « &amp;lt; » serait décodé deux fois.
+    .replaceAll('&amp;', '&');
 }
 
 function extractExternalFeedUrlFromInoreaderFeed(stream = '') {
