@@ -378,6 +378,38 @@
       "publishedAt": "2026-11-14"
     },
     {
+      "slug": "numerique-de-ma-vie",
+      "name": "Le numérique de ma vie",
+      "description": "Un questionnaire en six étapes sur vos appareils, vos mots de passe et vos usages, qui se termine par trois conseils personnalisés et un bilan à imprimer.",
+      "intro": "Faites le point sur votre vie numérique en cinq minutes. Vos réponses restent sur votre appareil.",
+      "ageRange": "Adultes et familles",
+      "tags": [
+        "bilan",
+        "mots de passe",
+        "vie privée",
+        "famille"
+      ],
+      "bodyMd": "**Cinq minutes pour faire le point, sans jugement.**\n\n## Six étapes\n\nVos appareils, vos mots de passe, les arnaques en ligne, votre vie privée, votre rapport aux écrans, et ce qui compte pour vous. Pas de bonne ou de mauvaise réponse : seulement un état des lieux honnête.\n\n## Trois conseils, pas trente\n\nÀ la fin, le bilan retient les trois actions les plus utiles pour vous, expliquées simplement. Vous pouvez l'imprimer ou l'enregistrer en PDF pour vous y remettre plus tard.\n\n**Sans inscription · Sans publicité · Vos réponses restent sur votre appareil**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/numerique-de-ma-vie",
+      "cover": "/jeux/covers/numerique-de-ma-vie.webp",
+      "seoTitle": "Le numérique de ma vie : faites votre bilan numérique gratuit | Le Singe Du Numerique",
+      "seoDescription": "Un bilan gratuit et anonyme de vos habitudes numériques, avec trois conseils concrets à appliquer et un bilan à imprimer ou enregistrer en PDF.",
+      "audiences": [
+        "adultes",
+        "parents",
+        "seniors"
+      ],
+      "formats": [
+        "solo"
+      ],
+      "duration": "court",
+      "themes": [
+        "comptes",
+        "vie-privee"
+      ],
+      "publishedAt": "2026-12-22"
+    },
+    {
       "slug": "dossier-enfant",
       "name": "Ce qu'un inconnu pourrait deviner sur mon enfant",
       "description": "Un outil pour les parents : à partir de l'âge, des passions et des usages de votre enfant, voyez ce qu'un inconnu pourrait deviner en ligne, et surtout comment limiter ces traces.",
@@ -406,6 +438,38 @@
         "reseaux"
       ],
       "publishedAt": "2026-11-14"
+    },
+    {
+      "slug": "vrai-ou-viral",
+      "name": "Vrai ou viral ?",
+      "description": "Des affirmations qui circulent : vrai, faux, ou vrai mais incomplet ? À jouer seul ou en famille (2 à 6 joueurs), avec la méthode pour vérifier et les sources.",
+      "intro": "Le café donne le cancer ? Supprimer ses mails sauve la planète ? Débattez, votez en secret, puis découvrez ce que disent les sources.",
+      "ageRange": "Familles, ados et adultes",
+      "tags": [
+        "désinformation",
+        "esprit critique",
+        "famille",
+        "sources"
+      ],
+      "bodyMd": "**Vrai, faux, ou vrai mais incomplet ?**\n\n## Seul ou en famille\n\nSeul, vous tranchez affirmation après affirmation. En famille, de 2 à 6 joueurs, chacun vote en secret, puis on révèle les votes ensemble et on débat avant de découvrir la réponse.\n\n## Des réponses sourcées\n\nSanté, argent, écologie, technologie : chaque affirmation est suivie de son explication et de ses sources, pour apprendre la méthode autant que la réponse. Qui affirme ? D'où vient le chiffre ? Que disent les autres sources ?\n\n**Sans inscription · Sans publicité · Informations vérifiées le 11/11/2026**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/vrai-ou-viral",
+      "cover": "/jeux/covers/vrai-ou-viral.webp",
+      "seoTitle": "Vrai ou viral ? Le jeu pour démêler le vrai du faux en famille | Le Singe Du Numerique",
+      "seoDescription": "Un jeu gratuit pour s'entraîner à vérifier les informations qui circulent, seul ou en famille, avec des explications sourcées.",
+      "audiences": [
+        "ados",
+        "adultes",
+        "parents"
+      ],
+      "formats": [
+        "solo",
+        "groupe"
+      ],
+      "duration": "moyen",
+      "themes": [
+        "desinfo"
+      ],
+      "publishedAt": "2026-12-22"
     },
     {
       "slug": "qui-controle-internet",
@@ -439,6 +503,36 @@
       "publishedAt": "2026-11-14"
     },
     {
+      "slug": "attaque-contre-defense",
+      "name": "Attaque contre défense : l'exercice cyber",
+      "description": "Un exercice d'atelier : une équipe attaque une petite structure, l'autre la défend, sur les quatre étapes d'une cyberattaque. Jouable seul contre l'ordinateur, avec un lexique.",
+      "intro": "Comment se déroule vraiment une cyberattaque contre une association ou une TPE, et quelles défenses font la différence ?",
+      "ageRange": "Ateliers : associations, TPE, adultes curieux",
+      "tags": [
+        "cybersécurité",
+        "associations",
+        "rançongiciel",
+        "atelier"
+      ],
+      "bodyMd": "**Comprendre une cyberattaque en la jouant des deux côtés.**\n\n## Un exercice d'atelier\n\nUne équipe attaque une petite structure, l'autre la défend, sur les quatre étapes d'une cyberattaque : le repérage, l'intrusion, la propagation dans le réseau, puis le vol ou le blocage des données. Chaque camp choisit sa carte en secret, puis on révèle et on compare.\n\n## Seul ou à deux\n\nÀ deux, on se passe l'appareil sans regarder le choix de l'autre. Seul, on défend contre l'ordinateur. Un lexique explique chaque terme en mots simples.\n\n## Les cinq réflexes\n\nLa partie se termine sur cinq réflexes concrets pour une association ou une TPE, et sur 17Cyber pour savoir qui contacter en cas d'attaque.\n\n**Sans inscription · Sans publicité · Rien n'est envoyé**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/attaque-contre-defense",
+      "cover": "/jeux/covers/attaque-contre-defense.webp",
+      "seoTitle": "Attaque contre défense : un exercice cyber pour associations et TPE | Le Singe Du Numerique",
+      "seoDescription": "Un exercice gratuit, à deux ou en solo, pour comprendre les étapes d'une cyberattaque et les cinq réflexes qui protègent une petite structure.",
+      "audiences": [
+        "adultes"
+      ],
+      "formats": [
+        "solo",
+        "atelier"
+      ],
+      "duration": "long",
+      "themes": [
+        "structures"
+      ],
+      "publishedAt": "2026-12-22"
+    },
+    {
       "slug": "phrase-de-passe",
       "name": "Dessinez votre phrase de passe",
       "description": "Tirez au hasard une phrase de passe de 6 ou 7 mots, imaginez la scène qu'elle raconte pour la retenir, et comprenez pourquoi elle est plus solide qu'un mot de passe « compliqué ».",
@@ -467,6 +561,38 @@
         "comptes"
       ],
       "publishedAt": "2026-11-11"
+    },
+    {
+      "slug": "pieces-a-conviction",
+      "name": "Pièces à conviction",
+      "description": "Un jeu de groupe (2 à 5 joueurs, une tablette) : une info circule, chacun reçoit en secret une pièce du dossier, on vote, on débat trois minutes, on revote. Vrai, faux ou trompeur ?",
+      "intro": "Une info choc, cinq pièces du dossier, trois minutes de débat. Saurez-vous trancher ensemble, sources à l'appui ?",
+      "ageRange": "Ados, familles, ateliers",
+      "tags": [
+        "désinformation",
+        "esprit critique",
+        "sources",
+        "jeu de groupe"
+      ],
+      "bodyMd": "**Une info, cinq pièces, trois minutes pour trancher.**\n\n## Comment on joue\n\nDe 2 à 5 joueurs, une seule tablette qu'on se passe. Une information est montrée à tous ; chacun reçoit en secret une pièce du dossier : une étude, un chiffre, un rapport. On vote en secret, on débat trois minutes en partageant ses pièces, puis on revote.\n\n## Vrai, faux ou trompeur ?\n\nCertaines infos sont vraies, d'autres fausses, d'autres vraies au départ mais présentées de façon trompeuse. Changer d'avis pour la bonne réponse rapporte des points, et convaincre les autres aussi.\n\n## Des pièces vérifiées\n\nChaque pièce renvoie à sa source réelle, et la révélation montre le dossier complet.\n\n**Sans inscription · Sans publicité · Informations vérifiées le 11/11/2026**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/pieces-a-conviction",
+      "cover": "/jeux/covers/pieces-a-conviction.webp",
+      "seoTitle": "Pièces à conviction : le jeu de groupe pour vérifier une information | Le Singe Du Numerique",
+      "seoDescription": "Un jeu gratuit de délibération à plusieurs : examiner les sources, débattre et voter sur des informations qui circulent, avec les explications sourcées.",
+      "audiences": [
+        "ados",
+        "adultes",
+        "parents"
+      ],
+      "formats": [
+        "groupe",
+        "atelier"
+      ],
+      "duration": "long",
+      "themes": [
+        "desinfo"
+      ],
+      "publishedAt": "2026-12-22"
     }
   ]
 }
