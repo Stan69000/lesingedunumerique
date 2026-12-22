@@ -181,7 +181,7 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
   .pod-card-meta a { color: var(--accent); text-underline-offset: 4px; }
   .pod-feedback { margin-top: 24px; text-align: center; color: var(--text-muted); }
   .pod-feedback a { color: var(--accent); }
-  a:focus-visible, button:focus-visible, audio:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  a:focus-visible, button:focus-visible, audio:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
   @media (max-width: 720px) {
     .pod-presentation { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
     .pod-cover { max-width: 220px; }

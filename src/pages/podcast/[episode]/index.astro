@@ -152,7 +152,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
   .ep-abonnement p { margin: 0 0 16px; color: var(--text-muted); }
   .ep-feedback { margin-top: 32px; text-align: center; color: var(--text-muted); }
   .ep-feedback a { color: var(--accent); }
-  a:focus-visible, audio:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  a:focus-visible, audio:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
   @media (max-width: 640px) {
     .ep-player { padding: 18px; }
     .ep-nav { grid-template-columns: 1fr; }
