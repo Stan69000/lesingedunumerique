@@ -4,7 +4,7 @@
  * formulaire promet ces protections. Fermé, aucune invitation n'apparaît sur le
  * site ; les liens des messages déjà envoyés continuent de fonctionner.
  */
-const OUVERTE = false;
+const OUVERTE = true;
 
 export const inscriptionsOuvertes: boolean =
   OUVERTE || (import.meta.env.DEV && import.meta.env.PUBLIC_NEWSLETTER_OUVERTE === 'true');
