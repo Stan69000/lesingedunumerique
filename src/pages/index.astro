@@ -11,6 +11,7 @@ import BackToTop from '../components/BackToTop.astro';
 import AssociationProjects from '../components/AssociationProjects.astro';
 import AventBanner from '../components/AventBanner.astro';
 import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
+import { inscriptionsOuvertes } from '../config/newsletter';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getCollection } from 'astro:content';
 import MaintenanceContent from '../components/MaintenanceContent.astro';
@@ -333,11 +334,18 @@ const currentPath = Astro.url.pathname;
           />
         </div>
       </section>
+
+      {inscriptionsOuvertes && (
+        <section class="content-section">
+          <div class="container">
+            <LettreInvitation source="accueil" />
+          </div>
+        </section>
+      )}
     </main>
 
     <section class="content-section">
       <div class="container">
-        <LettreInvitation source="accueil" />
         <ShareButtons title="Le Singe Du Numérique" label="Partager le site" />
       </div>
     </section>
