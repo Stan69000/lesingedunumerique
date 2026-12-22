@@ -10,6 +10,8 @@ import CommandPalette from '../components/CommandPalette.astro';
 import BackToTop from '../components/BackToTop.astro';
 import AssociationProjects from '../components/AssociationProjects.astro';
 import AventBanner from '../components/AventBanner.astro';
+import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
+import { inscriptionsOuvertes } from '../config/newsletter';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getCollection } from 'astro:content';
 import MaintenanceContent from '../components/MaintenanceContent.astro';
@@ -198,6 +200,10 @@ const currentPath = Astro.url.pathname;
 
           <SearchDiscovery />
 
+          {inscriptionsOuvertes && (
+            <p class="home-lettre"><span aria-hidden="true">💌</span> Une fois par mois, Octet vous écrit. <a href="#lettre">Recevoir sa lettre</a></p>
+          )}
+
           <AventBanner />
 
           {(latestBd || latestPost || latestBrief) && (
@@ -243,6 +249,8 @@ const currentPath = Astro.url.pathname;
               </div>
             </section>
           )}
+
+          <LettreInvitation source="accueil" accent />
 
           <h2 class="sr-only" id="spaces-title">Les espaces du site</h2>
           <ul class="space-grid" aria-labelledby="spaces-title">
@@ -301,7 +309,7 @@ const currentPath = Astro.url.pathname;
         </section>
       )}
 
-      <section class="content-section" aria-labelledby="start-title">
+      <section class="content-section home-guides" aria-labelledby="start-title">
         <div class="container">
           <div class="section-header">
             <h2 id="start-title">Par où <span class="text-accent">commencer</span></h2>
@@ -332,9 +340,10 @@ const currentPath = Astro.url.pathname;
           />
         </div>
       </section>
+
     </main>
 
-    <section class="content-section">
+    <section class="content-section home-share">
       <div class="container">
         <ShareButtons title="Le Singe Du Numérique" label="Partager le site" />
       </div>

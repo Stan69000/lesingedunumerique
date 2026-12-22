@@ -1,4 +1,5 @@
 import { AVENT_HREF, aventEnAvant } from './avent';
+import { inscriptionsOuvertes } from './newsletter';
 
 export interface NavItem {
   href: string;
@@ -38,6 +39,7 @@ export const navGroups: NavGroup[] = [
     { href: '/asso/', label: 'Qui sommes-nous ?' },
     { href: '/don/', label: 'Faire un don' },
     { href: '/contact/', label: 'Contact' },
+    ...(inscriptionsOuvertes ? [{ href: '/newsletter/', label: 'La Lettre d’Octet', matchPrefix: true }] : []),
   ] },
 ];
 

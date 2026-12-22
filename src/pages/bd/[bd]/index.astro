@@ -2,6 +2,7 @@
 import ProjectRelated from '../../../components/ProjectRelated.astro';
 import LexiqueRelated from '../../../components/LexiqueRelated.astro';
 import { render } from 'astro:content';
+import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../../config/site';
 import { getPlanches, plancheCode, planchePath } from '../../../lib/bd';
@@ -101,6 +102,8 @@ const schema = {
     <Content />
     <LexiqueRelated path={Astro.url.pathname} />
   </section>
+
+  <LettreInvitation source="bd" />
 
   <ProjectRelated topic={`${planche.data.title} ${planche.data.tags.join(" ")}`} />
 

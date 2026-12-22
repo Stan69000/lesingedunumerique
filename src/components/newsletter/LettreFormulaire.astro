@@ -1,0 +1,96 @@
+---
+// Formulaire unique de La Lettre d'Octet. Un seul par page (identifiants fixes).
+import consentement from '../../data/newsletter-consentement.json';
+import { editions } from '../../lib/newsletter-editions';
+import { adresseEdition } from '../../lib/newsletter.mjs';
+
+interface Props { source: string; }
+const { source } = Astro.props;
+const derniere = editions[0];
+---
+
+<div class="lettre-formulaire">
+  <form novalidate data-lettre data-source={source} data-consentement={consentement.version}>
+    <div class="lettre-champ">
+      <label for="lettre-email">Votre adresse e-mail</label>
+      <input id="lettre-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="lettre-erreur lettre-consentement" />
+      <p id="lettre-erreur" class="lettre-erreur" data-lettre-erreur></p>
+    </div>
+    <div class="lettre-pot" aria-hidden="true">
+      <label for="lettre-hp">Ne pas remplir ce champ</label>
+      <input id="lettre-hp" name="hp" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p id="lettre-consentement" class="lettre-consentement">{consentement.text} <a href="/mentions-legales/#newsletter">Vos données et vos droits</a>.</p>
+    <button type="submit" class="lettre-bouton" data-lettre-envoyer>Je m’inscris à La Lettre d’Octet</button>
+  </form>
+  <p class="lettre-statut" role="status" data-lettre-statut></p>
+  <noscript><p>Le formulaire a besoin de JavaScript. Vous pouvez aussi <a href="/contact/">nous écrire</a> pour vous inscrire.</p></noscript>
+  {derniere && <p class="lettre-dernier"><a href={adresseEdition(derniere)}>Lire le dernier numéro : {derniere.title}</a></p>}
+</div>
+
+<script>
+  import { API_LETTRE_ABONNEMENT, appelLettre } from '../../lib/newsletter-api';
+  import { emplacement } from '../../lib/newsletter.mjs';
+
+  const formulaire = document.querySelector<HTMLFormElement>('[data-lettre]');
+  if (formulaire) {
+    const affiche = Date.now();
+    const champ = formulaire.elements.namedItem('email') as HTMLInputElement;
+    const pot = formulaire.elements.namedItem('hp') as HTMLInputElement;
+    const erreur = formulaire.querySelector<HTMLElement>('[data-lettre-erreur]')!;
+    const bouton = formulaire.querySelector<HTMLButtonElement>('[data-lettre-envoyer]')!;
+    const statut = formulaire.parentElement!.querySelector<HTMLElement>('[data-lettre-statut]')!;
+    const signaler = (message: string) => {
+      erreur.textContent = message;
+      champ.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (message) champ.focus();
+    };
+
+    formulaire.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      statut.textContent = '';
+      const email = champ.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        signaler('Cette adresse ne semble pas complète. Exemple : prenom@exemple.fr');
+        return;
+      }
+      signaler('');
+      bouton.disabled = true;
+      const reponse = await appelLettre(API_LETTRE_ABONNEMENT, {
+        email,
+        source: emplacement(new URLSearchParams(location.search).get('de'), formulaire.dataset.source!),
+        consent: formulaire.dataset.consentement,
+        hp: pot.value,
+        t: Date.now() - affiche,
+      });
+      bouton.disabled = false;
+      if (reponse.ok) {
+        formulaire.hidden = true;
+        statut.textContent = reponse.message;
+        statut.tabIndex = -1;
+        statut.focus();
+      } else signaler(reponse.message);
+    });
+  }
+</script>
+
+<style>
+  .lettre-formulaire form { display: grid; gap: 16px; }
+  .lettre-formulaire form[hidden] { display: none; }
+  .lettre-champ { display: grid; gap: 8px; }
+  .lettre-champ label { font-weight: 700; color: var(--text-main); }
+  .lettre-champ input { box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--bg-body); color: var(--text-main); font: inherit; }
+  .lettre-champ input:focus-visible, .lettre-bouton:focus-visible { outline: 3px solid var(--brand-green, var(--accent)); outline-offset: 3px; }
+  .lettre-champ input[aria-invalid='true'] { border-color: #f97316; }
+  .lettre-erreur { margin: 0; color: #fb923c; font-weight: 600; }
+  :global(body.light-mode) .lettre-erreur { color: #9a3412; }
+  .lettre-erreur:empty, .lettre-statut:empty { display: none; }
+  .lettre-consentement { margin: 0; color: var(--text-muted); font-size: .92rem; line-height: 1.55; }
+  .lettre-bouton { justify-self: start; min-height: 50px; padding: 12px 24px; border: 0; border-radius: 999px; background: #0f766e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .lettre-bouton:hover { background: #115e59; }
+  .lettre-bouton:disabled { opacity: .65; cursor: progress; }
+  .lettre-statut { margin: 0; padding: 16px; border: 1px solid var(--brand-green, var(--accent)); border-radius: 14px; color: var(--text-main); }
+  .lettre-dernier { margin: 16px 0 0; }
+  .lettre-pot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) { .lettre-bouton { width: 100%; } }
+</style>

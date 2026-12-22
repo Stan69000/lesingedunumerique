@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { inscriptionsOuvertes } from '../config/newsletter';
 ---
 
 <SiteLayout
@@ -70,4 +71,40 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <h3>Déclarations d’ateliers et mode atelier</h3>
     <p>Le formulaire de déclaration d’atelier et le mode atelier ne demandent aucun compte, aucun nom, aucune adresse e-mail ni aucun nom d’établissement. Les réponses sont facultatives (sauf la date, le type de structure, le contexte et le nombre de participants) et non nominatives. Merci de ne saisir aucune information sur une personne dans les zones de texte libre. Les statistiques d’un atelier sont anonymes et agrégées, sans classement individuel.</p>
   </section>
+
+  {inscriptionsOuvertes && (
+    <section class="prose-block" id="newsletter">
+      <h2>La Lettre d’Octet et votre adresse e-mail</h2>
+      <p>L’association Le Singe Du Numérique est responsable de ce traitement. Il sert à vous envoyer la lettre que vous avez demandée, et à rien d’autre. Il repose sur votre accord, que vous pouvez retirer à tout moment.</p>
+
+      <h3>Ce que nous gardons</h3>
+      <ul>
+        <li>Votre adresse e-mail, chiffrée dans notre base de données, et une empreinte qui évite les doublons sans permettre de la relire.</li>
+        <li>La preuve de votre accord : le texte accepté, les dates de demande et de confirmation, et l’endroit du site où vous vous êtes inscrit.</li>
+        <li>Pour chaque lettre, si votre serveur de messagerie l’a acceptée ou refusée.</li>
+      </ul>
+      <p>Nous ne demandons ni nom, ni âge, ni profession. Votre adresse IP sert seulement, sur le moment, à limiter les inscriptions abusives.</p>
+
+      <h3>Ce que nous ne faisons pas</h3>
+      <p>Aucun pixel de suivi, aucun lien personnalisé vers les contenus : nous ne savons pas si vous avez ouvert la lettre ni sur quoi vous avez cliqué. Nous comptons seulement, de façon globale, les visites venues de chaque lettre. Votre adresse n’est ni vendue, ni louée, ni transmise à une intelligence artificielle.</p>
+
+      <h3>Durées de conservation</h3>
+      <ul>
+        <li>Demande non confirmée : le lien expire après 48 heures, puis la demande est effacée au bout de 7 jours.</li>
+        <li>Abonnement en cours : jusqu’à votre désinscription.</li>
+        <li>Après la désinscription : l’adresse est effacée aussitôt. L’empreinte et la preuve de votre accord sont gardées 36 mois, pour ne plus vous écrire et pouvoir justifier nos envois.</li>
+        <li>Détail des envois : 60 jours. Seuls les totaux restent ensuite.</li>
+        <li>Les sauvegardes sont chiffrées et s’effacent d’elles-mêmes à leur échéance : une donnée supprimée peut y rester jusque-là.</li>
+      </ul>
+
+      <h3>Où sont vos données</h3>
+      <p>La base est hébergée par Infomaniak, en Suisse, pays reconnu par la Commission européenne comme protégeant suffisamment les données personnelles. Les messages partent des serveurs d’o2switch, en France. Ces deux prestataires agissent pour notre compte.</p>
+
+      <h3>Vos droits</h3>
+      <p>Chaque lettre contient deux liens personnels, sans compte ni mot de passe : l’un pour vous désinscrire, l’autre pour voir ce que nous savons, changer d’adresse ou tout effacer. Vous pouvez aussi passer par la page <a href="/contact/">Contact</a>. Si notre réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
+
+      <h3>Si vous avez moins de 15 ans</h3>
+      <p>Demandez à l’un de vos parents de s’inscrire avec vous, ou de le faire avec son adresse. Nous ne demandons pas votre âge. Un parent peut nous écrire pour faire effacer une inscription.</p>
+    </section>
+  )}
 </SiteLayout>

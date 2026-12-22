@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import { jsonLd } from '../../../lib/markdown-sur.mjs';
+import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../../config/site';
 import { podcastSettings } from '../../../config/podcast';
@@ -97,6 +98,8 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
     <h2 id="ep-transcription-title">Transcription</h2>
     <div class="ep-transcription-body"><Content /></div>
   </section>
+
+  <LettreInvitation source="podcast" />
 
   <nav class="ep-nav" aria-label="Autres épisodes">
     {precedent ? (

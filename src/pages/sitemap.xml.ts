@@ -4,6 +4,9 @@ import { resources } from '../lib/exploratoire';
 import { getPublishedBriefs } from '../lib/briefs';
 import { jeux, jeuPath } from '../lib/jeux';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
+import { inscriptionsOuvertes } from '../config/newsletter';
+import { editions } from '../lib/newsletter-editions';
+import { adresseEdition } from '../lib/newsletter.mjs';
 import { episodePath, getEpisodes } from '../lib/podcast';
 
 export async function GET() {
@@ -40,6 +43,8 @@ export async function GET() {
     '/calendrier-avent-octet/',
     // L'atelier n'entre dans le sitemap qu'avec sa première fiche publiée.
     ...(fiches.length ? ['/outils/atelier/'] : []),
+    ...(inscriptionsOuvertes || editions.length ? ['/newsletter/'] : []),
+    ...(editions.length ? ['/newsletter/archives/'] : []),
     '/veille-sources/',
     '/plan-du-site/',
     '/accessibilite/',
@@ -53,6 +58,7 @@ export async function GET() {
     ...planches.map((planche) => new URL(`/bd/${planche.id}/`, siteSettings.siteUrl).toString()),
     ...episodes.map((episode) => new URL(episodePath(episode), siteSettings.siteUrl).toString()),
     ...jeux.map((jeu) => new URL(jeuPath(jeu.slug), siteSettings.siteUrl).toString()),
+    ...editions.map((edition) => new URL(adresseEdition(edition), siteSettings.siteUrl).toString()),
     ...fiches.map((fiche) => new URL(fichePath(fiche), siteSettings.siteUrl).toString()),
     ...briefs.map((brief) => new URL(`/veille/briefs/${brief.id}/`, siteSettings.siteUrl).toString()),
     ...resources.map((r) => new URL(`/ressources/${r.slug}/`, siteSettings.siteUrl).toString()),
