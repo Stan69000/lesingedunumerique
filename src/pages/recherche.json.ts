@@ -5,6 +5,17 @@ import { jeux, libelles } from '../lib/jeux';
 import { getPublishedBriefs } from '../lib/briefs';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
+import { resources } from '../lib/exploratoire';
+import { episodePath, getEpisodes } from '../lib/podcast';
+
+// Mots que les visiteurs tapent et que le libellé du menu ne contient pas.
+const RUBRIQUES: Record<string, { description: string; keywords?: string }> = {
+  '/ressources/': { description: 'L’Exploratoire d’Octet : des ressources d’autres acteurs, vérifiées par l’association', keywords: 'catalogue médiation externe' },
+  '/ressources/proposer/': { description: 'L’Exploratoire d’Octet : suggérer une ressource à l’association', keywords: 'recommander partager' },
+  '/ressources/charte/': { description: 'L’Exploratoire d’Octet : comment les ressources sont choisies', keywords: 'critères vérification' },
+  '/atelier/': { description: 'Mode atelier : animer un jeu en classe, en famille ou avec un groupe', keywords: 'animateur enseignant médiateur élèves séance code' },
+};
+
 export async function GET() {
   const entries: { title: string; description: string; type: string; href: string; keywords: string }[] = [];
   for (const collection of ['blog', 'bd'] as const) {
@@ -19,11 +30,16 @@ export async function GET() {
   for (const brief of (await getPublishedBriefs()).filter(brief => !brief.data.demo)) {
     entries.push({ title: brief.data.title, description: brief.data.description, type: 'Alertes', href: `/veille/briefs/${brief.id}/`, keywords: brief.data.scams.map(s => s.name).join(' ') });
   }
+  for (const episode of await getEpisodes()) {
+    entries.push({ title: episode.data.title, description: episode.data.description, type: 'Podcast', href: episodePath(episode), keywords: `podcast épisode audio écouter ${episode.body ?? ''}` });
+  }
   for (const fiche of await getFichesPubliees()) {
     entries.push({ title: fiche.data.title, description: fiche.data.description, type: 'Atelier', href: fichePath(fiche), keywords: `apps script automatisation association ${fiche.data.services.join(' ')} ${fiche.body ?? ''}` });
   }
   for (const item of lexique) entries.push({ title: item.terme, description: item.definition, type: 'Lexique', href: `/lexique/#${item.terme.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, keywords: `${item.aussi?.join(' ') ?? ''} ${'recherches' in item ? item.recherches?.join(' ') ?? '' : ''} ${item.situation} ${item.reflexe} ${item.theme}` });
   for (const game of jeux) entries.push({ title: game.name, description: game.description, type: 'Jeux', href: `/sensibilisation/jeux/${game.slug}/`, keywords: `${game.tags.join(' ')} ${libelles(game, 'theme').join(' ')} ${libelles(game, 'public').join(' ')} ${game.ageRange} ${game.bodyMd}` });
-  for (const item of [{ href: '/', label: 'Accueil' }, ...footerNav]) entries.push({ title: item.label, description: 'Explorer le site', type: 'Rubriques', href: item.href, keywords: mainNav.some(n => n.href === item.href) ? 'navigation' : '' });
-  return new Response(JSON.stringify(entries), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+  // Type à part : les « Rubriques » sont proposées d'office quand la recherche est vide.
+  for (const r of resources) entries.push({ title: r.title, description: r.description, type: 'Exploratoire', href: `/ressources/${r.slug}/`, keywords: `ressource externe ${r.theme} ${r.subtheme} ${r.author} ${r.organization} ${r.format} ${r.audience.join(' ')}` });
+  for (const item of [{ href: '/', label: 'Accueil' }, ...footerNav]) entries.push({ title: item.label, description: RUBRIQUES[item.href]?.description ?? 'Explorer le site', type: 'Rubriques', href: item.href, keywords: `${mainNav.some(n => n.href === item.href) ? 'navigation' : ''} ${RUBRIQUES[item.href]?.keywords ?? ''}`.trim() });
+  return new Response(JSON.stringify(entries.filter(e => !/^https?:\/\//.test(e.href))), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

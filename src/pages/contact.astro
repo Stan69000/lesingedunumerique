@@ -425,3 +425,10 @@ const hasTurnstileSiteKey = turnstileSiteKey !== '';
     }
   }
 </style>
+
+<script>
+// Objet prérempli depuis l'Exploratoire (« Exploratoire - Signalement : <fiche> », demande d'auteur).
+const subject = document.querySelector<HTMLInputElement>('input[name="subject"]');
+const preset = new URLSearchParams(location.search).get('subject');
+if (subject && !subject.value && preset?.startsWith('Exploratoire - ')) subject.value = preset.slice(0, 150);
+</script>

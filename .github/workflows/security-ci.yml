@@ -38,6 +38,9 @@ jobs:
       - name: L’atelier d’Octet (scripts Apps Script)
         run: npm run test:atelier
 
+      - name: L’Exploratoire d’Octet (recherche, catalogue public, proposition)
+        run: npm run test:exploratoire && npm run test:contact
+
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
 
@@ -45,6 +48,9 @@ jobs:
         env:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
+
+      - name: Recherche rapide (index et destinations)
+        run: npm run test:palette
 
       - name: Liens internes et sitemap
         run: npm run test:liens

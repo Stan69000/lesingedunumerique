@@ -1,0 +1,88 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../config/site';
+import '../../styles/exploratoire.css';
+
+// Mêmes six contrôles que l'admin (core/lsdn/exploratoire.ts, CRITERIA).
+const criteres = [
+  { titre: 'Fiabilité des informations', texte: 'L’auteur ou l’organisme est identifiable, les informations sont exactes et à jour, le lien a été ouvert et testé.' },
+  { titre: 'Intérêt pédagogique', texte: 'La ressource aide vraiment à comprendre ou à agir, sans supposer de connaissances que le public visé n’a pas.' },
+  { titre: 'Accessibilité et compréhension', texte: 'Le langage est clair, la ressource s’utilise sur téléphone comme sur ordinateur, et autant que possible au clavier et avec un lecteur d’écran.' },
+  { titre: 'Respect de la vie privée', texte: 'Les données demandées sont limitées au nécessaire, sans pistage abusif ; nous lisons les conditions avant de recommander.' },
+  { titre: 'Transparence commerciale', texte: 'La gratuité ou le prix est annoncé, sans publicité déguisée ; la licence est indiquée quand l’éditeur la précise.' },
+  { titre: 'Cohérence avec les valeurs de l’association', texte: 'Un ton bienveillant, sans jugement ni discours qui fait peur, sans prosélytisme ni démarche commerciale cachée.' },
+];
+
+const url = `${siteSettings.siteUrl}/ressources/charte/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'L’Exploratoire d’Octet', item: `${siteSettings.siteUrl}/ressources/` },
+    { '@type': 'ListItem', position: 3, name: 'Charte de sélection', item: url },
+  ],
+};
+---
+
+<SiteLayout
+  title="Charte de sélection | L’Exploratoire d’Octet"
+  description="Comment l’association Le Singe Du Numérique choisit, vérifie et retire les ressources pédagogiques de l’Exploratoire d’Octet : six contrôles humains, aucune publication automatique."
+  headline="Notre charte"
+  accent="de sélection"
+  eyebrow="L’Exploratoire d’Octet"
+  intro="Une démarche bénévole, pédagogique et non commerciale. Chaque ressource est relue par une personne de l’association, jamais publiée automatiquement."
+>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+
+  <section class="prose-block" aria-labelledby="charte-criteres">
+    <h2 id="charte-criteres">Six contrôles avant toute publication</h2>
+    <p>Une ressource n’apparaît dans l’Exploratoire que si une personne de l’association a vérifié ces six points.</p>
+    <ol class="explo-criteria">
+      {criteres.map((c) => <li><strong>{c.titre}</strong>{c.texte}</li>)}
+    </ol>
+  </section>
+
+  <section class="prose-block" aria-labelledby="charte-parcours">
+    <h2 id="charte-parcours">Ce que devient une proposition</h2>
+    <ol>
+      <li><strong>Réception.</strong> Votre proposition arrive dans l’espace privé de l’association. Rien n’est publié à ce stade.</li>
+      <li><strong>Analyse.</strong> Nous ouvrons la ressource, la testons et vérifions les six points ci-dessus.</li>
+      <li><strong>Questions éventuelles.</strong> S’il nous manque une information (licence, conditions d’accès…), nous pouvons vous écrire.</li>
+      <li><strong>Décision.</strong> La ressource est publiée avec une fiche rédigée par l’association, ou n’est pas retenue. Un refus n’est pas un jugement sur votre travail : la ressource peut simplement sortir de notre champ.</li>
+      <li><strong>Suivi.</strong> Les liens sont contrôlés chaque semaine et chaque fiche est revérifiée au moins tous les six mois. Une ressource qui change ou disparaît est suspendue ou retirée.</li>
+    </ol>
+  </section>
+
+  <section class="prose-block" aria-labelledby="charte-engagements">
+    <h2 id="charte-engagements">Nos engagements</h2>
+    <ul>
+      <li>Aucune publication payante, aucun lien sponsorisé, aucune contrepartie demandée aux auteurs.</li>
+      <li>Une fiche indique toujours l’auteur ou l’organisme, les conditions d’accès et la date de notre dernière vérification.</li>
+      <li>Les ressources externes sont clairement distinguées des créations de l’association.</li>
+      <li>Vos coordonnées ne sont jamais publiées. Elles servent uniquement à vous répondre et sont effacées au plus tard un an après notre décision.</li>
+    </ul>
+  </section>
+
+  <section class="prose-block explo-notice" aria-labelledby="charte-responsabilite">
+    <h2 id="charte-responsabilite">Responsabilité</h2>
+    <p>
+      Les ressources externes restent sous la responsabilité de leurs éditeurs. Leur référencement signifie qu’elles nous ont paru utiles
+      le jour de notre vérification : ce n’est ni une certification, ni un partenariat, ni une garantie permanente de leur contenu, de leur
+      sécurité ou de leur conformité. Leurs conditions d’utilisation et leur politique de confidentialité leur sont propres.
+    </p>
+    <p>
+      Vous êtes l’auteur d’une ressource référencée et souhaitez une correction ou un retrait ?
+      <a href="/contact/?subject=Exploratoire%20-%20Demande%20d%E2%80%99auteur">Écrivez-nous</a>, nous traitons la demande rapidement.
+    </p>
+  </section>
+
+  <section class="prose-block" aria-labelledby="charte-suite">
+    <h2 id="charte-suite">Et maintenant ?</h2>
+    <ul class="explo-actions">
+      <li><a class="cta-button" href="/ressources/proposer/">Proposer une ressource</a></li>
+      <li><a href="/ressources/">Explorer les ressources</a></li>
+    </ul>
+  </section>
+</SiteLayout>

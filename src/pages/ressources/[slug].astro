@@ -1,0 +1,160 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../config/site';
+import { publisherRef } from '../../lib/schema-org';
+import { resources, byline, originLabel, frDate, type Resource } from '../../lib/exploratoire';
+import '../../styles/exploratoire.css';
+
+export function getStaticPaths() {
+  return resources.map((resource) => ({ params: { slug: resource.slug }, props: { resource } }));
+}
+
+const { resource: r } = Astro.props as { resource: Resource };
+const url = `${siteSettings.siteUrl}/ressources/${r.slug}/`;
+const host = new URL(r.url).hostname.replace(/^www\./, '');
+const signaler = `/contact/?subject=${encodeURIComponent(`Exploratoire - Signalement : ${r.slug}`)}`;
+const description = r.description.length > 160 ? `${r.description.slice(0, 157).trimEnd()}…` : r.description;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name: r.title,
+      description: r.description,
+      inLanguage: 'fr-FR',
+      publisher: publisherRef,
+      dateModified: r.checkedAt,
+      about: { '@id': `${url}#ressource` },
+    },
+    {
+      '@type': 'LearningResource',
+      '@id': `${url}#ressource`,
+      name: r.title,
+      url: r.url,
+      description: r.description,
+      learningResourceType: r.format,
+      educationalUse: r.theme,
+      audience: r.audience.map((a) => ({ '@type': 'Audience', audienceType: a })),
+      inLanguage: r.language || 'fr',
+      isAccessibleForFree: r.access !== 'Payant',
+      ...(r.license && !/non pr[ée]cis/i.test(r.license) && { license: r.license }),
+      ...(r.author && { author: { '@type': 'Person', name: r.author } }),
+      ...(r.organization && { publisher: { '@type': 'Organization', name: r.organization } }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'L’Exploratoire d’Octet', item: `${siteSettings.siteUrl}/ressources/` },
+        { '@type': 'ListItem', position: 3, name: r.title, item: url },
+      ],
+    },
+  ],
+};
+
+const faits: [string, string][] = [
+  ['Auteur ou organisme', byline(r)],
+  ['Origine', originLabel(r)],
+  ['Format', r.format],
+  ['Thématique', r.subtheme ? `${r.theme} › ${r.subtheme}` : r.theme],
+  ['Public', r.audience.join(', ')],
+  ['Accès', r.accessDetails ? `${r.access} (${r.accessDetails})` : r.access],
+  ['Licence', r.license],
+  ['Langue', r.language],
+  ['Site', host],
+];
+---
+
+<SiteLayout
+  title={`${r.title} | L’Exploratoire d’Octet`}
+  description={description}
+  headline={r.title}
+  eyebrow={`L’Exploratoire d’Octet · ${originLabel(r)}`}
+  intro={r.description}
+  image="/images/exploratoire-octet.webp"
+>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+
+  <nav class="prose-block" aria-label="Fil d’Ariane">
+    <a href="/ressources/">← Toutes les ressources de l’Exploratoire</a>
+  </nav>
+
+  <section class="prose-block" aria-labelledby="explo-pourquoi">
+    <h2 id="explo-pourquoi">Pourquoi nous la partageons</h2>
+    <p>{r.interest}</p>
+  </section>
+
+  <section class="prose-block" aria-labelledby="explo-fiche">
+    <h2 id="explo-fiche">En bref</h2>
+    <dl class="explo-facts">
+      {faits.filter(([, v]) => v).map(([label, valeur]) => (
+        <>
+          <dt>{label}</dt>
+          <dd>{valeur}</dd>
+        </>
+      ))}
+      <dt>Dernière vérification</dt>
+      <dd><time datetime={r.checkedAt}>{frDate(r.checkedAt)}</time></dd>
+    </dl>
+  </section>
+
+  <section class="prose-block explo-leave" aria-labelledby="explo-quitter">
+    <h2 id="explo-quitter">{r.origin === 'interne' ? 'Accéder à la ressource' : 'Vous allez quitter notre site'}</h2>
+    {r.origin === 'externe' && (
+      <div class="explo-notice">
+        <p>
+          Cette ressource est publiée par {byline(r)} sur {host}. Elle reste sous sa responsabilité : son contenu, ses conditions
+          d’utilisation et sa politique de confidentialité lui sont propres et peuvent avoir changé depuis notre vérification.
+        </p>
+        <p>Sa présence ici n’est ni une certification, ni un partenariat, ni une garantie permanente.</p>
+      </div>
+    )}
+    <p>
+      <a class="cta-button" href={r.url} rel="noopener noreferrer external" target="_blank" data-explo-sortie={r.slug}>
+        Ouvrir « {r.title} » sur {host}<span class="sr-only"> (nouvel onglet)</span> ↗
+      </a>
+    </p>
+  </section>
+
+  <section class="prose-block" aria-labelledby="explo-signaler">
+    <h2 id="explo-signaler">Un problème avec cette ressource ?</h2>
+    <p>Le lien ne fonctionne plus, le contenu a changé ou ne correspond plus à la description ? Dites-le nous, nous la revérifions.</p>
+    <div class="explo-report">
+      <button type="button" class="explo-link-button" data-explo-signaler={r.slug}>Signaler un lien cassé ou obsolète</button>
+      <a href={signaler}>Expliquer le problème par message</a>
+    </div>
+    <p class="explo-hint" role="status" data-explo-merci hidden>Merci, votre signalement anonyme est bien arrivé.</p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { envoyer } from '../../lib/exploratoire-client.mjs';
+  import { CLE_EXCLUSION } from '../../lib/observatoire.mjs';
+  import { ADMIN_URL } from '../../lib/observatoire-api';
+
+  const endpoint = `${ADMIN_URL}/api/public/lsdn/exploratoire-stats`;
+  const exclu = (() => { try { return Boolean(localStorage.getItem(CLE_EXCLUSION)); } catch { return false; } })();
+  const options = { exclu, hote: location.hostname, dev: import.meta.env.DEV };
+  const visite = () => (window as unknown as { lsdnVisite?: () => string | null }).lsdnVisite?.() ?? undefined;
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-explo-sortie]').forEach((lien) => {
+    // Clic gauche, milieu ou clavier : le lien s'ouvre de toute façon, la mesure part en parallèle.
+    const compter = () => envoyer(endpoint, { e: 'clic', s: lien.dataset.exploSortie, a: visite() }, options);
+    lien.addEventListener('click', compter);
+    lien.addEventListener('auxclick', (e) => { if (e.button === 1) compter(); });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-explo-signaler]').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      envoyer(endpoint, { e: 'signalement', s: bouton.dataset.exploSignaler }, options);
+      bouton.disabled = true;
+      bouton.textContent = 'Signalement envoyé';
+      const merci = bouton.closest('section')?.querySelector<HTMLElement>('[data-explo-merci]');
+      if (merci) merci.hidden = false;
+    });
+  });
+</script>

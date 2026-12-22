@@ -1,8 +1,13 @@
+---
+import { resources } from '../lib/exploratoire';
+
+const filtres = ['Tout', 'Articles', 'BD', 'Podcast', 'Lexique', 'Jeux', 'Alertes', ...(resources.length ? ['Exploratoire'] : []), 'Rubriques', 'Actions'];
+---
 <dialog id="command-palette" aria-labelledby="command-title">
   <div class="command-top"><div><span class="command-eyebrow">LE SINGE DU NUMÉRIQUE</span><h2 id="command-title">Un mot, une question, un doute ?</h2></div><button type="button" class="command-close" aria-label="Fermer la recherche">✕</button></div>
   <label class="command-label" for="command-input">Rechercher dans les ressources et les raccourcis</label>
   <input id="command-input" type="search" autocomplete="off" placeholder="SMS suspect, photos, mot de passe…" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" />
-  <div class="command-filters" role="group" aria-label="Type de résultat">{['Tout', 'Articles', 'BD', 'Lexique', 'Jeux', 'Alertes', 'Rubriques', 'Actions'].map((type) => <button type="button" data-kind={type} aria-pressed={type === 'Tout' ? 'true' : 'false'}>{type}</button>)}</div>
+  <div class="command-filters" role="group" aria-label="Type de résultat">{filtres.map((type) => <button type="button" data-kind={type} aria-pressed={type === 'Tout' ? 'true' : 'false'}>{type}</button>)}</div>
   <div class="command-scroll"><div id="command-suggestions"><p class="command-section">De quoi avez-vous besoin ?</p><div class="command-needs">{['Repérer une arnaque', 'Sécuriser mes comptes', 'Protéger mes photos', 'Accompagner mes enfants'].map(label => <button type="button" data-need={label}>{label} ↗</button>)}</div></div><p id="command-status" role="status" aria-live="polite"></p><ul id="command-results" role="listbox" aria-label="Résultats"></ul></div>
   <footer class="command-footer"><span>↑ ↓ parcourir · Entrée ouvrir · Échap fermer</span><span>🐒 À votre rythme</span></footer>
 </dialog>
