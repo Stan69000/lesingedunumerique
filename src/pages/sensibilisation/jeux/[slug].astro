@@ -43,7 +43,7 @@ const avisEndpoint = `${origineAdmin}/api/games/${encodeURIComponent(jeu.slug)}/
 const declarerHref = `/atelier/declarer/?jeu=${encodeURIComponent(jeu.slug)}`;
 // Commentaire libre : circuit à part, lu dans l'admin et jamais mêlé aux statistiques.
 const commentaireEndpoint = `${origineAdmin}/api/public/lsdn/jeux/${encodeURIComponent(jeu.slug)}/commentaire`;
-const atelierLiveHref = `/atelier/?jeu=${encodeURIComponent(jeu.slug)}`;
+const atelierHref = `/atelier/?jeu=${encodeURIComponent(jeu.slug)}`;
 
 // Questions facultatives de fin de partie : valeurs fermées du contrat v2
 // (feedback_submit, learned:* et context:*), formulations neutres.
@@ -108,13 +108,15 @@ const questionsFin = [
         <a href={jeu.embedUrl} class="cta-button cta-secondary" target="_blank" rel="noopener noreferrer">
           Ouvrir en plein écran
         </a>
-        {jeu.live && (
-          <a href={atelierLiveHref} class="cta-button cta-secondary">Animer un atelier connecté</a>
-        )}
+        <a href={atelierHref} class="cta-button cta-secondary">
+          {jeu.live ? 'Animer un atelier connecté' : 'Jouer en groupe'}
+        </a>
       </div>
-      {jeu.live && (
-        <p class="game-live">En atelier, projetez le jeu : chacun vote sur son téléphone avec Octet Live, sans compte ni nom.</p>
-      )}
+      <p class="game-live">
+        {jeu.live
+          ? 'En atelier, projetez le jeu : chacun vote sur son téléphone avec Octet Live, sans compte ni nom.'
+          : 'En classe ou en atelier : un code pour le groupe, une synthèse anonyme pour vous, sans compte ni nom.'}
+      </p>
     </article>
 
     <p class="atelier-bandeau" data-atelier-bandeau role="status" aria-live="polite" hidden></p>
