@@ -18,15 +18,23 @@ import { siteSettings } from '../config/site';
       <div data-don-intro>
         <p>Une fois, ou chaque mois&nbsp;: vous choisissez librement le montant.</p>
         <button type="button" class="cta-button" data-don-open hidden>Afficher le formulaire de don</button>
+        <p class="don-logo">
+          <span>Paiement géré par</span>
+          <img src="/images/paiement/helloasso-noir.svg" alt="HelloAsso" width="111" height="24" class="logo-clair" />
+          <img src="/images/paiement/helloasso-blanc.svg" alt="HelloAsso" width="111" height="24" class="logo-sombre" />
+        </p>
         <p class="don-note" data-don-note hidden>Le formulaire est fourni par HelloAsso, qui peut déposer ses propres cookies. Rien n’est chargé avant votre clic.</p>
       </div>
       <div class="don-apple" data-don-apple hidden>
-        <p>Apple Pay fonctionne seulement sur le site de HelloAsso.</p>
-        <a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" class="cta-button cta-secondary" aria-label="Donner avec Apple Pay (site de HelloAsso, ouvre un nouvel onglet)">Donner avec Apple Pay</a>
+        <p class="don-logo">
+          <img src="/images/paiement/apple-pay.svg" alt="Apple Pay" width="62" height="40" />
+          <span>Disponible sur le site de HelloAsso</span>
+        </p>
+        <a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" class="cta-button cta-secondary" aria-label="Donner sur HelloAsso (ouvre un nouvel onglet)">Donner sur HelloAsso</a>
       </div>
       <p role="status" data-don-status></p>
       <div class="don-frame" data-don-frame data-src={`${siteSettings.donUrl}/widget?view=form`} hidden></div>
-      <p><a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" aria-label="Donner sur le site de HelloAsso (ouvre un nouvel onglet)">Donner sur le site de HelloAsso</a></p>
+      <p data-don-lien><a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" aria-label="Donner sur le site de HelloAsso (ouvre un nouvel onglet)">Donner sur le site de HelloAsso</a></p>
     </section>
 
     <section class="don-infos" aria-labelledby="savoir-title">
@@ -57,7 +65,10 @@ import { siteSettings } from '../config/site';
   const applePay = (window as Window & { ApplePaySession?: { canMakePayments(): boolean } }).ApplePaySession;
   const blocApple = document.querySelector<HTMLElement>('[data-don-apple]');
   try {
-    if (blocApple && applePay?.canMakePayments()) blocApple.hidden = false;
+    if (blocApple && applePay?.canMakePayments()) {
+      blocApple.hidden = false;
+      document.querySelector<HTMLElement>('[data-don-lien]')?.toggleAttribute('hidden', true);
+    }
   } catch { /* Apple Pay indisponible : le bloc reste masqué. */ }
 
   const bouton = document.querySelector<HTMLButtonElement>('[data-don-open]');
@@ -85,7 +96,7 @@ import { siteSettings } from '../config/site';
         statut.textContent = '';
       });
 
-      statut.textContent = 'Chargement du formulaire… S’il ne s’affiche pas, utilisez le lien ci-dessous.';
+      statut.textContent = 'Chargement du formulaire… S’il ne s’affiche pas, donnez directement sur le site de HelloAsso.';
       iframe.src = src;
       cadre.append(iframe);
       cadre.hidden = false;
@@ -134,6 +145,26 @@ import { siteSettings } from '../config/site';
 
   .don-contribution strong {
     color: var(--text-main);
+  }
+
+  .don-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 1rem 0;
+  }
+
+  .don-logo img {
+    flex: none;
+  }
+
+  .logo-clair,
+  :global(body.light-mode) .logo-sombre {
+    display: none;
+  }
+
+  :global(body.light-mode) .logo-clair {
+    display: block;
   }
 
   .don-apple {
