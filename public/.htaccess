@@ -27,7 +27,13 @@ RewriteRule ^bd/extensions-de-navigateur-choisir-verifier-et-faire-le-menage/?$ 
 
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://admin.stan-bouchet.fr; media-src 'self' https://admin.stan-bouchet.fr https://lesignalclair.fr; frame-src 'self' https://www.helloasso.com https://paymenthub.helloassopay.com https://admin.stan-bouchet.fr https://www.openstreetmap.org https://challenges.cloudflare.com; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Un jour pour commencer, puis un an (31536000) : les navigateurs gardent cette règle en mémoire.
+  # Pas d'includeSubDomains : les certificats de mail. et webmail. ne couvrent pas ces adresses.
+  Header always set Strict-Transport-Security "max-age=86400"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://admin.stan-bouchet.fr; media-src 'self' https://admin.stan-bouchet.fr https://lesignalclair.fr; frame-src 'self' https://www.helloasso.com https://paymenthub.helloassopay.com https://admin.stan-bouchet.fr https://www.openstreetmap.org https://challenges.cloudflare.com; upgrade-insecure-requests"
 </IfModule>
 
 # Configuration du formulaire de contact pour O2Switch/PHP.
