@@ -18,12 +18,12 @@ def script(match):
     if is_lexique and lexique_src:
         client = (dist / lexique_src[1].lstrip('/')).read_text()
     if is_lexique and 'lexique-search' in tag and 'src=' not in tag:
-        client = re.sub(r'^<script[^>]*>|</script>$', '', tag)
+        client = re.sub(r'^<script[^>]*>|</script\b[^>]*>$', '', tag, flags=re.IGNORECASE)
     if src and not is_lexique:
         client = (dist / src[1].lstrip('/')).read_text()
     return ''
 
-html = re.sub(r'<script\b[^>]*>[\s\S]*?</script>', script, html)
+html = re.sub(r'<script\b[^>]*>[\s\S]*?</script\b[^>]*>', script, html, flags=re.IGNORECASE)
 assert client is not None, 'Build the Astro page first.'
 assert not re.search(r'\bimport\s', client), 'Client must be self-contained.'
 
