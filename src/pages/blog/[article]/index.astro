@@ -769,10 +769,11 @@ const articleSchema = {
                       <Content />
                     </div>
 
+                    <LettreInvitation source="article" />
+
                     <ProjectRelated topic={`${post.data.title} ${post.data.tags.join(" ")}`} />
                     <LexiqueRelated path={currentPath} />
                     <ShareButtons title={post.data.title} label="Partager cet article" />
-                    <LettreInvitation source="article" />
                   </article>
                 </main>
 

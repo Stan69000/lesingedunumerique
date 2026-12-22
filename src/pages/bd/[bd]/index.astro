@@ -103,6 +103,8 @@ const schema = {
     <LexiqueRelated path={Astro.url.pathname} />
   </section>
 
+  <LettreInvitation source="bd" />
+
   <ProjectRelated topic={`${planche.data.title} ${planche.data.tags.join(" ")}`} />
 
   <nav class="bd-nav" aria-label="Navigation entre les planches">
@@ -119,7 +121,6 @@ const schema = {
       </a>
     )}
   </nav>
-  <LettreInvitation source="bd" />
 </SiteLayout>
 
 <style>

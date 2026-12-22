@@ -200,6 +200,10 @@ const currentPath = Astro.url.pathname;
 
           <SearchDiscovery />
 
+          {inscriptionsOuvertes && (
+            <p class="home-lettre"><span aria-hidden="true">💌</span> Une fois par mois, Octet vous écrit. <a href="#lettre">Recevoir sa lettre</a></p>
+          )}
+
           <AventBanner />
 
           {(latestBd || latestPost || latestBrief) && (
@@ -245,6 +249,8 @@ const currentPath = Astro.url.pathname;
               </div>
             </section>
           )}
+
+          <LettreInvitation source="accueil" accent />
 
           <h2 class="sr-only" id="spaces-title">Les espaces du site</h2>
           <ul class="space-grid" aria-labelledby="spaces-title">
@@ -335,13 +341,6 @@ const currentPath = Astro.url.pathname;
         </div>
       </section>
 
-      {inscriptionsOuvertes && (
-        <section class="content-section">
-          <div class="container">
-            <LettreInvitation source="accueil" />
-          </div>
-        </section>
-      )}
     </main>
 
     <section class="content-section">
