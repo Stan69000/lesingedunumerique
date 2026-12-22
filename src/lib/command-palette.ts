@@ -23,7 +23,8 @@ export function scoreEntry(entry: SearchEntry, query: string): number {
   const title = normalizeSearch(entry.title);
   const description = normalizeSearch(entry.description);
   const body = normalizeSearch(entry.keywords);
-  let score = title.includes(phrase) ? 50 : 0;
+  // Un titre identique passe devant ceux qui contiennent seulement les mots cherchés.
+  let score = title === phrase ? 60 : title.includes(phrase) ? 50 : 0;
   let matches = 0;
   for (const word of words) {
     let weight = title.includes(word) ? 16 : description.includes(word) ? 8 : body.includes(word) ? 3 : 0;

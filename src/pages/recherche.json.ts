@@ -38,6 +38,8 @@ export async function GET() {
   }
   for (const item of lexique) entries.push({ title: item.terme, description: item.definition, type: 'Lexique', href: `/lexique/#${item.terme.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, keywords: `${item.aussi?.join(' ') ?? ''} ${'recherches' in item ? item.recherches?.join(' ') ?? '' : ''} ${item.situation} ${item.reflexe} ${item.theme}` });
   for (const game of jeux) entries.push({ title: game.name, description: game.description, type: 'Jeux', href: `/sensibilisation/jeux/${game.slug}/`, keywords: `${game.tags.join(' ')} ${libelles(game, 'theme').join(' ')} ${libelles(game, 'public').join(' ')} ${game.ageRange} ${game.bodyMd}` });
+  // Type à part : les « Rubriques » sont proposées d'office quand la recherche est vide.
+  for (const r of resources) entries.push({ title: r.title, description: r.description, type: 'Exploratoire', href: `/ressources/${r.slug}/`, keywords: `ressource externe ${r.theme} ${r.subtheme} ${r.author} ${r.organization} ${r.format} ${r.audience.join(' ')}` });
   for (const item of [{ href: '/', label: 'Accueil' }, ...footerNav]) entries.push({ title: item.label, description: RUBRIQUES[item.href]?.description ?? 'Explorer le site', type: 'Rubriques', href: item.href, keywords: `${mainNav.some(n => n.href === item.href) ? 'navigation' : ''} ${RUBRIQUES[item.href]?.keywords ?? ''}`.trim() });
   return new Response(JSON.stringify(entries.filter(e => !/^https?:\/\//.test(e.href))), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }
