@@ -55,7 +55,7 @@ const premiereDeLaLettre = new Set(
           <p><strong>Ça vous parle ?</strong> {entree.situation}</p>
           <p class="octet-reflexe"><strong>🐒 Le réflexe d’Octet</strong><br />{entree.reflexe}</p>
           {entree.source && <p><a href={entree.source.href} target="_blank" rel="noopener noreferrer">{entree.source.label} ↗</a></p>}
-          <a class="lexique-permalink" href={`#${ancre(entree.terme)}`} aria-label={`Lien direct vers ${entree.terme}`}>Lien vers ce mot</a>
+          <a class="lexique-permalink" href={`#${ancre(entree.terme)}`} aria-label={`Lien vers ce mot : ${entree.terme}`}>Lien vers ce mot</a>
           {(entree.liens?.length || entree.lien) && <div class="lexique-reading"><strong>Pour aller plus loin</strong><ul>{(entree.liens ?? (entree.lien ? [entree.lien] : [])).map(link => <li><a href={link.href}>{link.label} <span aria-hidden="true">→</span></a></li>)}</ul></div>}
         </dd>
       </div>

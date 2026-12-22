@@ -184,7 +184,10 @@ const itemListSchema = {
   .bd-card-title { display: block; margin-bottom: 12px; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
   .bd-card-date { display: block; }
   .bd-rss { margin-top: 40px; text-align: center; }
-  a:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  a:focus-visible, select:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
+  /* Ces deux cadres coupent ce qui dépasse : le contour du lien doit passer dedans, ou sur la carte. */
+  .bd-latest-preview:focus-visible { outline-offset: -8px; border-radius: 24px; }
+  .bd-card:has(.bd-card-link:focus-visible) { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 3px; }
   @media (max-width: 640px) {
     .bd-latest { grid-template-columns: 1fr; margin-bottom: 40px; }
     .bd-latest-preview { padding: 16px; }

@@ -50,9 +50,9 @@ L’Europe a donc choisi une approche basée sur **le niveau de risque**.
 
 ---
 
-# Quatre niveaux de risque
+## Quatre niveaux de risque
 
-## 🟢 Risque minimal ou faible
+### 🟢 Risque minimal ou faible
 
 C’est la très grande majorité des systèmes d’IA.
 
@@ -69,7 +69,7 @@ Autrement dit : **l’Europe ne demande pas une autorisation administrative chaq
 
 ---
 
-## 🟡 Risque lié à la transparence
+### 🟡 Risque lié à la transparence
 
 Ici, le problème n’est pas forcément que l’IA soit dangereuse.
 
@@ -89,7 +89,7 @@ Et cela va probablement devenir l’un des effets les plus visibles de l’AI Ac
 
 ---
 
-## 🟠 Haut risque
+### 🟠 Haut risque
 
 Là, les choses deviennent beaucoup plus sérieuses.
 
@@ -127,7 +127,7 @@ On y revient dans la chronologie.
 
 ---
 
-## 🔴 Risque inacceptable
+### 🔴 Risque inacceptable
 
 Certaines utilisations sont considérées comme tellement dangereuses pour les libertés fondamentales qu’elles sont tout simplement interdites.
 
@@ -145,7 +145,7 @@ Une nouvelle interdiction a également été ajoutée en 2026 concernant notamme
 
 ---
 
-# Pourquoi l’Europe a-t-elle créé l’AI Act ?
+## Pourquoi l’Europe a-t-elle créé l’AI Act ?
 
 Parce qu’une IA peut désormais faire beaucoup plus que vous proposer la prochaine chanson à écouter.
 
@@ -169,7 +169,7 @@ C’est plutôt :
 
 ---
 
-# Et pour nous, particuliers ?
+## Et pour nous, particuliers ?
 
 Premier point important :
 
@@ -213,7 +213,7 @@ Dans certaines situations, l’organisation devra pouvoir expliquer le rôle jou
 
 ---
 
-# Et pour les entreprises ?
+## Et pour les entreprises ?
 
 C’est évidemment là que l’impact réglementaire est le plus important.
 
@@ -284,7 +284,7 @@ Un outil de recrutement utilisant des données personnelles peut donc relever si
 
 ---
 
-# Et ChatGPT, Gemini, Claude et les autres ?
+## Et ChatGPT, Gemini, Claude et les autres ?
 
 L’AI Act prévoit également des règles spécifiques pour les **modèles d’IA à usage général**, souvent appelés GPAI pour *General Purpose AI*.
 
@@ -300,21 +300,21 @@ Des obligations supplémentaires existent pour les modèles présentant des risq
 
 ---
 
-# La chronologie : où en sommes-nous ?
+## La chronologie : où en sommes-nous ?
 
 Et c’est ici qu’il faut être particulièrement vigilant, car le calendrier a changé récemment.
 
-## 📅 2021 — La Commission propose le texte
+### 📅 2021 — La Commission propose le texte
 
 La Commission européenne présente son projet de règlement sur l’intelligence artificielle.
 
 Commence alors un long processus de négociation entre les institutions européennes.
 
-## 📅 2023 — Accord politique
+### 📅 2023 — Accord politique
 
 En décembre 2023, le Parlement européen et le Conseil trouvent un accord politique sur le futur règlement.
 
-## 📅 2024 — Adoption
+### 📅 2024 — Adoption
 
 Le texte définitif est adopté.
 
@@ -326,17 +326,17 @@ Mais « entrée en vigueur » ne signifie pas que toutes les obligations devienn
 
 L’Europe prévoit plusieurs étapes.
 
-## 📅 2 février 2025 — premières interdictions
+### 📅 2 février 2025 — premières interdictions
 
 Les principales pratiques d’IA considérées comme présentant un risque inacceptable deviennent interdites.
 
 Les premières dispositions autour de la compréhension et de la maîtrise de l’IA entrent également en application.
 
-## 📅 2 août 2025 — modèles d’IA généralistes
+### 📅 2 août 2025 — modèles d’IA généralistes
 
 Les règles concernant la gouvernance et les modèles d’IA à usage général deviennent applicables.
 
-## 📅 27 juillet 2026 — changement de dernière minute
+### 📅 27 juillet 2026 — changement de dernière minute
 
 Un élément important est arrivé juste avant la grande échéance de 2026.
 
@@ -348,7 +348,7 @@ Parmi ses effets : simplification de certaines obligations et surtout **report d
 
 C’est important, car de nombreux articles publiés avant cette modification indiquent toujours les anciennes dates.
 
-## 📅 2 août 2026 — nous y sommes
+### 📅 2 août 2026 — nous y sommes
 
 Depuis le **2 août 2026**, la majeure partie du règlement est applicable.
 
@@ -356,11 +356,11 @@ Les règles de transparence de l’article 50 sont notamment entrées en applica
 
 Mais contrairement au calendrier initial, les principales exigences concernant les IA dites « à haut risque » ont été repoussées.
 
-## 📅 2 décembre 2026
+### 📅 2 décembre 2026
 
 La nouvelle interdiction concernant notamment certaines IA permettant de générer sans consentement des contenus sexuels ou intimes artificiels doit entrer en application.
 
-## 📅 2 décembre 2027
+### 📅 2 décembre 2027
 
 Les obligations principales concernant les systèmes à haut risque de l’**annexe III** entreront en application.
 
@@ -375,7 +375,7 @@ Cela concerne notamment certains usages en matière de :
 * immigration ;
 * justice.
 
-## 📅 2 août 2028
+### 📅 2 août 2028
 
 Les obligations concernant les IA à haut risque intégrées dans certains produits réglementés entreront à leur tour en application.
 
@@ -383,7 +383,7 @@ Cela peut concerner par exemple certains équipements, dispositifs médicaux, ma
 
 ---
 
-# Et si une entreprise ne respecte pas les règles ?
+## Et si une entreprise ne respecte pas les règles ?
 
 L’AI Act prévoit des sanctions potentiellement importantes.
 
@@ -399,7 +399,7 @@ Mais le message est clair : **l’utilisation professionnelle de l’IA devient 
 
 ---
 
-# Est-ce une bonne ou une mauvaise nouvelle ?
+## Est-ce une bonne ou une mauvaise nouvelle ?
 
 Comme souvent avec le numérique : la réponse n’est pas complètement binaire.
 

@@ -33,7 +33,7 @@ const recherche = [jeu.name, jeu.description, jeu.intro, ...jeu.tags, ...publics
   .toLowerCase();
 ---
 
-<article
+<div
   class={`game-card ${accent} reveal ${revealDelay}`}
   role="listitem"
   data-jeu
@@ -85,4 +85,4 @@ const recherche = [jeu.name, jeu.description, jeu.intro, ...jeu.tags, ...publics
   <a class="cta-button cta-secondary" href={`/sensibilisation/jeux/${jeu.slug}/`}>
     Jouer<span class="sr-only"> à {jeu.name}</span>
   </a>
-</article>
+</div>
