@@ -14,6 +14,7 @@ import { siteSettings } from '../config/site';
   <div class="don-grid">
     <section class="prose-block don-form" aria-labelledby="don-title">
       <h2 id="don-title" tabindex="-1">Donner en ligne</h2>
+      <p class="don-contribution"><strong>Avant de payer, vérifiez le total.</strong> HelloAsso ajoute par défaut une contribution à votre don. Elle est facultative&nbsp;: vous pouvez la modifier ou la mettre à 0&nbsp;€.</p>
       <div data-don-intro>
         <p>Une fois, ou chaque mois&nbsp;: vous choisissez librement le montant.</p>
         <button type="button" class="cta-button" data-don-open hidden>Afficher le formulaire de don</button>
@@ -33,7 +34,7 @@ import { siteSettings } from '../config/site';
       <h3>À quoi sert votre don</h3>
       <p>À payer les frais d’hébergement et d’abonnement IA, à faire vivre le site et ses outils, et à créer de nouvelles ressources gratuites.</p>
       <h3>La contribution à HelloAsso</h3>
-      <p>Au moment de payer, HelloAsso propose d’ajouter une contribution pour son propre fonctionnement. Elle est facultative&nbsp;: vous pouvez la modifier ou la mettre à zéro.</p>
+      <p>HelloAsso ne prend aucun frais sur votre don et se finance grâce à cette contribution. Elle va à HelloAsso, pas à notre association. Son montant est rempli d’avance, mais vous restez libre de le changer ou de le mettre à zéro&nbsp;: nous recevrons votre don en entier dans tous les cas.</p>
       <h3>Pas de reçu fiscal pour le moment</h3>
       <p>L’association ne délivre pas de reçu fiscal aujourd’hui. Votre don n’ouvre donc pas droit à une réduction d’impôt.</p>
       <h3>Restez prudent</h3>
@@ -122,6 +123,17 @@ import { siteSettings } from '../config/site';
 
   .don-form h2:focus {
     outline: none;
+  }
+
+  .don-contribution {
+    margin: 0 0 1rem;
+    padding: 12px 14px;
+    border: 1px solid var(--brand-green);
+    border-radius: 12px;
+  }
+
+  .don-contribution strong {
+    color: var(--text-main);
   }
 
   .don-apple {
