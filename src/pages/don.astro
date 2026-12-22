@@ -19,6 +19,10 @@ import { siteSettings } from '../config/site';
         <button type="button" class="cta-button" data-don-open hidden>Afficher le formulaire de don</button>
         <p class="don-note" data-don-note hidden>Le formulaire est fourni par HelloAsso, qui peut déposer ses propres cookies. Rien n’est chargé avant votre clic.</p>
       </div>
+      <div class="don-apple" data-don-apple hidden>
+        <p>Apple Pay fonctionne seulement sur le site de HelloAsso.</p>
+        <a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" class="cta-button cta-secondary" aria-label="Donner avec Apple Pay (site de HelloAsso, ouvre un nouvel onglet)">Donner avec Apple Pay</a>
+      </div>
       <p role="status" data-don-status></p>
       <div class="don-frame" data-don-frame data-src={`${siteSettings.donUrl}/widget?view=form`} hidden></div>
       <p><a href={siteSettings.donUrl} target="_blank" rel="noopener noreferrer" aria-label="Donner sur le site de HelloAsso (ouvre un nouvel onglet)">Donner sur le site de HelloAsso</a></p>
@@ -48,6 +52,13 @@ import { siteSettings } from '../config/site';
 </SiteLayout>
 
 <script>
+  // Apple Pay vérifie le domaine de la page visitée : dans l’iframe HelloAsso, il s’ouvre puis se ferme aussitôt.
+  const applePay = (window as Window & { ApplePaySession?: { canMakePayments(): boolean } }).ApplePaySession;
+  const blocApple = document.querySelector<HTMLElement>('[data-don-apple]');
+  try {
+    if (blocApple && applePay?.canMakePayments()) blocApple.hidden = false;
+  } catch { /* Apple Pay indisponible : le bloc reste masqué. */ }
+
   const bouton = document.querySelector<HTMLButtonElement>('[data-don-open]');
   const note = document.querySelector<HTMLElement>('[data-don-note]');
   const intro = document.querySelector<HTMLElement>('[data-don-intro]');
@@ -111,6 +122,16 @@ import { siteSettings } from '../config/site';
 
   .don-form h2:focus {
     outline: none;
+  }
+
+  .don-apple {
+    margin: 1rem 0;
+  }
+
+  .don-apple a {
+    display: flex;
+    margin-top: 0.8rem;
+    text-align: center;
   }
 
   .don-note {
