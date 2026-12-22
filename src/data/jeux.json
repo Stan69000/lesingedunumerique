@@ -378,6 +378,38 @@
       "publishedAt": "2026-11-14"
     },
     {
+      "slug": "numerique-de-ma-vie",
+      "name": "Le numérique de ma vie",
+      "description": "Un questionnaire en six étapes sur vos appareils, vos mots de passe et vos usages, qui se termine par trois conseils personnalisés et un bilan à imprimer.",
+      "intro": "Faites le point sur votre vie numérique en cinq minutes. Vos réponses restent sur votre appareil.",
+      "ageRange": "Adultes et familles",
+      "tags": [
+        "bilan",
+        "mots de passe",
+        "vie privée",
+        "famille"
+      ],
+      "bodyMd": "**Cinq minutes pour faire le point, sans jugement.**\n\n## Six étapes\n\nVos appareils, vos mots de passe, les arnaques en ligne, votre vie privée, votre rapport aux écrans, et ce qui compte pour vous. Pas de bonne ou de mauvaise réponse : seulement un état des lieux honnête.\n\n## Trois conseils, pas trente\n\nÀ la fin, le bilan retient les trois actions les plus utiles pour vous, expliquées simplement. Vous pouvez l'imprimer ou l'enregistrer en PDF pour vous y remettre plus tard.\n\n**Sans inscription · Sans publicité · Vos réponses restent sur votre appareil**",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/numerique-de-ma-vie",
+      "cover": "/jeux/covers/numerique-de-ma-vie.webp",
+      "seoTitle": "Le numérique de ma vie : faites votre bilan numérique gratuit | Le Singe Du Numerique",
+      "seoDescription": "Un bilan gratuit et anonyme de vos habitudes numériques, avec trois conseils concrets à appliquer et un bilan à imprimer ou enregistrer en PDF.",
+      "audiences": [
+        "adultes",
+        "parents",
+        "seniors"
+      ],
+      "formats": [
+        "solo"
+      ],
+      "duration": "court",
+      "themes": [
+        "comptes",
+        "vie-privee"
+      ],
+      "publishedAt": "2026-12-22"
+    },
+    {
       "slug": "dossier-enfant",
       "name": "Ce qu'un inconnu pourrait deviner sur mon enfant",
       "description": "Un outil pour les parents : à partir de l'âge, des passions et des usages de votre enfant, voyez ce qu'un inconnu pourrait deviner en ligne, et surtout comment limiter ces traces.",
