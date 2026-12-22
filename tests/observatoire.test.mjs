@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {
   attribuer,
   codeAtelier,
+  etatSession,
+  lienReprise,
+  lireReprise,
   DUREE_VISITE_MS,
   evenementARelayer,
   jourParis,
@@ -94,6 +97,26 @@ test('code d’atelier : 6 caractères A-Z0-9, saisie tolérante', () => {
   assert.equal(codeAtelier(' ab12cd '), 'AB12CD');
   assert.equal(codeAtelier('AB1-2CD'), 'AB12CD');
   for (const faux of ['AB12C', 'AB12CDE', 'AB12C!', '', null, undefined, 123456]) assert.equal(codeAtelier(faux), null, String(faux));
+});
+
+test('lien de reprise : la clé reste après le #, relue telle quelle', () => {
+  const cle = 'a'.repeat(21) + '_-B9' + 'c'.repeat(18);
+  const lien = lienReprise('https://lesingedunumerique.fr', 'AB12CD', cle);
+  assert.equal(lien, `https://lesingedunumerique.fr/atelier/#reprise=AB12CD.${cle}`);
+  assert.deepEqual(lireReprise(new URL(lien).hash), { code: 'AB12CD', cle });
+  assert.deepEqual(lireReprise(`reprise=ab12cd.${cle}`), { code: 'AB12CD', cle });
+  for (const faux of ['', '#', '#reprise=', '#reprise=AB12CD', `#reprise=AB12C.${cle}`, '#reprise=AB12CD.court', `#reprise=AB12CD.${cle}<`, null]) {
+    assert.equal(lireReprise(faux), null, String(faux));
+  }
+});
+
+test('état de session : terminée, expirée ou ouverte', () => {
+  const t = Date.parse('2026-12-21T10:00:00Z');
+  assert.equal(etatSession({ endedAt: t - 1000, expiresAt: t + 3_600_000 }, t), 'termine');
+  assert.equal(etatSession({ endedAt: null, expiresAt: t - 1 }, t), 'expire');
+  assert.equal(etatSession({ endedAt: null, expiresAt: new Date(t - 1).toISOString() }, t), 'expire');
+  assert.equal(etatSession({ endedAt: null, expiresAt: t + 60_000 }, t), 'ouvert');
+  assert.equal(etatSession({ endedAt: null, expiresAt: '' }, t), 'ouvert');
 });
 
 test('QR code : SVG simple accepté, contenu actif refusé', () => {
