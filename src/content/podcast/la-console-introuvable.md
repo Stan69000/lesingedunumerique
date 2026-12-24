@@ -1,6 +1,7 @@
 ---
 title: "La console introuvable"
 description: "Une fausse boutique propose une console à prix cassé."
+themes: ["Les achats et ventes en ligne"]
 numero: 16
 ordre: 1
 noel: true

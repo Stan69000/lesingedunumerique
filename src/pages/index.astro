@@ -19,6 +19,7 @@ import ShareButtons from '../components/ShareButtons.astro';
 import { siteSettings } from '../config/site';
 import { estimateReadingTimeMinutes } from '../lib/reading-time';
 import { getPlanches, planchePath } from '../lib/bd';
+import { alaune, chansons } from '../lib/ondes';
 import { enPeriodeDeNoel, getEpisodes } from '../lib/podcast';
 import { getPublishedBriefs } from '../lib/briefs';
 import aLaUne from '../data/a-la-une.json';
@@ -63,14 +64,16 @@ const spaces = [
     cta: 'Lire les BD',
   },
   {
-    href: '/podcast/',
+    href: '/a-ecouter/',
     icon: '🎧',
     tone: 'blue',
-    name: 'Le podcast d’Octet',
+    name: 'À écouter',
     ...(enPeriodeDeNoel() ? { badge: 'Deux épisodes spécial Noël' } : {}),
-    what: 'Deux minutes pour vivre une arnaque de l’intérieur, et repartir avec le bon réflexe. Des histoires inventées, chacune avec sa transcription.',
-    meta: `${episodes.length} épisodes à écouter`,
-    cta: 'Écouter le podcast',
+    what: alaune
+      ? `Des chansons à reprendre ensemble, comme « ${alaune.titre} », et le podcast d’Octet : deux minutes pour vivre une arnaque de l’intérieur, et repartir avec le bon réflexe.`
+      : 'Le podcast d’Octet : deux minutes pour vivre une arnaque de l’intérieur, et repartir avec le bon réflexe. Des histoires inventées, chacune avec sa transcription.',
+    meta: `${chansons.length ? `${chansons.length} chanson${chansons.length > 1 ? 's' : ''} et ` : ''}${episodes.length} épisodes à écouter`,
+    cta: chansons.length ? 'Écouter' : 'Écouter le podcast',
   },
   {
     href: '/veille/',

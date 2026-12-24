@@ -6,6 +6,7 @@ import { getPublishedBriefs } from '../lib/briefs';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
 import { resources } from '../lib/exploratoire';
+import { chansonPath, chansons } from '../lib/ondes';
 import { episodePath, getEpisodes } from '../lib/podcast';
 
 // Mots que les visiteurs tapent et que le libellé du menu ne contient pas.
@@ -13,6 +14,7 @@ const RUBRIQUES: Record<string, { description: string; keywords?: string }> = {
   '/ressources/': { description: 'L’Exploratoire d’Octet : des ressources d’autres acteurs, vérifiées par l’association', keywords: 'catalogue médiation externe' },
   '/ressources/proposer/': { description: 'L’Exploratoire d’Octet : suggérer une ressource à l’association', keywords: 'recommander partager' },
   '/ressources/charte/': { description: 'L’Exploratoire d’Octet : comment les ressources sont choisies', keywords: 'critères vérification' },
+  '/a-ecouter/': { description: 'Les Ondes d’Octet : tout ce qui s’écoute sur le site', keywords: 'podcast chanson musique audio son écouter' },
   '/atelier/': { description: 'Mode atelier : animer un jeu en classe, en famille ou avec un groupe', keywords: 'animateur enseignant médiateur élèves séance code' },
 };
 
@@ -33,6 +35,7 @@ export async function GET() {
   for (const episode of await getEpisodes()) {
     entries.push({ title: episode.data.title, description: episode.data.description, type: 'Podcast', href: episodePath(episode), keywords: `podcast épisode audio écouter ${episode.body ?? ''}` });
   }
+  for (const c of chansons) entries.push({ title: c.titre, description: c.resume, type: 'Chansons', href: chansonPath(c), keywords: `chanson musique audio écouter paroles ${c.motsCles.join(' ')} ${c.themes.join(' ')} ${c.publics.join(' ')} ${c.reflexe} ${c.paroles}` });
   for (const fiche of await getFichesPubliees()) {
     entries.push({ title: fiche.data.title, description: fiche.data.description, type: 'Atelier', href: fichePath(fiche), keywords: `apps script automatisation association ${fiche.data.services.join(' ')} ${fiche.body ?? ''}` });
   }

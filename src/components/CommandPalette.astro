@@ -1,7 +1,8 @@
 ---
+import { chansons } from '../lib/ondes';
 import { resources } from '../lib/exploratoire';
 
-const filtres = ['Tout', 'Articles', 'BD', 'Podcast', 'Lexique', 'Jeux', 'Alertes', ...(resources.length ? ['Exploratoire'] : []), 'Rubriques', 'Actions'];
+const filtres = ['Tout', 'Articles', 'BD', 'Podcast', ...(chansons.length ? ['Chansons'] : []), 'Lexique', 'Jeux', 'Alertes', ...(resources.length ? ['Exploratoire'] : []), 'Rubriques', 'Actions'];
 ---
 <dialog id="command-palette" aria-labelledby="command-title">
   <div class="command-top"><div><span class="command-eyebrow">LE SINGE DU NUMÉRIQUE</span><h2 id="command-title">Un mot, une question, un doute ?</h2></div><button type="button" class="command-close" aria-label="Fermer la recherche">✕</button></div>

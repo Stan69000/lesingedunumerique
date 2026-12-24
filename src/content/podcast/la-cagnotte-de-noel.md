@@ -1,6 +1,7 @@
 ---
 title: "La cagnotte de Noël"
 description: "Une fausse collecte solidaire arrive par mail."
+themes: ["Les faux messages"]
 numero: 17
 ordre: 2
 noel: true

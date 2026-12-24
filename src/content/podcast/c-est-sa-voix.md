@@ -1,6 +1,7 @@
 ---
 title: "C’est sa voix"
 description: "Hélène reçoit un message vocal de Lucas qui réclame un virement. Une voix peut être imitée par IA."
+themes: ["Les voix imitées par l’IA"]
 numero: 15
 ordre: 6
 noel: false

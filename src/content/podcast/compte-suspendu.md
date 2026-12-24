@@ -1,6 +1,7 @@
 ---
 title: "Compte suspendu"
 description: "Un mail annonce une suspension sous 24 heures. Claire a le doigt sur « Cliquez ici »."
+themes: ["Les faux sites de connexion"]
 numero: 3
 ordre: 8
 noel: false

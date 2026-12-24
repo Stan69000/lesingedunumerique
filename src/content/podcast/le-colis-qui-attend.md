@@ -1,6 +1,7 @@
 ---
 title: "Le colis qui attend"
 description: "Un SMS réclame 1,99 € pour débloquer une livraison. Karim sort sa carte."
+themes: ["Les faux messages"]
 numero: 2
 ordre: 7
 noel: false

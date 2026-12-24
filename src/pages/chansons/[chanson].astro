@@ -1,0 +1,176 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DefiOctet from '../../components/ondes/DefiOctet.astro';
+import Ecouter from '../../components/ondes/Ecouter.astro';
+import { chansonPath, chansons, chansonsLiees, dureeLisible, mediaUrl, pisteDe, resoudreTout, telechargementUrl, titreDeChanson, type Chanson } from '../../lib/ondes';
+import { dureeIso } from '../../lib/podcast';
+import { publisherRef } from '../../lib/schema-org';
+import { siteSettings } from '../../config/site';
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import '../../styles/ondes.css';
+
+export function getStaticPaths() {
+  return chansons.map((c) => ({ params: { chanson: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Chanson };
+const titre = titreDeChanson(c);
+const strophes = c.paroles.trim().split(/\n\s*\n/);
+const associes = await resoudreTout(c.relations);
+const retours = chansonsLiees(`chanson:${c.slug}`).filter((x) => !associes.some((a) => a.href === chansonPath(x)));
+const pistes = [...associes, ...retours.map((x) => ({ href: chansonPath(x), titre: x.titre, type: 'Chanson', note: '' }))];
+const image = c.pochette ? mediaUrl(c.pochette.fichier) : '/ondes/octet-casque-1200.webp';
+const mo = (n: number) => `${(n / 1_000_000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Mo`;
+const LIEN = { spotify: /^https:\/\/open\.spotify\.com\//, apple: /^https:\/\/music\.apple\.com\//, deezer: /^https:\/\/(?:www\.)?deezer\.com\/|^https:\/\/link\.deezer\.com\// };
+const plateformes = ([['Spotify', c.liens.spotify, LIEN.spotify], ['Apple Music', c.liens.apple, LIEN.apple], ['Deezer', c.liens.deezer, LIEN.deezer]] as const).filter(([, url, forme]) => forme.test(url ?? ''));
+const video = /^[A-Za-z0-9_-]{11}$/.test(c.liens.youtube) ? c.liens.youtube : '';
+const extras = ([['Version instrumentale', 'instrumental', c.instrumental], ['Version karaoké', 'karaoke', c.karaoke]] as const)
+  .flatMap(([nom, v, f]) => (f ? [{ nom, piste: { ...pisteDe(titre), v, titre: `${c.titre} (${nom.toLowerCase()})`, src: mediaUrl(f.fichier), duree: f.duree ?? c.duree } }] : []));
+const description = `${c.resume.slice(0, 110).replace(/\s+\S*$/, '')}… Une chanson d’Octet à écouter, avec ses paroles.`;
+const url = new URL(chansonPath(c), siteSettings.siteUrl).toString();
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'MusicRecording', name: c.titre, description: c.resume, url, inLanguage: 'fr-FR', duration: dureeIso(c.duree), genre: c.style, datePublished: c.publieeLe,
+    image: new URL(image, siteSettings.siteUrl).toString(), isAccessibleForFree: true, byArtist: { '@type': 'MusicGroup', name: c.interprete }, publisher: publisherRef,
+    audio: { '@type': 'AudioObject', contentUrl: new URL(mediaUrl(c.audio.fichier), siteSettings.siteUrl).toString(), encodingFormat: 'audio/mpeg', duration: dureeIso(c.duree) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'À écouter', item: `${siteSettings.siteUrl}/a-ecouter/` },
+    { '@type': 'ListItem', position: 2, name: 'Chansons', item: `${siteSettings.siteUrl}/chansons/` },
+    { '@type': 'ListItem', position: 3, name: c.titre, item: url },
+  ] },
+];
+---
+<SiteLayout title={`${c.titre} | Les chansons d’Octet`} description={description} headline={c.titre} image={image} shareTitle={`${c.titre} — Les chansons d’Octet`}>
+  <section slot="bandeau" class="ondes-hero ondes-fiche-tete">
+    <img class="ondes-fiche-pochette" src={image} alt={c.pochette?.alt ?? 'Octet, casque sur les oreilles.'} width="620" height="620" fetchpriority="high" />
+    <div>
+      <p class="ondes-etiquette"><a href="/chansons/">Les chansons d’Octet</a></p>
+      <h1>{c.titre}</h1>
+      <p class="ondes-fiche-interprete">{c.interprete} <span>(nom artistique)</span></p>
+      <p class="ondes-hero-intro">{c.resume}</p>
+      <dl class="ondes-fiche-infos">
+        {c.publics.length > 0 && <div><dt>Public</dt><dd>{c.publics.join(', ')}</dd></div>}
+        {c.themes.length > 0 && <div><dt>Thème</dt><dd>{c.themes.join(', ')}</dd></div>}
+        {c.style && <div><dt>Style</dt><dd>{c.style}</dd></div>}
+        <div><dt>Durée</dt><dd>{dureeLisible(c.duree)}</dd></div>
+      </dl>
+      <div class="ondes-actions">
+        <Ecouter piste={pisteDe(titre)} libelle="Écouter la chanson" />
+        <a class="ondes-bouton" href="#paroles">Lire les paroles</a>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+
+  <div class="ondes-page ondes-fiche" data-fiche={c.slug}>
+    <aside class="ondes-reflexe" aria-labelledby="reflexe-titre">
+      <h2 id="reflexe-titre">Le réflexe à retenir</h2>
+      <p>{c.reflexe}</p>
+    </aside>
+
+    {c.reperes.length > 0 && (
+      <div class="ondes-suivi" data-suivi={JSON.stringify(c.reperes)} aria-hidden="true" hidden><p data-ligne></p><p data-suivante></p></div>
+    )}
+
+    <section id="paroles" aria-labelledby="paroles-titre" data-vue="paroles">
+      <h2 class="ondes-h2" id="paroles-titre">Paroles</h2>
+      <div class="ondes-paroles">{strophes.map((s) => <p>{s}</p>)}</div>
+    </section>
+
+    {c.activite && c.activite.etapes.length > 0 && (
+      <section id="activite" class="ondes-activite" aria-labelledby="activite-titre" data-vue="activite">
+        <h2 class="ondes-h2" id="activite-titre">{c.activite.titre}</h2>
+        <ol>{c.activite.etapes.map((e) => <li><strong>{e.titre}</strong><p>{e.texte}</p></li>)}</ol>
+        {c.activite.adulte && <p class="ondes-adulte"><strong>Conseil aux adultes :</strong> {c.activite.adulte}</p>}
+      </section>
+    )}
+
+    <section class="ondes-emporter" aria-labelledby="emporter-titre">
+      <h2 class="ondes-h2" id="emporter-titre">À emporter</h2>
+      <div class="ondes-actions">
+        <button type="button" class="ondes-bouton ondes-js" data-imprimer>Imprimer les paroles et l’activité</button>
+        {extras.map((x) => <Ecouter piste={x.piste} libelle={x.nom} />)}
+        {c.telechargement && <a class="ondes-bouton" href={telechargementUrl(c.audio.fichier)} data-evenement="telechargement">Télécharger la chanson (MP3, {mo(c.audio.taille)})</a>}
+        {c.fiche && <a class="ondes-bouton" href={telechargementUrl(c.fiche.fichier)} data-evenement="fiche">Fiche pédagogique (PDF, {mo(c.fiche.taille)})</a>}
+      </div>
+      {plateformes.length > 0 && (
+        <><h3>Sur les plateformes</h3><ul class="ondes-themes" role="list">{plateformes.map(([nom, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer" data-evenement="plateforme">{nom}<span class="ondes-sr"> (nouvel onglet)</span></a></li>)}</ul></>
+      )}
+    </section>
+
+    {video && (
+      <section class="ondes-video" aria-labelledby="video-titre">
+        <h2 class="ondes-h2" id="video-titre">La vidéo</h2>
+        <div class="ondes-video-cadre" data-video={video} data-titre={c.titre}>
+          <img src={image} alt="" loading="lazy" width="620" height="620" />
+          <button type="button" class="ondes-ecouter ondes-js">Charger la vidéo YouTube</button>
+        </div>
+        <p class="ondes-mention">La vidéo est hébergée par YouTube (Google), qui peut alors déposer des traceurs et recevoir votre adresse IP. Rien n’est chargé avant votre clic. <a href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener noreferrer">Voir sur YouTube (nouvel onglet)</a></p>
+      </section>
+    )}
+
+    {c.defi && <DefiOctet chanson={c} surFiche />}
+
+    {pistes.length > 0 && (
+      <section aria-labelledby="pistes-titre">
+        <h2 class="ondes-h2" id="pistes-titre">Pour aller plus loin</h2>
+        <ul class="ondes-pistes" role="list">{pistes.map((p) => <li><span>{p.type}</span><a href={p.href}>{p.titre}</a>{p.note && <p>{p.note}</p>}</li>)}</ul>
+      </section>
+    )}
+
+    <section class="ondes-credits" aria-labelledby="credits-titre">
+      <h2 id="credits-titre">Crédits et transparence</h2>
+      <p class="ondes-mention">{c.credits}</p>
+      <p class="ondes-mention">{c.mentionIa}</p>
+    </section>
+  </div>
+</SiteLayout>
+
+<script>
+  import { mesurer } from '../../lib/ondes-lecteur';
+  import { surLecture } from '../../lib/ondes-vue';
+
+  const fiche = document.querySelector<HTMLElement>('[data-fiche]');
+  if (fiche) {
+    const slug = fiche.dataset.fiche!;
+    const faits = new Set<string>();
+    const noter = (e: string) => { if (!faits.has(e)) { faits.add(e); mesurer('chanson', slug, e); } };
+
+    for (const bloc of fiche.querySelectorAll<HTMLElement>('[data-vue]')) surLecture(bloc, () => noter(bloc.dataset.vue!));
+    for (const lien of fiche.querySelectorAll<HTMLElement>('[data-evenement]')) lien.addEventListener('click', () => noter(lien.dataset.evenement!));
+    fiche.querySelector('[data-imprimer]')?.addEventListener('click', () => window.print());
+    window.addEventListener('beforeprint', () => noter('impression'));
+    document.querySelector('[data-share-widget]')?.addEventListener('click', (e) => { if ((e.target as Element).closest('button')) noter('partage'); });
+
+    const cadre = fiche.querySelector<HTMLElement>('[data-video]');
+    const affiche = cadre?.innerHTML ?? '';
+    const armer = () => cadre?.querySelector('button')?.addEventListener('click', () => {
+      document.dispatchEvent(new Event('ondes:pause'));
+      for (const son of document.querySelectorAll('audio')) son.pause();
+      const video = document.createElement('iframe');
+      video.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cadre.dataset.video!)}?autoplay=1&rel=0`;
+      video.title = `Vidéo : ${cadre.dataset.titre}`;
+      video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      video.referrerPolicy = 'strict-origin-when-cross-origin';
+      video.allowFullscreen = true;
+      cadre.replaceChildren(video);
+      video.focus();
+      noter('video');
+    });
+    armer();
+    // Relancer un son retire la vidéo : les deux ne jouent jamais ensemble.
+    const retirer = () => { if (cadre?.querySelector('iframe')) { cadre.innerHTML = affiche; armer(); } };
+    document.addEventListener('ondes:lecture', retirer);
+    document.addEventListener('play', retirer, true);
+
+    const suivi = fiche.querySelector<HTMLElement>('[data-suivi]');
+    if (suivi) {
+      const reperes = JSON.parse(suivi.dataset.suivi!) as { t: number; texte: string }[];
+      document.addEventListener('ondes:temps', (e) => {
+        const { t, s, position, joue } = (e as CustomEvent<{ t: string; s: string; position: number; joue: boolean }>).detail;
+        const i = t === 'chanson' && s === slug ? reperes.findLastIndex((r) => r.t <= position) : -1;
+        suivi.hidden = i < 0 || (!joue && position === 0);
+        suivi.querySelector('[data-ligne]')!.textContent = reperes[i]?.texte ?? '';
+        suivi.querySelector('[data-suivante]')!.textContent = reperes[i + 1]?.texte ?? '';
+      });
+    }
+  }
+</script>

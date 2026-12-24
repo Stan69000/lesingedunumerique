@@ -53,6 +53,7 @@ const schema = {
   partOfSeries: { '@type': 'PodcastSeries', name: podcastSettings.title, url: `${siteSettings.siteUrl}/podcast/` },
   publisher: { '@type': 'Organization', name: siteSettings.siteName, url: siteSettings.siteUrl },
 };
+import ChansonsLiees from '../../../components/ondes/ChansonsLiees.astro';
 import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 ---
 
@@ -72,7 +73,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 
   <section class="ep-player" aria-labelledby="ep-player-title">
     <h2 id="ep-player-title" class="sr-only">Écouter l’épisode</h2>
-    <audio controls preload="none" src={audioEcoute(data.audio)} aria-label={`Écouter l’épisode « ${data.title} »`}></audio>
+    <audio controls preload="none" data-mesure={JSON.stringify({ t: 'podcast', s: episode.id, duree: data.duree })} src={audioEcoute(data.audio)} aria-label={`Écouter l’épisode « ${data.title} »`}></audio>
     <p class="ep-meta">
       <span>Durée : {dureeLisible(data.duree)}</span>
       <a href={data.audio} download>Télécharger le MP3<span class="sr-only"> de « {data.title} »</span></a>
@@ -93,6 +94,8 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
       <a href={lien.href}>{lien.titre} →</a>
     </aside>
   )}
+
+  <ChansonsLiees id={`podcast:${episode.id}`} />
 
   <section class="ep-transcription" id="transcription" aria-labelledby="ep-transcription-title">
     <h2 id="ep-transcription-title">Transcription</h2>

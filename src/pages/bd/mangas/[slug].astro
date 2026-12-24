@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ChansonsLiees from '../../../components/ondes/ChansonsLiees.astro';
 import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import MangaReader from '../../../components/MangaReader.astro';
@@ -18,5 +19,6 @@ const { title, description, cover, elements, pdf } = manga.data;
   <p><a href="/bd/mangas/">Voir tous les mangas</a></p>
   <MangaReader elements={elements} />
   {pdf && <p><a href={pdf} download>Télécharger {title} (PDF)</a></p>}
+  <ChansonsLiees id={`mangas:${manga.id}`} />
   <LettreInvitation source="manga" />
 </SiteLayout>

@@ -7,6 +7,7 @@ import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { inscriptionsOuvertes } from '../config/newsletter';
 import { editions } from '../lib/newsletter-editions';
 import { adresseEdition } from '../lib/newsletter.mjs';
+import { chansonPath, chansons } from '../lib/ondes';
 import { episodePath, getEpisodes } from '../lib/podcast';
 
 export async function GET() {
@@ -24,7 +25,9 @@ export async function GET() {
     '/contact/',
     '/blog/',
     '/bd/',
+    '/a-ecouter/',
     '/podcast/',
+    ...(chansons.length ? ['/chansons/'] : []),
     '/veille/',
     '/veille/briefs/',
     '/sensibilisation/',
@@ -56,6 +59,7 @@ export async function GET() {
     ...staticPaths.map((path) => new URL(path, siteSettings.siteUrl).toString()),
     ...posts.map((post) => new URL(`/blog/${post.id}/`, siteSettings.siteUrl).toString()),
     ...planches.map((planche) => new URL(`/bd/${planche.id}/`, siteSettings.siteUrl).toString()),
+    ...chansons.map((c) => new URL(chansonPath(c), siteSettings.siteUrl).toString()),
     ...episodes.map((episode) => new URL(episodePath(episode), siteSettings.siteUrl).toString()),
     ...jeux.map((jeu) => new URL(jeuPath(jeu.slug), siteSettings.siteUrl).toString()),
     ...editions.map((edition) => new URL(adresseEdition(edition), siteSettings.siteUrl).toString()),

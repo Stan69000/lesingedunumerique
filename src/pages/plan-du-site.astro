@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { inscriptionsOuvertes } from '../config/newsletter';
 import { editions } from '../lib/newsletter-editions';
+import { chansonPath, chansons } from '../lib/ondes';
 import { getFichesPubliees } from '../lib/atelier';
 const atelierOuvert = (await getFichesPubliees()).length > 0;
 ---
@@ -21,6 +22,8 @@ const atelierOuvert = (await getFichesPubliees()).length > 0;
       <li><a href="/ressources/">L’Exploratoire d’Octet</a></li>
       <li><a href="/blog/">Articles et guides</a></li>
       <li><a href="/bd/">Les BD d’Octet</a></li>
+      <li><a href="/a-ecouter/">À écouter : les Ondes d’Octet</a></li>
+      {chansons.length > 0 && <li><a href="/chansons/">Les chansons d’Octet</a><ul>{chansons.map((c) => <li><a href={chansonPath(c)}>{c.titre}</a></li>)}</ul></li>}
       <li><a href="/podcast/">Le podcast d’Octet</a></li>
       <li><a href="/veille/">Alertes arnaques</a></li>
       <li><a href="/sensibilisation/">Jeux</a></li>

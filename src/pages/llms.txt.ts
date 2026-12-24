@@ -6,6 +6,7 @@ import { siteSettings } from '../config/site';
 import { podcastSettings } from '../config/podcast';
 import { dureeLisible, episodePath, getEpisodes } from '../lib/podcast';
 import { POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../lib/point-du-jour.mjs';
+import { chansonPath, chansons } from '../lib/ondes';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
 import { inscriptionsOuvertes } from '../config/newsletter';
 import { editions } from '../lib/newsletter-editions';
@@ -47,6 +48,7 @@ ${signalClair ? lien(signalClair.name, signalClair.href, `veille arnaques et cyb
 
 Le podcast d’Octet (« ${podcastSettings.title} ») : de courtes histoires audio, d’une à trois minutes, pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Histoires fictives, sujets choisis et vérifiés par l’association, scénarios écrits avec l’aide de l’IA, voix générées par IA. Chaque épisode a sa transcription. Tous les épisodes sont sur le site ; sur les plateformes, un nouvel épisode sort chaque jeudi.
 
+- [À écouter](${url('/a-ecouter/')}): tout ce qui s’écoute sur le site, au même endroit.
 - [Le podcast d’Octet](${url('/podcast/')}): tous les épisodes, à écouter sur le site avec leur transcription.
 - [Flux RSS du podcast](${url(podcastSettings.feedPath)})
 ${apple ? `- [Le podcast d’Octet sur Apple Podcasts](${apple})` : ''}
@@ -56,6 +58,13 @@ ${episodes.map((e) => lien(e.data.title, url(episodePath(e)), `${e.data.descript
 - [Le point du jour sur Apple Podcasts](${POINT_DU_JOUR_APPLE})
 - [Le point du jour sur Spotify](${POINT_DU_JOUR_SPOTIFY})
 
+${chansons.length ? `## Chansons
+
+Les chansons d’Octet : de la musique pour garder les bons réflexes en ligne, avec paroles et activités. Musiques et voix générées par IA, paroles travaillées et relues par l’association. Écoute gratuite sur le site.
+
+${chansons.map((c) => lien(c.titre, url(chansonPath(c)), `${c.resume} (${dureeLisible(c.duree)}, paroles incluses)`)).join('\n')}
+- [Toutes les chansons](${url('/chansons/')})
+` : ''}
 ## Jeux de sensibilisation
 
 Jeux gratuits, sans compte, qui se jouent dans le navigateur.

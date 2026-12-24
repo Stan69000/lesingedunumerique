@@ -1,6 +1,7 @@
 ---
 title: "La photo introuvable"
 description: "Une synchronisation a été prise pour une sauvegarde. La photo a disparu."
+themes: ["Les pannes et les pertes"]
 numero: 12
 ordre: 12
 noel: false

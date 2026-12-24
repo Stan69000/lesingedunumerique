@@ -58,6 +58,9 @@ jobs:
       - name: Liens internes et sitemap
         run: npm run test:liens
 
+      - name: Les Ondes d’Octet (catalogue, mesure, aucun brouillon en ligne)
+        run: npm run test:ondes
+
       - name: Secret scan (gitleaks CLI)
         run: |
           set -euo pipefail

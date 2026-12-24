@@ -167,6 +167,9 @@ const podcast = defineCollection({
     sortie: z.coerce.date(),
     bd: z.string().regex(/^[a-z0-9-]+$/).optional(),
     manga: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    // Filtres de la page « À écouter », sans effet sur le flux des plateformes.
+    themes: z.array(z.string().min(1)).default([]),
+    publics: z.array(z.enum(['Primaire', 'Collège', 'Lycée', 'Familles', 'Adultes', 'Seniors'])).default([]),
     carnet: z.string().min(1),
     defi: z.string().min(1),
     draft: z.boolean().default(false),
