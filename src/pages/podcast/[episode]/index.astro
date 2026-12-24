@@ -5,7 +5,7 @@ import LettreInvitation from '../../../components/newsletter/LettreInvitation.as
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../../config/site';
 import { podcastSettings } from '../../../config/podcast';
-import { audioEcoute, dureeIso, dureeLisible, episodePath, getEpisodes } from '../../../lib/podcast';
+import { dureeIso, dureeLisible, episodePath, getEpisodes } from '../../../lib/podcast';
 import { planchePath } from '../../../lib/bd';
 import { mangaPath } from '../../../lib/mangas';
 
@@ -53,6 +53,9 @@ const schema = {
   partOfSeries: { '@type': 'PodcastSeries', name: podcastSettings.title, url: `${siteSettings.siteUrl}/podcast/` },
   publisher: { '@type': 'Organization', name: siteSettings.siteName, url: siteSettings.siteUrl },
 };
+import '../../../styles/ondes.css';
+import Ecouter from '../../../components/ondes/Ecouter.astro';
+import { pisteDe, titreDePodcast } from '../../../lib/ondes';
 import ChansonsLiees from '../../../components/ondes/ChansonsLiees.astro';
 import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 ---
@@ -73,7 +76,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
 
   <section class="ep-player" aria-labelledby="ep-player-title">
     <h2 id="ep-player-title" class="sr-only">Écouter l’épisode</h2>
-    <audio controls preload="none" data-mesure={JSON.stringify({ t: 'podcast', s: episode.id, duree: data.duree })} src={audioEcoute(data.audio)} aria-label={`Écouter l’épisode « ${data.title} »`}></audio>
+    <Ecouter piste={pisteDe(titreDePodcast(episode, 0))} libelle="Écouter l’épisode" />
     <p class="ep-meta">
       <span>Durée : {dureeLisible(data.duree)}</span>
       <a href={data.audio} download>Télécharger le MP3<span class="sr-only"> de « {data.title} »</span></a>
@@ -134,7 +137,6 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .ep-back a { color: var(--accent); text-underline-offset: 4px; }
   .ep-player { margin: 24px 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-card); }
-  .ep-player audio { display: block; width: 100%; }
   .ep-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; color: var(--text-muted); font-size: .95rem; }
   .ep-meta a { color: var(--accent); text-underline-offset: 4px; }
   .ep-mention { margin: 16px 0 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--code-bg); font-size: .95rem; }
@@ -158,7 +160,7 @@ import PodcastPlatforms from '../../../components/PodcastPlatforms.astro';
   .ep-abonnement p { margin: 0 0 16px; color: var(--text-muted); }
   .ep-feedback { margin-top: 32px; text-align: center; color: var(--text-muted); }
   .ep-feedback a { color: var(--accent); }
-  a:focus-visible, audio:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
   @media (max-width: 640px) {
     .ep-player { padding: 18px; }
     .ep-nav { grid-template-columns: 1fr; }

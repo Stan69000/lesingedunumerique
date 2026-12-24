@@ -233,18 +233,6 @@ export function demarrerLecteur(barre: HTMLElement): void {
   document.addEventListener('play', (e) => { if (e.target !== audio && voulu) pause(); }, true);
   document.addEventListener('ondes:pause', () => { if (voulu) pause(); });
 
-  // Les pages du podcast gardent le lecteur du navigateur : même mesure, mêmes règles.
-  for (const natif of document.querySelectorAll<HTMLAudioElement>('audio[data-mesure]')) {
-    const p = JSON.parse(natif.dataset.mesure!) as Pick<Piste, 't' | 's' | 'duree'>;
-    let clic = false;
-    natif.addEventListener('play', () => { if (!clic) mesurer(p.t, p.s, 'clic'); clic = true; });
-    natif.addEventListener('playing', () => mesure(p)?.lecture(natif.currentTime));
-    natif.addEventListener('seeking', () => mesure(p)?.deplacement(natif.currentTime));
-    natif.addEventListener('timeupdate', () => { if (!natif.paused && !natif.seeking) mesure(p)?.avance(natif.currentTime); });
-    natif.addEventListener('ended', () => mesure(p)?.fin());
-    natif.addEventListener('error', () => mesurer(p.t, p.s, 'erreur'));
-  }
-
   bouton.addEventListener('click', basculer);
   $('reessayer').addEventListener('click', () => {
     if (!piste) return;

@@ -2,11 +2,12 @@
 import { jsonLd } from '../../lib/markdown-sur.mjs';
 import LettreInvitation from '../../components/newsletter/LettreInvitation.astro';
 import '../../styles/ondes.css';
-import { chansons } from '../../lib/ondes';
+import { chansons, pisteDe, titreDePodcast } from '../../lib/ondes';
+import Ecouter from '../../components/ondes/Ecouter.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../config/site';
 import { podcastSettings } from '../../config/podcast';
-import { audioEcoute, dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
+import { dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
 import PointDuJour from '../../components/ondes/PointDuJour.astro';
 import PodcastPlatforms from '../../components/PodcastPlatforms.astro';
 
@@ -91,7 +92,7 @@ const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[
           <li class="pod-card">
             <h3><a href={episodePath(episode)}>{episode.data.title}</a></h3>
             <p class="pod-card-desc">{episode.data.description}</p>
-            <audio controls preload="none" data-mesure={JSON.stringify({ t: 'podcast', s: episode.id, duree: episode.data.duree })} src={audioEcoute(episode.data.audio)} aria-label={`Écouter l’épisode « ${episode.data.title} »`}></audio>
+            <Ecouter piste={pisteDe(titreDePodcast(episode, 0))} class="pod-ecouter" />
             <p class="pod-card-meta">
               <span>{dureeLisible(episode.data.duree)}</span>
               <span aria-hidden="true">·</span>
@@ -110,13 +111,6 @@ const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[
 </SiteLayout>
 
 <script>
-  // Un seul épisode à la fois : lancer un lecteur met les autres en pause.
-  document.addEventListener('play', (event) => {
-    for (const audio of document.querySelectorAll('audio')) {
-      if (audio !== event.target) audio.pause();
-    }
-  }, true);
-
   for (const button of document.querySelectorAll<HTMLButtonElement>('.pod-copy')) {
     button.addEventListener('click', async () => {
       const url = button.dataset.copy;
@@ -159,12 +153,12 @@ const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[
   .pod-card h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
   .pod-card h3 a { color: inherit; text-underline-offset: 4px; }
   .pod-card-desc { margin: 0; color: var(--text-muted); line-height: 1.5; flex-grow: 1; }
-  .pod-card audio { width: 100%; }
+  .pod-card :global(.pod-ecouter) { align-self: start; }
   .pod-card-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; color: var(--text-muted); font-size: .9rem; }
   .pod-card-meta a { color: var(--accent); text-underline-offset: 4px; }
   .pod-feedback { margin-top: 24px; text-align: center; color: var(--text-muted); }
   .pod-feedback a { color: var(--accent); }
-  a:focus-visible, button:focus-visible, audio:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent, var(--brand-green)); outline-offset: 4px; }
   @media (max-width: 720px) {
     .pod-presentation { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
     .pod-cover { max-width: 220px; }
