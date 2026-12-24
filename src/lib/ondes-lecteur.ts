@@ -34,12 +34,13 @@ const tempsLu = (s: number) => {
   const sec = Math.floor(s % 60);
   return [min && `${min} minute${min > 1 ? 's' : ''}`, `${sec} seconde${sec > 1 ? 's' : ''}`].filter(Boolean).join(' ');
 };
-const cle = (p: Pick<Piste, 't' | 's' | 'v'>) => [p.t, p.s, p.v].filter(Boolean).join(':');
+const cle = (p: Pick<Piste, 't' | 's' | 'v' | 'ed'>) => [p.t, p.s, p.v, p.ed].filter(Boolean).join(':');
 
-/** Adresses acceptées pour le son : le site et l'admin, comme la CSP. */
-function sourceSure(src: string): boolean {
+/** Adresses acceptées pour le son, comme la CSP : le site, l'admin, et Le Signal Clair pour son seul point du jour. */
+function sourceSure(src: string, t: Piste['t']): boolean {
   try {
     const u = new URL(src, location.href);
+    if (t === 'actu') return u.origin === 'https://lesignalclair.fr';
     return u.origin === location.origin || u.origin === 'https://admin.stan-bouchet.fr' || (import.meta.env.DEV && u.hostname === 'localhost');
   } catch {
     return false;
@@ -49,7 +50,7 @@ function sourceSure(src: string): boolean {
 function lirePiste(brut: string | undefined): Piste | null {
   try {
     const p = JSON.parse(brut ?? '') as Piste;
-    return p?.src && p.titre && sourceSure(p.src) && p.href.startsWith('/') && !p.href.startsWith('//') ? p : null;
+    return p?.src && p.titre && sourceSure(p.src, p.t) && p.href.startsWith('/') && !p.href.startsWith('//') ? p : null;
   } catch {
     return null;
   }
@@ -73,7 +74,7 @@ export function demarrerLecteur(barre: HTMLElement): void {
   let etats: Record<string, EtatMesure> = {};
   try { etats = JSON.parse(sessionStorage.getItem(CLE_MESURES) ?? '{}'); } catch { /* stockage bloqué */ }
 
-  const mesure = (p: Pick<Piste, 't' | 's' | 'duree' | 'v'>): Mesure | null => {
+  const mesure = (p: Pick<Piste, 't' | 's' | 'duree' | 'v' | 'ed'>): Mesure | null => {
     if (p.v) return null;
     const id = cle(p);
     let m = mesures.get(id);
@@ -131,7 +132,7 @@ export function demarrerLecteur(barre: HTMLElement): void {
     barre.hidden = false;
     document.documentElement.classList.add('ondes-lecteur');
     if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: p.titre, artist: p.sous, album: 'Les Ondes d’Octet', artwork: [{ src: new URL(p.image, location.href).href, sizes: '640x640' }] });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: p.titre, artist: p.sous, album: p.t === 'actu' ? 'Le point du jour du Signal Clair' : 'Les Ondes d’Octet', artwork: [{ src: new URL(p.image, location.href).href, sizes: '640x640' }] });
     }
   }
 
@@ -231,18 +232,6 @@ export function demarrerLecteur(barre: HTMLElement): void {
   // Un autre son de la page (point du jour, vidéo) met celui-ci en pause.
   document.addEventListener('play', (e) => { if (e.target !== audio && voulu) pause(); }, true);
   document.addEventListener('ondes:pause', () => { if (voulu) pause(); });
-
-  // Les pages du podcast gardent le lecteur du navigateur : même mesure, mêmes règles.
-  for (const natif of document.querySelectorAll<HTMLAudioElement>('audio[data-mesure]')) {
-    const p = JSON.parse(natif.dataset.mesure!) as Pick<Piste, 't' | 's' | 'duree'>;
-    let clic = false;
-    natif.addEventListener('play', () => { if (!clic) mesurer(p.t, p.s, 'clic'); clic = true; });
-    natif.addEventListener('playing', () => mesure(p)?.lecture(natif.currentTime));
-    natif.addEventListener('seeking', () => mesure(p)?.deplacement(natif.currentTime));
-    natif.addEventListener('timeupdate', () => { if (!natif.paused && !natif.seeking) mesure(p)?.avance(natif.currentTime); });
-    natif.addEventListener('ended', () => mesure(p)?.fin());
-    natif.addEventListener('error', () => mesurer(p.t, p.s, 'erreur'));
-  }
 
   bouton.addEventListener('click', basculer);
   $('reessayer').addEventListener('click', () => {

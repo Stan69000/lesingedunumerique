@@ -1,0 +1,74 @@
+---
+import Ecouter from './Ecouter.astro';
+import PodcastPlatforms from '../PodcastPlatforms.astro';
+import type { Piste } from '../../lib/ondes';
+import { getPointDuJour, POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL, presenter } from '../../lib/point-du-jour.mjs';
+
+const dernier = await getPointDuJour();
+const vue = dernier && presenter(dernier);
+const vide: Piste = { t: 'actu', s: 'point-du-jour', titre: '', sous: '', href: '/a-ecouter/', src: '', duree: 0, image: '' };
+---
+<section class="ondes-actu" id="point-du-jour" aria-labelledby="ondes-actu-titre" data-point-du-jour={dernier?.date.toISOString() ?? ''}>
+  <img src="/ondes/point-du-jour-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+  <div class="ondes-actu-texte">
+    <h2 class="ondes-h2" id="ondes-actu-titre">L’actu du jour, avec Le Signal Clair</h2>
+    <p>Du lundi au samedi, le fil d’actualité de l’association résume en quelques minutes ce qui se passe dans le numérique et les arnaques du moment.</p>
+    <div class="ondes-actu-episode" data-pdj="episode" hidden={!vue}>
+      <p class="ondes-actu-nom"><a data-pdj="titre" href={dernier?.url ?? POINT_DU_JOUR_URL}>{dernier?.title}</a></p>
+      <p class="ondes-actu-meta" data-pdj="meta">{vue?.meta}</p>
+      <Ecouter piste={vue ? vue.piste as Piste : vide} />
+    </div>
+    <PodcastPlatforms apple={POINT_DU_JOUR_APPLE} spotify={POINT_DU_JOUR_SPOTIFY} size="petit" label="Écouter Le point du jour sur une plateforme" />
+    <p><a href={POINT_DU_JOUR_URL}>Tous les épisodes, sur Le Signal Clair <span aria-hidden="true">↗</span></a></p>
+    <p class="ondes-actu-meta">Texte écrit par une IA à partir des sujets publiés, voix générées par IA.</p>
+  </div>
+</section>
+
+<script>
+  import { lireReponse, presenter } from '../../lib/point-du-jour.mjs';
+  const ENDPOINT = import.meta.env.PUBLIC_LSDN_POINT_DU_JOUR_ENDPOINT
+    ?? (import.meta.env.DEV ? 'http://localhost:3000/api/public/lsdn/point-du-jour' : 'https://admin.stan-bouchet.fr/api/public/lsdn/point-du-jour');
+
+  async function actualiser(bloc: HTMLElement) {
+    const reponse = await fetch(ENDPOINT, { credentials: 'omit', signal: AbortSignal.timeout(6000) });
+    const dernier = reponse.ok ? lireReponse(await reponse.json()) : null;
+    if (!dernier || dernier.date.getTime() <= (Date.parse(bloc.dataset.pointDuJour ?? '') || 0)) return;
+    const { meta, piste } = presenter(dernier);
+    const lien = bloc.querySelector<HTMLAnchorElement>('[data-pdj="titre"]')!;
+    lien.textContent = dernier.title;
+    lien.href = dernier.url;
+    bloc.querySelector('[data-pdj="meta"]')!.textContent = meta;
+    const bouton = bloc.querySelector<HTMLButtonElement>('[data-ecouter]')!;
+    bouton.dataset.ecouter = JSON.stringify(piste);
+    let lu = bouton.querySelector('.ondes-sr');
+    if (!lu) {
+      lu = document.createElement('span');
+      lu.className = 'ondes-sr';
+      bouton.append(lu);
+    }
+    lu.textContent = ` : ${dernier.title}`;
+    bloc.querySelector<HTMLElement>('[data-pdj="episode"]')!.hidden = false;
+    bloc.dataset.pointDuJour = dernier.date.toISOString();
+  }
+
+  const bloc = document.querySelector<HTMLElement>('[data-point-du-jour]');
+  // Admin injoignable : l'épisode du build reste affiché, avec sa date.
+  if (bloc) actualiser(bloc).catch(() => {});
+</script>
+
+<style>
+  .ondes-actu { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 28px; padding: 24px; border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card); }
+  .ondes-actu > img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .ondes-actu-texte { display: grid; gap: 14px; min-width: 0; }
+  .ondes-actu p { margin: 0; line-height: 1.55; }
+  .ondes-actu a { color: var(--accent); text-underline-offset: 4px; }
+  .ondes-actu-episode { display: grid; justify-items: start; gap: 10px; }
+  .ondes-actu-episode[hidden] { display: none; }
+  .ondes-actu-episode :global(noscript) { justify-self: stretch; }
+  .ondes-actu-nom { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+  .ondes-actu .ondes-actu-meta { color: var(--text-muted); font-size: .92rem; }
+  @media (max-width: 640px) {
+    .ondes-actu { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+    .ondes-actu > img { width: 112px; }
+  }
+</style>
