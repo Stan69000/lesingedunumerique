@@ -32,6 +32,9 @@ jobs:
       - name: Test Boussole and unified lexicon
         run: npm run test:boussole
 
+      - name: Audit de l’accueil avant déploiement (reprises)
+        run: python3 tests/audit_accueil_test.py
+
       - name: Décryptages d’Octet (mise en page)
         run: npm run test:briefs
 
