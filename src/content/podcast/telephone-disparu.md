@@ -1,6 +1,7 @@
 ---
 title: "Téléphone disparu"
 description: "Un téléphone perdu, la panique, puis un faux message qui arrive ensuite."
+themes: ["Les pannes et les pertes"]
 numero: 11
 ordre: 16
 noel: false

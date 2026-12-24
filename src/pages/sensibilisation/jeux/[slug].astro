@@ -1,5 +1,6 @@
 ---
 import { markdownSur, jsonLd } from '../../../lib/markdown-sur.mjs';
+import ChansonsLiees from '../../../components/ondes/ChansonsLiees.astro';
 import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuTitle, jeuDescription, enPhrase, libelles, type Jeu } from '../../../lib/jeux';
@@ -183,6 +184,7 @@ const questionsFin = [
 
       <p class="avis-confidentialite">Réponses anonymes : aucun cookie, aucune donnée personnelle.</p>
     </section>
+    <ChansonsLiees id={`jeux:${jeu.slug}`} />
     <LettreInvitation source="jeu" masquee />
 
     {bodyHtml ? (

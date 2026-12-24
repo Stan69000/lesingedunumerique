@@ -1,0 +1,144 @@
+---
+import type { Titre } from '../../lib/ondes';
+import Carte from './Carte.astro';
+interface Props { titres: Titre[]; heading: string; une?: string | null; recherche?: string }
+const { titres, heading, une = null, recherche = 'Un titre, un thème…' } = Astro.props;
+const types = [...new Set(titres.map((t) => t.t))];
+const donnees = ({ t, s, titre, publics, themes, format, ordre, date, duree, recherche: texte }: Titre) =>
+  JSON.stringify({ id: `${t}:${s}`, type: t, titre, publics, themes, format, ordre, date, duree, recherche: texte });
+---
+<section class="ondes-catalogue" id="catalogue" aria-labelledby="ondes-catalogue-titre" data-ondes-catalogue>
+  <div class="ondes-outils">
+    <h2 class="ondes-h2" id="ondes-catalogue-titre">{heading}</h2>
+    <label class="ondes-champ ondes-recherche ondes-js">Rechercher<input type="search" data-champ="q" maxlength="80" autocomplete="off" placeholder={recherche} /></label>
+  </div>
+  {types.length > 1 && (
+    <div class="ondes-puces ondes-js" role="group" aria-label="Type de contenu">
+      {[['', 'Tout écouter'], ['chanson', 'Chansons'], ['podcast', 'Podcasts']].map(([valeur, nom]) => (
+        <button type="button" class="ondes-puce" data-type={valeur} aria-pressed={valeur === '' ? 'true' : 'false'}>{nom}</button>
+      ))}
+    </div>
+  )}
+  <div class="ondes-filtres ondes-js">
+    {[['public', 'Public', 'Tous les publics'], ['theme', 'Thème', 'Tous les thèmes'], ['format', 'Format', 'Tous les formats']].map(([champ, nom, tous]) => (
+      <label class="ondes-champ" hidden>{nom}<select data-champ={champ}><option value="">{tous}</option></select></label>
+    ))}
+    {titres.length > 1 && (
+      <label class="ondes-champ">Trier par<select data-champ="tri">
+        <option value="selection">Notre sélection</option>
+        <option value="nouveaute">Nouveauté</option>
+        <option value="duree">Durée croissante</option>
+        <option value="titre">Titres de A à Z</option>
+      </select></label>
+    )}
+    <button type="button" class="ondes-puce" data-effacer hidden>Effacer les filtres</button>
+  </div>
+  <p class="ondes-resultat" role="status" data-resultat>{titres.length} titre{titres.length > 1 ? 's' : ''}</p>
+  <ul class="ondes-grille" role="list" data-grille>
+    {titres.map((t) => <li data-titre={donnees(t)}><Carte titre={t} une={t.t === 'chanson' && t.s === une} /></li>)}
+  </ul>
+  <div class="ondes-vide" data-vide hidden>
+    <p>Aucun titre ne correspond. Essayez un autre mot, ou repartez de toute la liste.</p>
+    <button type="button" class="ondes-bouton" data-effacer>Tout afficher</button>
+  </div>
+  <div class="ondes-suite" data-suite hidden><button type="button" class="ondes-bouton">Voir plus de titres</button></div>
+</section>
+
+<script>
+  import { choisir, ecrireEtat, estFiltre, lireEtat, nombrePages, PAR_PAGE } from '../../lib/ondes-catalogue.mjs';
+
+  type Fiche = { id: string; type: string; titre: string; publics: string[]; themes: string[]; format: string; ordre: number; date: number; duree: number; recherche: string };
+
+  for (const racine of document.querySelectorAll<HTMLElement>('[data-ondes-catalogue]')) {
+    const grille = racine.querySelector<HTMLElement>('[data-grille]')!;
+    const cartes = new Map<string, HTMLElement>();
+    const fiches: Fiche[] = [...grille.children].map((li) => {
+      const f = JSON.parse((li as HTMLElement).dataset.titre!) as Fiche;
+      cartes.set(f.id, li as HTMLElement);
+      return f;
+    });
+    const champ = <T extends HTMLInputElement | HTMLSelectElement>(nom: string) => racine.querySelector<T>(`[data-champ="${nom}"]`);
+    const puces = [...racine.querySelectorAll<HTMLButtonElement>('[data-type]')];
+    const suite = racine.querySelector<HTMLElement>('[data-suite]')!;
+    const vide = racine.querySelector<HTMLElement>('[data-vide]')!;
+    const resultat = racine.querySelector<HTMLElement>('[data-resultat]')!;
+    const effacer = racine.querySelector<HTMLElement>('.ondes-filtres [data-effacer]')!;
+    const valeurs = (liste: Fiche[], f: string): string[] =>
+      [...new Set(liste.flatMap((t) => (f === 'public' ? t.publics : f === 'theme' ? t.themes : [t.format])))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr'));
+    const connus = { type: ['', ...new Set(fiches.map((f) => f.type))], public: ['', ...valeurs(fiches, 'public')], theme: ['', ...valeurs(fiches, 'theme')], format: ['', ...valeurs(fiches, 'format')] };
+
+    let etat = lireEtat(location.search, connus);
+
+    function dessiner(depuisAdresse = false) {
+      const duType = fiches.filter((f) => !etat.type || f.type === etat.type);
+      for (const nom of ['public', 'theme', 'format'] as const) {
+        const select = champ<HTMLSelectElement>(nom)!;
+        const possibles = valeurs(duType, nom);
+        // Un filtre n'est proposé que si tous les titres affichables sont renseignés : sinon il en cacherait sans le dire.
+        const complet = duType.every((f) => (nom === 'public' ? f.publics.length : nom === 'theme' ? f.themes.length : f.format));
+        const utile = possibles.length > 1 && complet;
+        if (!utile || !possibles.includes(etat[nom])) etat[nom] = '';
+        select.closest('label')!.hidden = !utile;
+        select.replaceChildren(select.options[0], ...possibles.map((v) => new Option(v, v)));
+        select.value = etat[nom];
+      }
+      const q = champ<HTMLInputElement>('q')!;
+      if (depuisAdresse) q.value = etat.q;
+      const tri = champ<HTMLSelectElement>('tri');
+      if (tri) tri.value = etat.tri;
+      for (const p of puces) p.setAttribute('aria-pressed', String(p.dataset.type === etat.type));
+
+      const retenus = choisir(fiches, etat) as Fiche[];
+      etat.page = Math.min(etat.page, nombrePages(retenus.length));
+      const visibles = retenus.slice(0, etat.page * PAR_PAGE);
+      for (const li of cartes.values()) li.hidden = true;
+      for (const f of visibles) {
+        const li = cartes.get(f.id)!;
+        li.hidden = false;
+        grille.append(li);
+      }
+      const n = retenus.length;
+      resultat.textContent = `${n} titre${n > 1 ? 's' : ''}${visibles.length < n ? `, ${visibles.length} affichés` : ''}`;
+      vide.hidden = n > 0;
+      suite.hidden = visibles.length >= n;
+      effacer.hidden = !estFiltre(etat);
+      return visibles;
+    }
+
+    const adresse = () => `${location.pathname}${ecrireEtat(etat)}${location.hash}`;
+    function changer(nouveau: Partial<typeof etat>, historique: 'push' | 'replace' = 'push') {
+      etat = { ...etat, page: 1, ...nouveau };
+      dessiner();
+      if (historique === 'push') history.pushState(null, '', adresse());
+      else history.replaceState(history.state, '', adresse());
+    }
+
+    let attente = 0;
+    champ<HTMLInputElement>('q')!.addEventListener('input', (e) => {
+      const q = (e.target as HTMLInputElement).value;
+      clearTimeout(attente);
+      attente = window.setTimeout(() => changer({ q }, 'replace'), 180);
+    });
+    for (const nom of ['public', 'theme', 'format', 'tri'] as const) {
+      champ<HTMLSelectElement>(nom)?.addEventListener('change', (e) => changer({ [nom]: (e.target as HTMLSelectElement).value }));
+    }
+    for (const p of puces) p.addEventListener('click', () => changer({ type: p.dataset.type! }));
+    for (const b of racine.querySelectorAll('[data-effacer]')) {
+      b.addEventListener('click', () => {
+        const q = champ<HTMLInputElement>('q')!;
+        q.value = '';
+        changer({ q: '', type: '', public: '', theme: '', format: '' });
+        q.focus();
+      });
+    }
+    suite.querySelector('button')!.addEventListener('click', () => {
+      const avant = etat.page * PAR_PAGE;
+      etat = { ...etat, page: etat.page + 1 };
+      const visibles = dessiner();
+      history.replaceState(history.state, '', adresse());
+      cartes.get(visibles[avant]?.id)?.querySelector<HTMLElement>('.ondes-carte-titre a')?.focus();
+    });
+    window.addEventListener('popstate', () => { etat = lireEtat(location.search, connus); dessiner(true); });
+    dessiner(true);
+  }
+</script>

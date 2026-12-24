@@ -1,0 +1,72 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
+import Heros from '../components/ondes/Heros.astro';
+import Carte from '../components/ondes/Carte.astro';
+import Catalogue from '../components/ondes/Catalogue.astro';
+import DefiOctet from '../components/ondes/DefiOctet.astro';
+import { alaune, chansonDefi, chansons, titreDeChanson, titresChansons, titresPodcasts } from '../lib/ondes';
+import { siteSettings } from '../config/site';
+import { jsonLd } from '../lib/markdown-sur.mjs';
+import '../styles/ondes.css';
+
+const avecChansons = chansons.length > 0;
+const podcasts = await titresPodcasts();
+const titres = [...titresChansons(), ...podcasts];
+const une = alaune ? titreDeChanson(alaune) : podcasts[0] ?? null;
+const cle = (t: { t: string; s: string }) => `${t.t}:${t.s}`;
+// Sélection : la une, puis une chanson et des épisodes dans l'ordre choisi par l'association.
+const selection = [...titres].sort((a, b) => Number(b === une || cle(b) === (une && cle(une))) - Number(a === une || cle(a) === (une && cle(une))) || a.ordre - b.ordre).slice(0, 4);
+const vus = new Set(avecChansons ? selection.map(cle) : []);
+const derniers = titres.filter((t) => !vus.has(cle(t)) && t.date > 0).sort((a, b) => b.date - a.date).slice(0, 4);
+const themes = [...new Set(titres.flatMap((t) => t.themes))].sort((a, b) => a.localeCompare(b, 'fr'));
+const description = avecChansons
+  ? 'Les chansons et le podcast d’Octet : des histoires à écouter gratuitement, sans compte ni publicité, pour garder les bons réflexes en ligne.'
+  : 'Le podcast d’Octet : des histoires courtes à écouter gratuitement, sans compte ni publicité, pour garder les bons réflexes en ligne.';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Les Ondes d’Octet', description, inLanguage: 'fr-FR', url: `${siteSettings.siteUrl}/a-ecouter/`,
+  mainEntity: { '@type': 'ItemList', numberOfItems: titres.length, itemListElement: titres.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.titre, url: new URL(t.href, siteSettings.siteUrl).toString() })) },
+};
+---
+<SiteLayout title="À écouter : les Ondes d’Octet | Le Singe Du Numérique" description={description} headline="Les Ondes d’Octet" image="/ondes/octet-casque-1200.webp" shareTitle="À écouter : les Ondes d’Octet">
+  <Heros slot="bandeau" etiquette="À écouter" titre="Les Ondes" accent="d’Octet"
+    intro={avecChansons ? 'Des chansons et des histoires courtes pour garder les bons réflexes en ligne.' : 'Des histoires courtes pour garder les bons réflexes en ligne.'}
+    une={une} mention={alaune ? 'La chanson à la une' : 'Pour commencer'} defi={chansonDefi ? '#defi' : undefined} />
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+
+  <div class="ondes-page">
+    {avecChansons && (
+      <nav aria-label="Rubriques à écouter">
+        <ul class="ondes-portes" role="list">
+          <li><a class="ondes-porte" href="/chansons/"><img src="/ondes/octet-casque-720.webp" alt="" width="92" height="92" loading="lazy" /><span><strong>Les chansons d’Octet</strong><span>{chansons.length} titre{chansons.length > 1 ? 's' : ''}, avec paroles et activités</span></span></a></li>
+          <li><a class="ondes-porte" href="/podcast/"><img src="/ondes/podcast-640.webp" alt="" width="92" height="92" loading="lazy" /><span><strong>Le podcast d’Octet</strong><span>{podcasts.length} épisodes, avec transcription</span></span></a></li>
+        </ul>
+      </nav>
+    )}
+
+    {avecChansons && <section aria-labelledby="ondes-selection">
+      <h2 class="ondes-h2" id="ondes-selection">Notre sélection</h2>
+      <ul class="ondes-grille ondes-rangee" role="list">{selection.map((t) => <li><Carte titre={t} une={Boolean(alaune && t.t === 'chanson' && t.s === alaune.slug)} /></li>)}</ul>
+    </section>}
+
+    {derniers.length > 2 && (
+      <section aria-labelledby="ondes-derniers">
+        <h2 class="ondes-h2" id="ondes-derniers">Derniers ajouts</h2>
+        <ul class="ondes-grille ondes-rangee" role="list">{derniers.map((t) => <li><Carte titre={t} /></li>)}</ul>
+      </section>
+    )}
+
+    {themes.length > 1 && (
+      <section aria-labelledby="ondes-themes">
+        <h2 class="ondes-h2" id="ondes-themes">Par thème</h2>
+        <ul class="ondes-themes" role="list">{themes.map((t) => <li><a href={`/a-ecouter/?theme=${encodeURIComponent(t).replaceAll('%20', '+')}#catalogue`}>{t}</a></li>)}</ul>
+      </section>
+    )}
+
+    <Catalogue titres={titres} heading={avecChansons ? 'Tout écouter' : 'Tous les épisodes'} une={alaune?.slug} />
+    {!avecChansons && <p class="ondes-mention"><a href="/podcast/">Le podcast d’Octet : abonnement, flux RSS et point du jour</a></p>}
+    {chansonDefi && <DefiOctet chanson={chansonDefi} />}
+    <p class="ondes-mention">Écoute gratuite, sans compte ni publicité. {avecChansons && 'Musiques, voix et illustrations créées avec l’aide de l’IA, paroles travaillées et relues par l’association. '}Les voix du podcast sont générées par IA, ses histoires sont inventées.</p>
+    <LettreInvitation source="podcast" />
+  </div>
+</SiteLayout>

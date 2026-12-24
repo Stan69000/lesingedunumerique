@@ -1,0 +1,199 @@
+/* Les Ondes d'Octet : panneaux sombres de la maquette V2, le reste suit le thème du site. */
+[class*='ondes-'], [class*='ondes-'] * { box-sizing: border-box; }
+.ondes-icone { flex: none; vertical-align: middle; }
+.ondes-ecouter { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 999px; background: #53efd8; color: #061925; font: 700 1rem/1.2 'Space Grotesk', sans-serif; cursor: pointer; transition: background .18s; }
+.ondes-ecouter:hover { background: #90ffeb; }
+.ondes-ecouter .i-pause, .ondes-ecouter.joue .i-lire { display: none; }
+.ondes-ecouter .i-lire, .ondes-ecouter.joue .i-pause { display: grid; }
+.ondes-ecouter.rond { width: 48px; min-height: 48px; padding: 0; background: #fff; color: #101832; box-shadow: 0 2px 12px #0006; }
+.ondes-ecouter.rond:hover, .ondes-ecouter.rond.joue { background: #53efd8; }
+.ondes-secours { width: 100%; }
+body .ondes-bouton.ondes-bouton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; border: 1px solid var(--text-muted); border-radius: 999px; background: transparent; color: var(--text-main); font: 700 1rem/1.2 'Space Grotesk', sans-serif; text-decoration: none; cursor: pointer; }
+body .ondes-bouton.ondes-bouton:hover { border-color: var(--brand-green); color: var(--brand-green); }
+.ondes-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.ondes-hero { position: relative; isolation: isolate; overflow: hidden; margin: 32px 0 26px; border: 1px solid #263553; border-radius: 28px; background: radial-gradient(ellipse at 2% 110%, #163b54, transparent 58%), #040920; color: #f5f8ff; }
+.ondes-hero-visuel { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 58%; height: 100%; object-fit: contain; object-position: right bottom; -webkit-mask-image: linear-gradient(to right, transparent, #000 13%, #000 95%, transparent), linear-gradient(to bottom, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 13%, #000 95%, transparent), linear-gradient(to bottom, #000 93%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.ondes-hero-texte { width: 56%; min-height: 430px; padding: 44px 4.5%; display: flex; flex-direction: column; justify-content: center; }
+.ondes-etiquette { display: flex; align-items: center; gap: 9px; margin: 0; color: #53efd8; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ondes-hero h1 { margin: 16px 0 18px; font-size: clamp(2.6rem, 5.6vw, 4.8rem); line-height: 1; letter-spacing: -.055em; }
+.ondes-hero h1 em { display: block; color: #53efd8; font-style: normal; }
+.ondes-hero-intro { max-width: 435px; margin: 0; color: #d4def2; font-size: 1.12rem; line-height: 1.46; }
+.ondes-hero-une { margin: 22px 0 0; color: #d4def2; }
+.ondes-hero-une strong { display: block; color: #fff; font-size: 1.3rem; line-height: 1.25; }
+.ondes-hero .ondes-actions { margin-top: 18px; }
+body .ondes-hero .ondes-bouton.ondes-bouton { border-color: #687994; background: #101833a6; color: #f5f8ff; }
+body .ondes-hero .ondes-bouton.ondes-bouton:hover { color: #53efd8; }
+
+.ondes-h2 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2rem); letter-spacing: -.04em; line-height: 1.15; }
+.ondes-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 26px 22px; margin: 24px 0 0; padding: 0; list-style: none; }
+.ondes-carte { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.ondes-carte-visuel { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 18px; background: #0e1a33; }
+.ondes-carte-visuel > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ondes-carte-visuel::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 -80px 55px -42px #050827c4; pointer-events: none; }
+.ondes-repli { display: flex; flex-direction: column; justify-content: center; gap: 12px; height: 100%; padding: 52px 18px 66px; background: linear-gradient(160deg, #1b2f58, #0b1733); color: #fff; text-align: center; }
+.ondes-repli svg { width: 62%; margin: 0 auto; color: #f9c846; }
+.ondes-repli span { font-size: 1.22rem; font-weight: 700; line-height: 1.18; overflow-wrap: anywhere; }
+.ondes-badges { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 1; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ondes-badge { padding: 4px 10px; border-radius: 8px; background: #060c1de0; color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.4; }
+.ondes-badge.une { background: #fff2c6; color: #332442; }
+.ondes-temps { position: absolute; bottom: 14px; left: 14px; z-index: 1; padding: 3px 9px; border-radius: 7px; background: #060c1de0; color: #fff; font-size: .84rem; font-weight: 700; }
+.ondes-carte .ondes-ecouter { position: absolute; right: 12px; bottom: 12px; z-index: 2; }
+.ondes-carte .ondes-secours { position: absolute; left: 6px; bottom: 6px; z-index: 3; width: calc(100% - 12px); }
+.ondes-carte-meta { margin: 14px 0 4px; color: var(--brand-green); font-size: .85rem; font-weight: 700; }
+.ondes-carte .ondes-carte-titre { margin: 0; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.03em; }
+body .ondes-carte .ondes-carte-titre a { color: var(--text-main); text-decoration: none; }
+body .ondes-carte .ondes-carte-titre a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ondes-carte-resume { margin: 6px 0 0; color: var(--text-muted); font-size: .92rem; line-height: 1.5; }
+
+.ondes-outils { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.ondes-champ { display: grid; gap: 4px; min-width: 0; color: var(--text-muted); font-size: .84rem; font-weight: 700; }
+.ondes-champ input, .ondes-champ select { min-height: 46px; max-width: 100%; padding: 8px 14px; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--bg-card); color: var(--text-main); font: 400 1rem 'Space Grotesk', sans-serif; }
+.ondes-champ input::placeholder { color: var(--text-muted); opacity: 1; }
+.ondes-recherche { flex: 0 1 340px; }
+.ondes-filtres { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 18px; }
+.ondes-puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; border: 0; }
+body .ondes-puces .ondes-puce, .ondes-filtres .ondes-puce { display: inline-flex; align-items: center; text-decoration: none; min-height: 44px; padding: 8px 17px; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: 700 .95rem 'Space Grotesk', sans-serif; cursor: pointer; }
+body .ondes-puces .ondes-puce:is([aria-pressed='true'], [aria-current]) { border-color: transparent; background: #53efd8; color: #061925; }
+.ondes-resultat { margin: 18px 0 0; color: var(--text-muted); }
+.ondes-suite { display: flex; justify-content: center; margin-top: 26px; }
+.ondes-suite[hidden], .ondes-vide[hidden], [data-ondes-catalogue] [hidden][hidden][hidden] { display: none; }
+.ondes-vide { margin-top: 24px; padding: 28px; border: 1px dashed var(--text-muted); border-radius: 18px; text-align: center; }
+
+.ondes-portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+body .ondes-portes .ondes-porte { display: flex; align-items: center; gap: 18px; height: 100%; padding: 18px; border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card); color: var(--text-main); text-decoration: none; }
+body .ondes-portes .ondes-porte:hover { border-color: var(--brand-green); }
+.ondes-porte img { width: 92px; height: 92px; border-radius: 14px; object-fit: cover; }
+.ondes-porte strong { display: block; font-size: 1.25rem; }
+.ondes-porte span span { color: var(--text-muted); }
+.ondes-themes { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+body .ondes-themes li a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 17px; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); text-decoration: none; }
+body .ondes-themes li a:hover { border-color: var(--brand-green); color: var(--brand-green); }
+
+.ondes-defi { padding: 38px; border: 1px solid #473879; border-radius: 24px; background: radial-gradient(ellipse at bottom left, #39246a, transparent 65%), #191832; color: #f5f8ff; }
+.ondes-defi .ondes-etiquette { color: #d6bbff; }
+.ondes-defi h2 { margin: 9px 0; font-size: clamp(1.6rem, 3.4vw, 2rem); letter-spacing: -.04em; line-height: 1.15; }
+.ondes-defi p { max-width: 68ch; margin: 0; color: #e3defb; line-height: 1.55; }
+body .ondes-defi a:any-link { color: #53efd8; text-decoration: underline; text-underline-offset: 4px; }
+.ondes-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; padding: 0; list-style: none; }
+.ondes-etapes li { padding: 20px; border: 1px solid #ffffff24; border-radius: 16px; background: #0b0c204d; }
+.ondes-etapes h3 { margin: 0 0 8px; color: #90f9e8; font-size: 1.05rem; }
+.ondes-gestes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 14px 0 24px; padding: 0; list-style: none; counter-reset: geste; }
+.ondes-gestes li { counter-increment: geste; padding: 16px 18px; border-left: 3px solid #d6bbff; border-radius: 4px 14px 14px 4px; background: #0b0c204d; }
+.ondes-gestes strong { display: block; margin-bottom: 6px; color: #fff; }
+.ondes-gestes strong::before { content: counter(geste) '. '; }
+.ondes-gestes .assis { display: block; margin-top: 6px; }
+.ondes-guide { padding-top: 18px; border-top: 1px solid #ffffff42; }
+.ondes-guide summary { font-weight: 700; cursor: pointer; }
+.ondes-guide p { margin: 10px 0; }
+.ondes-legende { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 18px; padding: 16px; border: 1px dashed #ac97ec; border-radius: 14px; }
+.ondes-legende p { overflow-wrap: anywhere; }
+.ondes-retour { min-height: 1.5em; margin-top: 8px !important; }
+
+.ondes-mention { margin: 0; color: var(--text-muted); font-size: .92rem; }
+.ondes-liees { padding: 20px 24px; border: 1px solid var(--border-color, #33415580); border-left: 4px solid #2dd4bf; border-radius: 16px; background: var(--bg-card); }
+.ondes-liees h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.ondes-liees ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ondes-liees li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+body .ondes-liees a:any-link { color: var(--brand-green, var(--accent)); font-weight: 700; text-underline-offset: 4px; }
+
+.ondes-hero :focus-visible, .ondes-defi :focus-visible, .ondes-carte-visuel :focus-visible { outline: 3px solid #ffc96a; outline-offset: 4px; }
+
+/* Pages de la rubrique */
+.ondes-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 54px; margin-bottom: 40px; }
+.ondes-page > section { scroll-margin-top: 90px; }
+@media (min-width: 1001px) { .ondes-rangee { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Fiche d'une chanson */
+.ondes-fiche-tete { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: center; padding: 34px; }
+.ondes-fiche-pochette { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; object-fit: cover; }
+.ondes-fiche-tete h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.ondes-fiche-tete .ondes-hero-intro { max-width: 60ch; }
+body .ondes-hero .ondes-etiquette a:any-link { color: #53efd8; }
+.ondes-fiche-interprete { margin: 0 0 14px; font-weight: 700; font-size: 1.1rem; }
+.ondes-fiche-interprete span { color: #b5c3d9; font-weight: 400; font-size: .92rem; }
+.ondes-fiche-infos { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 20px 0 0; }
+.ondes-fiche-infos dt { color: #b5c3d9; font-size: .84rem; }
+.ondes-fiche-infos dd { margin: 0; font-weight: 700; }
+.ondes-reflexe { padding: 24px 28px; border-left: 5px solid #2dd4bf; border-radius: 6px 20px 20px 6px; background: var(--bg-card); }
+.ondes-reflexe h2 { margin: 0 0 8px; color: var(--brand-green); font-size: 1.05rem; }
+.ondes-reflexe p { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 700; line-height: 1.35; }
+.ondes-paroles { margin-top: 18px; columns: 2 300px; column-gap: 48px; }
+.ondes-paroles p { margin: 0 0 1.4em; white-space: pre-line; break-inside: avoid; font-size: 1.08rem; line-height: 1.65; }
+.ondes-suivi { position: sticky; top: 84px; z-index: 5; min-height: 6.2em; padding: 16px 22px; border: 1px solid #263553; border-radius: 18px; background: #040920; text-align: center; }
+.ondes-suivi[hidden] { display: none; }
+.ondes-suivi p { margin: 0; color: #b5c3d9; }
+.ondes-suivi [data-ligne] { color: #53efd8; font-size: 1.35rem; font-weight: 700; }
+.ondes-activite { padding: 28px; border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); }
+.ondes-activite ol { display: grid; gap: 16px; margin: 18px 0; padding-left: 1.4em; }
+.ondes-activite li p, .ondes-adulte { margin: 4px 0 0; line-height: 1.6; }
+.ondes-adulte { padding-top: 16px; border-top: 1px solid var(--border-color); }
+.ondes-emporter .ondes-actions { margin-top: 18px; }
+.ondes-emporter h3 { margin: 24px 0 8px; font-size: 1.1rem; }
+.ondes-emporter audio { width: min(520px, 100%); }
+.ondes-emporter .ondes-themes { margin-top: 8px; }
+.ondes-video-cadre { position: relative; display: grid; place-items: center; overflow: hidden; margin: 18px 0 12px; aspect-ratio: 16 / 9; border-radius: 20px; background: #040920; }
+.ondes-video-cadre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+.ondes-video-cadre .ondes-ecouter { position: relative; }
+.ondes-video-cadre iframe { width: 100%; height: 100%; border: 0; }
+.ondes-pistes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ondes-pistes li { padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-card); }
+.ondes-pistes span { display: block; color: var(--text-muted); font-size: .85rem; }
+.ondes-pistes a { font-weight: 700; }
+.ondes-pistes p { margin: 6px 0 0; color: var(--text-muted); font-size: .92rem; }
+.ondes-credits h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.ondes-credits p + p { margin-top: 8px; }
+
+/* Sans JavaScript, les commandes qui en dépendent disparaissent et le lecteur du navigateur prend le relais. */
+@media (scripting: none) { .ondes-ecouter, .ondes-js { display: none !important; } }
+
+@media print {
+  :is(.site-header, .site-footer, .social-share, .monkey-back-to-top, .ondes-actions, .ondes-emporter, .ondes-video, .ondes-legende, .ondes-suivi, .ondes-fiche-pochette, .skip-link, .glow-bg) { display: none !important; }
+  body, .ondes-hero, .ondes-hero *, .ondes-page, .ondes-page * { background: none !important; color: #000 !important; box-shadow: none !important; }
+  .ondes-fiche-tete { display: block; margin: 0 0 16px; padding: 0; border: 0; }
+  .ondes-page { display: block; }
+  .ondes-page > * { margin-bottom: 20px; padding: 0; border: 0; }
+  .ondes-paroles p { font-size: 11pt; line-height: 1.4; }
+}
+
+@media (max-width: 1000px) {
+  .ondes-hero-texte { width: 60%; padding: 35px 4%; min-height: 380px; }
+  .ondes-hero-visuel { width: 53%; }
+  .ondes-hero-intro { max-width: 340px; }
+  .ondes-etapes { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  /* Le gabarit réserve déjà la hauteur du bandeau fixe. */
+  .ondes-hero { display: flex; flex-direction: column; margin: -46px 0 8px; border-radius: 20px; background: linear-gradient(#040920 35%, #122745); }
+  .ondes-hero-visuel { position: static; width: 100%; object-position: 50% 0; height: min(61vw, 330px); -webkit-mask-image: linear-gradient(#000 91%, transparent); mask-image: linear-gradient(#000 91%, transparent); }
+  .ondes-hero-texte { width: 100%; min-height: 0; margin-top: 4px; padding: 0 5% 23px; text-align: center; }
+  .ondes-etiquette, .ondes-hero .ondes-actions { justify-content: center; }
+  .ondes-hero h1 { margin: 7px 0 12px; font-size: clamp(2.2rem, 10.5vw, 3.2rem); }
+  .ondes-hero-intro { margin: auto; }
+  .ondes-hero-une { margin-top: 14px; }
+  .ondes-hero-une strong { font-size: 1.12rem; }
+  .ondes-hero .ondes-actions { gap: 8px; margin-top: 14px; }
+  .ondes-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .ondes-carte-visuel { border-radius: 13px; }
+  .ondes-repli { padding: 40px 10px 56px; gap: 8px; }
+  .ondes-repli span { font-size: .98rem; }
+  .ondes-badges { top: 8px; left: 8px; right: 8px; gap: 4px; }
+  .ondes-badge { padding: 3px 7px; font-size: .74rem; }
+  .ondes-temps { bottom: 8px; left: 8px; }
+  .ondes-carte .ondes-ecouter { right: 8px; bottom: 8px; width: 44px; min-height: 44px; }
+  .ondes-carte .ondes-carte-titre { font-size: 1.08rem; }
+  .ondes-carte-meta { margin-top: 10px; font-size: .8rem; }
+  .ondes-fiche-tete { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px; text-align: left; }
+  .ondes-fiche-tete .ondes-fiche-pochette { width: min(300px, 100%); margin: 0 auto; }
+  .ondes-fiche-tete .ondes-etiquette, .ondes-fiche-tete .ondes-actions { justify-content: flex-start; }
+  .ondes-page { gap: 42px; }
+  .ondes-activite { padding: 20px; }
+  .ondes-recherche { flex-basis: 100%; }
+  .ondes-filtres .ondes-champ { flex: 1 1 140px; }
+  .ondes-champ select { width: 100%; }
+  .ondes-defi { padding: 24px 16px; }
+  .ondes-defi .ondes-etiquette { justify-content: flex-start; }
+  .ondes-legende { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 380px) { .ondes-grille { gap: 20px 10px; } .ondes-badge.neuf { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ondes-ecouter { transition: none; } }

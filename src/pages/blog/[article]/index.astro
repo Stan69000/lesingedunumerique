@@ -4,6 +4,7 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import CommandPalette from '../../../components/CommandPalette.astro';
 import BackToTop from '../../../components/BackToTop.astro';
 import ProjectRelated from '../../../components/ProjectRelated.astro';
+import ChansonsLiees from '../../../components/ondes/ChansonsLiees.astro';
 import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import LexiqueRelated from '../../../components/LexiqueRelated.astro';
@@ -769,6 +770,7 @@ const articleSchema = {
                       <Content />
                     </div>
 
+                    <ChansonsLiees id={`blog:${post.id}`} />
                     <LettreInvitation source="article" />
 
                     <ProjectRelated topic={`${post.data.title} ${post.data.tags.join(" ")}`} />

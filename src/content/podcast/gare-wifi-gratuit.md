@@ -1,6 +1,7 @@
 ---
 title: "Gare_WiFi_Gratuit"
 description: "À la gare, Élodie voit deux réseaux Wi-Fi presque identiques et veut acheter son billet."
+themes: ["Les pièges en déplacement"]
 numero: 9
 ordre: 13
 noel: false

@@ -86,6 +86,9 @@ const isVeillePage = currentPath.startsWith('/veille');
           <SiteHeader />
 
           <main id="main-content">
+            {Astro.slots.has('bandeau') ? (
+              <div class="container"><slot name="bandeau" /></div>
+            ) : (
             <section class="hero-section">
               <div class="glow-bg glow-green"></div>
               <div class="glow-bg glow-orange"></div>
@@ -99,6 +102,7 @@ const isVeillePage = currentPath.startsWith('/veille');
                 <slot name="hero" />
               </div>
             </section>
+            )}
 
             <section class="content-section">
               <div class="container page-body">

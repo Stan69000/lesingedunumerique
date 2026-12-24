@@ -1,6 +1,7 @@
 ---
 title: "La lampe torche curieuse"
 description: "Bernard installe une lampe torche qui demande ses contacts et son micro."
+themes: ["La vie privée"]
 numero: 10
 ordre: 15
 noel: false

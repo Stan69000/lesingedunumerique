@@ -1,0 +1,74 @@
+---
+import { chansonPath, pisteDe, titreDeChanson, type Chanson } from '../../lib/ondes';
+import Ecouter from './Ecouter.astro';
+import Icone from './Icone.astro';
+interface Props { chanson: Chanson; surFiche?: boolean }
+const { chanson, surFiche = false } = Astro.props;
+const defi = chanson.defi!;
+// Consignes de la V2, écrites pour ce refrain à deux voix ; un autre titre reçoit des consignes générales.
+const aDeuxVoix = /Quand on me presse \?\s*Je ralentis !/.test(chanson.paroles);
+---
+<section class="ondes-defi" id="defi" aria-labelledby="ondes-defi-titre" data-defi={chanson.slug}>
+  <p class="ondes-etiquette"><Icone nom="note" />#DéfiOctet</p>
+  <h2 id="ondes-defi-titre">Et si vous inventiez la choré ?</h2>
+  <p>À la maison, en classe ou entre amis, inventez quatre gestes sur le refrain de « {chanson.titre} ». On peut aussi danser assis, juste avec les mains.</p>
+  <ol class="ondes-etapes" role="list">
+    <li><h3>01 — Écoutez</h3><p>{aDeuxVoix ? 'Un groupe chante « Quand on me presse ? » L’autre répond « Je ralentis ! »' : 'Repérez le refrain et chantez-le une fois ensemble, sans bouger.'}</p>
+      <p style="margin-top:12px">{surFiche ? <a href="#paroles">Retrouver le refrain</a> : <a href={`${chansonPath(chanson)}#paroles`}>Retrouver le refrain</a>}</p></li>
+    <li><h3>02 — À vous de jouer</h3><p>{aDeuxVoix ? 'Et si vos mains passaient au ralenti ? Pour « je vérifie », faites des lunettes avec les doigts. À vous d’inventer la suite !' : 'Un geste par phrase, et c’est tout. À vous d’inventer la suite !'}</p></li>
+    <li><h3>03 — Gardez le choix</h3><p>Vous pouvez danser sans caméra. Pour un souvenir discret, filmez les pas ou les ombres, sans visage, voix, nom, lieu ni logo d’école.</p></li>
+  </ol>
+  {defi.gestes.length > 0 && (
+    <>
+      <h3>Quatre idées de gestes sur le refrain</h3>
+      <ol class="ondes-gestes" role="list">
+        {defi.gestes.map((g) => <li><strong>« {g.parole} »</strong><p>{g.geste}</p>{g.assis && <p class="assis"><b>Assis :</b> {g.assis}</p>}</li>)}
+      </ol>
+    </>
+  )}
+  {!surFiche && <p class="ondes-actions" style="margin-bottom:24px"><Ecouter piste={pisteDe(titreDeChanson(chanson))} libelle={`Écouter ${chanson.titre}`} /></p>}
+  <details class="ondes-guide" open>
+    <summary>Avant de filmer ou de publier</summary>
+    <p>Un adulte s’en charge. Demandez l’accord de chaque personne. Pour chaque mineur, recueillez son accord et l’autorisation écrite de ses responsables légaux pour la captation et la diffusion sur les réseaux prévus. Si quelqu’un hésite, on garde la danse hors caméra.</p>
+    <p>En classe, passez par l’établissement et ses autorisations spécifiques. Privilégiez le partage privé. Une mention du Singe ne vaut pas autorisation de republier votre vidéo.</p>
+    <p>Ces précautions limitent les risques, elles ne garantissent pas l’anonymat : une silhouette, un vêtement ou un décor peuvent suffire à reconnaître quelqu’un.</p>
+    <p><a href="https://www.cnil.fr/fr/cnil-direct/question/le-droit-limage-sapplique-t-il-sur-internet" target="_blank" rel="noopener noreferrer">Le droit à l’image expliqué par la CNIL (nouvel onglet)</a></p>
+  </details>
+  <p style="margin-top:24px">Vous avez tous les accords et envie de partager ? Mentionnez <a href="https://www.instagram.com/lesingedunumerique/" target="_blank" rel="noopener noreferrer">@lesingedunumerique sur Instagram (nouvel onglet)</a> ou identifiez <a href="https://www.facebook.com/profile.php?id=61596450785542" target="_blank" rel="noopener noreferrer">Le Singe du Numérique sur Facebook (nouvel onglet)</a>. Rien n’est publié à votre place, et nous ne collectons aucune vidéo.</p>
+  {defi.legende && (
+    <>
+      <div class="ondes-legende">
+        <p data-legende>{defi.legende}</p>
+        <button type="button" class="ondes-ecouter ondes-js" data-copier><Icone nom="copier" />Copier la légende</button>
+      </div>
+      <p class="ondes-retour" role="status" data-copie></p>
+    </>
+  )}
+</section>
+
+<script>
+  import { mesurer } from '../../lib/ondes-lecteur';
+  import { surLecture } from '../../lib/ondes-vue';
+
+  for (const bloc of document.querySelectorAll<HTMLElement>('[data-defi]')) {
+    const slug = bloc.dataset.defi!;
+    surLecture(bloc, () => mesurer('chanson', slug, 'defi'));
+    let compte = false;
+    bloc.querySelector('[data-copier]')?.addEventListener('click', async () => {
+      const legende = bloc.querySelector<HTMLElement>('[data-legende]')!;
+      const retour = bloc.querySelector<HTMLElement>('[data-copie]')!;
+      try {
+        await navigator.clipboard.writeText(legende.textContent!.trim());
+        retour.textContent = 'Légende copiée. À vous de décider si vous la publiez.';
+        if (!compte) mesurer('chanson', slug, 'legende');
+        compte = true;
+      } catch {
+        const plage = document.createRange();
+        plage.selectNodeContents(legende);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(plage);
+        retour.textContent = 'La copie automatique est bloquée ici. Le texte est sélectionné : copiez-le avec le clavier ou un appui long.';
+      }
+    });
+  }
+</script>

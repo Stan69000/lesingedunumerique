@@ -1,0 +1,14 @@
+---
+/** Renvoi depuis un podcast, une BD, un article ou un jeu vers les chansons publiées qui le citent. */
+import { chansonPath, chansonsLiees, pisteDe, titreDeChanson } from '../../lib/ondes';
+import '../../styles/ondes.css';
+import Ecouter from './Ecouter.astro';
+interface Props { id: string }
+const liste = chansonsLiees(Astro.props.id);
+---
+{liste.length > 0 && (
+  <aside class="ondes-liees" aria-label="Chansons d’Octet sur ce thème">
+    <h2>À écouter : {liste.length > 1 ? 'des chansons' : 'une chanson'} d’Octet sur un thème voisin</h2>
+    <ul role="list">{liste.map((c) => <li><a href={chansonPath(c)}>{c.titre}</a><Ecouter piste={pisteDe(titreDeChanson(c))} /></li>)}</ul>
+  </aside>
+)}

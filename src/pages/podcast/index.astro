@@ -1,6 +1,8 @@
 ---
 import { jsonLd } from '../../lib/markdown-sur.mjs';
 import LettreInvitation from '../../components/newsletter/LettreInvitation.astro';
+import '../../styles/ondes.css';
+import { chansons } from '../../lib/ondes';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../config/site';
 import { podcastSettings } from '../../config/podcast';
@@ -59,6 +61,10 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
   <script type="application/ld+json" set:html={jsonLd(schema)} />
   <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
 
+  <nav class="ondes-puces" aria-label="Rubriques à écouter" style="margin:0 0 28px">
+    <a class="ondes-puce" href="/a-ecouter/">Tout écouter</a>{chansons.length > 0 && <a class="ondes-puce" href="/chansons/">Chansons</a>}<a class="ondes-puce" href="/podcast/" aria-current="page">Podcasts</a>
+  </nav>
+
   <section class="pod-presentation" aria-labelledby="pod-presentation-title">
     <img class="pod-cover" src="/podcast/jaquette-1400.jpg" alt={podcastSettings.imageAlt} width="1400" height="1400" decoding="async" fetchpriority="high" />
     <div>
@@ -87,7 +93,7 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
           <li class="pod-card">
             <h3><a href={episodePath(episode)}>{episode.data.title}</a></h3>
             <p class="pod-card-desc">{episode.data.description}</p>
-            <audio controls preload="none" src={audioEcoute(episode.data.audio)} aria-label={`Écouter l’épisode « ${episode.data.title} »`}></audio>
+            <audio controls preload="none" data-mesure={JSON.stringify({ t: 'podcast', s: episode.id, duree: episode.data.duree })} src={audioEcoute(episode.data.audio)} aria-label={`Écouter l’épisode « ${episode.data.title} »`}></audio>
             <p class="pod-card-meta">
               <span>{dureeLisible(episode.data.duree)}</span>
               <span aria-hidden="true">·</span>

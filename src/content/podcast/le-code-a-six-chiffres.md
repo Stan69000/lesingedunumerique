@@ -1,6 +1,7 @@
 ---
 title: "Le code à six chiffres"
 description: "Une « amie » demande à Sophie de lui redonner un code reçu par erreur."
+themes: ["Les mots de passe et les codes"]
 numero: 6
 ordre: 5
 noel: false

@@ -1,6 +1,7 @@
 ---
 title: "La photo de rentrée"
 description: "Nicolas veut publier la photo de rentrée de sa fille : prénom, classe et école sont visibles."
+themes: ["La vie privée"]
 numero: 8
 ordre: 17
 noel: false

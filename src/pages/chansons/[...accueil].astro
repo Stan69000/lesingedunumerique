@@ -1,0 +1,37 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Heros from '../../components/ondes/Heros.astro';
+import Catalogue from '../../components/ondes/Catalogue.astro';
+import DefiOctet from '../../components/ondes/DefiOctet.astro';
+import { alaune, chansonDefi, chansonPath, chansons, titreDeChanson, titresChansons } from '../../lib/ondes';
+import { siteSettings } from '../../config/site';
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import '../../styles/ondes.css';
+
+// /chansons/ n'existe qu'à partir de la première chanson publiée : jamais de catalogue vide en ligne.
+export function getStaticPaths() {
+  return chansons.length ? [{ params: { accueil: undefined } }] : [];
+}
+const description = 'Les chansons d’Octet : des histoires à chanter ensemble pour garder les bons réflexes en ligne. Écoute gratuite, paroles et activités pour la classe ou la maison.';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Les chansons d’Octet', description, inLanguage: 'fr-FR', url: `${siteSettings.siteUrl}/chansons/`,
+    mainEntity: { '@type': 'ItemList', itemListElement: chansons.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.titre, url: new URL(chansonPath(c), siteSettings.siteUrl).toString() })) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'À écouter', item: `${siteSettings.siteUrl}/a-ecouter/` },
+    { '@type': 'ListItem', position: 2, name: 'Chansons', item: `${siteSettings.siteUrl}/chansons/` },
+  ] },
+];
+---
+<SiteLayout title="Les chansons d’Octet | Le Singe Du Numérique" description={description} headline="Les chansons d’Octet" image="/ondes/octet-casque-1200.webp">
+  <Heros slot="bandeau" etiquette="Musique & prévention" titre="Les chansons" accent="d’Octet" intro="Des histoires à chanter ensemble pour garder les bons réflexes en ligne."
+    une={alaune && titreDeChanson(alaune)} mention="Le titre à la une" defi={chansonDefi ? '#defi' : undefined} />
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+  <div class="ondes-page">
+    <nav class="ondes-puces" aria-label="Rubriques à écouter" style="margin:0">
+      <a class="ondes-puce" href="/a-ecouter/">Tout écouter</a><a class="ondes-puce" href="/chansons/" aria-current="page">Chansons</a><a class="ondes-puce" href="/podcast/">Podcasts</a>
+    </nav>
+    <Catalogue titres={titresChansons()} heading="Toutes les chansons" une={alaune?.slug} />
+    {chansonDefi && <DefiOctet chanson={chansonDefi} />}
+    <p class="ondes-mention">Musiques, voix et illustrations créées avec l’aide de l’IA, paroles travaillées et relues par l’association. Les noms d’interprètes sont des noms artistiques.</p>
+  </div>
+</SiteLayout>

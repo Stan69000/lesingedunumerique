@@ -1,0 +1,13 @@
+---
+import type { Piste } from '../../lib/ondes';
+import Icone from './Icone.astro';
+interface Props { piste: Piste; libelle?: string; rond?: boolean; class?: string }
+const { piste, libelle = 'Écouter', rond = false, class: classe } = Astro.props;
+---
+{/* Le lecteur commun demande JavaScript ; sans lui, le lecteur du navigateur prend le relais. */}
+<button type="button" class:list={['ondes-ecouter', { rond }, classe]} data-ecouter={JSON.stringify(piste)} data-texte={libelle} aria-label={rond ? `Écouter ${piste.titre}` : undefined}>
+  <span class="i-lire"><Icone nom="lecture" /></span><span class="i-pause"><Icone nom="pause" /></span>
+  {!rond && <span data-libelle>{libelle}</span>}
+  {!rond && !libelle.includes(piste.titre) && <span class="ondes-sr"> : {piste.titre}</span>}
+</button>
+<noscript><audio class="ondes-secours" controls preload="none" src={piste.src} aria-label={`Écouter ${piste.titre}`}></audio></noscript>

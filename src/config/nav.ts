@@ -1,10 +1,13 @@
 import { AVENT_HREF, aventEnAvant } from './avent';
 import { inscriptionsOuvertes } from './newsletter';
+import { chansons } from '../lib/ondes';
 
 export interface NavItem {
   href: string;
   label: string;
   matchPrefix?: boolean;
+  /** Autres rubriques rangées sous cette entrée. */
+  couvre?: string[];
   newTab?: boolean;
 }
 
@@ -14,7 +17,7 @@ export const navGroups: NavGroup[] = [
   { label: 'Comprendre', items: [
     { href: '/blog/', label: 'Articles et guides', matchPrefix: true },
     { href: '/bd/', label: 'BD d’Octet', matchPrefix: true },
-    { href: '/podcast/', label: 'Podcast d’Octet', matchPrefix: true },
+    { href: '/a-ecouter/', label: 'À écouter', matchPrefix: true, couvre: ['/podcast/', '/chansons/'] },
     { href: "/blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/", label: "Les livres d’Octet" },
     { href: '/bd/mangas/', label: 'Mangas du Singe', matchPrefix: true },
     { href: '/lexique/', label: 'Lexique d’Octet' },
@@ -47,6 +50,8 @@ export const mainNav = navGroups.flatMap(group => group.items);
 export const navCta: NavItem = { href: '/adhesion/', label: 'Rejoindre' };
 export const footerNav: NavItem[] = [
   ...mainNav, navCta,
+  { href: '/podcast/', label: 'Podcast d’Octet', matchPrefix: true },
+  ...(chansons.length ? [{ href: '/chansons/', label: 'Chansons d’Octet', matchPrefix: true }] : []),
   ...(aventEnAvant() ? [{ href: AVENT_HREF, label: 'Calendrier de l’Avent', newTab: true }] : []),
   { href: '/flux/', label: 'Flux RSS' },
   { href: '/plan-du-site/', label: 'Plan du site' },
@@ -62,8 +67,7 @@ const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') 
 export const ariaCurrent = (item: NavItem, currentPath: string): 'page' | undefined => {
   const path = normalize(currentPath);
   const href = normalize(item.href);
-  const isCurrent = item.matchPrefix
-    ? path === href || path.startsWith(`${href}/`)
-    : path === href;
+  const dans = (base: string) => path === base || path.startsWith(`${base}/`);
+  const isCurrent = (item.matchPrefix ? dans(href) : path === href) || Boolean(item.couvre?.some((autre) => dans(normalize(autre))));
   return isCurrent ? 'page' : undefined;
 };

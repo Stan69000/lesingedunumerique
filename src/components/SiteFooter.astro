@@ -1,5 +1,6 @@
 ---
 import FooterProjects from './FooterProjects.astro';
+import MiniLecteur from './ondes/MiniLecteur.astro';
 import { footerNav, navGroups, linkAttrs } from '../config/nav';
 import { inscriptionsOuvertes } from '../config/newsletter';
 ---
@@ -97,6 +98,7 @@ import { inscriptionsOuvertes } from '../config/newsletter';
     </div>
   </div>
 </footer>
+<MiniLecteur />
 <script>
   const dot = document.getElementById('service-status-dot');
   const label = document.getElementById('service-status-text');

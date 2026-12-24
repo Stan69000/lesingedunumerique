@@ -1,0 +1,26 @@
+---
+import { pisteDe, dureeLisible, type Titre } from '../../lib/ondes';
+import Ecouter from './Ecouter.astro';
+interface Props { titre: Titre; une?: boolean; niveau?: 'h3' | 'h4' }
+const { titre: t, une = false, niveau: Titre = 'h3' } = Astro.props;
+const [min, sec] = [Math.floor(t.duree / 60), String(t.duree % 60).padStart(2, '0')];
+---
+<article class="ondes-carte">
+  <div class="ondes-carte-visuel">
+    {t.pochette
+      ? <img src={t.pochette.src} alt="" width="620" height="620" loading="lazy" decoding="async" />
+      : <div class="ondes-repli" aria-hidden="true">
+          <span>{t.titre}</span>
+          <svg viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M5 12v6M17 8v14M29 12v6M41 5v20M53 9v12M65 3v24M77 9v12M89 6v18M101 11v8M113 13v4" /></svg>
+        </div>}
+    <p class="ondes-badges">
+      <span class="ondes-badge">{t.t === 'chanson' ? 'Chanson' : 'Podcast'}</span>
+      {une ? <span class="ondes-badge une">À la une</span> : t.nouveau && <span class="ondes-badge une neuf">Nouveau</span>}
+    </p>
+    <span class="ondes-temps"><span aria-hidden="true">{min}:{sec}</span><span class="ondes-sr">Durée : {dureeLisible(t.duree)}</span></span>
+    <Ecouter piste={pisteDe(t)} rond />
+  </div>
+  <p class="ondes-carte-meta">{(t.publics.length ? t.publics : t.themes).join(' · ')}</p>
+  <Titre class="ondes-carte-titre"><a href={t.href}>{t.titre}</a></Titre>
+  <p class="ondes-carte-resume">{t.resume}</p>
+</article>

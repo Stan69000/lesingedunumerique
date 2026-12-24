@@ -1,0 +1,24 @@
+---
+import { pisteDe, type Titre } from '../../lib/ondes';
+import Ecouter from './Ecouter.astro';
+import Icone from './Icone.astro';
+interface Props { etiquette: string; titre: string; accent: string; intro: string; une: Titre | null; mention?: string; defi?: string }
+const { etiquette, titre, accent, intro, une, mention = 'À la une', defi } = Astro.props;
+---
+<section class="ondes-hero">
+  <img class="ondes-hero-visuel" src="/ondes/octet-casque-1200.webp" srcset="/ondes/octet-casque-720.webp 720w, /ondes/octet-casque-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" width="1200" height="800" alt="Octet, le singe mascotte de l’association, casque sur les oreilles, devant un disque vinyle." fetchpriority="high" />
+  <div class="ondes-hero-texte">
+    <p class="ondes-etiquette"><Icone nom="onde" />{etiquette}</p>
+    <h1>{titre} <em>{accent}</em></h1>
+    <p class="ondes-hero-intro">{intro}</p>
+    {une && (
+      <>
+        <p class="ondes-hero-une">{mention}<strong>{une.titre}</strong></p>
+        <div class="ondes-actions">
+          <Ecouter piste={pisteDe(une)} libelle={`Écouter ${une.titre}`} />
+          {defi && <a class="ondes-bouton" href={defi}><Icone nom="note" />Défi choré</a>}
+        </div>
+      </>
+    )}
+  </div>
+</section>

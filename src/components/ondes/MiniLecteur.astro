@@ -1,0 +1,86 @@
+---
+import Icone from './Icone.astro';
+---
+<section class="ondes-barre" data-ondes-lecteur aria-label="Lecteur audio" hidden>
+  <audio data-l="audio" preload="none"></audio>
+  <div class="ondes-barre-corps">
+    <img data-l="image" alt="" width="52" height="52" />
+    <div class="ondes-barre-texte">
+      <a data-l="titre" href="/a-ecouter/"></a>
+      <span data-l="sous"></span>
+    </div>
+    <button type="button" class="ondes-barre-lire" data-l="lecture" aria-label="Lire"><span class="i-lire"><Icone nom="lecture" /></span><span class="i-pause"><Icone nom="pause" /></span></button>
+    <div class="ondes-barre-temps">
+      <span data-l="position" aria-hidden="true">0:00</span>
+      <input data-l="curseur" type="range" min="0" max="1" step="1" value="0" aria-label="Position dans le titre" />
+      <span data-l="duree" aria-hidden="true">0:00</span>
+    </div>
+    <div class="ondes-barre-options">
+      <span class="ondes-barre-volume" data-l="bloc-volume"><Icone nom="volume" /><input data-l="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume" /></span>
+      <button type="button" data-l="boucle" aria-pressed="false" aria-label="Répéter ce titre en boucle"><Icone nom="boucle" /></button>
+      <button type="button" data-l="fermer" aria-label="Arrêter et fermer le lecteur"><Icone nom="fermer" /></button>
+    </div>
+  </div>
+  <p class="ondes-barre-erreur" data-l="erreur" hidden>Lecture impossible pour le moment. <button type="button" data-l="reessayer">Réessayer</button></p>
+  <p class="ondes-sr" role="status" data-l="annonce"></p>
+</section>
+
+<script>
+  import { demarrerLecteur } from '../../lib/ondes-lecteur';
+  const barre = document.querySelector<HTMLElement>('[data-ondes-lecteur]');
+  if (barre) demarrerLecteur(barre);
+</script>
+
+<style is:global>
+  html.ondes-lecteur { scroll-padding-bottom: 130px; }
+  html.ondes-lecteur body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  html.ondes-lecteur .monkey-back-to-top { bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .ondes-barre, .ondes-barre * { box-sizing: border-box; }
+  .ondes-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .ondes-barre { position: fixed; inset: auto 0 0; z-index: 110; padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); border-top: 1px solid #38435d; background: #101828; color: #f5f8ff; font-family: 'Space Grotesk', sans-serif; box-shadow: 0 -12px 34px #0007; }
+  .ondes-barre[hidden] { display: none; }
+  .ondes-barre-corps { display: grid; grid-template-columns: auto minmax(120px, 1.2fr) auto minmax(180px, 3fr) auto; align-items: center; gap: 16px; width: min(1160px, 100%); margin: 0 auto; }
+  .ondes-barre img { display: block; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
+  .ondes-barre-texte { display: grid; min-width: 0; line-height: 1.3; }
+  .ondes-barre-texte > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body .ondes-barre .ondes-barre-texte a:any-link { color: #f5f8ff; font-weight: 700; text-decoration: none; }
+  body .ondes-barre .ondes-barre-texte a:hover { text-decoration: underline; }
+  .ondes-barre-texte span, .ondes-barre-temps span { color: #b5c3d9; font-size: .85rem; }
+  .ondes-barre button { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #f5f8ff; font: inherit; cursor: pointer; }
+  .ondes-barre button:hover { color: #53efd8; }
+  .ondes-barre button[aria-pressed='true'] { background: #53efd8; color: #061925; }
+  .ondes-barre .ondes-barre-lire { width: 48px; height: 48px; background: #53efd8; color: #061925; }
+  .ondes-barre .ondes-barre-lire:hover { background: #90ffeb; color: #061925; }
+  .ondes-barre .i-pause, .ondes-barre.joue .i-lire { display: none; }
+  .ondes-barre .i-lire, .ondes-barre.joue .i-pause { display: grid; }
+  .ondes-barre-temps, .ondes-barre-options, .ondes-barre-volume { display: flex; align-items: center; gap: 10px; }
+  .ondes-barre-temps span { font-variant-numeric: tabular-nums; }
+  .ondes-barre-options { gap: 2px; }
+  .ondes-barre-volume[hidden] { display: none; }
+  .ondes-barre input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 28px; margin: 0; background: transparent; cursor: pointer; }
+  .ondes-barre-volume input[type='range'] { width: 84px; margin-right: 8px; }
+  .ondes-barre input::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #53efd8 var(--part, 0%), #66758f var(--part, 0%)); }
+  .ondes-barre input::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #53efd8 var(--part, 0%), #66758f var(--part, 0%)); }
+  .ondes-barre input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; }
+  .ondes-barre input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; }
+  .ondes-barre :focus-visible { outline: 3px solid #ffc96a; outline-offset: 3px; }
+  .ondes-barre-erreur { width: min(1160px, 100%); margin: 8px auto 0; color: #ffd7a8; font-size: .92rem; }
+  .ondes-barre-erreur[hidden] { display: none; }
+  .ondes-barre .ondes-barre-erreur button { height: 36px; padding: 0 14px; border: 1px solid #ffd7a8; color: #ffd7a8; }
+  @media (max-width: 760px) {
+    .ondes-barre-corps { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 10px; }
+    .ondes-barre img { width: 44px; height: 44px; }
+    .ondes-barre-temps { grid-column: 1 / -1; grid-row: 2; }
+    .ondes-barre-volume { display: none; }
+    html.ondes-lecteur body { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+    html.ondes-lecteur .monkey-back-to-top { bottom: calc(118px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 760px) and (orientation: landscape), (max-height: 430px) {
+    .ondes-barre { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+    .ondes-barre-corps { grid-template-columns: auto minmax(90px, 1fr) auto minmax(120px, 2fr) auto; }
+    .ondes-barre-temps { grid-column: auto; grid-row: auto; }
+    html.ondes-lecteur body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+    html.ondes-lecteur .monkey-back-to-top { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  }
+  @media print { .ondes-barre { display: none; } html.ondes-lecteur body { padding-bottom: 0; } }
+</style>
