@@ -64,6 +64,9 @@ jobs:
       - name: Les Ondes d’Octet (catalogue, mesure, aucun brouillon en ligne)
         run: npm run test:ondes
 
+      - name: Contes d’Octet (mesure de lecture)
+        run: npm run test:contes
+
       - name: Secret scan (gitleaks CLI)
         run: |
           set -euo pipefail

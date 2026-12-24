@@ -18,7 +18,7 @@ const autres = contes.filter((c) => c.id !== id).map((c) => ({ ...c, ...lireCont
       </div>
     ))}
   </noscript>
-  <p class="note">La page où vous vous arrêtez est retenue dans ce navigateur, pour reprendre plus tard. Rien n’est envoyé.</p>
+  <p class="note">La page où vous vous arrêtez est retenue dans ce navigateur, pour reprendre plus tard. Nous comptons les lectures commencées et finies, sans savoir qui lit. <a href="/statistiques/">En savoir plus</a></p>
 </section>
 <section class="autres" aria-labelledby="autres-titre">
   <h2 id="autres-titre">Une autre histoire ?</h2>
@@ -35,9 +35,21 @@ const autres = contes.filter((c) => c.id !== id).map((c) => ({ ...c, ...lireCont
   ))}
 </section>
 <script>
+  import { envoyer } from '../lib/exploratoire-client.mjs';
   import { ouvrirLecteur } from '../lib/lecteur-contes.js';
+  import { CLE_EXCLUSION } from '../lib/observatoire.mjs';
+
+  const ENDPOINT = import.meta.env.PUBLIC_LSDN_CONTES_STATS_ENDPOINT
+    ?? (import.meta.env.DEV ? 'http://localhost:3000/api/public/lsdn/contes-stats' : 'https://admin.stan-bouchet.fr/api/public/lsdn/contes-stats');
+  const signaler = (s: string, e: string) => {
+    let exclu = false;
+    try { exclu = Boolean(localStorage.getItem(CLE_EXCLUSION)); } catch { /* stockage bloqué */ }
+    const a = (window as unknown as { lsdnVisite?: () => string | null }).lsdnVisite?.() ?? undefined;
+    envoyer(ENDPOINT, { s, e, a }, { exclu, hote: location.hostname, dev: import.meta.env.DEV });
+  };
+
   for (const cadre of document.querySelectorAll<HTMLElement>('[data-conte]')) {
-    ouvrirLecteur(cadre, cadre.dataset.conte!).catch((erreur) => {
+    ouvrirLecteur(cadre, cadre.dataset.conte!, signaler).catch((erreur) => {
       console.error(erreur);
       cadre.textContent = 'Cette histoire n’a pas pu s’ouvrir. Rechargez la page pour réessayer.';
     });
