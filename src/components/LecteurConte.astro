@@ -1,0 +1,60 @@
+---
+import { baseConte, contes, couverture, lignesDe, lireConte } from '../lib/contes';
+import '../styles/lecteur-contes.css';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const conte = lireConte(id);
+const autres = contes.filter((c) => c.id !== id).map((c) => ({ ...c, ...lireConte(c.id), image: couverture(c.id) }));
+---
+<section class="conte" id="lire-histoire" aria-labelledby="conte-titre">
+  <h2 id="conte-titre">Lisez l’histoire</h2>
+  <div class="cadre" data-conte={baseConte(id)}><p class="attente">L’histoire s’ouvre…</p></div>
+  <noscript>
+    <style>.cadre { display: none; }</style>
+    {conte.pages.map((page) => (
+      <div class="sans-script">
+        {page.blocs.flatMap((bloc) => bloc.type === 'titre' ? [<h3>{lignesDe(bloc)[0]}</h3>] : lignesDe(bloc).map((ligne) => <p>{ligne}</p>))}
+      </div>
+    ))}
+  </noscript>
+  <p class="note">La page où vous vous arrêtez est retenue dans ce navigateur, pour reprendre plus tard. Rien n’est envoyé.</p>
+</section>
+<section class="autres" aria-labelledby="autres-titre">
+  <h2 id="autres-titre">Une autre histoire ?</h2>
+  {autres.map((autre) => (
+    <a class="ouvrage" href={autre.path}>
+      <img src={autre.image} alt="" width="800" height="1000" loading="lazy" decoding="async" />
+      <span>
+        <span class="tome">{autre.collection} · {autre.tome}</span>
+        <strong>{autre.titre}</strong>
+        <span>{autre.accroche}</span>
+        <span class="note">{autre.public}</span>
+      </span>
+    </a>
+  ))}
+</section>
+<script>
+  import { ouvrirLecteur } from '../lib/lecteur-contes.js';
+  for (const cadre of document.querySelectorAll<HTMLElement>('[data-conte]')) {
+    ouvrirLecteur(cadre, cadre.dataset.conte!).catch((erreur) => {
+      console.error(erreur);
+      cadre.textContent = 'Cette histoire n’a pas pu s’ouvrir. Rechargez la page pour réessayer.';
+    });
+  }
+</script>
+<style>
+  .conte { scroll-margin-top: 110px; margin-bottom: 40px; }
+  h2 { margin: 0 0 16px; line-height: 1.2; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .cadre { min-height: 480px; }
+  .attente { margin: 0; padding: 32px; text-align: center; }
+  .note { color: var(--text-muted); font-size: .9rem; }
+  .autres { margin-bottom: 48px; }
+  .ouvrage { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 24px; align-items: center; color: inherit; text-decoration: none; }
+  .ouvrage > span { display: grid; gap: 6px; }
+  .ouvrage img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .ouvrage strong { font-size: 1.3rem; line-height: 1.25; }
+  .ouvrage:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .tome { color: var(--accent, var(--brand-green)); font-weight: 700; font-size: .9rem; }
+  @media (max-width: 640px) { .ouvrage { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; } }
+</style>

@@ -15,6 +15,9 @@ RewriteRule ^mes-audits/([a-f0-9-]{36})/?$ audit-prive.php?id=$1 [L]
 # Ancienne page « Projets », remplacée par l'association.
 RewriteRule ^projets/?$ /asso/ [L,R=301]
 
+# Le tome 1 d'Octet se lit en ligne depuis décembre 2026, le PDF est retiré.
+RewriteRule ^docs/octet-tome-1-le-cadeau-impossible-.*\.pdf$ /blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/ [L,R=301]
+
 # Les jeux étaient servis en statique depuis /jeux/*.html avant d'être hébergés
 # par la super-admin. On conserve les anciennes URLs indexées.
 RewriteRule ^jeux/pixel-safe-v3_1\.html$ /sensibilisation/jeux/pixel-safe/ [L,R=301]

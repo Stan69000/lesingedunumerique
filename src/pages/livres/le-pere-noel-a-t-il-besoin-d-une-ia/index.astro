@@ -1,0 +1,18 @@
+---
+import LecteurConte from '../../../components/LecteurConte.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { couverture, lireConte } from '../../../lib/contes';
+
+const id = 'pere-noel-ia';
+const conte = lireConte(id);
+---
+<SiteLayout
+  title={`${conte.titre} | Le Singe Du Numérique`}
+  description="Un conte de Noël illustré et interactif, à lire en ligne dès 7 ans : Maya, Nino, Sam et Octet découvrent ce qu’une intelligence artificielle sait faire, et ce qu’il faut vérifier."
+  eyebrow={`${conte.collection} · ${conte.tome}`}
+  headline={conte.titre}
+  intro={`${conte.accroche} ${conte.public}.`}
+  image={couverture(id)}
+>
+  <LecteurConte id={id} />
+</SiteLayout>
