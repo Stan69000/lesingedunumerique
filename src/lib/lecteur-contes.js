@@ -1,4 +1,6 @@
 // Lecteur de contes : une histoire = un dossier avec histoire.json, pages/ et illus/.
+import { creerSuivi } from './contes-mesure.mjs';
+
 const el = (tag, props = {}, ...enfants) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -18,20 +20,21 @@ const memoire = {
   ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* navigation privée */ } },
 };
 
-export async function ouvrirLecteur(racine, base) {
+export async function ouvrirLecteur(racine, base, signaler) {
   const reponse = await fetch(base + 'histoire.json');
   if (!reponse.ok) throw new Error('Histoire introuvable');
-  return new Lecteur(racine, base, await reponse.json());
+  return new Lecteur(racine, base, await reponse.json(), signaler);
 }
 
 class Lecteur {
-  constructor(racine, base, histoire) {
+  constructor(racine, base, histoire, signaler) {
     Object.assign(this, { racine, base, h: histoire, cle: 'conte:' + histoire.id, reponses: new Map() });
     const garde = memoire.lire(this.cle);
     const telephone = matchMedia('(max-width: 760px)').matches;
     this.mode = garde.mode ?? (telephone ? 'facile' : 'livre');
     this.taille = TAILLES[garde.taille] ? garde.taille : 1;
     this.i = Math.min(Math.max(garde.page ?? 0, 0), histoire.pages.length - 1);
+    this.suivi = creerSuivi(histoire.pages.length, (etape) => signaler?.(histoire.id, etape), this.i);
     this.construire();
     this.reprise.hidden = this.i === 0;
     this.repriseTexte.textContent = `Vous en étiez à : ${this.nom(this.i)}.`;
@@ -59,7 +62,7 @@ class Lecteur {
     this.plein = el('button', { type: 'button', class: 'plein-ecran', 'aria-label': 'Plein écran', onclick: () => this.basculerPlein() }, el('span', { 'aria-hidden': 'true', class: 'coins' }), el('span', { class: 'mot' }, 'Plein écran'));
     this.repriseTexte = el('span');
     this.reprise = el('div', { class: 'reprise' }, this.repriseTexte,
-      el('button', { type: 'button', onclick: () => { this.reprise.hidden = true; this.aller(0); } }, 'Reprendre au début'));
+      el('button', { type: 'button', onclick: () => { this.reprise.hidden = true; this.suivi.recommencer(); this.aller(0); } }, 'Reprendre au début'));
     this.scene = el('div', { class: 'scene', tabindex: '-1' });
     this.annonce = el('p', { class: 'invisible', 'aria-live': 'polite' });
     this.prec = el('button', { type: 'button', class: 'tourner', onclick: () => this.tourner(-1) }, el('span', { 'aria-hidden': 'true' }, '←'), el('span', { class: 'mot' }, 'Précédente'));
@@ -118,6 +121,7 @@ class Lecteur {
   }
   aller(i, sens = 0) {
     const avant = this.vue(this.i);
+    this.suivi.commencer();
     this.i = i;
     this.reprise.hidden = true;
     this.afficher();
@@ -135,6 +139,7 @@ class Lecteur {
 
   afficher() {
     const n = this.h.pages.length, v = this.vue(this.i), vues = v.filter((x) => x !== null);
+    this.suivi.voir(vues);
     this.racine.dataset.mode = this.mode;
     this.tailles.hidden = this.mode !== 'facile';
     this.regler();
