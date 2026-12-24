@@ -1,5 +1,110 @@
 {
   "version": 1,
-  "alaune": null,
-  "chansons": []
+  "alaune": "j-ai-failli-y-croire",
+  "chansons": [
+    {
+      "id": "f769dc6d-0114-4eaa-9465-265555d388c3",
+      "slug": "j-ai-failli-y-croire",
+      "titre": "J’ai failli y croire",
+      "interprete": "La chorale d’Octet",
+      "style": "Chanson de chorale",
+      "resume": "Des ailes de dragon, mille pièces d’or et dix secondes pour se décider. Est-ce qu’on peut encore demander de l’aide quand on a déjà cliqué ?",
+      "reflexe": "Si j’ai un doute, je ne tape rien et j’en parle à un adulte de confiance.",
+      "publics": [
+        "Primaire",
+        "Familles"
+      ],
+      "themes": [
+        "Les pièges dans les jeux vidéo"
+      ],
+      "motsCles": [
+        "console",
+        "jeu vidéo",
+        "mot de passe",
+        "enfant",
+        "hameçonnage",
+        "arnaque"
+      ],
+      "ordre": 10,
+      "publieeLe": "2026-12-24T13:30:30.243Z",
+      "duree": 174,
+      "credits": "Le Singe du Numérique",
+      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
+      "telechargement": false,
+      "paroles": "Mercredi, manette à la main\nSur la console avec mon copain\nLui, il a des ailes de dragon\nMoi, j’ai toujours mon vieux blouson\n\nSur la tablette du salon\nUne vidéo me donne la solution\nMille pièces d’or pour mon héros\nY a juste un lien sous la vidéo\nJe clique et le compte à rebours commence\nPlus que dix secondes pour tenter ma chance !\n\nDix, neuf, huit… déjà sept !\nHé, pourquoi faut que je me dépêche ?\n\nQuand on me presse, je ralentis\nQuand j’ai un doute, je vérifie\nJe prends le temps de réfléchir\nC’est moi qui peux choisir !\n\nSur cette page, je reconnais\nLes couleurs de mon jeu préféré\nTout en bas, dans la dernière case\nOn me demande mon mot de passe\nJ’ai failli y croire\nJe me voyais déjà voler\nJ’ai failli y croire\nMais j’ai rien tapé\n\nQuand on me presse, je ralentis\nQuand j’ai un doute, je vérifie\nJe prends le temps de réfléchir\nC’est moi qui peux choisir !\n\nJ’avais peur qu’on me gronde\nQu’on me prive de jouer\nAlors pendant quelques secondes\nJ’ai bien failli tout cacher\nJ’en ai parlé tout doucement\nÀ un adulte en qui j’ai confiance\nJ’avais préparé tout un discours\nEt j’ai entendu ces mots tout simples\n\nMerci de m’en avoir parlé.\nOn regarde ensemble ?\n\nOn compare l’adresse tous les deux\nAvec celle du site de mon jeu\nY a deux lettres de plus, bien cachées\nOn ferme la page sans rien donner.\n\nQuand on me presse, je ralentis\nQuand j’ai un doute, je vérifie\nJe prends le temps de réfléchir\nC’est moi qui peux choisir !\n\nQuand on me presse ?\nJe ralentis !\nQuand j’ai un doute ?\nJe vérifie !\nEt si j’ai déjà cliqué ?\nJe peux toujours en parler !\n\nJ’ai jamais eu mes ailes de dragon\nJ’ai toujours mon vieux blouson\nMais pour gagner avec mon copain\nFinalement… j’en avais pas besoin !\n\nUne chanson du Singe du Numérique.",
+      "reperes": [],
+      "audio": {
+        "fichier": "j-ai-failli-y-croire-audio-7c4044aa46d5461c.mp3",
+        "taille": 4029456,
+        "duree": 174
+      },
+      "instrumental": null,
+      "karaoke": null,
+      "fiche": null,
+      "pochette": {
+        "fichier": "j-ai-failli-y-croire-pochette-2775cc876c2789b0.jpg",
+        "vignette": "j-ai-failli-y-croire-vignette-fa9f45c893c794be.webp",
+        "alt": "Une manette de jeu violette d’où surgit un dragon doré, entourée de pièces d’or."
+      },
+      "activite": {
+        "titre": "En classe ou en famille, cinq minutes",
+        "etapes": [
+          {
+            "titre": "On fait une pause au compte à rebours",
+            "texte": "« Pourquoi la vidéo te laisse-t-elle si peu de temps ? »"
+          },
+          {
+            "titre": "On joue la scène à deux",
+            "texte": "L’un dit « J’ai déjà cliqué… », l’autre répond « Merci de m’en avoir parlé. On regarde ensemble ? ». Puis on inverse les rôles."
+          },
+          {
+            "titre": "On coupe la musique et on complète",
+            "texte": "« Quand on me presse… », « Quand j’ai un doute… » et « Et si j’ai déjà cliqué ? »"
+          }
+        ],
+        "adulte": "Fermez la page et ouvrez directement le jeu officiel. Si un mot de passe a été communiqué, aidez l’enfant à le changer rapidement depuis le service officiel, et partout où il a été repris."
+      },
+      "defi": {
+        "gestes": [
+          {
+            "parole": "Quand on me presse, je ralentis",
+            "geste": "On marche sur place très vite, puis tout passe au ralenti.",
+            "assis": "Les mains tapotent les genoux, puis flottent au ralenti."
+          },
+          {
+            "parole": "Quand j’ai un doute, je vérifie",
+            "geste": "On fait des lunettes avec les doigts et on regarde à gauche, puis à droite.",
+            "assis": "Le même geste, juste avec les mains."
+          },
+          {
+            "parole": "Je prends le temps de réfléchir",
+            "geste": "Un doigt sur la tempe, on tourne doucement sur soi-même.",
+            "assis": "Un doigt sur la tempe, on penche doucement la tête."
+          },
+          {
+            "parole": "C’est moi qui peux choisir !",
+            "geste": "Les deux mains sur le cœur, puis on ouvre grand les bras.",
+            "assis": "Les deux mains sur le cœur, puis on les ouvre devant soi."
+          }
+        ],
+        "legende": "Notre choré sur « J’ai failli y croire » de @lesingedunumerique 🎶 Et vous, comment vous dansez « Je ralentis » ? #DéfiOctet"
+      },
+      "liens": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "deezer": ""
+      },
+      "relations": [
+        {
+          "id": "podcast:vous-avez-gagne",
+          "note": "Un sujet voisin : le faux cadeau."
+        },
+        {
+          "id": "bd:achats-integres-quelques-clics-peuvent-couter-cher",
+          "note": "Un sujet voisin : les achats intégrés dans les jeux."
+        }
+      ]
+    }
+  ]
 }
