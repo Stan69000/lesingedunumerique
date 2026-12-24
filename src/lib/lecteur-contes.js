@@ -84,6 +84,8 @@ class Lecteur {
       const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (pas) { e.preventDefault(); this.tourner(pas); }
     });
+    // Sans écoute du toucher sur tout le lecteur, Safari iOS prend l'appui qui suit un glissement pour un survol et ignore le clic.
+    this.racine.addEventListener('touchstart', () => {}, { passive: true });
     let depart = null;
     this.scene.addEventListener('pointerdown', (e) => { depart = e.isPrimary && e.pointerType === 'touch' ? [e.clientX, e.clientY] : null; });
     this.scene.addEventListener('pointercancel', () => { depart = null; });

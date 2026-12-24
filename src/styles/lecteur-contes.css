@@ -92,7 +92,8 @@
 .lecteur .devise { color: var(--observe); }
 .lecteur .fin { font: 400 1.6em 'Young Serif', serif; text-align: center; } .lecteur .fin .tete { font-weight: 400; }
 
-.lecteur .jeu { color: var(--encre); display: grid; gap: 16px; }
+/* Le fond est répété ici : Safari n'y mêle pas l'image d'Octet quand la fenêtre défile. */
+.lecteur .jeu { background: var(--papier); color: var(--encre); display: grid; gap: 16px; }
 .lecteur .jeu ul { padding-left: 1.2em; }
 .lecteur .consigne { color: var(--encre-douce); }
 .lecteur .liste-choix { display: grid; gap: 10px; }
