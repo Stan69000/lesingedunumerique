@@ -117,8 +117,10 @@
 .lecteur .jeu-fenetre::backdrop { background: rgb(8 14 28 / .75); }
 .lecteur .fermer { margin-top: 20px; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 0; background: var(--encre); color: #fff; font-weight: 700; }
 
-.lecteur.plein .outils { grid-row: 1; } .lecteur.plein .reprise { grid-row: 2; } .lecteur.plein .scene { grid-row: 3; overflow: auto; min-height: 0; display: grid; align-content: safe center; } .lecteur.plein .navigation { grid-row: 4; }
-.lecteur.plein .facile { width: min(100%, 1200px); margin-inline: auto; min-height: 100%; }
+.lecteur.plein .outils { grid-row: 1; } .lecteur.plein .reprise { grid-row: 2; } .lecteur.plein .scene { grid-row: 3; overflow: auto; min-height: 0; display: flex; flex-direction: column; } .lecteur.plein .navigation { grid-row: 4; }
+/* Pas de min-height en % ici : Safari arrêtait le fond avant la fin des textes longs. */
+.lecteur.plein .facile { width: min(100%, 1200px); margin-inline: auto; flex: 1 0 auto; }
+.lecteur.plein .livre-zone { flex: none; margin-block: auto; }
 .lecteur.plein .livre { --large: calc((100dvh - 160px) * .8); } .lecteur.plein .livre.double { --large: calc((100dvh - 160px) * 1.6); }
 
 @container (max-width: 760px) {
