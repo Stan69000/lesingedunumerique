@@ -1,0 +1,58 @@
+name: Audit homepage
+
+# Called by deploy-o2switch.yml, once per runner. O2Switch sometimes refuses one
+# GitHub runner for minutes while answering the others, so a refusal is reported
+# through the `readable` output and the caller tries again from a new machine.
+# A real anomaly fails here and blocks the deploy.
+on:
+  workflow_call:
+    inputs:
+      last:
+        description: Fail on a refusal, there is no other runner to try.
+        type: boolean
+        default: false
+    outputs:
+      readable:
+        description: "'yes' when the homepage was audited, 'no' when the hosting refused this runner."
+        value: ${{ jobs.audit.outputs.readable }}
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      readable: ${{ steps.audit.outputs.readable }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Exercises the engine against a real page over the network. It runs here,
+      # on the runner, because O2Switch answers POST requests from datacenter
+      # addresses with a firewall CAPTCHA: auditing through the deployed API
+      # would measure the runner's reputation instead of the engine.
+      - name: Real audit of our homepage through the engine
+        id: audit
+        env:
+          LAST: ${{ inputs.last }}
+        run: |
+          set -eu
+          php -r 'exit(extension_loaded("curl") && extension_loaded("dom") ? 0 : 1);' \
+            || { echo "This runner's PHP is missing cURL or DOM; the engine cannot audit a page."; exit 1; }
+          code=0
+          python3 scripts/audit-accueil.py || code=$?
+          if [ "$code" -eq 0 ]; then
+            echo "readable=yes" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -eq 75 ] && [ "$LAST" != "true" ]; then
+            echo "readable=no" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Homepage refused to this runner::Trying again from another machine."
+          elif [ "$code" -eq 75 ]; then
+            echo "::error title=Nothing was deployed::The hosting refused every runner. Re-run the failed jobs later."
+            exit 1
+          else
+            exit "$code"
+          fi

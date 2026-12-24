@@ -15,7 +15,28 @@ permissions:
   actions: read
 
 jobs:
+  # Up to three machines, see audit-accueil.yml. The next one only starts when
+  # the hosting refused the previous one.
+  audit-1:
+    uses: ./.github/workflows/audit-accueil.yml
+
+  audit-2:
+    needs: audit-1
+    if: needs.audit-1.outputs.readable == 'no'
+    uses: ./.github/workflows/audit-accueil.yml
+
+  audit-3:
+    needs: audit-2
+    if: needs.audit-2.outputs.readable == 'no'
+    uses: ./.github/workflows/audit-accueil.yml
+    with:
+      last: true
+
   build-and-deploy:
+    needs: [audit-1, audit-2, audit-3]
+    # A skipped audit would skip this job too, hence !cancelled(). Only a
+    # successful audit opens the deploy.
+    if: ${{ !cancelled() && contains(needs.*.outputs.readable, 'yes') }}
     runs-on: ubuntu-latest
     # Environnement « production » : il permettra de n'exposer les secrets de
     # déploiement qu'à main (Settings > Environments > production).
@@ -41,18 +62,6 @@ jobs:
 
       - name: Test contact form relay
         run: npm run test:contact
-
-      # Exercises the engine against a real page over the network. It runs here,
-      # on the runner, because O2Switch answers POST requests from datacenter
-      # addresses with a firewall CAPTCHA: auditing through the deployed API
-      # would measure the runner's reputation instead of the engine. The script
-      # retries when the hosting refuses the page.
-      - name: Real audit of our homepage through the engine
-        run: |
-          set -eu
-          php -r 'exit(extension_loaded("curl") && extension_loaded("dom") ? 0 : 1);' \
-            || { echo "This runner's PHP is missing cURL or DOM; the engine cannot audit a page."; exit 1; }
-          python3 scripts/audit-accueil.py
 
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high

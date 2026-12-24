@@ -42,15 +42,16 @@ class AuditAccueil(unittest.TestCase):
         self.assertEqual(pauses, [])
 
     def test_temporary_refusals_are_retried(self):
-        outcome, pauses, _ = self.play(REFUSED, PAGE_ERROR, subprocess.TimeoutExpired('php', 60), GOOD)
+        outcome, pauses, _ = self.play(REFUSED, PAGE_ERROR, GOOD)
         self.assertIn('14 checks', outcome)
-        self.assertEqual(pauses, [15, 30, 60])
+        self.assertEqual(pauses, [10, 20])
+        self.assertIn('14 checks', self.play(subprocess.TimeoutExpired('php', 60), GOOD)[0])
 
-    def test_lasting_refusal_still_blocks_the_deploy(self):
-        outcome, pauses, _ = self.play(*[REFUSED] * 5)
+    def test_lasting_refusal_is_left_to_another_machine(self):
+        outcome, pauses, _ = self.play(*[REFUSED] * 3)
         self.assertIsInstance(outcome, SystemExit)
-        self.assertTrue(outcome.code)
-        self.assertEqual(pauses, [15, 30, 60, 90])
+        self.assertEqual(outcome.code, 75)
+        self.assertEqual(pauses, [10, 20])
 
     def test_engine_regression_fails_at_once(self):
         for broken in (INCOMPLETE, BLOCKED, CRASH):
