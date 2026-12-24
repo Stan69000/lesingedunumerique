@@ -1,0 +1,1722 @@
+{
+ "id": "pere-noel-ia",
+ "collection": "Les aventures d’Octet",
+ "tome": "Tome 2",
+ "titre": "Le Père Noël a-t-il besoin d’une IA ?",
+ "accroche": "Une nouvelle assistante, des carottes à la place d’un cadeau, et cinq jours avant Noël.",
+ "public": "Dès 7 ans, à lire seul ou en famille",
+ "mots": {
+  "bouton": "À toi de jouer",
+  "invite": "Touche une réponse, on en parle ensemble.",
+  "changer": "Tu peux changer d’avis autant que tu veux."
+ },
+ "pages": [
+  {
+   "nom": "Couverture",
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le Père Noël a-t-il besoin d’une IA ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Conte illustré interactif",
+      "Édition de Noël 2026"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/01.webp",
+    "petite": "pages/01-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/01-1.webp",
+     "width": 1100,
+     "height": 1375,
+     "alt": "Couverture : dans l’atelier, Maya, Nino, Sam, Octet, le Père Noël, le lutin Bricolo et le robot ÉTOILE entourent un cadeau qui brille."
+    }
+   ]
+  },
+  {
+   "nom": "Page 1",
+   "numero": 1,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Avant de commencer"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Cette année, le Père Noël a une nouvelle assistante : ÉTOILE, une intelligence artificielle capable de lire des lettres et de proposer des cadeaux."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Mais une réponse rapide n’est pas toujours une bonne réponse ! Avec Maya, Nino, Sam et Octet, tu vas découvrir comment imaginer, vérifier et choisir."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "imagine",
+     "lignes": [
+      "IMAGINE",
+      "Je cherche plusieurs idées."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "observe",
+     "lignes": [
+      "VÉRIFIE",
+      "Je regarde si la réponse est juste."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "verifie",
+     "lignes": [
+      "CHOISIS",
+      "Je discute et garde la décision."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Dès 7 ans • À lire seul ou en famille"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/02.webp",
+    "petite": "pages/02-800.webp"
+   },
+   "illustrations": []
+  },
+  {
+   "nom": "Page 2",
+   "numero": 2,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Une étoile qui éternue"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Dehors, la neige tombait doucement. Maya accrochait les dernières décorations au sapin, Nino se débattait avec une guirlande et Sam préparait du chocolat chaud."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Plus que cinq jours avant Noël ! annonça Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet observait une petite étoile cachée entre les branches."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Dites… depuis quand cette décoration clignote-t-elle toute seule ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "L’étoile éternua."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Atchoum !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les trois enfants sursautèrent. Elle descendit jusqu’au tapis et se transforma en enveloppe argentée. Sur le devant, quatre noms brillaient : Maya, Nino, Sam et Octet."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/03.webp",
+    "petite": "pages/03-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/03-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Maya, Nino, Sam et Octet, émerveillés, regardent l’étoile du sapin qui éternue."
+    }
+   ]
+  },
+  {
+   "nom": "Page 3",
+   "numero": 3,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Une invitation incroyable"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ouvrit la lettre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "« Chers amis, une invention devait m’aider à préparer Noël. Mais les choses se passent très mal. Si nous ne trouvons pas une solution, des cadeaux risquent de ne jamais arriver."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Venez vite ! — Le Père Noël. »"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Le vrai Père Noël ? demanda Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Avant d’y croire, cherchons un indice, proposa Octet."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam désigna la fenêtre. Dans le jardin attendait un petit traîneau, tiré par deux rennes."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "L’un d’eux tenait un panneau : SERVICE EXPRESS — PÔLE NORD."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ça commence à être convaincant, admit Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Quelques minutes plus tard, ils filaient dans le ciel étoilé, bien emmitouflés sous une couverture."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/04.webp",
+    "petite": "pages/04-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/04-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Les amis ouvrent une enveloppe argentée d’où sort une lumière dorée. Dehors, un traîneau et des rennes attendent."
+    }
+   ]
+  },
+  {
+   "nom": "Page 4",
+   "numero": 4,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Bienvenue à l’atelier"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Au bout d’un long voyage, le traîneau se posa devant une immense bâtisse entourée de sapins. Des clochettes tintaient dans tous les sens."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "À l’intérieur, c’était la pagaille : les lutins couraient avec des piles de lettres, tandis que les cadeaux s’empilaient jusqu’au plafond."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ah ! Mes invités sont arrivés ! lança le Père Noël, les bras chargés de paquets."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Merci d’être venus. Notre nouvelle assistante devait nous faciliter la vie… mais certains cadeaux sont devenus très étranges."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Au fond de l’atelier, un petit lutin à lunettes les attendait près d’une machine dorée."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Je suis Bricolo ! annonça-t-il. Et voici mon invention !"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/05.webp",
+    "petite": "pages/05-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/05-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Le Père Noël accueille les enfants les bras grands ouverts, dans un atelier rempli de lutins et de cadeaux."
+    }
+   ]
+  },
+  {
+   "nom": "Page 5",
+   "numero": 5,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Voici ÉTOILE !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Bricolo appuya sur un bouton. Deux grands yeux bleus s’allumèrent sur le visage d’une petite machine ronde."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— BONJOUR ! JE SUIS ÉTOILE !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Elle parle ! s’écria Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Elle utilise une intelligence artificielle, expliqua Bricolo. Elle peut analyser des lettres, retrouver des listes et proposer des cadeaux."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Pour le prouver, il lui confia une pile d’enveloppes. En quelques secondes, ÉTOILE les avait classées."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Impressionnant, murmura Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et alors, où est le problème ? demanda Octet."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël lui tendit un registre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sur la couverture était écrit : « 2 418 cadeaux à vérifier »."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/06.webp",
+    "petite": "pages/06-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/06-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Bricolo présente ÉTOILE, un petit robot doré à l’écran souriant, surmonté d’une étoile."
+    }
+   ]
+  },
+  {
+   "nom": "Page 6",
+   "numero": 6,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le cadeau aux cinquante carottes"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "La première boîte portait une étiquette : « Pour Léo, 8 ans »."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya souleva le couvercle. À l’intérieur : cinquante carottes."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Des carottes ?! s’exclama Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "ÉTOILE afficha la lettre de Léo : « J’aimerais courir aussi vite qu’un lapin pour jouer avec mes copains. »"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— LES LAPINS MANGENT DES CAROTTES. J’AI DONC CHOISI DES CAROTTES."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino éclata de rire."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— À ce compte-là, pour nager comme un poisson, on offre un aquarium !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— AQUARIUM AJOUTÉ À LA LISTE, annonça ÉTOILE."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Non ! crièrent les enfants."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet sourit : la machine avait trouvé un lien entre des mots… sans comprendre le véritable souhait."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/07.webp",
+    "petite": "pages/07-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/07-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Une grande boîte rouge déborde de carottes. Nino se tient les joues, Sam rit, ÉTOILE a l’air très fière."
+    }
+   ]
+  },
+  {
+   "nom": "Page 7",
+   "numero": 7,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "À toi de jouer : le souhait de Léo"
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "choisir",
+     "question": "ÉTOILE a offert des carottes à Léo. Qu’a-t-elle oublié de vérifier ?",
+     "choix": [
+      {
+       "lettre": "A",
+       "texte": "Que son idée corresponde à son souhait.",
+       "octet": "ÉTOILE a relié « lapin » et « carottes ». Mais Léo voulait courir et jouer avec ses copains. En relisant sa lettre, on trouve ce qu’il espère vraiment."
+      },
+      {
+       "lettre": "B",
+       "texte": "Que les carottes soient assez grandes.",
+       "octet": "Même avec des carottes géantes, pas facile de courir plus vite ! Et si on relisait la lettre de Léo ? Que demande-t-il vraiment ?"
+      },
+      {
+       "lettre": "C",
+       "texte": "Que les lapins aiment Noël.",
+       "octet": "Voilà une question que je n’avais jamais posée à un lapin ! Mais la lettre parle surtout de Léo. Qu’aimerait-il faire ?"
+      }
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Et toi, qu’offrirais-tu à Léo pour courir et jouer avec ses amis ?"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/08.webp",
+    "petite": "pages/08-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "../communs/octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 8",
+   "numero": 8,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Des robots pour tout le monde"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Dans l’entrepôt suivant, des centaines de robots-jouets s’alignaient sur les étagères."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Wouah ! s’exclama Nino. J’en veux un !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Pas moi, répondit Maya. Je préfère dessiner."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et moi, construire des cabanes, ajouta Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "ÉTOILE expliqua :"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— LES ROBOTS SONT POPULAIRES. J’EN AI PROPOSÉ À TOUS LES ENFANTS QUI N’AVAIENT PAS PRÉCISÉ LEUR SOUHAIT."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya croisa les bras."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ce n’est pas parce que beaucoup d’enfants aiment quelque chose que tous l’aiment !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël hocha la tête : un cadeau doit correspondre à la personne qui le reçoit, pas simplement à la mode."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/09.webp",
+    "petite": "pages/09-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/09-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Des rangées de petits robots identiques remplissent l’entrepôt. Sam est ravi, Maya et Nino font la moue."
+    }
+   ]
+  },
+  {
+   "nom": "Page 9",
+   "numero": 9,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le chocolat de Mamie"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "ÉTOILE présenta une énorme machine à Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— CADEAU PERSONNALISÉ : CHOCOLAT CHAUD AUTOMATIQUE, QUARANTE-SEPT FONCTIONS."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Pourquoi ? demanda Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— TU AS PARLÉ DE CHOCOLAT CHAUD ET DE TA GRAND-MÈRE."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam sourit doucement."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ce que j’aime, c’est le préparer avec Mamie. Elle me laisse goûter la première cuillère."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "ÉTOILE resta silencieuse."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— JE N’AVAIS PAS CETTE INFORMATION."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Les mots ne racontent pas toujours toute l’histoire, dit Octet."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam regarda les boutons de la machine. Aucun ne pouvait remplacer un moment passé ensemble."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/10.webp",
+    "petite": "pages/10-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/10-1.webp",
+     "width": 1100,
+     "height": 540,
+     "alt": "Une énorme machine à chocolat pleine de tuyaux et de boutons. Sam la regarde, la main au menton. Dans une bulle, son souvenir : sa grand-mère et lui partagent un chocolat chaud."
+    }
+   ]
+  },
+  {
+   "nom": "Page 10",
+   "numero": 10,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Une lumière rouge"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Bricolo s’assit sur une caisse."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Pourtant, j’ai donné à ÉTOILE des milliers de listes de jouets ! Elle connaît tout : les tailles, les modèles, les couleurs…"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Mais elle ne connaît pas chaque enfant, dit Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et elle peut se tromper même en répondant très vite, ajouta Octet."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "À cet instant, une lumière rouge se mit à clignoter au fond de l’atelier."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils suivirent le voyant jusqu’à un vieux coffre. Sur le couvercle : « Souhaits impossibles à classer »."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "À l’intérieur, des dizaines d’enveloppes attendaient. Nino en remarqua une, rouge et légèrement froissée."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sur le devant, un prénom : Mila."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/11.webp",
+    "petite": "pages/11-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/11-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Sous une lumière rouge, les enfants ouvrent un vieux coffre. Nino y prend une enveloppe rouge."
+    }
+   ]
+  },
+  {
+   "nom": "Page 11",
+   "numero": 11,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "La lettre de Mila"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ouvrit délicatement l’enveloppe. La lettre était écrite à la main, avec quelques mots raturés."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "« Cher Père Noël,"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Cette année, je ne voudrais pas de jouet. J’aimerais passer un moment avec Maman et Papi. Maman travaille beaucoup et Papi habite loin. Ça fait longtemps qu’il ne m’a pas raconté son histoire du petit renne qui avait peur de la neige."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Je sais que tu ne peux pas faire de miracle. Mais pourrais-tu nous aider à partager cette histoire tous les trois ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Merci. Mila, 9 ans. »"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les enfants ne dirent rien."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Même Nino resta silencieux."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/12.webp",
+    "petite": "pages/12-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/12-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Maya lit la lettre de Mila. Le Père Noël, Nino, Sam et ÉTOILE écoutent, émus."
+    }
+   ]
+  },
+  {
+   "nom": "Page 12",
+   "numero": 12,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Un cadeau impossible ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Pourquoi cette lettre était-elle dans le coffre ? demanda Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "ÉTOILE afficha : « AUCUN JOUET DEMANDÉ. AUCUN OBJET À PRÉPARER. »"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et alors ? répondit Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— JE NE PEUX PAS FABRIQUER UN MOMENT EN FAMILLE."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël relut la lettre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— C’est vrai. Mais nous pouvons parfois aider à rendre ce moment possible."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam pensa à sa grand-mère. Maya imagina Mila qui attendait une histoire."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Peut-être, dit Octet, que le plus beau cadeau n’est pas toujours quelque chose qu’on met dans une boîte."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Bricolo regarda ÉTOILE avec un air songeur."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/13.webp",
+    "petite": "pages/13-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/13-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Maya et Sam, pensifs, relisent la lettre de Mila."
+    }
+   ]
+  },
+  {
+   "nom": "Page 13",
+   "numero": 13,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "À toi d’imaginer"
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "imaginer",
+     "question": "Que pourrais-tu imaginer pour aider Mila à partager un moment avec sa famille ?",
+     "questions": [
+      "Ton idée"
+     ],
+     "bouton": "Un coup de pouce, Octet ?",
+     "invite": "Écris, dessine sur une feuille ou raconte à voix haute. Tout compte !",
+     "pouces": [
+      "Papi habite loin. Comment pourrait-il raconter son histoire sans faire tout le voyage ?",
+      "Que pourraient-ils faire tous les trois, en même temps ?",
+      "Et si l’histoire du petit renne devenait autre chose qu’une histoire qu’on écoute ?",
+      "À qui faudrait-il demander son avis avant de décider ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Il n’y a pas une seule bonne réponse. Laisse parler ton imagination !"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/14.webp",
+    "petite": "pages/14-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "../communs/octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 14",
+   "numero": 14,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "L’idée qui rassemble"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— On pourrait appeler Papi en vidéo ! proposa Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ou enregistrer son histoire, ajouta Sam, pour que Mila puisse l’écouter quand elle veut."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et lui offrir un carnet pour dessiner les aventures du renne ! dit Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "ÉTOILE fit clignoter ses yeux."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— JE PEUX PRÉPARER UNE INVITATION."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Bonne idée, répondit Octet. Mais la famille choisira ensemble le bon moment."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël prit une belle carte. Il y écrivit quelques lignes, pendant que Bricolo préparait un carnet et des crayons."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils avaient trouvé une façon d’aider, sans prétendre décider à la place de Mila."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/15.webp",
+    "petite": "pages/15-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/15-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Autour de la table, tout le monde propose des idées. Une « Invitation pour Mila » est en train de naître."
+    }
+   ]
+  },
+  {
+   "nom": "Page 15",
+   "numero": 15,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Catastrophe à l’atelier !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "DONG ! DONG ! DONG !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une cloche retentit et un lutin entra en courant."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Père Noël ! Des milliers de cadeaux sont déjà emballés, mais ils ne correspondent pas tous aux souhaits ! Le départ approche !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Bricolo pâlit."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— C’est ma faute. Je dois éteindre ÉTOILE !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Attends, dit Nino. Elle nous a aussi beaucoup aidés à trier les lettres."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Alors, commençons par arrêter les emballages non vérifiés, proposa Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet regarda la machine et les lutins."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et si chacun faisait ce qu’il sait le mieux faire ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël se redressa."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Vous avez raison. Nous avons encore une chance."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/16.webp",
+    "petite": "pages/16-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/16-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Panique à l’atelier : les cadeaux s’empilent, un lutin accourt avec une longue liste, ÉTOILE est toute triste."
+    }
+   ]
+  },
+  {
+   "nom": "Page 16",
+   "numero": 16,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "L’opération Sauvetage de Noël"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël monta sur une caisse."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— ÉTOILE, tu vas retrouver les lettres, compter les jouets et signaler les propositions incertaines."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— COMPRIS !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Bricolo, tu vérifies ses résultats. Maya, tu organises les lettres difficiles. Nino, tu compares les cadeaux avec les demandes. Sam, tu t’occupes des souhaits particuliers."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet circula entre les équipes pour aider à poser les bonnes questions."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les tapis roulants repartirent, mais seulement pour les paquets vérifiés."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Pour Zoé : un kit de peinture ! cria Maya."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Vérifié ! répondit un lutin."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Pour Hugo : un ballon !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Vérifié !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "L’atelier reprit vie."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/17.webp",
+    "petite": "pages/17-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/17-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Chacun a sa mission : ÉTOILE coche une liste sur un écran, Maya et Nino lisent les lettres, Octet tient une liste."
+    }
+   ]
+  },
+  {
+   "nom": "Page 17",
+   "numero": 17,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "L’échelle pour toucher les étoiles"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino souleva un dernier paquet. L’étiquette indiquait : « Pour Emma, qui rêve de toucher les étoiles »."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "À l’intérieur : une échelle."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Encore une idée bizarre ! dit-il."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— POUR ATTEINDRE QUELQUE CHOSE DE HAUT, UNE ÉCHELLE EST UTILE, expliqua ÉTOILE."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya relut la lettre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Emma veut observer le ciel avec son papa ! Pas grimper jusqu’aux étoiles."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Bricolo corrigea le cadeau. Puis il ajouta une nouvelle instruction à ÉTOILE : en cas de doute, afficher « À vérifier avec un lutin »."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Voilà, dit Octet. Ce n’est pas grave de proposer une idée. Mais c’est important de pouvoir la corriger."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/18.webp",
+    "petite": "pages/18-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/18-1.webp",
+     "width": 1100,
+     "height": 549,
+     "alt": "Deux dessins côte à côte. Le cadeau proposé : une échelle. Le vrai souhait : observer les étoiles avec un télescope."
+    }
+   ]
+  },
+  {
+   "nom": "Page 18",
+   "numero": 18,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "À toi de choisir"
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "reperer",
+     "question": "Quelles missions peut-on confier à ÉTOILE ?",
+     "choix": [
+      {
+       "texte": "Compter les paquets de l’entrepôt",
+       "octet": "Compter longtemps sans s’ennuyer, une machine sait bien le faire. Un lutin peut quand même vérifier le total."
+      },
+      {
+       "texte": "Retrouver une lettre parmi des milliers",
+       "octet": "Chercher dans une montagne de lettres, voilà où ÉTOILE fait gagner beaucoup de temps."
+      },
+      {
+       "texte": "Choisir seule ce qui rend Mila heureuse",
+       "octet": "Hmm… ÉTOILE ne connaît Mila que par quelques mots. Qui pourrait mieux savoir ce qui la rend heureuse ?"
+      },
+      {
+       "texte": "Proposer une idée à vérifier",
+       "octet": "Proposer, oui ! Ensuite, quelqu’un regarde si l’idée convient et la corrige si besoin."
+      }
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une IA peut aider à chercher et proposer. Les personnes gardent la décision."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/19.webp",
+    "petite": "pages/19-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "../communs/octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 19",
+   "numero": 19,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le colis de Mila"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les derniers cadeaux furent contrôlés. Bricolo apporta une jolie boîte."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "À l’intérieur : un carnet, des crayons et une invitation écrite à la main."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "« Chère Mila, et si votre famille choisissait un moment pour écouter ensemble l’histoire de Papi ? Même à distance, les histoires peuvent voyager. Voici un petit carnet pour dessiner le petit renne. Joyeux Noël ! »"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël relut la carte, puis la glissa dans l’enveloppe."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Cette fois, nous avons une belle idée, dit-il. Et nous laissons Mila et sa famille décider comment l’utiliser."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Dehors, les rennes frappaient le sol de leurs sabots."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le grand départ pouvait commencer."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/20.webp",
+    "petite": "pages/20-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/20-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Toute l’équipe entoure la carte décorée « Invitation pour Mila »."
+    }
+   ]
+  },
+  {
+   "nom": "Page 20",
+   "numero": 20,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "La nuit des cadeaux"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Père Noël monta dans son traîneau."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Sans votre aide, nous n’aurions pas terminé à temps !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Bricolo s’approcha d’ÉTOILE."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et sans toi, nous n’aurions pas retrouvé toutes ces lettres."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— TOUS LES COLIS ONT ÉTÉ VÉRIFIÉS, annonça la machine. BON VOYAGE !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les clochettes sonnèrent. Le traîneau s’éleva dans le ciel étoilé."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le lendemain, Mila découvrit son paquet. Elle lut l’invitation, puis appela sa maman."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Tu crois qu’on pourrait raconter l’histoire avec Papi ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Bien sûr, dit sa maman. Voyons quand nous pouvons tous être disponibles."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/21.webp",
+    "petite": "pages/21-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/21-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Par la fenêtre, les amis regardent le traîneau et les rennes s’envoler dans la nuit enneigée."
+    }
+   ]
+  },
+  {
+   "nom": "Page 21",
+   "numero": 21,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le secret d’un beau Noël"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le soir même, Mila et sa maman s’installèrent sur le canapé. Sur l’écran, Papi souriait."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Il était une fois un petit renne qui avait peur de la neige."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Mila dessina le renne dans son carnet. Bien sûr, elle aurait préféré serrer Papi dans ses bras. Mais ce soir-là, malgré la distance, ils avaient partagé un moment précieux."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "De retour chez eux, Maya, Nino et Sam trouvèrent une petite étoile en bois. Trois mots y étaient gravés : IMAGINE. VÉRIFIE. CHOISIS."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— ÉTOILE reste une invention formidable, dit Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Oui, répondit Maya, quand on ne lui confie pas toutes les décisions."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet sourit."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Et maintenant, quelqu’un veut vérifier les biscuits ?"
+     ]
+    },
+    {
+     "type": "fin",
+     "lignes": [
+      "FIN"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/22.webp",
+    "petite": "pages/22-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/22-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Mila et sa maman, blotties sur le canapé, parlent en vidéo avec Papi. Mila a dessiné le petit renne."
+    }
+   ]
+  },
+  {
+   "nom": "Page 22",
+   "numero": 22,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le petit mémo d’Octet"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "imagine",
+     "lignes": [
+      "IMAGINE",
+      "Une IA peut proposer des idées et aider à organiser des informations."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "observe",
+     "lignes": [
+      "VÉRIFIE",
+      "Une réponse rapide ou assurée n’est pas toujours juste : on relit et on contrôle."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "verifie",
+     "lignes": [
+      "CHOISIS",
+      "L’IA peut aider, mais ce sont les personnes qui décident de ce qui compte."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/23.webp",
+    "petite": "pages/23-800.webp"
+   },
+   "illustrations": []
+  },
+  {
+   "nom": "Page 23",
+   "numero": 23,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Et toi, qu’en penses-tu ?"
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "imaginer",
+     "question": "Quatre questions pour en parler",
+     "questions": [
+      "Qu’est-ce qu’ÉTOILE réussissait bien ?",
+      "Pourquoi s’est-elle trompée sur certains cadeaux ?",
+      "Qu’aurais-tu proposé pour aider Mila ?",
+      "Quelle aventure imaginerais-tu pour Octet ?"
+     ],
+     "invite": "Tu peux répondre à une seule question, ou à toutes. Et comparer avec quelqu’un d’autre !"
+    }
+   ],
+   "planche": {
+    "src": "pages/24.webp",
+    "petite": "pages/24-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "../communs/octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 24",
+   "numero": 24,
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Coulisses de création"
+     ]
+    },
+    {
+     "type": "panneau",
+     "lignes": [
+      "CHOISIS : Une IA peut aider, mais c’est à nous de décider ce qui compte vraiment."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Merci d’avoir suivi cette aventure !"
+     ]
+    },
+    {
+     "type": "fin",
+     "lignes": [
+      "FIN"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ce livre a été imaginé pour l’association Le Singe du Numérique. Des outils d’intelligence artificielle ont été utilisés pour certaines illustrations et la mise en page."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les histoires, les choix pédagogiques et la validation finale restent des décisions humaines."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Édition de Noël — 2026"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "lesingedunumerique.fr"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/25.webp",
+    "petite": "pages/25-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/25-1.webp",
+     "width": 557,
+     "height": 448,
+     "petite": true,
+     "alt": "Octet lève le doigt et sourit."
+    }
+   ]
+  },
+  {
+   "nom": "Quatrième de couverture",
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Cette année, le Père Noël a une nouvelle assistante : ÉTOILE, une intelligence artificielle capable de préparer des milliers de cadeaux !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Mais lorsque des carottes remplacent des baskets et que des souhaits restent sans réponse, Maya, Nino, Sam et Octet comprennent que quelque chose ne tourne pas rond."
+     ]
+    },
+    {
+     "type": "titre",
+     "lignes": [
+      "Réussiront-ils à sauver Noël ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une aventure pleine de magie, d’humour et de surprises, pour découvrir comment l’intelligence artificielle peut nous aider… sans réfléchir à notre place !"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/26.webp",
+    "petite": "pages/26-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/26-1.webp",
+     "width": 1100,
+     "height": 573,
+     "alt": "Octet et ÉTOILE tiennent un cadeau lumineux, Maya, Nino et Sam regardent derrière eux."
+    }
+   ]
+  }
+ ]
+}

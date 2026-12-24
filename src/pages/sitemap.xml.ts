@@ -22,6 +22,7 @@ export async function GET() {
     '/asso/',
     '/adhesion/',
     '/don/',
+    '/livres/le-pere-noel-a-t-il-besoin-d-une-ia/',
     '/contact/',
     '/blog/',
     '/bd/',

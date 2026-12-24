@@ -1,0 +1,2366 @@
+{
+ "id": "le-cadeau-impossible",
+ "collection": "Les aventures d’Octet",
+ "tome": "Tome 1",
+ "titre": "Le cadeau impossible",
+ "accroche": "Un cadeau gratuit. Un compte à rebours. Et quelque chose qui cloche.",
+ "public": "À partir de 8 ans, seul ou en famille",
+ "mots": {
+  "bouton": "À vous de jouer",
+  "invite": "Touchez une réponse, on en parle ensemble.",
+  "changer": "Vous pouvez changer d’avis autant que vous voulez."
+ },
+ "pages": [
+  {
+   "nom": "Couverture",
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Le cadeau impossible"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Conte illustré interactif",
+      "À partir de 8 ans, à lire seul ou en famille"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/01.webp",
+    "petite": "pages/01-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/01-1.webp",
+     "width": 1100,
+     "height": 1375,
+     "alt": "Couverture : Maya, Nino et Sam courent sous la pluie devant la maison, Octet rit au bord d’un petit barrage."
+    }
+   ]
+  },
+  {
+   "nom": "Avant de commencer",
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Avant de commencer"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Dans cette aventure, Maya, Nino, Sam et Octet découvrent qu’un cadeau trop beau pour être vrai peut cacher un piège."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Quand quelque chose nous presse, nous donne très envie de cliquer ou semble déjà validé par tout le monde, il vaut mieux ralentir."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "stop",
+     "lignes": [
+      "STOP",
+      "Je fais une pause."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "observe",
+     "lignes": [
+      "OBSERVE",
+      "Je regarde ce qu’on me demande vraiment."
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "verifie",
+     "lignes": [
+      "VÉRIFIE",
+      "Je confirme autrement."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ce livre est un conte illustré interactif : à certains moments, tu peux réfléchir, discuter et imaginer ce que tu ferais à la place des personnages."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/02.webp",
+    "petite": "pages/02-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/02-1.webp",
+     "width": 362,
+     "height": 496,
+     "petite": true,
+     "alt": "Octet, le petit singe au sweat bleu, lève le doigt en souriant."
+    }
+   ]
+  },
+  {
+   "nom": "Dédicace",
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Dédicace"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "À Victoria, Mikaël et Matteo,",
+      "pour votre curiosité, vos questions, vos éclats de rire",
+      "et cette façon si vivante de regarder le monde."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Et à Audrey,",
+      "pour ton soutien, ta patience et ta confiance,",
+      "merci d’être là, toujours."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Avec tout mon amour.",
+      "Stan"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/03.webp",
+    "petite": "pages/03-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/03-1.webp",
+     "width": 1100,
+     "height": 550,
+     "alt": "Octet assis parmi les fleurs, un doigt levé vers les étoiles."
+    }
+   ]
+  },
+  {
+   "nom": "Coulisses de création",
+   "blocs": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Coulisses de création"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ce livre a été imaginé, écrit et relu par Le Singe du Numérique."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Des outils d’intelligence artificielle ont été utilisés comme assistants de création, notamment pour certaines illustrations et pour la mise en page."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les histoires, les choix pédagogiques et les conseils publiés sont définis, vérifiés et validés par des humains."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/04.webp",
+    "petite": "pages/04-800.webp"
+   },
+   "illustrations": []
+  },
+  {
+   "nom": "Page 1",
+   "numero": 1,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "La pluie avait attendu exactement le bon moment."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya venait de terminer une piste à la craie qui traversait toute la cour."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino, lui, avait construit un barrage avec des cailloux, trois morceaux de bois et beaucoup trop de confiance.",
+      "— Il peut résister à n’importe quoi."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam regarda les nuages.",
+      "— Même à ça ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une énorme goutte tomba sur le nez de Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis dix."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis mille."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Trois minutes plus tard, tout le monde courait vers la maison.",
+      "— Ce n’est pas un échec ! cria Nino en essorant sa manche. C’était un test grandeur nature !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet observa le torrent qui traversait désormais la cour.",
+      "— Conclusion du test : le barrage fonctionne… tant qu’il ne pleut pas."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya éclata de rire."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis elle aperçut l’ordinateur du salon.",
+      "— On attend que ça passe avec une partie ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino leva immédiatement la main.",
+      "— Pour la science."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/05.webp",
+    "petite": "pages/05-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/05-1.webp",
+     "width": 901,
+     "height": 1936,
+     "alt": "Sous une pluie battante, Maya et Nino courent vers la maison. Sam les attend à la porte, Octet regarde l’eau passer à travers le barrage."
+    }
+   ]
+  },
+  {
+   "nom": "Page 2",
+   "numero": 2,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Leur jeu préféré s’appelait Les Royaumes d’Ailleurs."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "On pouvait y explorer des îles flottantes, résoudre des énigmes, trouver des passages secrets et collectionner des objets dont personne ne savait exactement à quoi ils servaient."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya prit les commandes.",
+      "— Aujourd’hui, on termine la Vallée des Courants d’Air.",
+      "— Le pont à gauche, proposa Sam.",
+      "— Trop évident.",
+      "— Le tunnel ?",
+      "— Trop sombre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino pointa un minuscule passage entre deux rochers.",
+      "— Là."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya sourit.",
+      "— Exactement."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam fronça les sourcils.",
+      "— Sur quelle base scientifique ?",
+      "— Aucune."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils s’engagèrent dans le passage."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Quelques secondes plus tard, ils débouchèrent devant un coffre secret."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya se retourna.",
+      "— Tu disais ?",
+      "— Je préparais mes félicitations."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/06.webp",
+    "petite": "pages/06-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/06-1.webp",
+     "width": 826,
+     "height": 1064,
+     "alt": "Maya joue à l’ordinateur, entourée de Nino, Sam et Octet, tout sourire."
+    },
+    {
+     "src": "illus/06-2.webp",
+     "width": 886,
+     "height": 704,
+     "avant": "Quelques secondes plus tard",
+     "alt": "Dans le jeu, des îles flottantes et des châteaux. Les enfants découvrent un coffre secret."
+    }
+   ]
+  },
+  {
+   "nom": "Page 3",
+   "numero": 3,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Juste derrière le coffre apparut une créature dorée."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Un Lynx solaire."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sa queue ressemblait à une flamme et chaque éternuement produisait une petite pluie d’étincelles."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino ne bougea plus.",
+      "— Lui.",
+      "— Lui quoi ? demanda Maya.",
+      "— Je le veux.",
+      "— Évidemment."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Lynx solaire était extrêmement rare."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils en avaient déjà vu chez d’autres joueurs, mais jamais obtenu."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam s’approcha de l’écran.",
+      "— Il ne sert presque à rien."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino le regarda, scandalisé.",
+      "— Il éternue des étincelles."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam hocha la tête.",
+      "— Argument recevable."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Lynx bondit derrière une montagne et disparut."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino soupira.",
+      "— Un jour."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet se pencha vers lui.",
+      "— Tu veux que je note ça à côté des chaussettes virtuelles marron ?",
+      "— Personne ne veut de chaussettes virtuelles marron."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet prit un air offensé."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/07.webp",
+    "petite": "pages/07-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/07-1.webp",
+     "width": 931,
+     "height": 1320,
+     "alt": "Le Lynx solaire, au pelage doré et à la queue de flammes, posé sur un rocher flottant."
+    },
+    {
+     "src": "illus/07-2.webp",
+     "width": 723,
+     "height": 540,
+     "avant": "Octet se pencha",
+     "alt": "Maya, Nino, Sam et Octet, bouche bée devant l’écran."
+    }
+   ]
+  },
+  {
+   "nom": "Page 4",
+   "numero": 4,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Au moment où Maya allait reprendre la partie, l’écran clignota.",
+      "Une fenêtre venait d’apparaître."
+     ]
+    },
+    {
+     "type": "ecran",
+     "lignes": [
+      "CADEAU EXCEPTIONNEL",
+      "500 LYNX SOLAIRES OFFERTS",
+      "Pour remercier notre communauté.",
+      "478 déjà récupérés",
+      "07:59   07:58   07:57",
+      "RÉCUPÉRER MON CADEAU"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino inspira tellement fort qu’il manqua de s’étouffer.",
+      "— C’EST LUI."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya se rapprocha.",
+      "Le logo semblait correct.",
+      "Les dessins aussi.",
+      "Même les couleurs ressemblaient à celles du jeu."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam observa l’écran.",
+      "— Ça tombe quand même parfaitement bien.",
+      "— C’est ce qu’on appelle le destin, répondit Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet plissa les yeux.",
+      "— Ou une très bonne connaissance de Nino."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/08.webp",
+    "petite": "pages/08-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/08-1.webp",
+     "width": 1100,
+     "height": 941,
+     "alt": "Une fenêtre « Cadeau exceptionnel, 500 Lynx solaires offerts » s’affiche à l’écran. Les enfants sont stupéfaits, Octet se gratte le menton."
+    }
+   ]
+  },
+  {
+   "nom": "Page 5",
+   "numero": 5,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino regarde le Lynx.",
+      "Maya regarde le compteur.",
+      "Sam regarde le logo.",
+      "Et vous ?"
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "reperer",
+     "question": "Qu’est-ce qui rend ce cadeau convaincant ?",
+     "consigne": "Touchez tout ce qui vous donnerait envie de cliquer.",
+     "note": "Il n’y a pas une seule bonne réponse. Essayez simplement de repérer ce qui vous donnerait envie de cliquer.",
+     "choix": [
+      {
+       "texte": "Le logo",
+       "icone": {
+        "src": "illus/09-icone-1.webp",
+        "width": 138,
+        "height": 148
+       },
+       "octet": "Un logo connu, ça rassure. On se sent en terrain familier, alors on regarde moins le reste."
+      },
+      {
+       "texte": "Le cadeau qu’ils veulent justement obtenir",
+       "icone": {
+        "src": "illus/09-icone-2.webp",
+        "width": 138,
+        "height": 136
+       },
+       "octet": "Quand on rêve de quelque chose, on a très envie d’y croire. C’est normal, et ça arrive à tout le monde."
+      },
+      {
+       "texte": "Le compteur qui descend",
+       "icone": {
+        "src": "illus/09-icone-3.webp",
+        "width": 189,
+        "height": 104
+       },
+       "octet": "Un compteur donne l’impression qu’il faut choisir tout de suite. Et quand on se dépêche, on regarde moins bien."
+      },
+      {
+       "texte": "Les centaines de joueurs qui semblent avoir déjà participé",
+       "icone": {
+        "src": "illus/09-icone-4.webp",
+        "width": 200,
+        "height": 112
+       },
+       "octet": "Si beaucoup d’autres l’ont fait, on se dit que ça doit aller. Mais ce nombre, d’où vient-il ?"
+      },
+      {
+       "texte": "Le fait que le message apparaisse pendant le jeu",
+       "icone": {
+        "src": "illus/09-icone-5.webp",
+        "width": 154,
+        "height": 124
+       },
+       "octet": "En pleine partie, on a la tête au jeu. Le message semble en faire partie, lui aussi."
+      },
+      {
+       "texte": "Autre chose",
+       "octet": "Racontez-le autour de vous. Chacun remarque des détails différents, et c’est ça qui est utile."
+      }
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis continuez."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/09.webp",
+    "petite": "pages/09-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "illus/09-octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 6",
+   "numero": 6,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "— Six minutes trente ! annonça Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya posa la main sur la souris.",
+      "— Je veux voir où ça mène."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam acquiesça.",
+      "— Regarder, ce n’est pas accepter."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet leva légèrement un sourcil.",
+      "— J’aime beaucoup le début de cette phrase."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya cliqua."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le jeu disparut."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Un navigateur s’ouvrit."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "La nouvelle page ressemblait presque exactement au site officiel des Royaumes d’Ailleurs."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Presque."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya examina le haut de l’écran.",
+      "— Attendez."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "L’adresse était étrange."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le nom du jeu apparaissait bien dedans… mais entouré de plusieurs mots supplémentaires."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino montra le compteur."
+     ]
+    },
+    {
+     "type": "compteur",
+     "lignes": [
+      "05:52"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— On regardera ça après."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ne bougea pas.",
+      "— Pourquoi après ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino ouvrit la bouche."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis regarda le compteur.",
+      "— Parce que…"
+     ]
+    },
+    {
+     "type": "compteur",
+     "lignes": [
+      "05:43"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— …parce que ça descend."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam se mit à rire.",
+      "— Argument scientifique numéro deux."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/10.webp",
+    "petite": "pages/10-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/10-1.webp",
+     "width": 976,
+     "height": 976,
+     "alt": "La page « Royaumes d’Ailleurs » dans un navigateur. Un triangle rouge apparaît à côté de l’adresse royaumesdailleurs-jeu.com."
+    },
+    {
+     "src": "illus/10-2.webp",
+     "width": 1100,
+     "height": 614,
+     "avant": "Nino montra le compteur",
+     "alt": "Les enfants et Octet, de dos, regardent l’écran. Nino pointe quelque chose du doigt."
+    }
+   ]
+  },
+  {
+   "nom": "Page 7",
+   "numero": 7,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Une case apparut."
+     ]
+    },
+    {
+     "type": "champ",
+     "lignes": [
+      "PSEUDO DU JOUEUR",
+      "Octet_Fan"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ça, ils peuvent le demander, non ? dit Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya haussa les épaules.",
+      "— Peut-être."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino entra son pseudo."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une coche verte apparut aussitôt."
+     ]
+    },
+    {
+     "type": "succes",
+     "lignes": [
+      "JOUEUR TROUVÉ !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Tu vois !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une nouvelle case s’ouvrit."
+     ]
+    },
+    {
+     "type": "champ",
+     "lignes": [
+      "MOT DE PASSE"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Cette fois, Maya éloigna légèrement la souris.",
+      "— Non.",
+      "— Pourquoi ? demanda Nino.",
+      "— Parce qu’ils veulent t’offrir un truc. Pas entrer chez toi."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam réfléchit.",
+      "— Ils pourraient avoir besoin de vérifier que c’est son compte."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya se tourna vers lui.",
+      "— Avec le mot de passe ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam hésita."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet ne dit rien."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Il regarda simplement la case."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le compteur passa sous les cinq minutes."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino se mordit la lèvre.",
+      "— Si on attend encore…"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/11.webp",
+    "petite": "pages/11-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/11-1.webp",
+     "width": 928,
+     "height": 1864,
+     "alt": "Maya tend la main pour arrêter Nino. L’écran demande un pseudo, puis un mot de passe. Octet se ronge un doigt."
+    }
+   ]
+  },
+  {
+   "nom": "Page 8",
+   "numero": 8,
+   "blocs": [
+    {
+     "type": "alerte",
+     "lignes": [
+      "PLUS QUE 14 LYNX DISPONIBLES"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— Ils disparaissent à une vitesse folle, dit Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya fronça les sourcils.",
+      "— C’est justement bizarre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam se pencha.",
+      "— Si c’est vrai, on va le rater."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino posa la main sur la souris."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya la retint.",
+      "— Attends.",
+      "— Maya !",
+      "— Deux secondes !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Elle relut la page."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le logo."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Les phrases.",
+      "L’adresse."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le compteur."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Tout semblait pousser dans la même direction :"
+     ]
+    },
+    {
+     "type": "cri",
+     "lignes": [
+      "VITE."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino récupéra doucement la souris.",
+      "— Je mets juste le mot de passe. Si ça demande autre chose, on arrête."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya hésita une seconde de trop."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino tapa son mot de passe."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Et valida."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le compteur disparut."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/12.webp",
+    "petite": "pages/12-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/12-1.webp",
+     "width": 1014,
+     "height": 1672,
+     "alt": "Tout le monde s’agite devant l’écran. Des chiffres rouges défilent, 12, 10, 8, 6, 4, et un panneau annonce « Plus que 14 lynx disponibles »."
+    }
+   ]
+  },
+  {
+   "nom": "Page 9",
+   "numero": 9,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Un nouveau message apparut."
+     ]
+    },
+    {
+     "type": "panneau",
+     "lignes": [
+      "DERNIÈRE ÉTAPE",
+      "Saisissez le code de sécurité envoyé à l’adresse associée au compte."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Personne ne parla."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino retira immédiatement ses mains du clavier."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam se redressa."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya relut la phrase.",
+      "— Là, c’est terminé.",
+      "— Mais j’ai déjà donné mon mot de passe…"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya se leva.",
+      "— Justement."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le compte avait été créé avec l’aide d’un adulte. Le code n’arriverait donc pas directement à Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Pour la première fois depuis l’apparition du cadeau, personne ne regardait le Lynx."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet désigna l’écran.",
+      "— Il y a cinq minutes, on voulait vous offrir quelque chose."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam acquiesça lentement.",
+      "— Et maintenant, on est en train de leur donner tout ce qu’il faut pour entrer dans le compte."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino devint pâle.",
+      "— On a fait une énorme bêtise ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya secoua la tête.",
+      "— On a fait une erreur. Maintenant, on la répare."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/13.webp",
+    "petite": "pages/13-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/13-1.webp",
+     "width": 864,
+     "height": 1892,
+     "alt": "L’écran réclame un code de sécurité. Maya recule, les mains levées, Octet montre l’écran du doigt."
+    }
+   ]
+  },
+  {
+   "nom": "Page 10",
+   "numero": 10,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils n’ont pas donné le code de sécurité.",
+      "Mais le mot de passe a déjà été envoyé."
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "choisir",
+     "question": "Que faire maintenant ?",
+     "consigne": "Prenez quelques secondes. L’objectif n’est pas de deviner ce que le livre attend de vous.",
+     "note": "Demandez-vous plutôt : quelle action permet de reprendre le contrôle sans continuer à suivre les instructions du faux site ?",
+     "choix": [
+      {
+       "lettre": "A",
+       "texte": "Ne rien dire et attendre.",
+       "octet": "On peut avoir envie de se taire, surtout quand on a peur de se faire gronder. Mais le mot de passe est déjà parti. Plus on en parle tôt, plus c’est simple à réparer."
+      },
+      {
+       "lettre": "B",
+       "texte": "Retourner sur le faux site pour tenter d’effacer les informations.",
+       "octet": "L’envie de réparer est là, et c’est bien. Mais ce qui a été envoyé ne s’efface pas depuis le faux site, et on risque d’y laisser encore autre chose."
+      },
+      {
+       "lettre": "C",
+       "texte": "Fermer la page, prévenir un adulte et rejoindre le vrai service par le chemin habituel.",
+       "octet": "Ici, on quitte le faux site, on ne reste pas seul, et on peut changer le mot de passe au bon endroit. On reprend la main."
+      },
+      {
+       "lettre": "D",
+       "texte": "Envoyer un message à l’arnaqueur.",
+       "octet": "On aurait bien deux mots à lui dire ! Mais lui répondre, c’est lui montrer qu’il y a quelqu’un, et il pourrait essayer autre chose. Mieux vaut en parler à un adulte."
+      },
+      {
+       "lettre": "E",
+       "texte": "Une autre idée ?",
+       "octet": "Parlez-en ensemble. Une question pour la tester : est-ce qu’elle nous éloigne du faux site, ou est-ce qu’elle nous y ramène ?"
+      }
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/14.webp",
+    "petite": "pages/14-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "illus/14-octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 11",
+   "numero": 11,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ferma l’onglet.",
+      "— On ne touche plus à cette page."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils appelèrent un adulte et racontèrent exactement ce qui venait de se passer.",
+      "Pas « presque exactement ».",
+      "Exactement.",
+      "Le clic.",
+      "Le pseudo.",
+      "Le mot de passe.",
+      "Tout."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis ils ouvrirent le vrai site des Royaumes d’Ailleurs par leur chemin habituel.",
+      "Le mot de passe fut changé.",
+      "Les réglages de sécurité vérifiés.",
+      "Le faux cadeau signalé."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Quand tout fut terminé, Nino fixa ses chaussures.",
+      "— Désolé."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya lui donna un petit coup d’épaule.",
+      "— Pourquoi ?",
+      "— C’est moi qui ai entré le mot de passe."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam leva la main.",
+      "— Moi, j’ai affirmé deux fois que ça semblait logique."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ajouta :",
+      "— Et moi, j’ai cliqué."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet hocha gravement la tête.",
+      "— Je confirme. Répartition des catastrophes parfaitement équitable."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino sourit enfin."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/15.webp",
+    "petite": "pages/15-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/15-1.webp",
+     "width": 944,
+     "height": 1932,
+     "alt": "Un adulte souriant accompagne les enfants. Sur l’ordinateur, le mot de passe est changé. Sur un carnet : parler à un adulte, dire exactement, changer le mot de passe, vérifier la sécurité, signaler le faux cadeau."
+    }
+   ]
+  },
+  {
+   "nom": "Page 12",
+   "numero": 12,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya attrapa des feuilles et un gros feutre.",
+      "— Maintenant, je veux comprendre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Elle écrivit :"
+     ]
+    },
+    {
+     "type": "feuille",
+     "lignes": [
+      "POURQUOI",
+      "ÇA A MARCHÉ ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino répondit immédiatement :",
+      "— Le Lynx."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya nota :"
+     ]
+    },
+    {
+     "type": "feuille",
+     "lignes": [
+      "ON LE VOULAIT",
+      "VRAIMENT."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam ajouta :",
+      "— Le site ressemblait au vrai."
+     ]
+    },
+    {
+     "type": "feuille",
+     "lignes": [
+      "ÇA AVAIT L’AIR",
+      "FAMILIER."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino réfléchit.",
+      "— J’avais peur qu’il n’en reste plus."
+     ]
+    },
+    {
+     "type": "feuille",
+     "lignes": [
+      "ON AVAIT PEUR",
+      "DE RATER",
+      "L’OCCASION."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam montra le nombre de joueurs affiché sur la capture qu’ils avaient gardée.",
+      "— Et ça."
+     ]
+    },
+    {
+     "type": "feuille",
+     "lignes": [
+      "ON PENSAIT QUE",
+      "LES AUTRES",
+      "L’AVAIENT DÉJÀ FAIT."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya relut les feuilles."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis elle écrivit en gros au milieu :"
+     ]
+    },
+    {
+     "type": "cri",
+     "lignes": [
+      "VITE"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils reculèrent tous."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino souffla :",
+      "— Le cadeau n’était peut-être jamais le plus important."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya secoua la tête.",
+      "— Le plus important, c’était de nous empêcher de réfléchir tranquillement."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/16.webp",
+    "petite": "pages/16-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/16-1.webp",
+     "width": 998,
+     "height": 1848,
+     "alt": "Par terre, Maya écrit sur une grande feuille « Pourquoi ça a marché ? », entourée de Nino, Sam et Octet."
+    }
+   ]
+  },
+  {
+   "nom": "Page 13",
+   "numero": 13,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils reprirent chaque élément."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le Lynx."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le logo."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le nombre de joueurs."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le compteur."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "La fausse adresse."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "La demande de mot de passe."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya pointa le Lynx.",
+      "— Ça, c’était pour nous donner envie."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam montra le logo.",
+      "— Ça, pour qu’on se sente en terrain connu."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino indiqua le compteur.",
+      "— Et ça, pour qu’on arrête de réfléchir."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet observa les feuilles.",
+      "— Intéressant.",
+      "— Quoi ? demanda Maya.",
+      "— Il n’a pas eu besoin de casser votre mot de passe."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Un silence."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino termina la phrase.",
+      "— Il a essayé de nous convaincre de le lui donner."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Cette fois, personne ne parla pendant quelques secondes."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis Maya sourit.",
+      "— C’est quand même beaucoup moins impressionnant qu’un pirate avec douze écrans."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam acquiesça.",
+      "— Mais nettement plus efficace."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/17.webp",
+    "petite": "pages/17-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/17-1.webp",
+     "width": 1008,
+     "height": 1908,
+     "alt": "Sur la table, six feuilles : le Lynx, le logo, le nombre de joueurs, le compteur, la fausse adresse et la demande de mot de passe. Des étiquettes roses expliquent à quoi chacun servait."
+    }
+   ]
+  },
+  {
+   "nom": "Page 14",
+   "numero": 14,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam reprit la feuille :"
+     ]
+    },
+    {
+     "type": "feuille",
+     "lignes": [
+      "ON LE VOULAIT VRAIMENT."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "— J’ai une question.",
+      "— Danger, répondit Nino.",
+      "— Si le cadeau avait été complètement nul, est-ce qu’on aurait cliqué ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya réfléchit.",
+      "— Ça dépend.",
+      "— Par exemple…"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet leva la main.",
+      "— Des chaussettes virtuelles marron.",
+      "— Voilà.",
+      "— Je commence à trouver cette conversation hostile."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino éclata de rire."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya imagina la fenêtre :",
+      "— Non. Clairement non."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam hocha la tête.",
+      "— Donc ils avaient choisi quelque chose qu’on pouvait vraiment vouloir."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ajouta :",
+      "— Et la prochaine fois, ça ne sera peut-être pas un cadeau.",
+      "— Ça pourrait être quoi ? demanda Nino."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Elle réfléchit.",
+      "— Un message inquiétant."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam ajouta :",
+      "— Quelqu’un qui demande de l’aide."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino :",
+      "— Un truc tellement bizarre qu’on veut absolument voir."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet sourit.",
+      "— Là, vous commencez vraiment à comprendre."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/18.webp",
+    "petite": "pages/18-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/18-1.webp",
+     "width": 957,
+     "height": 1832,
+     "alt": "Les amis imaginent une fenêtre « Dernière chance ! Plus que trois paires de chaussettes marron ! » et rient."
+    }
+   ]
+  },
+  {
+   "nom": "Page 15",
+   "numero": 15,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya prit une nouvelle feuille.",
+      "— Il nous faut un moyen de casser le « VITE »."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino leva trois doigts.",
+      "— Trois secondes.",
+      "— Pourquoi trois ?",
+      "— Parce que deux, c’est trop court et quatre, c’est beaucoup trop."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam soupira.",
+      "— Raisonnement irréprochable."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya écrivit :"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "stop",
+     "lignes": [
+      "STOP",
+      "Pourquoi ai-je envie d’agir maintenant ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis :"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "observe",
+     "lignes": [
+      "OBSERVE",
+      "Qu’est-ce qu’on me demande vraiment ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam prit le feutre :"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "verifie",
+     "lignes": [
+      "VÉRIFIE",
+      "Est-ce que je peux confirmer l’information autrement ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Ils contemplèrent le résultat."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet sourit.",
+      "— Les trois secondes d’Octet."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya se retourna lentement.",
+      "— Pardon ?",
+      "— Les trois secondes de Maya, Nino, Sam et Octet ?",
+      "— Beaucoup trop long.",
+      "— Nous sommes donc d’accord.",
+      "— Absolument pas."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/19.webp",
+    "petite": "pages/19-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/19-1.webp",
+     "width": 928,
+     "height": 1836,
+     "alt": "Maya écrit sur une grande feuille : Stop, Observe, Vérifie. Nino lève trois doigts, Octet lève le pouce."
+    }
+   ]
+  },
+  {
+   "nom": "Page 16",
+   "numero": 16,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Une semaine passa."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis une nouvelle notification apparut dans le jeu."
+     ]
+    },
+    {
+     "type": "ecran",
+     "lignes": [
+      "FÊTE DES ÉTOILES",
+      "Un cadeau offert à tous les joueurs pendant sept jours."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino plissa les yeux.",
+      "— Ah-ah !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya le regarda.",
+      "— Quoi ?",
+      "— Cette fois, je ne tombe pas dedans.",
+      "— Comment sais-tu que c’est faux ?",
+      "— C’est gratuit."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya croisa les bras.",
+      "— Donc tout ce qui est gratuit est faux ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino hésita."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam sourit.",
+      "— Deuxième piège.",
+      "— Il y avait un deuxième piège ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet montra la feuille près de l’ordinateur."
+     ]
+    },
+    {
+     "type": "devise",
+     "lignes": [
+      "STOP — OBSERVE — VÉRIFIE"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Cette fois : pas de compte à rebours."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Pas de « derniers exemplaires »."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Pas de lien à suivre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya ouvrit elle-même la rubrique officielle des actualités du jeu."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "La Fête des Étoiles y était annoncée depuis plusieurs jours."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam vérifia avec elle.",
+      "— C’est bien réel."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino resta silencieux.",
+      "— Donc…",
+      "— Oui ?",
+      "— Je peux être content ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya sourit.",
+      "— Tu peux même exagérer.",
+      "— OUIIIII !"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/20.webp",
+    "petite": "pages/20-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/20-1.webp",
+     "width": 862,
+     "height": 880,
+     "alt": "Nino réfléchit devant l’écran. La feuille Stop, Observe, Vérifie est posée à côté du clavier."
+    },
+    {
+     "src": "illus/20-2.webp",
+     "width": 864,
+     "height": 376,
+     "avant": "La Fête des Étoiles",
+     "alt": "La rubrique Actualités du jeu annonce la Fête des Étoiles, du 12 au 18 mai."
+    },
+    {
+     "src": "illus/20-3.webp",
+     "width": 870,
+     "height": 526,
+     "fin": true,
+     "alt": "Nino lève les bras de joie, Maya, Sam et Octet fêtent ça avec lui."
+    }
+   ]
+  },
+  {
+   "nom": "Page 17",
+   "numero": 17,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Le premier cadeau était faux.",
+      "Le deuxième était vrai."
+     ]
+    },
+    {
+     "type": "jeu",
+     "genre": "boutons",
+     "question": "Alors, à quoi sert de vérifier ?",
+     "pistes": [
+      "À penser que tout est dangereux ?",
+      "À refuser tout ce qu’on vous propose ?",
+      "Ou plutôt à avoir davantage d’éléments avant de décider ?"
+     ],
+     "consigne": "Imaginez deux boutons. Lequel est le meilleur ? Essayez-les.",
+     "choix": [
+      {
+       "texte": "Je crois tout",
+       "ton": "stop",
+       "octet": "Avec ce bouton-là, Nino aurait aussi donné le code de sécurité du faux cadeau."
+      },
+      {
+       "texte": "Je ne crois rien",
+       "ton": "observe",
+       "octet": "Avec ce bouton-là, il serait passé à côté de la Fête des Étoiles, qui était bien réelle."
+      }
+     ],
+     "revele": {
+      "intro": "Peut-être qu’il manque surtout un troisième bouton :",
+      "texte": "Je vérifie",
+      "ton": "verifie",
+      "octet": "Puis je décide."
+     }
+    }
+   ],
+   "planche": {
+    "src": "pages/21.webp",
+    "petite": "pages/21-800.webp"
+   },
+   "illustrations": [],
+   "octet": {
+    "src": "illus/21-octet.webp",
+    "width": 362,
+    "height": 496
+   }
+  },
+  {
+   "nom": "Page 18",
+   "numero": 18,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Le cadeau officiel était… un chapeau."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Un immense chapeau violet."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une étoile fixée au bout tournait chaque fois que le personnage courait."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam resta silencieux.",
+      "— Alors ? demanda Maya.",
+      "— Je cherche encore les mots."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Elle équipa immédiatement son personnage."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le chapeau se mit à tourner."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino s’effondra de rire.",
+      "— Il est incroyable !",
+      "— Il ressemble à une antenne satellite qui aurait eu une mauvaise idée, répondit Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet observa l’écran.",
+      "— Je constate que vous avez refusé des chaussettes marron, mais accepté ça sans hésiter."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya hocha la tête.",
+      "— Après vérification.",
+      "— C’est donc officiellement une horreur authentique.",
+      "— Exactement."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/22.webp",
+    "petite": "pages/22-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/22-1.webp",
+     "width": 915,
+     "height": 1176,
+     "alt": "À l’écran, le personnage porte un immense chapeau violet à étoile. Tout le monde rit, Octet croise les bras."
+    },
+    {
+     "src": "illus/22-2.webp",
+     "width": 915,
+     "height": 610,
+     "avant": "Maya hocha la tête",
+     "alt": "Maya et Octet se regardent en riant. Entre eux, un petit chapeau violet à étoiles."
+    }
+   ]
+  },
+  {
+   "nom": "Page 19",
+   "numero": 19,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Un rayon de soleil traversa la pièce."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya regarda la fenêtre."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "La pluie s’était arrêtée.",
+      "— On ressort ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino observa son personnage coiffé de l’immense chapeau."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis la cour.",
+      "— On peut reprendre la partie plus tard.",
+      "— Le cadeau reste disponible sept jours, rappela Sam."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino ouvrit la porte."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Dehors, son barrage avait entièrement disparu."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Il resta figé.",
+      "— Non."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya posa une main sur son épaule.",
+      "— Il a été courageux.",
+      "— Il avait toute la vie devant lui."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet enfila ses chaussures.",
+      "— Il avait surtout douze minutes."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino soupira."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Puis ramassa quelques cailloux.",
+      "— Barrage numéro deux."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya courut chercher les morceaux de bois.",
+      "— Cette fois, on le fait ensemble."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "L’ordinateur resta dans le salon."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Éteint."
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/23.webp",
+    "petite": "pages/23-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/23-1.webp",
+     "width": 973,
+     "height": 1924,
+     "alt": "Le soleil est revenu. Maya et Nino reconstruisent le barrage, Sam les regarde, Octet enfile ses chaussures."
+    }
+   ]
+  },
+  {
+   "nom": "Page 20",
+   "numero": 20,
+   "blocs": [
+    {
+     "type": "texte",
+     "lignes": [
+      "Plus tard, assis près du nouveau barrage, Nino demanda :",
+      "— Donc maintenant, quand un truc bizarre arrive, on fait toujours les trois secondes ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya haussa les épaules.",
+      "— Quand on en a besoin."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sam ajouta :",
+      "— Surtout quand quelque chose essaie de décider vite à notre place."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet regarda l’eau contourner tranquillement leur construction."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Sur une pierre, Maya avait écrit à la craie :"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "stop",
+     "lignes": [
+      "STOP",
+      "Qu’est-ce qui me pousse à agir maintenant ?"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "observe",
+     "lignes": [
+      "OBSERVE",
+      "Qu’est-ce qu’on me demande vraiment ?"
+     ]
+    },
+    {
+     "type": "regle",
+     "ton": "verifie",
+     "lignes": [
+      "VÉRIFIE",
+      "Puis-je le confirmer autrement ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino relut les trois mots.",
+      "— Et après ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Maya lança un petit caillou dans l’eau.",
+      "— Après, on décide."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino sourit.",
+      "— C’est tout ?"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet haussa les épaules.",
+      "— C’est déjà pas mal."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une vaguelette arriva jusqu’au barrage."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Tout le monde se tut."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le barrage tint."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Nino leva les bras.",
+      "— OUI !"
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Une seconde vague arriva."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Le barrage s’effondra."
+     ]
+    },
+    {
+     "type": "texte",
+     "lignes": [
+      "Octet regarda Nino.",
+      "— Trois secondes avant de reconstruire ?",
+      "— Certainement pas."
+     ]
+    },
+    {
+     "type": "fin",
+     "lignes": [
+      "FIN"
+     ]
+    }
+   ],
+   "planche": {
+    "src": "pages/24.webp",
+    "petite": "pages/24-800.webp"
+   },
+   "illustrations": [
+    {
+     "src": "illus/24-1.webp",
+     "width": 970,
+     "height": 1498,
+     "alt": "Au bord de l’eau, les amis regardent une pierre où Maya a écrit à la craie : Stop, Observe, Vérifie."
+    }
+   ]
+  }
+ ]
+}
