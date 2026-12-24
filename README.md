@@ -144,6 +144,7 @@ Les workflows :
    - auto-approve + auto-merge pour les mises à jour `patch`/`minor`
    - les mises à jour `major` restent manuelles
 3. `Deploy O2Switch` sur `main` :
+   - audite l'accueil en ligne ; si O2Switch refuse la machine de GitHub, recommence sur une autre (trois au plus)
    - installe les dépendances
    - exécute `npm audit --audit-level=high`
    - build le site Astro

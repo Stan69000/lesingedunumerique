@@ -2,8 +2,10 @@
 
 O2Switch sometimes refuses robots.txt or the page to a runner. The engine then
 stops, as it should, and its report holds a single finding. That says nothing
-about the engine, so the audit is retried. A page that was read but whose report
-lacks checks is a real regression and fails at once.
+about the engine, so the audit is retried briefly, then left to another machine
+(exit code 75): a refusal usually targets one runner and outlasts any wait.
+A page that was read but whose report lacks checks is a real regression and fails
+at once.
 """
 import json
 import pathlib
@@ -16,7 +18,8 @@ URL = 'https://lesingedunumerique.fr/'
 EXPECTED = {'SEO-TITLE', 'SEO-DESCRIPTION', 'SEO-NOINDEX', 'SEO-CANONICAL', 'CONTENT-HEADINGS',
             'CONTENT-IMAGES', 'CONTENT-LANG', 'TECH-MOBILE', 'GEO-STRUCTURE', 'GEO-USEFULNESS',
             'GEO-CITATIONS', 'SOCIAL-PREVIEW', 'GEO-AI-CRAWLERS', 'SEO-ROBOTS'}
-PAUSES = (15, 30, 60, 90)
+PAUSES = (10, 20)
+REFUSED = 75
 
 
 class Unreadable(Exception):
@@ -51,8 +54,7 @@ def audit(run=run_engine, sleep=time.sleep):
         except (Unreadable, subprocess.TimeoutExpired) as error:
             print(f'Attempt {attempt}: homepage not readable. {error}', file=sys.stderr, flush=True)
             if pause is None:
-                raise SystemExit(f'::error::Homepage not readable after {attempt} attempts, nothing was deployed. '
-                                 'The hosting probably refuses this runner: re-run the failed job.')
+                raise SystemExit(REFUSED)
             sleep(pause)
 
 
