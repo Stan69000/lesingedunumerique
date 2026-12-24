@@ -19,9 +19,20 @@
 <script>
   const button = document.querySelector<HTMLButtonElement>('.monkey-back-to-top');
   if (button) {
-    const syncVisibility = () => { button.hidden = window.scrollY <= 400; };
+    // Le lecteur de contes a ses propres boutons en bas à droite : le singe s'efface tant qu'il passerait dessus.
+    const lecteur = document.querySelector('[data-conte]');
+    const ZONE = 100;
+    const couvreLecteur = () => {
+      if (!lecteur) return false;
+      const { top, bottom, right } = lecteur.getBoundingClientRect();
+      const largeur = document.documentElement.clientWidth;
+      return right > largeur - ZONE && top < window.innerHeight && bottom > window.innerHeight - ZONE;
+    };
+    const syncVisibility = () => { button.hidden = window.scrollY <= 400 || couvreLecteur(); };
     syncVisibility();
     window.addEventListener('scroll', syncVisibility, { passive: true });
+    window.addEventListener('resize', syncVisibility);
+    if (lecteur) new ResizeObserver(syncVisibility).observe(lecteur);
     button.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       const main = document.getElementById('main-content');
