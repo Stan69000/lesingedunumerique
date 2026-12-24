@@ -19,8 +19,8 @@
 <script>
   const button = document.querySelector<HTMLButtonElement>('.monkey-back-to-top');
   if (button) {
-    // Le lecteur de contes a ses propres boutons en bas à droite : le singe s'efface tant qu'il passerait dessus.
-    const lecteur = document.querySelector('[data-conte]');
+    // Le lecteur de contes et les jeux ont leurs propres commandes en bas à droite : le singe s'efface tant qu'il passerait dessus.
+    const lecteur = document.querySelector('[data-conte], .game-frame');
     const ZONE = 100;
     const couvreLecteur = () => {
       if (!lecteur) return false;
@@ -50,5 +50,6 @@
   .monkey-back-to-top:hover { transform: translateY(-4px); }
   .monkey-back-to-top:focus-visible { outline: 3px solid var(--brand-green, var(--accent, #34786e)); outline-offset: 4px; }
   @media (max-width: 640px) { .monkey-back-to-top { right: 12px; width: 60px; height: 60px; } .monkey-back-to-top svg { width: 56px; height: 56px; } }
+  @media print { .monkey-back-to-top { display: none; } }
   @media (prefers-reduced-motion: reduce) { .monkey-back-to-top { transition: none; } .monkey-back-to-top:hover { transform: none; } }
 </style>

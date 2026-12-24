@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePointDuJour } from '../src/lib/point-du-jour.mjs';
+import { lireReponse, parsePointDuJour, presenter } from '../src/lib/point-du-jour.mjs';
 
 const item = (over = {}) => {
   const v = {
@@ -26,4 +26,22 @@ test('écarte un flux vide, une date illisible ou un autre site', () => {
   assert.equal(parsePointDuJour('<rss><channel></channel></rss>'), null);
   assert.equal(parsePointDuJour(item({ date: 'hier' })), null);
   assert.equal(parsePointDuJour(item({ audio: 'https://exemple.fr/a.mp3' })), null);
+});
+
+const reponse = { title: 'Faille Apple', url: 'https://lesignalclair.fr/podcast/2026-12-24', audioUrl: 'https://lesignalclair.fr/api/v1/podcast/2026-12-24/episode.mp3?v=1', date: '2026-12-24T06:47:21.000Z', durationSec: 246 };
+
+test('présente le même épisode au build et dans le navigateur', () => {
+  const { meta, piste } = presenter(lireReponse(reponse));
+  assert.equal(meta, 'Épisode du jeudi 24 décembre · 4 min 06');
+  assert.equal(piste.t, 'actu');
+  assert.equal(piste.src, reponse.audioUrl);
+  assert.notEqual(piste.ed, presenter(lireReponse({ ...reponse, date: '2026-12-23T06:47:21.000Z' })).piste.ed);
+});
+
+test('écarte une réponse de l’admin incomplète ou qui mène ailleurs', () => {
+  for (const over of [{ title: '' }, { url: 'https://exemple.fr/' }, { audioUrl: 'https://lesignalclair.fr.exemple.fr/a.mp3' }, { date: 'hier' }, { durationSec: 0 }]) {
+    assert.equal(lireReponse({ ...reponse, ...over }), null);
+  }
+  assert.equal(lireReponse(null), null);
+  assert.equal(lireReponse({ error: 'Point du jour indisponible' }), null);
 });

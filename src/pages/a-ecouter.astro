@@ -4,6 +4,7 @@ import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import Heros from '../components/ondes/Heros.astro';
 import Carte from '../components/ondes/Carte.astro';
 import Catalogue from '../components/ondes/Catalogue.astro';
+import PointDuJour from '../components/ondes/PointDuJour.astro';
 import DefiOctet from '../components/ondes/DefiOctet.astro';
 import { alaune, chansonDefi, chansons, titreDeChanson, titresChansons, titresPodcasts } from '../lib/ondes';
 import { siteSettings } from '../config/site';
@@ -56,6 +57,8 @@ const schema = {
       </section>
     )}
 
+    <PointDuJour />
+
     {themes.length > 1 && (
       <section aria-labelledby="ondes-themes">
         <h2 class="ondes-h2" id="ondes-themes">Par thème</h2>
@@ -64,7 +67,7 @@ const schema = {
     )}
 
     <Catalogue titres={titres} heading={avecChansons ? 'Tout écouter' : 'Tous les épisodes'} une={alaune?.slug} />
-    {!avecChansons && <p class="ondes-mention"><a href="/podcast/">Le podcast d’Octet : abonnement, flux RSS et point du jour</a></p>}
+    {!avecChansons && <p class="ondes-mention"><a href="/podcast/">Le podcast d’Octet : abonnement et flux RSS</a></p>}
     {chansonDefi && <DefiOctet chanson={chansonDefi} />}
     <p class="ondes-mention">Écoute gratuite, sans compte ni publicité. {avecChansons && 'Musiques, voix et illustrations créées avec l’aide de l’IA, paroles travaillées et relues par l’association. '}Les voix du podcast sont générées par IA, ses histoires sont inventées.</p>
     <LettreInvitation source="podcast" />
