@@ -30,9 +30,11 @@ export interface Chanson {
 }
 
 /** Ce que le lecteur doit savoir d'une piste ; le reste est dans la page. */
-export interface Piste { t: 'chanson' | 'podcast'; s: string; titre: string; sous: string; href: string; src: string; duree: number; image: string;
+export interface Piste { t: 'chanson' | 'podcast' | 'actu'; s: string; titre: string; sous: string; href: string; src: string; duree: number; image: string;
   /** Version instrumentale ou karaoké : jouée par le même lecteur, jamais comptée comme une écoute de la chanson. */
-  v?: 'instrumental' | 'karaoke' }
+  v?: 'instrumental' | 'karaoke';
+  /** Édition du point du jour : une même émission, un son différent chaque jour. */
+  ed?: string }
 
 export interface Titre extends Piste {
   resume: string; publics: string[]; themes: string[]; format: string; date: number; ordre: number; nouveau: boolean;

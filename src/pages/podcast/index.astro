@@ -7,7 +7,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { siteSettings } from '../../config/site';
 import { podcastSettings } from '../../config/podcast';
 import { audioEcoute, dureeLisible, enPeriodeDeNoel, episodePath, getEpisodes, type Episode } from '../../lib/podcast';
-import { getPointDuJour, POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../../lib/point-du-jour.mjs';
+import PointDuJour from '../../components/ondes/PointDuJour.astro';
 import PodcastPlatforms from '../../components/PodcastPlatforms.astro';
 
 const episodes = await getEpisodes();
@@ -43,8 +43,6 @@ const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[
   ...(noel.length ? [{ id: 'noel', titre: 'Spécial Noël', intro: 'Cadeaux, boutiques en ligne et appels aux dons : deux histoires pour passer les fêtes sans se faire piéger.', liste: noel }] : []),
   { id: 'episodes', titre: noel.length ? 'Les autres épisodes' : 'Tous les épisodes', liste: autres },
 ];
-const pointDuJour = await getPointDuJour();
-const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' });
 ---
 
 <SiteLayout
@@ -105,22 +103,7 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
     </section>
   ))}
 
-  <section class="pod-actu" aria-labelledby="pod-actu-title">
-    <p class="pod-actu-kicker">Notre fil d’actualité</p>
-    <h2 id="pod-actu-title">Chaque matin, Le point du jour du Signal Clair</h2>
-    <p>Le Signal Clair est le fil d’actualité de l’association : ce qui se passe dans le numérique et les arnaques du moment, avec leurs sources. Du lundi au samedi, son point du jour les résume en quelques minutes, à deux voix. Le texte est écrit par une IA à partir des sujets publiés et les voix sont générées par IA.</p>
-    {pointDuJour && (
-      <div class="pod-actu-episode">
-        <p class="pod-actu-title"><a href={pointDuJour.url}>{pointDuJour.title}</a></p>
-        <p class="pod-card-meta"><span>Épisode du {jourPoint}</span>{pointDuJour.durationSec && <><span aria-hidden="true">·</span><span>{dureeLisible(pointDuJour.durationSec)}</span></>}</p>
-        <audio controls preload="none" src={pointDuJour.audioUrl} aria-label={`Écouter le point du jour du ${jourPoint}`}></audio>
-      </div>
-    )}
-    <div class="pod-actu-pf">
-      <PodcastPlatforms apple={POINT_DU_JOUR_APPLE} spotify={POINT_DU_JOUR_SPOTIFY} size="petit" label="Écouter Le point du jour sur une plateforme" />
-    </div>
-    <p><a href={POINT_DU_JOUR_URL}>Tous les épisodes du point du jour, sur Le Signal Clair <span aria-hidden="true">↗</span></a></p>
-  </section>
+  <div class="pod-actu"><PointDuJour /></div>
 
   <p class="pod-feedback">Un épisode vous a plu, ou pas du tout ? <a href="/contact/">Dites-le-nous</a> : vos retours nous aident à préparer les suivants.</p>
   <LettreInvitation source="podcast" />
@@ -159,7 +142,7 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
   .pod-mention { padding: 14px 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--code-bg); font-size: .95rem; }
   .pod-subscribe { margin-top: 20px; }
   .pod-subscribe-title { margin: 0 0 12px !important; font-weight: 700; }
-  .pod-actu-pf { margin: 18px 0; }
+  .pod-actu { margin: 0 0 48px; }
   .pod-subscribe-autres { margin-top: 14px !important; }
   .pod-subscribe ul { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin: 0; padding: 0; list-style: none; }
   .pod-subscribe a { color: var(--accent); text-underline-offset: 4px; }
@@ -167,14 +150,6 @@ const jourPoint = pointDuJour?.date.toLocaleDateString('fr-FR', { timeZone: 'Eur
   .pod-copy:hover { border-color: var(--accent); }
   .pod-subscribe-help { margin-top: 12px !important; color: var(--text-muted); font-size: .9rem; }
   .pod-section { margin-bottom: 48px; }
-  .pod-actu { margin: 0 0 48px; padding: 24px; border: 1px solid var(--border); border-left: 4px solid var(--brand-green, var(--accent)); border-radius: 16px; background: var(--bg-card); }
-  .pod-actu h2 { margin: 0 0 12px; font-size: 1.4rem; }
-  .pod-actu p { margin: 0 0 12px; line-height: 1.6; }
-  .pod-actu a { color: var(--accent); text-underline-offset: 4px; }
-  .pod-actu-kicker { font-size: .8rem; font-weight: 700; color: var(--brand-green, var(--accent)); }
-  .pod-actu-episode { margin: 16px 0; }
-  .pod-actu-title { font-weight: 700; }
-  .pod-actu audio { width: 100%; margin-top: 4px; }
   .pod-section h2 { margin: 0 0 12px; font-size: 1.75rem; }
   .pod-count { color: var(--text-muted); font-size: 1rem; font-weight: 400; }
   .pod-section-intro { margin: 0 0 20px; color: var(--text-muted); }
