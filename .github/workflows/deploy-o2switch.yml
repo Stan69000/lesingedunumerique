@@ -45,25 +45,14 @@ jobs:
       # Exercises the engine against a real page over the network. It runs here,
       # on the runner, because O2Switch answers POST requests from datacenter
       # addresses with a firewall CAPTCHA: auditing through the deployed API
-      # would measure the runner's reputation instead of the engine.
+      # would measure the runner's reputation instead of the engine. The script
+      # retries when the hosting refuses the page.
       - name: Real audit of our homepage through the engine
         run: |
           set -eu
           php -r 'exit(extension_loaded("curl") && extension_loaded("dom") ? 0 : 1);' \
             || { echo "This runner's PHP is missing cURL or DOM; the engine cannot audit a page."; exit 1; }
-          php scripts/octet-audit.php https://lesingedunumerique.fr/ --goal=association > audit.json
-          python3 - <<'CHECK'
-          import json
-          report = json.load(open('audit.json'))
-          ids = {check['id'] for check in report['checks']}
-          missing = {'SEO-TITLE', 'SEO-DESCRIPTION', 'SEO-NOINDEX', 'SEO-CANONICAL', 'CONTENT-HEADINGS',
-                     'CONTENT-IMAGES', 'CONTENT-LANG', 'TECH-MOBILE', 'GEO-STRUCTURE', 'GEO-USEFULNESS',
-                     'GEO-CITATIONS', 'SOCIAL-PREVIEW', 'GEO-AI-CRAWLERS', 'SEO-ROBOTS'} - ids
-          assert not missing, f'Checks missing from the report: {sorted(missing)}'
-          assert report['url'].startswith('https://lesingedunumerique.fr'), 'Unexpected target'
-          assert not report.get('demo'), 'Expected a real report'
-          print(f"Engine {report['engineVersion']} audited {report['url']}: {len(ids)} checks.")
-          CHECK
+          python3 scripts/audit-accueil.py
 
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
