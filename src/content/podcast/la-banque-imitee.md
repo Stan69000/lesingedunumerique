@@ -6,7 +6,7 @@ numero: 4
 ordre: 9
 noel: false
 audio: "/podcast/audio/la-banque-imitee.mp3"
-audioBytes: 1713993
+audioBytes: 1700210
 duree: 100
 sortie: "2027-01-28T06:00:00+01:00"
 bd: "faux-sites-verifier-l-adresse-avant-de-se-connecter"
@@ -43,7 +43,7 @@ defi: "Enregistrez le vrai site de votre banque dans vos favoris."
 
 **Monique** : J’ai tapé mon identifiant et mon code.
 
-**Octet** : On agit. Appelez la banque avec le numéro au dos de votre carte.
+**Octet** : On agit. Appelez la banque, maintenant.
 
 **Monique** : Ils bloquent l’accès et on changera le code ensemble.
 

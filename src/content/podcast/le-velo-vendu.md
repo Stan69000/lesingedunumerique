@@ -6,8 +6,8 @@ numero: 1
 ordre: 3
 noel: false
 audio: "/podcast/audio/le-velo-vendu.mp3"
-audioBytes: 2318354
-duree: 138
+audioBytes: 2259849
+duree: 135
 sortie: "2026-12-18T06:02:00+01:00"
 bd: "achats-en-ligne-acheter-sans-tomber-dans-le-piege"
 carnet: "Dans mon carnet, à la page du vélo, je note : un acheteur me demande mes codes pour me payer ? Je refuse, et je vérifie la vente moi-même."
@@ -45,11 +45,11 @@ defi: "Ce soir, posez la question à un proche : « Pour te payer, je t’envoie
 
 **Léa** : Trop tard. Je l’avais tapé.
 
-**Octet** : Alors on agit. Retournez votre carte. Le numéro au dos : appelez la banque, maintenant.
+**Octet** : Alors on agit. Appelez la banque, maintenant.
 
 **Léa** : Et pas le numéro du message ?
 
-**Octet** : Surtout pas. Celui de la carte, ou de l’application de votre banque.
+**Octet** : Surtout pas. Celui de l’application de votre banque.
 
 **Léa** : C’est fait. Ils s’en occupent. J’ai les jambes en coton.
 
