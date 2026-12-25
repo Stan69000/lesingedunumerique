@@ -174,6 +174,61 @@
       ]
     },
     {
+      "id": "cca3f41b-9b2f-4bf6-b0a2-575d7e415339",
+      "slug": "c-etait-bien-toi",
+      "titre": "C’était bien toi ?",
+      "interprete": "Le Singe du Numérique",
+      "style": "Pop indépendante",
+      "resume": "Un ami réclame un code reçu par erreur. Un appel permet de découvrir qui se cache derrière le message.",
+      "reflexe": "Je garde mon code de connexion pour moi et je contacte mon ami par un autre moyen.",
+      "publics": [
+        "Lycée"
+      ],
+      "themes": [
+        "Le piratage de compte"
+      ],
+      "motsCles": [],
+      "ordre": 100,
+      "publieeLe": "2026-12-25T19:21:04.816Z",
+      "duree": 172,
+      "credits": "Le Singe du Numérique",
+      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
+      "telechargement": false,
+      "paroles": "Ton nom, ta photo.\nEt juste au-dessus, notre fou rire d’hier en audio.\n\nVingt-trois heures, j’arrive pas à dormir\nTon prénom s’affiche, ça me fait sourire\n« T’es là ? J’ai besoin de toi »\nDepuis la sixième, je réponds à ça\n\n« Je t’ai envoyé un code par erreur\nRenvoie-le vite, j’ai pas le temps »\nSix chiffres tombent sur mon écran\nMon pouce est déjà sur « envoyer »\n\nAttends. Je lis.\n« Votre code de connexion. Ne le partagez avec personne. »\nPersonne… même pas toi ?\n\nC’était bien toi ? Dis, c’était bien toi ?\nTon nom, ta photo, ta façon d’écrire\nUn code, ça se donne pas\nMême à toi, même à toi\nAvant de répondre, j’appelle\nEt j’attends d’entendre ta voix\n\nJe quitte la messagerie\nTon nom dans mes contacts, j’appuie\nUne sonnerie, deux, trois\nEt là, c’est ta vraie voix\n\n« Quel code ? Quel message ?\nT’as vu l’heure ? »\n\nJe t’entends chercher dans le noir\nEt d’un coup t’as plus sommeil\n« J’arrive plus à me connecter\nY a quelqu’un qui parle à ma place »\n\nOn nous dit de faire attention\nAux inconnus, aux mauvaises intentions\nMais personne m’avait expliqué\nQu’un inconnu pouvait te ressembler\n\nC’était bien toi ? Dis, c’était bien toi ?\nTon nom, ta photo, ta façon d’écrire\nUn code, ça se donne pas\nMême à toi, même à toi\nAvant de répondre, j’appelle\nEt j’attends d’entendre ta voix\n\nOn a prévenu les autres, tous les deux\nT’as repris ton compte, changé ton mot de passe\nMis le deuxième verrou\nCelui qu’on remet toujours à plus tard\n\n« Merci d’avoir insisté.\nEt désolé d’avoir râlé. »\n\nUne chanson du Singe du Numérique.",
+      "reperes": [],
+      "audio": {
+        "fichier": "c-etait-bien-toi-audio-74c412369cc13143.mp3",
+        "taille": 3795744,
+        "duree": 172
+      },
+      "instrumental": null,
+      "karaoke": null,
+      "fiche": null,
+      "pochette": {
+        "fichier": "c-etait-bien-toi-pochette-431f7f465bcff39c.jpg",
+        "vignette": "c-etait-bien-toi-vignette-89c25a604ae3b122.webp",
+        "alt": "Un ado au téléphone regarde un visage dédoublé dans une bulle de discussion bleu et rose."
+      },
+      "activite": {
+        "titre": "Un ami demande un code",
+        "etapes": [
+          {
+            "titre": "À vous de jouer",
+            "texte": "Imaginez une réponse qui refuse de transmettre le code, puis choisissez comment joindre votre ami autrement."
+          }
+        ],
+        "adulte": "Utilisez un code fictif et ne demandez à personne de montrer ses messages."
+      },
+      "defi": null,
+      "liens": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "deezer": ""
+      },
+      "relations": []
+    },
+    {
       "id": "221ac55e-eae5-468a-bdf1-ecd67a5d7298",
       "slug": "ca-peut-m-arriver",
       "titre": "Ça peut m’arriver",
