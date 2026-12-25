@@ -105,63 +105,6 @@
           "note": "Un sujet voisin : les achats intégrés dans les jeux."
         }
       ]
-    },
-    {
-      "id": "221ac55e-eae5-468a-bdf1-ecd67a5d7298",
-      "slug": "ca-peut-m-arriver",
-      "titre": "Ça peut m’arriver",
-      "interprete": "Le Singe du Numérique",
-      "style": "Pop-rock",
-      "resume": "Un colis attendu, un frère qui réclame de l’argent et un lundi qui démarre vite. Même bien réveillé, on peut se laisser surprendre.",
-      "reflexe": "Quand on me presse, je ralentis. Je vérifie par un autre moyen avant d’agir.",
-      "publics": [
-        "Familles",
-        "Adultes",
-        "Seniors"
-      ],
-      "themes": [
-        "Les arnaques du quotidien"
-      ],
-      "motsCles": [],
-      "ordre": 100,
-      "publieeLe": "2026-12-25T19:02:03.969Z",
-      "duree": 237,
-      "credits": "Le Singe du Numérique",
-      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
-      "telechargement": false,
-      "paroles": "À qui ça peut arriver ?\nÀ moi !\nMême à toi ?\nMême à moi !\n\nUn œil sur l’heure, un pied dehors\nLe café coule, le chien dort encore\nUn p’tit message entre deux tartines\n« Votre colis attend vos consignes »\nEt ça tombe bien, j’attends des bottes\nPour aller danser sous la flotte\nMon doigt s’avance, le chien aboie\nTiens, j’ai failli cliquer, moi\n\nJ’ai le pouce au bord de l’écran\nLe cœur qui bat un peu trop vite\nEt si je prenais un instant ?\n\nQuand on me presse, je ralentis\nJe prends le temps, je vérifie\nÇa peut m’arriver, ça peut t’arriver\nMême un lundi bien réveillé\nQuand on me presse, je ralentis\nJe prends le temps, je vérifie\nJe laisse le lien, j’ouvre l’appli\nMes bottes sont parties vendredi !\n\nÀ midi pile, au restaurant\nMon frère m’écrit « C’est urgent »\n« J’ai changé de numéro\nTu peux m’avancer cent euros ? »\nJ’appelle mon frère sur son ancien\nIl décroche, la bouche pleine de pain\n« Cent euros ? T’es sûr que c’est moi ?\nC’est toi qui m’en dois depuis trois mois ! »\n\nJ’ai le pouce au bord de l’écran\nLe cœur qui bat un peu trop vite\nEt si je prenais un instant ?\n\nQuand on me presse, je ralentis\nJe prends le temps, je vérifie\nÇa peut m’arriver, ça peut t’arriver\nMême un lundi bien réveillé\nQuand on me presse, je ralentis\nJe prends le temps, je vérifie\nJ’appelle mon frère au numéro\nQue j’avais avant ce texto\n\nEt si t’as cliqué, viens, on en parle\nOn regarde ensemble, on garde son calme\nTu sais, hier, celui qui tremblait\nC’était moi qui t’appelais\n\nÀ qui ça peut arriver ?\nÀ moi !\nMême à toi ?\nMême à moi !\n\nQuand on me presse, je ralentis\nJe prends le temps, je vérifie\nÇa peut m’arriver, ça peut t’arriver\nMême un lundi bien réveillé\nQuand on me presse, je ralentis\nJe prends le temps, je vérifie\n\nEt tes bottes ?\nElles sont arrivées !\nEt maintenant ?\nMaintenant, on danse !\n\nUne chanson du Singe du Numérique.",
-      "reperes": [],
-      "audio": {
-        "fichier": "ca-peut-m-arriver-audio-cc90fdf48ade920a.mp3",
-        "taille": 5452128,
-        "duree": 237
-      },
-      "instrumental": null,
-      "karaoke": null,
-      "fiche": null,
-      "pochette": {
-        "fichier": "ca-peut-m-arriver-pochette-08cfe35f823c4022.jpg",
-        "vignette": "ca-peut-m-arriver-vignette-c3f3b94fc609c633.webp",
-        "alt": ""
-      },
-      "activite": {
-        "titre": "Et si je prenais un instant ?",
-        "etapes": [
-          {
-            "titre": "À vous de jouer",
-            "texte": "Inventez un message pressant. À deux, repérez ce qui pousse à agir vite et choisissez comment vérifier."
-          }
-        ],
-        "adulte": "Valorisez le fait de demander de l’aide, même après avoir cliqué."
-      },
-      "defi": null,
-      "liens": {
-        "youtube": "",
-        "spotify": "",
-        "apple": "",
-        "deezer": ""
-      },
-      "relations": []
     }
   ]
 }
