@@ -229,6 +229,61 @@
         "deezer": ""
       },
       "relations": []
+    },
+    {
+      "id": "1cc61971-362a-4076-8745-c172a29b42bf",
+      "slug": "juste-pour-rire",
+      "titre": "Juste pour rire",
+      "interprete": "Le Singe du Numérique",
+      "style": "Pop urbaine",
+      "resume": "Dans le groupe de la classe, une photo tourne. Après avoir ri avec les autres, un élève décide de soutenir son camarade.",
+      "reflexe": "Je ne relaie pas la photo. Je soutiens la personne et j’en parle à un adulte de confiance. Victime ou témoin, je peux appeler le 3018.",
+      "publics": [
+        "Collège"
+      ],
+      "themes": [
+        "Le cyberharcèlement"
+      ],
+      "motsCles": [],
+      "ordre": 100,
+      "publieeLe": "2026-12-25T19:20:12.482Z",
+      "duree": 202,
+      "credits": "Le Singe du Numérique",
+      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
+      "telechargement": false,
+      "paroles": "J’ai rien écrit, moi.\nJ’ai juste mis un emoji.\n\nDans le groupe de la classe\nTa photo fait le tour\nIls changent les mots sous ta tête\nÇa dure depuis trois jours\nJ’ai mis un rire comme les autres\nJ’trouvais même pas ça drôle\nJ’avais juste peur que demain\nCe soit moi qui joue ton rôle\n\nJuste pour rire, juste pour rire\nMais toi, je t’ai pas vu rire\n\nJe partage pas, je like pas\nÇa s’arrête avec moi\nJe t’écris, je te lâche pas\nÇa s’arrête avec moi\nEt si c’est trop lourd pour moi\nJ’en parle à plus grand que moi\n\nCe matin la prof fait l’appel\nTon nom, et personne répond\nTa chaise est vide, et dans ma poche\nEncore une vibration\nJe t’écris, rien qu’à toi\nJ’efface, je recommence\n« Pardon pour l’emoji d’hier.\nComment tu vas ? » Et j’attends\n\nJe partage pas, je like pas\nÇa s’arrête avec moi\nJe t’écris, je te lâche pas\nÇa s’arrête avec moi\nEt si c’est trop lourd pour moi\nJ’en parle à plus grand que moi\n\nTrois fois je passe devant la porte\nTrois fois je fais demi-tour\nLa quatrième, je reste là\nLa main posée sur la poignée\nJ’ai peur qu’on dise que je balance\nMais il protège qui, mon silence ?\n\nJ’avais gardé les captures d’écran.\nJe les ai montrées à la surveillante.\nElle a tiré une chaise.\n« Assieds-toi. T’as bien fait. On s’en occupe. »\n\nJe partage pas, je like pas\nÇa s’arrête avec moi\nJe t’écris, je te lâche pas\nÇa s’arrête avec moi\nEt si c’est trop lourd pour moi\nJ’en parle à plus grand que moi\n\nLe soir, j’ai reçu ton message\n« Merci d’avoir pris ma défense\nDemain, tu m’attends devant le collège ?\nJ’ai plus envie d’y aller tout seul »\n\nJ’ai répondu sans hésiter\n« Bien sûr, je serai là »\nEt le lendemain devant la grille\nOn est entrés tous les deux\n\nTu es victime ou témoin de harcèlement ?\nAu collège ou sur Internet,\ntu peux appeler le trente dix-huit.\nC’est gratuit, anonyme et confidentiel.\nDes personnes sont là pour t’écouter\net pour t’aider.\n\nUne chanson du Singe du Numérique.",
+      "reperes": [],
+      "audio": {
+        "fichier": "juste-pour-rire-audio-c69d1b7d2797d84d.mp3",
+        "taille": 4543776,
+        "duree": 202
+      },
+      "instrumental": null,
+      "karaoke": null,
+      "fiche": null,
+      "pochette": {
+        "fichier": "juste-pour-rire-pochette-08cfe35f823c4022.jpg",
+        "vignette": "juste-pour-rire-vignette-c3f3b94fc609c633.webp",
+        "alt": "Un collégien en blouson jaune passe la grille du collège, le bras autour des épaules de sa camarade. Des émojis moqueurs se dissipent au-dessus d’eux."
+      },
+      "activite": {
+        "titre": "Que répondre dans le groupe ?",
+        "etapes": [
+          {
+            "titre": "À vous de jouer",
+            "texte": "Inventez un message qui arrête les moqueries, puis un message privé pour soutenir la personne visée."
+          }
+        ],
+        "adulte": "Utilisez une situation fictive. Personne n’a à raconter une expérience personnelle."
+      },
+      "defi": null,
+      "liens": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "deezer": ""
+      },
+      "relations": []
     }
   ]
 }
