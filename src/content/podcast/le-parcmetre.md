@@ -6,8 +6,8 @@ numero: 7
 ordre: 14
 noel: false
 audio: "/podcast/audio/le-parcmetre.mp3"
-audioBytes: 1508765
-duree: 88
+audioBytes: 1484951
+duree: 86
 sortie: "2027-03-04T06:00:00+01:00"
 bd: "qr-codes-avant-de-scanner-verifie"
 carnet: "Dans mon carnet, à la page du parcmètre, je note : avant de scanner, je touche l’autocollant. Après avoir scanné, je lis l’adresse."
@@ -49,7 +49,7 @@ defi: "Repérez un QR code en ville et regardez s’il a été collé par-dessus
 
 **Marc** : Si j’avais validé ?
 
-**Octet** : Votre banque, tout de suite, avec le numéro au dos de la carte.
+**Octet** : Votre banque, tout de suite.
 
 **Marc** : J’ai payé à la borne. Et je signale l’autocollant à la mairie ?
 

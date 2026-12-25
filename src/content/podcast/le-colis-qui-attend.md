@@ -6,8 +6,8 @@ numero: 2
 ordre: 7
 noel: false
 audio: "/podcast/audio/le-colis-qui-attend.mp3"
-audioBytes: 1759532
-duree: 103
+audioBytes: 1730703
+duree: 102
 sortie: "2027-01-14T06:00:00+01:00"
 bd: "le-faux-sms-ne-clique-pas-trop-vite"
 carnet: "Dans mon carnet, à la page du colis, je note : un SMS me presse de payer ? Je ne clique pas, je vais vérifier moi-même."
@@ -49,7 +49,7 @@ defi: "Retrouvez vous-même le suivi d’une vraie commande, sans passer par un 
 
 **Karim** : Et si je l’avais validé ?
 
-**Octet** : Vous appelez votre banque tout de suite, avec le numéro au dos de la carte.
+**Octet** : Vous appelez votre banque tout de suite.
 
 **Karim** : Et le SMS, je le jette ?
 
