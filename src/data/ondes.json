@@ -107,6 +107,73 @@
       ]
     },
     {
+      "id": "01464128-d38a-4b11-b71b-13de2d6a304c",
+      "slug": "c-etait-pourtant-sa-voix",
+      "titre": "C’était pourtant sa voix",
+      "interprete": "Le Singe du Numérique",
+      "style": "Duo slam et chant",
+      "resume": "Un père entend la voix de sa fille au téléphone. Elle réclame de l’argent de toute urgence. Une petite phrase lui revient.",
+      "reflexe": "Je raccroche et je rappelle mon proche au numéro que je connais.",
+      "publics": [
+        "Adultes",
+        "Seniors"
+      ],
+      "themes": [
+        "Les voix imitées par l’IA"
+      ],
+      "motsCles": [
+        "clonage de voix",
+        "famille",
+        "arnaque",
+        "intelligence artificielle",
+        "téléphone"
+      ],
+      "ordre": 20,
+      "publieeLe": "2026-12-25T19:19:17.669Z",
+      "duree": 200,
+      "credits": "Le Singe du Numérique",
+      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
+      "telechargement": false,
+      "paroles": "C’était pourtant sa voix…\nSa façon de dire « Papa ».\n\nMa fille, elle dit « Pa » quand tout va bien.\n« Pa, tu passes dimanche ? Tu ramènes le pain ? »\nMais quand ça va mal, elle rajoute une syllabe.\nCe soir, j’ai entendu « Papa ».\nEt j’ai dû m’asseoir.\n\nElle parlait d’un accident,\nD’argent à envoyer tout de suite.\nJ’avais déjà ma carte en main.\nAlors j’ai demandé, tout bas :\n« Dis-moi… je ramène quoi, dimanche ? »\n\n« Papa, j’ai pas le temps ! Vite ! »\n\nMa fille aurait répondu.\n\nJe raccroche, je rappelle\nAu numéro que je connais.\nMême si mon cœur s’emballe,\nAvant d’envoyer, je vérifie.\nJe raccroche, je rappelle\nAu numéro que je connais.\n\nJ’ai raccroché.\nJ’ai cherché son prénom dans mes contacts.\nUne sonnerie, deux sonneries…\nJ’ai jamais trouvé le temps aussi long.\nEt là…\n\nPa ? Tu ramènes toujours le pain dimanche ?\n\nJ’ai ri. Et puis j’ai pleuré.\nElle, elle comprenait pas.\nMa fille était dans sa cuisine,\nEt moi, son père, je la croyais au bord d’une route.\n\nAvec l’intelligence artificielle,\nOn peut imiter la voix de ma fille.\nEt moi qui croyais la reconnaître\nEntre mille…\n\nEt si je réponds pas ?\n\nJ’appelle ton frère, j’appelle un proche.\nTant que j’ai pas vérifié, j’envoie rien.\n\nIl nous faudrait un mot à nous. Un mot secret.\n\nOn l’a déjà. Je passe le prendre dimanche.\n\nJe raccroche, je rappelle\nAu numéro que je connais.\nMême si mon cœur s’emballe,\nAvant d’envoyer, je vérifie.\nJe raccroche, je rappelle\nAu numéro que je connais.\n\nDimanche, j’ai pris deux baguettes.\n\nPourquoi deux ?\n\nJ’avais envie de rester dîner.\n\nUne chanson du Singe du Numérique.",
+      "reperes": [],
+      "audio": {
+        "fichier": "c-etait-pourtant-sa-voix-audio-2351b321cc7064d6.mp3",
+        "taille": 4626240,
+        "duree": 200
+      },
+      "instrumental": null,
+      "karaoke": null,
+      "fiche": null,
+      "pochette": {
+        "fichier": "c-etait-pourtant-sa-voix-pochette-89a1cc11c983328e.jpg",
+        "vignette": "c-etait-pourtant-sa-voix-vignette-128d46e6cb9ed4e4.webp",
+        "alt": "Un combiné de téléphone rouge, avec une onde sonore jaune en arrière-plan."
+      },
+      "activite": {
+        "titre": "Et si personne ne répond ?",
+        "etapes": [
+          {
+            "titre": "À vous de jouer",
+            "texte": "Imaginez qui contacter pour vérifier une demande urgente si votre proche ne répond pas."
+          }
+        ],
+        "adulte": "Gardez les coordonnées privées et évitez de jouer une scène de détresse."
+      },
+      "defi": null,
+      "liens": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "deezer": ""
+      },
+      "relations": [
+        {
+          "id": "podcast:c-est-sa-voix",
+          "note": ""
+        }
+      ]
+    },
+    {
       "id": "221ac55e-eae5-468a-bdf1-ecd67a5d7298",
       "slug": "ca-peut-m-arriver",
       "titre": "Ça peut m’arriver",
