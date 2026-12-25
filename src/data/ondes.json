@@ -174,6 +174,68 @@
       ]
     },
     {
+      "id": "d36f7417-5ebc-4c2a-b11c-9d7bef3cc833",
+      "slug": "il-connaissait-mon-nom",
+      "titre": "Il connaissait mon nom",
+      "interprete": "Le Singe du Numérique",
+      "style": "Duo pop soul",
+      "resume": "Un inconnu connaît mon nom. Au téléphone, il me demande de valider une opération pour l’annuler.",
+      "reflexe": "Je ne valide rien. Je raccroche et je contacte ma banque avec son numéro officiel.",
+      "publics": [
+        "Adultes",
+        "Seniors"
+      ],
+      "themes": [
+        "Le faux conseiller bancaire"
+      ],
+      "motsCles": [
+        "banque",
+        "téléphone",
+        "faux conseiller",
+        "argent",
+        "arnaque"
+      ],
+      "ordre": 40,
+      "publieeLe": "2026-12-25T19:21:27.713Z",
+      "duree": 195,
+      "credits": "Le Singe du Numérique",
+      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
+      "telechargement": false,
+      "paroles": "Pour annuler… pourquoi je dois valider ?\n\nVingt heures passées, la table est mise\nLe téléphone vibre entre deux assiettes\nLe nom de ma banque s’affiche\nUne voix calme, une voix nette\n« Un paiement à l’étranger\nNeuf cent quatre-vingts euros »\nMoi je vois le loyer tomber\nLa voiture à réparer bientôt\n\nIl dit qu’il reste deux minutes\nIl parle doucement, tout bas\nPlus il me dit qu’il s’occupe de tout\nMoins je sais ce que je fais, moi\n\nIl connaissait mon nom\nMon adresse et ma banque\nIl avait les réponses\nAvant même mes questions\nMais connaître mon nom\nÇa prouve pas qui appelle\nJe raccroche, je vérifie\nEt c’est moi qui rappelle\n\nUne vibration.\nUn montant.\nUn bouton.\n« Confirmez-vous ce paiement ? »\nPour annuler, pourquoi je dois valider ?\nMon doigt s’arrête à deux millimètres\n\nIl connaissait mon nom\nMon adresse et ma banque\nIl avait les réponses\nAvant même mes questions\nMais connaître mon nom\nÇa prouve pas qui appelle\nJe raccroche, je vérifie\nEt c’est moi qui rappelle\n\nJ’ai raccroché sans rien valider\nJ’ai ouvert l’appli de ma banque\nDans les contacts, j’ai retrouvé\nLe numéro qu’il me fallait\n\nJ’ai laissé son appel derrière moi\nCette fois, c’est moi qui fais le premier pas\n\n« Non, madame. On ne vous a pas appelée.\nOn ne vous demandera jamais de valider pour annuler.\nVous avez bien fait. »\n\nDans la cuisine, la radio\nJouait toujours la même chanson\nJ’aurais juré que ça faisait des heures\nC’était le deuxième refrain\n\nIl connaissait mon nom\nMon adresse et ma banque\nMais connaître mon nom\nÇa prouve pas qui appelle\nJe raccroche, je vérifie\nEt c’est moi qui rappelle\n\nUn doute sur un appel de votre banque ?\nRaccrochez.\nNe communiquez aucun code.\nNe validez aucune opération que vous n’avez pas demandée.\n\nOuvrez vous-même votre application bancaire\nou rendez-vous sur le site officiel de votre banque.\nRetrouvez son numéro et appelez-la directement.\n\nQuand on me presse, je ralentis.\n\nUne chanson du Singe du Numérique.",
+      "reperes": [],
+      "audio": {
+        "fichier": "il-connaissait-mon-nom-audio-63aacfadd4dffe76.mp3",
+        "taille": 4458912,
+        "duree": 195
+      },
+      "instrumental": null,
+      "karaoke": null,
+      "fiche": null,
+      "pochette": {
+        "fichier": "il-connaissait-mon-nom-pochette-f1543719b0d9cbd6.jpg",
+        "vignette": "il-connaissait-mon-nom-vignette-a79dc46a44b3fde2.webp",
+        "alt": "L’ombre d’une main s’approche d’une carte bancaire dorée."
+      },
+      "activite": {
+        "titre": "Retrouver sa banque",
+        "etapes": [
+          {
+            "titre": "À vous de jouer",
+            "texte": "Expliquez comment retrouver les coordonnées de votre banque sans utiliser celles de l’appelant."
+          }
+        ],
+        "adulte": "Ne montrez ni votre solde ni vos identifiants."
+      },
+      "defi": null,
+      "liens": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "deezer": ""
+      },
+      "relations": []
+    },
+    {
       "id": "cca3f41b-9b2f-4bf6-b0a2-575d7e415339",
       "slug": "c-etait-bien-toi",
       "titre": "C’était bien toi ?",
