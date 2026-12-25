@@ -8,7 +8,6 @@ import SearchDiscovery from '../components/SearchDiscovery.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import AssociationProjects from '../components/AssociationProjects.astro';
-import AventBanner from '../components/AventBanner.astro';
 import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import { inscriptionsOuvertes } from '../config/newsletter';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -205,8 +204,6 @@ const currentPath = Astro.url.pathname;
           {inscriptionsOuvertes && (
             <p class="home-lettre"><span aria-hidden="true">💌</span> Une fois par mois, Octet vous écrit. <a href="#lettre">Recevoir sa lettre</a></p>
           )}
-
-          <AventBanner />
 
           {(latestBd || latestPost || latestBrief) && (
             <section class="home-news" aria-labelledby="home-news-title">
