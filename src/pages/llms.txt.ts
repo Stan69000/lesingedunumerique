@@ -102,6 +102,7 @@ ${exploratoire.map((r) => lien(r.title, url(`/ressources/${r.slug}/`), `${r.desc
 ## Ressources
 
 - [Lexique du numérique](${url('/lexique/')})
+- [Numéros utiles](${url('/numeros-utiles/')}): les numéros et services officiels à contacter en France après une arnaque, un vol de carte bancaire, un piratage, un harcèlement ou un vol de téléphone.
 - [Le calendrier de l’Avent d’Octet](${url(AVENT_HREF)}): en décembre, une case par jour avec un petit défi numérique à faire en famille.
 
 ${inscriptionsOuvertes || editions.length ? `## La Lettre d’Octet
