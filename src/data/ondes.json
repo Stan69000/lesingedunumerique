@@ -174,6 +174,71 @@
       ]
     },
     {
+      "id": "a8068b93-ae14-4947-bc6a-d2abbf135a2d",
+      "slug": "meme-logo-meme-decor",
+      "titre": "Même logo, même décor",
+      "interprete": "Le Singe du Numérique",
+      "style": "Duo slam",
+      "resume": "Un mail de fin de journée, un logo familier, un compte menacé de suspension. Qui se cache derrière le bouton ?",
+      "reflexe": "Je laisse le lien du message et j’ouvre moi-même mon application habituelle.",
+      "publics": [
+        "Adultes"
+      ],
+      "themes": [
+        "Les faux sites de connexion"
+      ],
+      "motsCles": [
+        "hameçonnage",
+        "phishing",
+        "mail",
+        "mot de passe"
+      ],
+      "ordre": 30,
+      "publieeLe": "2026-12-25T19:23:48.383Z",
+      "duree": 168,
+      "credits": "Le Singe du Numérique",
+      "mentionIa": "Musique et voix générées par IA, paroles travaillées avec l’aide de l’IA, relues et validées par l’association Le Singe du Numérique. Illustration créée avec l’IA. Les noms d’interprètes sont des noms artistiques : aucune vraie personne ne chante.",
+      "telechargement": false,
+      "paroles": "Et si le piège le plus dangereux\nRessemblait à ce que tu connais le mieux ?\n\nDix-huit heures quinze, fin de journée\nEncore trois factures à pointer\nUn mail : problème sur votre compte\nVingt-quatre heures avant qu’on le suspende\nMon prénom, mon nom, les bonnes couleurs\nCette boîte-là, je la connais par cœur\nUn bouton bleu, « Me connecter »\nCe geste, je l’ai fait des milliers de fois\n\nQui t’écrit vraiment ? Pourquoi maintenant ?\nPourquoi te laisser si peu de temps ?\n\nMême logo, même décor\nÇa veut pas dire que c’est la bonne porte\nQuand on me presse, je ralentis\nJe laisse le lien, j’ouvre mon appli\n\nPourtant l’adresse ressemble à la vraie\n\nRelis-la, lettre après lettre\n\nPourtant il y a le petit cadenas\n\nMême un faux site peut avoir ça\n\nMais ils connaissent mon nom, mon prénom\n\nÇa dit pas qui est derrière le bouton\n\nEt si mon compte était vraiment bloqué ?\n\nOuvre ton appli, tu vas vite le savoir\n\nMême logo, même décor\nÇa veut pas dire que c’est la bonne porte\nQuand on me presse, je ralentis\nJe laisse le lien, j’ouvre mon appli\n\nEt si j’avais déjà cliqué ?\nSi mon mot de passe, je l’avais donné ?\n\nAlors on perd pas de temps, et on n’a pas honte.\nTu changes ton mot de passe, sur le vrai site\nEt partout où tu mettais le même\nTu préviens le service, même dans le doute\n\nJ’avais peur qu’on me juge\n\nÇa arrive aux plus prudents d’entre nous\n\nMême logo, même décor\nÇa veut pas dire que c’est la bonne porte\nQuand on me presse, je ralentis\nJe laisse le lien, j’ouvre mon appli\nJe prends le temps, je vérifie\nJe passe par mes favoris\n\nIls ont copié le logo.\nIls ont copié le site.\nIls comptaient sur ton habitude.\nTu leur as répondu par un doute.\n\nUne chanson du Singe du Numérique.",
+      "reperes": [],
+      "audio": {
+        "fichier": "meme-logo-meme-decor-audio-f2d1c1d1b9abc8fc.mp3",
+        "taille": 3759936,
+        "duree": 168
+      },
+      "instrumental": null,
+      "karaoke": null,
+      "fiche": null,
+      "pochette": {
+        "fichier": "meme-logo-meme-decor-pochette-7f98d307bf93a723.jpg",
+        "vignette": "meme-logo-meme-decor-vignette-3102c9406641b7bf.webp",
+        "alt": "Une enveloppe turquoise accrochée à un hameçon, au milieu des vagues."
+      },
+      "activite": {
+        "titre": "Changer de chemin",
+        "etapes": [
+          {
+            "titre": "À vous de jouer",
+            "texte": "Un message annonce un colis bloqué. Trouvez deux façons de vérifier la livraison sans suivre le lien."
+          }
+        ],
+        "adulte": "Utilisez un exemple inventé et laissez de côté les liens réels."
+      },
+      "defi": null,
+      "liens": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "deezer": ""
+      },
+      "relations": [
+        {
+          "id": "podcast:compte-suspendu",
+          "note": ""
+        }
+      ]
+    },
+    {
       "id": "d36f7417-5ebc-4c2a-b11c-9d7bef3cc833",
       "slug": "il-connaissait-mon-nom",
       "titre": "Il connaissait mon nom",
