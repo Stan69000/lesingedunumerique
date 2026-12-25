@@ -50,6 +50,7 @@ export async function GET() {
     ...(inscriptionsOuvertes || editions.length ? ['/newsletter/'] : []),
     ...(editions.length ? ['/newsletter/archives/'] : []),
     '/veille-sources/',
+    '/numeros-utiles/',
     '/plan-du-site/',
     '/accessibilite/',
     '/mentions-legales/',

@@ -1,0 +1,240 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+// Chaque numéro, horaire et lien a été vérifié sur la page officielle citée en
+// bas de page. À revérifier tous les six mois, puis mettre cette date à jour.
+const reviewDate = '25 décembre 2026';
+
+const situations = [
+  { href: '#danger', label: 'Je suis en danger' },
+  { href: '#carte', label: 'Ma carte bancaire' },
+  { href: '#arnaque', label: 'Arnaque ou piratage' },
+  { href: '#plainte', label: 'Porter plainte' },
+  { href: '#signaler', label: 'Signaler un message ou un site' },
+  { href: '#parler', label: 'Parler à quelqu’un' },
+  { href: '#vol', label: 'Téléphone, identité, données' },
+];
+
+const urgences = [
+  { href: 'tel:17', numero: '17', pour: 'Police ou gendarmerie' },
+  { href: 'tel:15', numero: '15', pour: 'SAMU, urgence médicale' },
+  { href: 'tel:18', numero: '18', pour: 'Pompiers' },
+  { href: 'tel:112', numero: '112', pour: 'Numéro d’urgence européen' },
+  { href: 'sms:114', numero: '114', pour: 'Par SMS, si vous avez du mal à parler ou à entendre' },
+];
+---
+
+<SiteLayout
+  title="Numéros utiles : qui contacter, et quand | Le Singe Du Numérique"
+  description="Arnaque, carte bancaire volée, piratage, harcèlement, téléphone volé : les numéros et services officiels à contacter, situation par situation."
+  eyebrow="S’informer"
+  headline="Numéros utiles :"
+  accent="qui contacter, et quand"
+  intro="Une arnaque, un vol, un message inquiétant : on ne sait pas toujours vers qui se tourner. Cette page rassemble les bons contacts, situation par situation."
+>
+  <div class="nu-meta">
+    <span>Vérifié le {reviewDate}</span>
+    <button class="nu-print" type="button" data-nu-print>Imprimer cette page</button>
+  </div>
+
+  <nav class="nu-sommaire" aria-labelledby="nu-sommaire-titre">
+    <h2 id="nu-sommaire-titre">Quelle est votre situation ?</h2>
+    <ul>
+      {situations.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <section class="prose-block nu-bloc nu-urgent" id="danger">
+    <h2>Je suis en danger, ou quelqu’un l’est</h2>
+    <p class="nu-chapo">Appelez tout de suite. Ces numéros passent avant tout le reste de cette page.</p>
+    <ul class="nu-nums">
+      {urgences.map((u) => <li><a href={u.href}><strong>{u.numero}</strong><span>{u.pour}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="prose-block nu-bloc" id="carte">
+    <h2>On a utilisé ou volé ma carte bancaire</h2>
+    <p class="nu-chapo">Faites opposition d’abord, les démarches ensuite.</p>
+    <ol>
+      <li><strong>Appelez votre banque</strong>, ou bloquez la carte depuis son application. N’utilisez jamais un numéro reçu par message.</li>
+      <li><strong>Numéro introuvable&nbsp;?</strong> Appelez le <a class="nu-tel" href="tel:0892705705">0 892 705 705</a>, ouvert 24h/24 et 7j/7. L’appel est surtaxé (0,35&nbsp;€/min + prix de l’appel) et certaines banques n’y sont pas reliées.</li>
+      <li><strong>Notez le numéro d’enregistrement</strong> de l’opposition&nbsp;: c’est votre preuve datée.</li>
+      <li><strong>Vous avez toujours la carte et la fraude a eu lieu sur internet&nbsp;?</strong> Signalez-la gratuitement sur Perceval, depuis <a href="https://www.masecurite.interieur.gouv.fr/fr/demarches-en-ligne/fraude-carte-bancaire-perceval">Ma Sécurité</a>. Il faut être majeur et avoir déjà fait opposition.</li>
+      <li><strong>Vous n’avez plus la carte&nbsp;?</strong> <a href="#plainte">Portez plainte</a>.</li>
+    </ol>
+  </section>
+
+  <section class="prose-block nu-bloc" id="arnaque">
+    <h2>Je me suis fait arnaquer ou pirater</h2>
+    <p class="nu-chapo">Vous ne savez pas par où commencer&nbsp;? Commencez par 17Cyber.</p>
+    <table>
+      <caption>Services d’aide après une arnaque ou un piratage</caption>
+      <thead><tr><th scope="col">Service</th><th scope="col">Ce qu’il fait pour vous</th><th scope="col">Contact</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">17Cyber</th><td>Quelques questions pour identifier l’attaque, puis des conseils et le lien vers la plainte</td><td data-label="Contact"><a href="https://17cyber.gouv.fr">17cyber.gouv.fr</a></td></tr>
+        <tr><th scope="row">Info Escroqueries</th><td>Des policiers et gendarmes vous conseillent et vous orientent</td><td data-label="Contact"><a class="nu-tel" href="tel:0805805817">0 805 805 817</a>, gratuit, du lundi au vendredi, 9h-18h30</td></tr>
+        <tr><th scope="row">France Victimes</th><td>Pour toute victime, ou proche de victime&nbsp;: violences, accident de la route, vol, escroquerie ou tout autre préjudice. Une écoute et une mise en relation avec l’association d’aide la plus proche</td><td data-label="Contact"><a class="nu-tel" href="tel:116006">116 006</a>, gratuit, 7j/7, 9h-20h</td></tr>
+      </tbody>
+    </table>
+    <p class="nu-note"><strong>Avant de supprimer quoi que ce soit</strong>, gardez les preuves&nbsp;: captures d’écran, messages, adresses de sites, relevés bancaires.</p>
+  </section>
+
+  <section class="prose-block nu-bloc" id="plainte">
+    <h2>Je veux porter plainte</h2>
+    <p class="nu-chapo">Le bon service dépend de ce qui s’est passé.</p>
+    <table>
+      <caption>Où porter plainte selon la situation</caption>
+      <thead><tr><th scope="col">Ma situation</th><th scope="col">Où porter plainte</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Arnaque sur internet&nbsp;: faux site, fausse annonce, messagerie piratée</th><td><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F47157">THESEE</a>, en ligne, pour les majeurs, avec FranceConnect</td></tr>
+        <tr><th scope="row">Vol, dégradation ou escroquerie hors internet, auteur inconnu</th><td><a href="https://masecurite.interieur.gouv.fr">Ma Sécurité</a>, en ligne</td></tr>
+        <tr><th scope="row">Tous les autres cas, ou si vous préférez parler à quelqu’un</th><td>Commissariat ou gendarmerie, ou courrier au procureur</td></tr>
+      </tbody>
+    </table>
+    <p>Pour un mineur, ce sont les parents ou le représentant légal qui portent plainte.</p>
+    <p class="nu-note"><strong>Une question avant de vous lancer&nbsp;?</strong> Le tchat de <a href="https://masecurite.interieur.gouv.fr">Ma Sécurité</a> vous met en contact avec un policier ou un gendarme, anonymement, 24h/24 et 7j/7.</p>
+  </section>
+
+  <section class="prose-block nu-bloc" id="signaler">
+    <h2>Je veux signaler un message, un site ou un contenu</h2>
+    <p class="nu-chapo">Un signalement aide à bloquer les fraudeurs, mais ce n’est pas une plainte. Si vous êtes victime, faites aussi la démarche de plainte.</p>
+    <table>
+      <caption>Où signaler selon ce que vous avez reçu ou vu</caption>
+      <thead><tr><th scope="col">Ce que j’ai reçu ou vu</th><th scope="col">Où le signaler</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SMS suspect</th><td>Transférez-le au <a class="nu-tel" href="sms:33700">33700</a>, ou envoyez une capture sur <a href="https://www.33700.fr/signaler-avec-capture-ecran/">33700.fr</a></td></tr>
+        <tr><th scope="row">Appel frauduleux</th><td><a href="https://www.33700.fr/signaler-form-pc/">Formulaire du 33700</a></td></tr>
+        <tr><th scope="row">E-mail indésirable</th><td><a href="https://www.signal-spam.fr/">Signal Spam</a>, après création d’un compte</td></tr>
+        <tr><th scope="row">Faux site (hameçonnage)</th><td><a href="https://phishing-initiative.eu/contrib/">Phishing Initiative</a>, qui peut le faire bloquer dans les navigateurs</td></tr>
+        <tr><th scope="row">Contenu illicite sur internet</th><td><a href="https://internet-signalement.gouv.fr">PHAROS</a></td></tr>
+        <tr><th scope="row">Problème avec un commerçant ou une entreprise</th><td><a href="https://signal.conso.gouv.fr/fr">SignalConso</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="prose-block nu-bloc" id="parler">
+    <h2>Harcèlement, violences, détresse&nbsp;: parler à quelqu’un</h2>
+    <p class="nu-chapo">Tous ces numéros sont gratuits. En cas de danger immédiat, appelez le <a class="nu-tel" href="tel:17">17</a>.</p>
+    <table>
+      <caption>Numéros d’écoute</caption>
+      <thead><tr><th scope="col">Numéro</th><th scope="col">Pour qui</th><th scope="col">Horaires</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a class="nu-tel" href="tel:3018">3018</a></th><td>Enfants, adolescents et jeunes jusqu’à 25 ans confrontés au harcèlement, à l’école ou en ligne, ainsi que leurs parents, leurs proches et les professionnels. Anonyme et confidentiel. Vous pouvez appeler même sans preuve, ou sans être sûr qu’il s’agit de harcèlement. Le 3018 peut aussi demander aux plateformes de retirer un contenu. Aussi par tchat sur <a href="https://3018.fr">3018.fr</a> et dans l’application 3018</td><td data-label="Horaires">7j/7, 9h-23h. Personnes sourdes ou malentendantes&nbsp;: service de mise en relation du lundi au vendredi, 9h-17h30</td></tr>
+        <tr><th scope="row"><a class="nu-tel" href="tel:119">119</a></th><td>Enfant en danger ou qui risque de l’être, et toute personne témoin. L’appel n’apparaît pas sur la facture</td><td data-label="Horaires">24h/24, 7j/7</td></tr>
+        <tr><th scope="row"><a class="nu-tel" href="tel:3919">3919</a></th><td>Femmes victimes de violences, leur entourage et les professionnels concernés. Anonyme. Ce n’est pas un numéro d’urgence</td><td data-label="Horaires">24h/24, 7j/7</td></tr>
+        <tr><th scope="row"><a class="nu-tel" href="tel:3114">3114</a></th><td>Personnes en détresse ou ayant des pensées suicidaires, et toute personne qui veut aider quelqu’un en souffrance. Un professionnel du soin vous répond</td><td data-label="Horaires">24h/24, 7j/7</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="prose-block nu-bloc" id="vol">
+    <h2>On a volé mon téléphone, mon identité ou mes données</h2>
+    <h3>Téléphone volé</h3>
+    <ol>
+      <li>Localisez-le et verrouillez-le à distance. N’allez pas le récupérer seul&nbsp;: prévenez la police ou la gendarmerie.</li>
+      <li>Changez vos mots de passe&nbsp;: messagerie, banque, réseaux sociaux.</li>
+      <li>Demandez à votre opérateur de suspendre la ligne.</li>
+      <li>Contactez votre banque pour bloquer les applications de paiement.</li>
+      <li>Portez plainte avec le numéro IMEI du téléphone. C’est ce qui permet de bloquer l’appareil lui-même.</li>
+    </ol>
+    <p class="nu-note"><strong>À faire dès aujourd’hui&nbsp;:</strong> composez <span class="nu-code">*#06#</span> sur votre téléphone et notez son IMEI (15 chiffres) ailleurs que dedans.</p>
+    <h3>Identité usurpée</h3>
+    <ol>
+      <li>Portez plainte et prévenez votre banque.</li>
+      <li>Vérifiez qu’aucun compte n’a été ouvert à votre nom (fichier FICOBA)&nbsp;: sur <a href="https://www.impots.gouv.fr">impots.gouv.fr</a>, espace particulier, rubrique «&nbsp;Autres services&nbsp;».</li>
+      <li>Vérifiez si vous êtes fiché à la <a href="https://www.banque-france.fr/fr/a-votre-service/particuliers/agir-usurpation-identite">Banque de France</a>, en ligne ou sur rendez-vous au <a class="nu-tel" href="tel:3414">3414</a>.</li>
+    </ol>
+    <h3>Données personnelles mal protégées</h3>
+    <p>Contactez d’abord l’organisme concerné. S’il ne répond pas sous un mois, ou si sa réponse ne règle rien, <a href="https://www.cnil.fr/fr/adresser-une-plainte">adressez une plainte à la CNIL</a>.</p>
+  </section>
+
+  <section class="prose-block nu-bloc nu-sources">
+    <details>
+      <summary>Sources officielles consultées</summary>
+      <ul>
+        <li>Urgences, 119, 3018&nbsp;: <a href="https://www.solidarites.gouv.fr/agressions-cyberharcelement-violences-si-tu-besoin-daide-des-numeros-existent">ministère des Solidarités</a>, <a href="https://3018.fr">3018.fr</a></li>
+        <li>Carte bancaire&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35460/0_2">Service Public</a>, <a href="https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/carte-paiement">Banque de France</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R46526">Perceval</a></li>
+        <li>Arnaques&nbsp;: <a href="https://17cyber.gouv.fr">17Cyber</a>, <a href="https://www.justice.fr/je-suis-victime/atteintes-biens/arnaque-fraude-escroquerie">Justice.fr</a></li>
+        <li>Plainte&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1435">Service Public</a>, <a href="https://www.justice.fr/je-suis-victime/plainte">Justice.fr</a></li>
+        <li>116 006&nbsp;: <a href="https://www.justice.fr/node/87616">Justice.fr</a></li>
+        <li>3919&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A16929">Service Public</a></li>
+        <li>3114&nbsp;: <a href="https://www.info.gouv.fr/actualite/3114-le-numero-national-de-prevention-du-suicide-a-composer">info.gouv.fr</a></li>
+        <li>SMS, appels, e-mails, faux sites&nbsp;: <a href="https://www.justice.fr/fiche/phishing-hameconnage">Justice.fr</a>, <a href="https://www.arcep.fr/demarches-et-services/utilisateurs/sms-appels-et-courriers-electroniques-indesirables-et-ou-frauduleux.html">Arcep</a></li>
+        <li>Téléphone volé&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/f34123">Service Public</a></li>
+        <li>Identité et données&nbsp;: <a href="https://www.banque-france.fr/fr/a-votre-service/particuliers/agir-usurpation-identite">Banque de France</a>, <a href="https://www.cnil.fr/fr/adresser-une-plainte">CNIL</a></li>
+      </ul>
+    </details>
+  </section>
+</SiteLayout>
+
+<script>
+  document.querySelector('[data-nu-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .nu-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0 0 1.5rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+  .nu-print { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: transparent; color: var(--text-main); font: 700 .92rem 'Space Grotesk', sans-serif; cursor: pointer; }
+  .nu-print:focus-visible, .nu-sommaire a:focus-visible, .nu-nums a:focus-visible, .nu-sources summary:focus-visible { outline: 3px solid var(--brand-green, var(--accent)); outline-offset: 3px; }
+
+  .nu-sommaire { margin: 0 0 1.5rem; padding: 1.2rem; border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); }
+  .nu-sommaire h2 { margin: 0 0 .8rem; font-size: 1.05rem; }
+  .nu-sommaire ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .nu-sommaire a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-body); color: var(--text-main); font-size: .93rem; font-weight: 500; text-decoration: none; }
+  .nu-sommaire a:hover, .nu-print:hover { border-color: var(--brand-green); color: var(--brand-green); }
+
+  .nu-bloc { margin: 0 0 1.5rem; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .nu-bloc h2 { margin-bottom: .4rem; font-size: 1.45rem; line-height: 1.25; }
+  .nu-bloc h3 { margin: 1.6rem 0 .4rem; font-size: 1.1rem; }
+  .nu-bloc .nu-chapo { margin: 0 0 1rem; }
+  .nu-bloc ol { margin: 0; padding-left: 1.3rem; }
+  .nu-bloc ol li { margin: .45rem 0; }
+  .nu-bloc strong, .nu-bloc tbody th { color: var(--text-main); }
+  .nu-tel { font-weight: 700; white-space: nowrap; }
+  .nu-code { font-family: 'JetBrains Mono', monospace; color: var(--text-main); }
+
+  .nu-urgent { border: 2px solid var(--brand-orange); }
+  .nu-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: 0; padding: 0; list-style: none; }
+  .nu-nums li { display: flex; }
+  .nu-bloc .nu-nums a { flex: 1; display: block; padding: .9rem 1rem; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-body); color: var(--text-main); text-decoration: none; }
+  .nu-bloc .nu-nums a:hover { border-color: var(--brand-orange); }
+  .nu-nums strong { display: block; font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--brand-orange); }
+  .nu-nums span { font-size: .9rem; line-height: 1.4; color: var(--text-muted); }
+
+  .nu-bloc table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .nu-bloc caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nu-bloc th, .nu-bloc td { padding: .7rem .8rem; border-top: 1px solid var(--border-color); text-align: left; vertical-align: top; color: var(--text-muted); line-height: 1.6; }
+  .nu-bloc thead th { border-top: 0; font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .nu-bloc tbody th { width: 30%; font-weight: 700; }
+
+  .nu-note { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 4px solid var(--brand-green); border-radius: 0 12px 12px 0; background: var(--bg-body); font-size: .95rem; }
+  .nu-sources summary { display: flex; align-items: center; min-height: 44px; color: var(--text-main); font-weight: 700; cursor: pointer; }
+  .nu-sources ul { margin: .5rem 0 0; padding-left: 1.2rem; font-size: .92rem; }
+
+  @media (max-width: 640px) {
+    .nu-bloc table, .nu-bloc tbody, .nu-bloc tr, .nu-bloc th, .nu-bloc td { display: block; width: 100%; }
+    .nu-bloc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .nu-bloc tbody tr { padding: .7rem 0; border-top: 1px solid var(--border-color); }
+    .nu-bloc tbody tr:first-child { border-top: 0; }
+    .nu-bloc th, .nu-bloc td { padding: .1rem 0; border: 0; }
+    .nu-bloc td[data-label]::before { content: attr(data-label) " : "; font-size: .82rem; }
+  }
+
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.share-buttons), :global(.back-to-top), :global(.site-event),
+    .nu-sommaire, .nu-print, .nu-sources { display: none !important; }
+    :global(body) { background: #fff !important; color: #000 !important; font-size: 9.5pt; }
+    :global(.hero-section) { padding: 0 !important; }
+    :global(.hero-title) { font-size: 18pt !important; color: #000 !important; }
+    :global(.hero-title *), :global(.hero-desc), :global(.eyebrow) { color: #000 !important; }
+    .nu-meta { margin-bottom: .5rem; color: #000; }
+    .nu-bloc { margin-bottom: .5rem; padding: .5rem .7rem; border: 1px solid #999; border-radius: 6px; background: none !important; break-inside: avoid; }
+    .nu-bloc h2 { font-size: 12pt; }
+    .nu-bloc *, .nu-nums strong, .nu-nums span { color: #000 !important; }
+    .nu-bloc a { text-decoration: none !important; }
+    .nu-nums { grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+    .nu-bloc .nu-nums a { padding: .3rem .5rem; background: none; border-color: #999; }
+    .nu-nums strong { font-size: 15pt; }
+    .nu-bloc th, .nu-bloc td { padding: .25rem .4rem; line-height: 1.35; }
+    .nu-note { background: none; border-color: #000; padding: .3rem .6rem; }
+  }
+</style>
