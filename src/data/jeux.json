@@ -92,6 +92,45 @@
   },
   "games": [
     {
+      "slug": "les-deux-cotes-du-clic",
+      "name": "Les deux côtés du clic",
+      "description": "Camille attend un colis. Un SMS tombe au bon moment. Que feriez-vous à sa place ?",
+      "intro": "Faites vos choix sur le téléphone de Camille. Avec Octet, passez de l’autre côté de l’écran pour découvrir ce que l’escroc a réellement reçu. Même si vous évitez le piège, vous pourrez revoir la scène et comprendre ce qui aurait pu se passer.",
+      "ageRange": "Dès 12 ans",
+      "tags": [
+        "labo-octet",
+        "hameçonnage",
+        "faux colis",
+        "messagerie",
+        "mots de passe",
+        "faux conseiller bancaire"
+      ],
+      "bodyMd": "**Le labo d’Octet, par l’association Le Singe du Numérique.**\n\nUn SMS de livraison, un faux site, un appel d’un faux conseiller : suivez Camille et voyez, avec Octet, ce que chaque clic envoie de l’autre côté.\n\n- **Seul** : à votre rythme, avec les voix, le mode laboratoire ou le film de l’appel.\n- **En atelier (15 à 25 min)** : projetez le jeu et faites voter le groupe à main levée, ou sur les téléphones avec Octet Live depuis la page [Atelier](/atelier/).\n- **Trois défis bonus** : Lou, Samir et Nina.\n\nÀ la fin : un carnet à télécharger et une attestation.",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/les-deux-cotes-du-clic",
+      "cover": "/jeux/covers/les-deux-cotes-du-clic.webp",
+      "seoTitle": "Les deux côtés du clic · Jeu sur le phishing",
+      "seoDescription": "Un SMS de livraison, un appel et des choix à faire. Explorez avec Octet ce qui se passe après un clic, seul ou en atelier.",
+      "audiences": [
+        "ados",
+        "adultes",
+        "parents",
+        "seniors"
+      ],
+      "formats": [
+        "solo",
+        "groupe",
+        "atelier"
+      ],
+      "duration": "moyen",
+      "themes": [
+        "arnaques",
+        "comptes",
+        "vie-privee"
+      ],
+      "publishedAt": "2026-12-25",
+      "live": true
+    },
+    {
       "slug": "pixel-safe",
       "name": "PIXEL SAFE",
       "description": "Parcours éducatif pour discuter phishing, cyberharcèlement, réputation numérique et bons réflexes en ligne avec les plus jeunes.",
