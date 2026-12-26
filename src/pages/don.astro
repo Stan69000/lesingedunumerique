@@ -41,6 +41,21 @@ import { siteSettings } from '../config/site';
       <h2 id="savoir-title">Bon à savoir avant de donner</h2>
       <h3>À quoi sert votre don</h3>
       <p>À payer les frais d’hébergement et d’abonnement IA, à faire vivre le site et ses outils, et à créer de nouvelles ressources gratuites.</p>
+      <div class="don-couts" data-don-couts hidden>
+        <table>
+          <caption>Ce que l’association paie chaque mois</caption>
+          <thead>
+            <tr><th scope="col">Poste</th><th scope="col">Par mois</th></tr>
+          </thead>
+          <tbody data-don-postes></tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td data-don-total></td></tr>
+          </tfoot>
+        </table>
+        <p data-don-annuel></p>
+        <p data-don-recus hidden></p>
+        <p class="don-maj" data-don-maj hidden></p>
+      </div>
       <h3>La contribution à HelloAsso</h3>
       <p>HelloAsso ne prend aucun frais sur votre don et se finance grâce à cette contribution. Elle va à HelloAsso, pas à notre association. Son montant est rempli d’avance, mais vous restez libre de le changer ou de le mettre à zéro&nbsp;: nous recevrons votre don en entier dans tous les cas.</p>
       <h3>Pas de reçu fiscal pour le moment</h3>
@@ -61,6 +76,50 @@ import { siteSettings } from '../config/site';
 </SiteLayout>
 
 <script>
+  // Le détail chiffré vient de l’admin (totaux par poste seulement). Sans réponse, la phrase générale suffit.
+  const COUTS = import.meta.env.PUBLIC_LSDN_COUTS_ENDPOINT
+    ?? (import.meta.env.DEV ? 'http://localhost:3000/api/public/lsdn/couts' : 'https://admin.stan-bouchet.fr/api/public/lsdn/couts');
+  const blocCouts = document.querySelector<HTMLElement>('[data-don-couts]');
+  const lignes = blocCouts?.querySelector<HTMLElement>('[data-don-postes]');
+  const euros = (centimes: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(centimes / 100);
+  const montant = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+  const remplir = (attribut: string, texte: string) => {
+    const el = blocCouts?.querySelector<HTMLElement>(`[${attribut}]`);
+    if (el) { el.textContent = texte; el.hidden = false; }
+  };
+
+  if (blocCouts && lignes) {
+    fetch(COUTS)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((bilan) => {
+        const postes = (Array.isArray(bilan?.postes) ? bilan.postes : [])
+          .filter((p: { poste?: unknown; mensuelCentimes?: unknown }) => typeof p?.poste === 'string' && p.poste && montant(p.mensuelCentimes));
+        if (!postes.length || !montant(bilan.mensuelCentimes) || !montant(bilan.annuelCentimes)) return;
+        for (const p of postes as { poste: string; mensuelCentimes: number }[]) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = p.poste;
+          const td = document.createElement('td');
+          td.textContent = euros(p.mensuelCentimes);
+          tr.append(th, td);
+          lignes.append(tr);
+        }
+        remplir('data-don-total', euros(bilan.mensuelCentimes));
+        remplir('data-don-annuel', `Soit ${euros(bilan.annuelCentimes)} par an.`);
+        const dons = bilan.dons;
+        if (montant(dons?.totalCentimes) && montant(dons?.nombre) && Number.isInteger(dons?.annee)) {
+          remplir('data-don-recus', `Dons reçus en ${dons.annee}\u00a0: ${euros(dons.totalCentimes)} (${dons.nombre} don${dons.nombre > 1 ? 's' : ''}).`);
+        }
+        const maj = typeof bilan.majLe === 'string' ? new Date(`${bilan.majLe}T12:00:00`) : null;
+        if (maj && !Number.isNaN(maj.getTime())) {
+          remplir('data-don-maj', `Chiffres mis à jour le ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(maj)}.`);
+        }
+        blocCouts.hidden = false;
+      })
+      .catch(() => { /* Admin injoignable : le bloc reste masqué. */ });
+  }
+
   // Apple Pay vérifie le domaine de la page visitée : dans l’iframe HelloAsso, il s’ouvre puis se ferme aussitôt.
   const applePay = (window as Window & { ApplePaySession?: { canMakePayments(): boolean } }).ApplePaySession;
   const blocApple = document.querySelector<HTMLElement>('[data-don-apple]');
@@ -211,6 +270,54 @@ import { siteSettings } from '../config/site';
     margin: 0;
     color: var(--text-muted);
     line-height: 1.75;
+  }
+
+  .don-couts {
+    margin-top: 0.8rem;
+  }
+
+  .don-couts table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-muted);
+  }
+
+  .don-couts caption {
+    padding-bottom: 0.4rem;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  /* Les lignes des postes sont créées par le script : elles n’ont pas l’attribut de portée d’Astro. */
+  .don-couts :global(th),
+  .don-couts :global(td) {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border-color, currentColor);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .don-couts :global(td),
+  .don-couts thead th:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .don-couts thead th,
+  .don-couts tfoot th,
+  .don-couts tfoot td {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .don-couts p {
+    margin-top: 0.6rem;
+  }
+
+  .don-couts .don-maj {
+    font-size: 0.95rem;
   }
 
   @media (min-width: 900px) {
