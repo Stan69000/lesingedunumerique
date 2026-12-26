@@ -7,7 +7,7 @@ const reviewDate = '26 décembre 2026';
 const journal = [
   {
     date: '26 décembre 2026',
-    titre: 'Revue manuelle et passage de RGAA Audit sur l’accueil',
+    titre: 'Revue manuelle, parcours au clavier et passage de RGAA Audit sur l’accueil',
     points: [
       'BD : un seul titre principal par page, les titres de la transcription sont rangés sous « Transcription ».',
       'BD : texte alternatif court sur la planche, qui renvoie à la transcription au lieu de la répéter.',
@@ -15,6 +15,9 @@ const journal = [
       'Un encart « RGAA Audit » s’affichait à tort, et en double, sous les contenus sur les arnaques : il est retiré.',
       'Formulaire de La Lettre d’Octet : le champ e-mail indique qu’il est obligatoire.',
       'Recherche : bordure du champ de l’accueil plus visible, nom du bouton « Rechercher » aligné sur son texte.',
+      'Titres et libellés relus sur toutes les pages : 19 articles avaient deux titres principaux, c’est corrigé.',
+      'Lexique, sources de la veille, jeux, mentions légales : l’ouverture dans un nouvel onglet est annoncée sur 194 liens qui ne le disaient pas.',
+      'Parcours au clavier de l’accueil, d’un article, d’une BD, du menu, de la recherche et du formulaire de la lettre : ordre logique, focus toujours visible, fermeture avec Échap.',
     ],
   },
   {
@@ -136,7 +139,10 @@ const journal = [
         <a href="https://stan69000.github.io/rgaa-audit/" target="_blank" rel="noopener noreferrer">RGAA Audit<span class="suivi-sr"> (ouvre un nouvel onglet)</span></a>,
         notre outil de pré-audit.
       </li>
-      <li><strong>À la main</strong> : navigation au clavier seul, VoiceOver sur macOS, relecture des titres et des libellés.</li>
+      <li>
+        <strong>À la main</strong> : navigation au clavier seul, relecture des titres et des
+        libellés. Les essais avec un lecteur d’écran restent à faire.
+      </li>
     </ul>
     <p>
       Un outil automatique ne voit qu’une partie des problèmes. Il ne remplace ni la vérification
@@ -158,6 +164,7 @@ const journal = [
     <h2>Ce qu’il reste à faire</h2>
     <ul>
       <li>Traiter les points relevés par le contrôle automatique et encore ouverts.</li>
+      <li>Essayer les parcours principaux avec un lecteur d’écran.</li>
       <li>Faire tester le site par des personnes concernées.</li>
       <li>Faire réaliser un audit RGAA formel.</li>
       <li>Relire chaque nouveau contenu avant publication.</li>

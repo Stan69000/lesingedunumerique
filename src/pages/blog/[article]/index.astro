@@ -32,6 +32,9 @@ if (!post) {
 }
 
 const { Content } = await render(post);
+// Certains articles commencent par un « # » : le gabarit porte déjà le h1 de la
+// page, celui du texte devient un h2.
+const corps = post.rendered?.html.replace(/<(\/?)h1(?=[\s>])/g, '<$1h2');
 const essentiel: string[] | undefined = (essentiels as Record<string, string[]>)[post.id];
 const canonicalUrl = new URL(currentPath, siteSettings.siteUrl).toString();
 const articleTitle = `${post.data.seoTitle ?? post.data.title} | ${siteSettings.siteName}`;
@@ -766,7 +769,7 @@ const articleSchema = {
                     )}
 
                     <div class="article-content">
-                      <Content />
+                      {corps ? <Fragment set:html={corps} /> : <Content />}
                     </div>
 
                     <ChansonsLiees id={`blog:${post.id}`} />

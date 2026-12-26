@@ -118,13 +118,13 @@ const schema = {
   <nav class="bd-nav" aria-label="Navigation entre les planches">
     {precedente ? (
       <a href={planchePath(precedente)} class="bd-nav-link bd-nav-prev">
-        <span class="bd-nav-label">Planche précédente</span>
+        <span class="bd-nav-label">Planche précédente</span>{}
         <span class="bd-nav-title">{plancheCode(precedente)} · {precedente.data.title}</span>
       </a>
     ) : <span></span>}
     {suivante && (
       <a href={planchePath(suivante)} class="bd-nav-link bd-nav-next">
-        <span class="bd-nav-label">Planche suivante</span>
+        <span class="bd-nav-label">Planche suivante</span>{}
         <span class="bd-nav-title">{plancheCode(suivante)} · {suivante.data.title}</span>
       </a>
     )}
