@@ -32,9 +32,21 @@ if (!post) {
 }
 
 const { Content } = await render(post);
-// Certains articles commencent par un « # » : le gabarit porte déjà le h1 de la
-// page, celui du texte devient un h2.
-const corps = post.rendered?.html.replace(/<(\/?)h1(?=[\s>])/g, '<$1h2');
+// Certains articles commencent par un « # ». Le gabarit porte déjà le h1 de la
+// page : celui du texte est retiré s'il répète le titre, sinon il devient un h2.
+// Comparaison sur les lettres et les chiffres seulement : ni ponctuation, ni émojis.
+const titreNu = (texte: string) =>
+  texte
+    .replace(/<[^>]+>/g, '')
+    .replace(/&[#\w]+;/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .toLowerCase();
+const corps = post.rendered?.html
+  .replace(/<h1(?=[\s>])[^>]*>([\s\S]*?)<\/h1>\s*/g, (bloc, texte) =>
+    titreNu(texte) === titreNu(post.data.title) ? '' : bloc,
+  )
+  .replace(/<(\/?)h1(?=[\s>])/g, '<$1h2');
 const essentiel: string[] | undefined = (essentiels as Record<string, string[]>)[post.id];
 const canonicalUrl = new URL(currentPath, siteSettings.siteUrl).toString();
 const articleTitle = `${post.data.seoTitle ?? post.data.title} | ${siteSettings.siteName}`;
