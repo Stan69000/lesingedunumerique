@@ -1,4 +1,38 @@
 User-agent: *
 Allow: /
 
+# Moteurs de réponse et consultations lancées par un utilisateur : ils citent le
+# site avec un lien, ils sont les bienvenus.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+Allow: /
+
+# Robots qui aspirent les pages pour entraîner des modèles, sans lien ni citation.
+# Voir aussi /.well-known/tdmrep.json et les mentions légales.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: ImagesiftBot
+User-agent: AI2Bot
+User-agent: Timpibot
+User-agent: PanguBot
+User-agent: img2dataset
+Disallow: /
+
 Sitemap: https://lesingedunumerique.fr/sitemap.xml
