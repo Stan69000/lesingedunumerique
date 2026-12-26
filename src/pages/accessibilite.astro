@@ -77,6 +77,11 @@ const reviewDate = '26 décembre 2026';
       <li>Navigation clavier seule.</li>
       <li>VoiceOver sur macOS.</li>
       <li>Vérifications manuelles de structure, de libellés et d’ordre de navigation.</li>
+      <li>
+        Analyse automatique de toutes les pages à chaque modification du site, avec
+        <a href="https://stan69000.github.io/astro-a11y/" target="_blank" rel="noopener noreferrer">astro-a11y<span class="a11y-sr"> (ouvre un nouvel onglet)</span></a>,
+        l’outil gratuit et open source créé par l’association.
+      </li>
       <li>Contrôles techniques via le navigateur et le build Astro.</li>
     </ul>
     <p>
@@ -108,8 +113,8 @@ const reviewDate = '26 décembre 2026';
       CSS, JavaScript et Astro.
     </p>
     <p>
-      Un suivi technique interne des actions déjà réalisées est disponible ici :
-      <a href="/ACCESSIBILITE_SUIVI.md">ACCESSIBILITE_SUIVI.md</a>.
+      Le détail des corrections, date par date, est sur la page
+      <a href="/accessibilite/suivi/">Suivi de l’accessibilité</a>.
     </p>
     <p>
       L’accessibilité n’est pas un bloc à cocher une fois pour toutes : c’est un travail continu,
@@ -119,3 +124,7 @@ const reviewDate = '26 décembre 2026';
   </section>
   <ProjectRelated project="rgaa-audit" />
 </SiteLayout>
+
+<style>
+  .a11y-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+</style>

@@ -116,12 +116,8 @@ Reference:
 - Relecture systematique des nouveaux contenus/composants avant publication.
 - Stabilisation finale avant declaration de conformite plus formelle.
 
-## Historique de preuve
+## Journal
 
-- 2026-04-02: verification locale `npm run build` reussie.
-- 2026-12-26: revue manuelle + rapport RGAA Audit de l'accueil. Corrections:
-  - BD: titres de la transcription descendus sous le h2 « Transcription » (plus de second h1), texte alternatif court qui renvoie a la transcription.
-  - Pied de page: ouverture dans un nouvel onglet annoncee sur LinkedIn, Statut et Numero d'association.
-  - Encart « RGAA Audit » affiche a tort (et en double) sur les contenus securite: retire.
-  - Bouton Rechercher: raccourci clavier sorti du nom accessible; champ e-mail de la lettre marque obligatoire; bordure du champ de recherche de l'accueil renforcee; couleur du lien d'evitement fixee hors focus.
-  - Constats ecartes apres verification: focus du champ de recherche (porte par son cadre, `:focus-within`), mini-lecteur audio (boutons et curseurs natifs etiquetes).
+Le journal date par date est public: `src/pages/accessibilite/suivi.astro` (`/accessibilite/suivi/`). Y ajouter une entree a chaque correction publiee.
+
+Controle automatique: astro-a11y sur chaque PR (`.github/workflows/accessibilite.yml`, baseline `a11y-baseline.json`).
