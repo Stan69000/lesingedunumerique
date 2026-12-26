@@ -1,0 +1,189 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const reviewDate = '26 décembre 2026';
+
+/** Du plus récent au plus ancien. Chaque entrée correspond à une modification publiée. */
+const journal = [
+  {
+    date: '26 décembre 2026',
+    titre: 'Revue manuelle, parcours au clavier et passage de RGAA Audit sur l’accueil',
+    points: [
+      'BD : un seul titre principal par page, les titres de la transcription sont rangés sous « Transcription ».',
+      'BD : texte alternatif court sur la planche, qui renvoie à la transcription au lieu de la répéter.',
+      'Pied de page : l’ouverture dans un nouvel onglet est annoncée sur tous les liens concernés.',
+      'Un encart « RGAA Audit » s’affichait à tort, et en double, sous les contenus sur les arnaques : il est retiré.',
+      'Formulaire de La Lettre d’Octet : le champ e-mail indique qu’il est obligatoire.',
+      'Recherche : bordure du champ de l’accueil plus visible, nom du bouton « Rechercher » aligné sur son texte.',
+      'Titres et libellés relus sur toutes les pages : 19 articles avaient deux titres principaux, c’est corrigé.',
+      'Lexique, sources de la veille, jeux, mentions légales : l’ouverture dans un nouvel onglet est annoncée sur 194 liens qui ne le disaient pas.',
+      'Parcours au clavier de l’accueil, d’un article, d’une BD, du menu, de la recherche et du formulaire de la lettre : ordre logique, focus toujours visible, fermeture avec Échap.',
+    ],
+  },
+  {
+    date: '22 décembre 2026',
+    titre: 'Focus clavier et boutons',
+    points: [
+      'Le contour de focus est visible sur toutes les pages : il disparaissait dans les articles, les BD et le podcast.',
+      'Libellés du lexique et rôle des cartes de jeux corrigés.',
+      'Article sur l’AI Act : hiérarchie des titres rétablie.',
+      'Boutons pleins : le texte était devenu illisible sur fond vert, il est de nouveau lisible.',
+    ],
+  },
+  {
+    date: '18 décembre 2026',
+    titre: 'Podcast d’Octet',
+    points: ['Chaque épisode est publié avec sa transcription.'],
+  },
+  {
+    date: '2 décembre 2026',
+    titre: 'Calendrier de l’Avent',
+    points: [
+      'Le nom lu par les lecteurs d’écran pour chaque case reprend le texte affiché.',
+      'Le lien du bandeau change d’aspect au focus clavier.',
+    ],
+  },
+  {
+    date: '16 novembre 2026',
+    titre: 'Contrastes en thème clair',
+    points: ['Le texte secondaire passait sous le seuil de 4,5:1 sur les fonds teintés : il est assombri.'],
+  },
+  {
+    date: '15 novembre 2026',
+    titre: 'Contrôle automatique à chaque modification',
+    points: [
+      'Notre outil astro-a11y analyse toutes les pages du site avant chaque mise en ligne.',
+      'Ce premier passage a relevé 382 points sur l’ensemble du site. Ils servent de point de départ.',
+      'Depuis, une modification qui ajoute un problème majeur est bloquée.',
+    ],
+  },
+  {
+    date: '31 octobre 2026',
+    titre: 'Articles',
+    points: ['Liens plus lisibles dans les articles, menu qui ne chevauche plus le contenu.'],
+  },
+  {
+    date: '13 octobre 2026',
+    titre: 'Confort de lecture',
+    points: [
+      'Sans choix de votre part, le site suit le thème clair ou sombre de votre appareil.',
+      'BD : les codes du type « S01E03 » sont remplacés par « Épisode 3 ».',
+    ],
+  },
+  {
+    date: '27 juillet 2026',
+    titre: 'Les BD d’Octet',
+    points: ['Chaque planche est publiée avec sa transcription en texte.'],
+  },
+  {
+    date: '19 au 22 avril 2026',
+    titre: 'Contrastes et boutons',
+    points: [
+      'Contrastes renforcés.',
+      'Boutons composés d’une seule icône : ils ont maintenant un nom pour les lecteurs d’écran.',
+      'En-tête fixe corrigé sur mobile.',
+    ],
+  },
+  {
+    date: '2 et 3 avril 2026',
+    titre: 'Suivi public',
+    points: [
+      'Premier suivi publié et relié à la page Accessibilité.',
+      'Accueil : contrastes corrigés, plus de débordement quand le texte est agrandi à 200 %.',
+      'Pied de page et structure des titres revus.',
+    ],
+  },
+  {
+    date: '28 mars 2026',
+    titre: 'Première passe',
+    points: [
+      'Page Accessibilité créée.',
+      'Lien d’évitement vers le contenu, menu mobile utilisable au clavier, focus visible.',
+      'Formulaires étiquetés, messages annoncés aux lecteurs d’écran.',
+      'Animations réduites quand l’appareil le demande.',
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title="Suivi de l’accessibilité | Le Singe Du Numérique"
+  description="Le journal des améliorations d’accessibilité du site du Singe Du Numérique : ce qui a été corrigé, quand, comment on vérifie et ce qu’il reste à faire."
+  eyebrow="Accessibilité"
+  headline="Le suivi,"
+  accent="étape par étape"
+  intro="Ce qui a été corrigé sur le site, à quelle date, comment on le vérifie et ce qu’il reste à faire."
+>
+  <p class="suivi-retour"><a href="/accessibilite/">← Notre démarche d’accessibilité</a></p>
+
+  <section class="prose-block">
+    <h2>Où nous en sommes</h2>
+    <p>
+      Le site est affiché comme <strong>non conforme</strong> : aucun audit RGAA formel n’a encore
+      été réalisé. Les corrections listées ici viennent de nos propres vérifications.
+    </p>
+    <p>Cette page a été mise à jour le {reviewDate}.</p>
+  </section>
+
+  <section class="prose-block">
+    <h2>Comment on vérifie</h2>
+    <ul>
+      <li>
+        <strong>À chaque modification du site</strong>, toutes les pages sont analysées par
+        <a href="https://stan69000.github.io/astro-a11y/" target="_blank" rel="noopener noreferrer">astro-a11y<span class="suivi-sr"> (ouvre un nouvel onglet)</span></a>,
+        un outil gratuit et open source créé par l’association. Il relie chaque problème à un
+        critère du RGAA. Un nouveau problème majeur bloque la mise en ligne.
+      </li>
+      <li>
+        <strong>Page par page</strong>, avec
+        <a href="https://stan69000.github.io/rgaa-audit/" target="_blank" rel="noopener noreferrer">RGAA Audit<span class="suivi-sr"> (ouvre un nouvel onglet)</span></a>,
+        notre outil de pré-audit.
+      </li>
+      <li>
+        <strong>À la main</strong> : navigation au clavier seul, relecture des titres et des
+        libellés. Les essais avec un lecteur d’écran restent à faire.
+      </li>
+    </ul>
+    <p>
+      Un outil automatique ne voit qu’une partie des problèmes. Il ne remplace ni la vérification
+      humaine, ni un audit.
+    </p>
+  </section>
+
+  <section class="prose-block">
+    <h2>Journal des améliorations</h2>
+    {journal.map((etape) => (
+      <article class="suivi-etape">
+        <h3><span class="suivi-date">{etape.date}</span> {etape.titre}</h3>
+        <ul>{etape.points.map((point) => <li>{point}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="prose-block">
+    <h2>Ce qu’il reste à faire</h2>
+    <ul>
+      <li>Traiter les points relevés par le contrôle automatique et encore ouverts.</li>
+      <li>Essayer les parcours principaux avec un lecteur d’écran.</li>
+      <li>Faire tester le site par des personnes concernées.</li>
+      <li>Faire réaliser un audit RGAA formel.</li>
+      <li>Relire chaque nouveau contenu avant publication.</li>
+    </ul>
+  </section>
+
+  <section class="prose-block">
+    <h2>Si quelque chose bloque</h2>
+    <p>Un contenu illisible, un blocage au clavier, une page difficile à comprendre : dites-le-nous.</p>
+    <ul class="cta-row">
+      <li><a href="/contact/" class="cta-button">Nous contacter</a></li>
+    </ul>
+  </section>
+</SiteLayout>
+
+<style>
+  .suivi-retour { margin: 0 0 24px; }
+  .suivi-etape + .suivi-etape { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-color, var(--border)); }
+  .suivi-etape h3 { margin: 0 0 10px; font-size: 1.1rem; line-height: 1.4; }
+  .suivi-date { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .suivi-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+</style>

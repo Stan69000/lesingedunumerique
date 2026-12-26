@@ -15,6 +15,9 @@ RewriteRule ^mes-audits/([a-f0-9-]{36})/?$ audit-prive.php?id=$1 [L]
 # Ancienne page « Projets », remplacée par l'association.
 RewriteRule ^projets/?$ /asso/ [L,R=301]
 
+# Le suivi d'accessibilité était un fichier Markdown brut, c'est maintenant une page.
+RewriteRule ^ACCESSIBILITE_SUIVI\.md$ /accessibilite/suivi/ [L,R=301]
+
 # Le tome 1 d'Octet se lit en ligne depuis décembre 2026, le PDF est retiré.
 RewriteRule ^docs/octet-tome-1-le-cadeau-impossible-.*\.pdf$ /blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/ [L,R=301]
 

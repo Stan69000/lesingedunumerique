@@ -30,6 +30,12 @@ if (!planche) {
 }
 
 const { Content } = await render(planche);
+// La transcription s'affiche sous le h2 « Transcription » : ses titres descendent
+// de deux niveaux, sinon son « # » crée un second h1 dans la page.
+const transcription = planche.rendered?.html.replace(
+  /<(\/?)h([1-4])(?=[\s>])/g,
+  (_, fin, niveau) => `<${fin}h${Number(niveau) + 2}`,
+);
 const code = plancheCode(planche, true);
 const canonicalUrl = new URL(planchePath(planche), siteSettings.siteUrl).toString();
 const pageTitle = `${planche.data.title} (${code}) | Les BD d’Octet`;
@@ -74,7 +80,7 @@ const schema = {
   <figure class="bd-figure">
     <img
       src={planche.data.planche}
-      alt={planche.data.plancheAlt}
+      alt={`Planche de BD avec Octet : ${planche.data.title}. Transcription ci-dessous.`}
       width={planche.data.plancheWidth}
       height={planche.data.plancheHeight}
       decoding="async"
@@ -100,7 +106,7 @@ const schema = {
 
   <section class="bd-transcription" aria-labelledby="bd-transcription-title">
     <h2 id="bd-transcription-title">Transcription</h2>
-    <Content />
+    {transcription ? <Fragment set:html={transcription} /> : <Content />}
     <LexiqueRelated path={Astro.url.pathname} />
   </section>
 
@@ -112,13 +118,13 @@ const schema = {
   <nav class="bd-nav" aria-label="Navigation entre les planches">
     {precedente ? (
       <a href={planchePath(precedente)} class="bd-nav-link bd-nav-prev">
-        <span class="bd-nav-label">Planche précédente</span>
+        <span class="bd-nav-label">Planche précédente</span>{}
         <span class="bd-nav-title">{plancheCode(precedente)} · {precedente.data.title}</span>
       </a>
     ) : <span></span>}
     {suivante && (
       <a href={planchePath(suivante)} class="bd-nav-link bd-nav-next">
-        <span class="bd-nav-label">Planche suivante</span>
+        <span class="bd-nav-label">Planche suivante</span>{}
         <span class="bd-nav-title">{plancheCode(suivante)} · {suivante.data.title}</span>
       </a>
     )}

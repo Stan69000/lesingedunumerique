@@ -61,7 +61,7 @@ const sections = [
           <ul>
             {section.items.map((item) => (
               <li>
-                <a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a>
+                <a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}<span class="nouvel-onglet-sr"> (ouvre un nouvel onglet)</span></a>
               </li>
             ))}
           </ul>

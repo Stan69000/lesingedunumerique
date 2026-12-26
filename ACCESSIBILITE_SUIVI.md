@@ -1,6 +1,6 @@
 # Suivi Accessibilite - Le Singe Du Numerique
 
-Derniere mise a jour: 2 avril 2026
+Derniere mise a jour: 26 decembre 2026
 
 ## Statut global
 
@@ -116,6 +116,8 @@ Reference:
 - Relecture systematique des nouveaux contenus/composants avant publication.
 - Stabilisation finale avant declaration de conformite plus formelle.
 
-## Historique de preuve
+## Journal
 
-- 2026-04-02: verification locale `npm run build` reussie.
+Le journal date par date est public: `src/pages/accessibilite/suivi.astro` (`/accessibilite/suivi/`). Y ajouter une entree a chaque correction publiee.
+
+Controle automatique: astro-a11y sur chaque PR (`.github/workflows/accessibilite.yml`, baseline `a11y-baseline.json`).
