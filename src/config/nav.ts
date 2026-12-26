@@ -18,7 +18,7 @@ export const navGroups: NavGroup[] = [
     { href: '/blog/', label: 'Articles et guides', matchPrefix: true },
     { href: '/bd/', label: 'BD d’Octet', matchPrefix: true },
     { href: '/a-ecouter/', label: 'À écouter', matchPrefix: true, couvre: ['/podcast/', '/chansons/'] },
-    { href: "/blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/", label: "Les livres d’Octet" },
+    { href: '/livres/', label: 'Les livres d’Octet', matchPrefix: true, couvre: ['/blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/'] },
     { href: '/bd/mangas/', label: 'Mangas du Singe', matchPrefix: true },
     { href: '/lexique/', label: 'Lexique d’Octet' },
   ] },

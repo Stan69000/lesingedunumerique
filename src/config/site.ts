@@ -1,6 +1,8 @@
 export const siteSettings = {
   siteUrl: 'https://lesingedunumerique.fr',
   siteName: 'Le Singe Du Numérique',
+  // Licence des contenus éditoriaux, annoncée dans les mentions légales.
+  contentLicenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
   defaultDescription:
     "Association dédiée à l'inclusion numérique, aux ressources pratiques et à l'accompagnement des associations locales.",
   donUrl: 'https://www.helloasso.com/associations/le-singe-du-numerique/formulaires/1',

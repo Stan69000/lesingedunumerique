@@ -1,10 +1,19 @@
 ---
 import LecteurConte from '../../../components/LecteurConte.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { couverture, lireConte } from '../../../lib/contes';
+import { contes, couverture, lireConte, livreSchema } from '../../../lib/contes';
+import { jsonLd } from '../../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../../config/site';
 
 const id = 'pere-noel-ia';
 const conte = lireConte(id);
+const schema = [
+  { '@context': 'https://schema.org', ...livreSchema(contes.find((c) => c.id === id)!) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Les livres d’Octet', item: `${siteSettings.siteUrl}/livres/` },
+    { '@type': 'ListItem', position: 2, name: conte.titre, item: new URL(Astro.url.pathname, siteSettings.siteUrl).toString() },
+  ] },
+];
 ---
 <SiteLayout
   title={`${conte.titre} | Le Singe Du Numérique`}
@@ -14,5 +23,6 @@ const conte = lireConte(id);
   intro={`${conte.accroche} ${conte.public}.`}
   image={couverture(id)}
 >
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
   <LecteurConte id={id} />
 </SiteLayout>

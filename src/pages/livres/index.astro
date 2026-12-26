@@ -1,0 +1,91 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { contes, couverture, lireConte, livreSchema } from '../../lib/contes';
+import { jsonLd } from '../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../config/site';
+
+const livres = contes.map((c) => ({ ...c, conte: lireConte(c.id), image: couverture(c.id) }));
+const collection = livres[0].conte.collection;
+const description = 'Les livres d’Octet : des contes illustrés et interactifs à lire en ligne, gratuitement, seul ou en famille, pour apprendre à faire une pause, observer et vérifier.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Les livres d’Octet',
+  description,
+  inLanguage: 'fr-FR',
+  url: `${siteSettings.siteUrl}/livres/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: contes.map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: livreSchema(c) })) },
+};
+---
+<SiteLayout
+  title="Les livres d’Octet : contes illustrés à lire en ligne | Le Singe Du Numérique"
+  description={description}
+  eyebrow={collection}
+  headline="Les livres"
+  accent="d’Octet"
+  intro="Des contes illustrés et interactifs, à lire en ligne gratuitement, en version livre ou en lecture facile."
+  image={livres[0].image}
+>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+  <ul class="livres">
+    {livres.map(({ path, conte, image }) => (
+      <li class="info-card livre">
+        <img src={image} alt="" width="800" height="1000" loading="lazy" decoding="async" />
+        <div>
+          <p class="livre-tome">{conte.tome}</p>
+          <h2><a href={path}>{conte.titre}</a></h2>
+          <p>{conte.accroche}</p>
+          <p class="livre-public">{conte.public}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</SiteLayout>
+
+<style>
+  .livres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .livre {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(84px, 28%, 140px) 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .livre img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .livre h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+  }
+
+  /* Toute la carte se clique, le lien reste celui du titre. */
+  .livre h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .livre-tome {
+    margin: 0 0 0.3rem;
+    color: var(--brand-green);
+    font-weight: 700;
+  }
+
+  .livre-public {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+</style>

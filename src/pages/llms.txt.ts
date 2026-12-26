@@ -7,6 +7,7 @@ import { podcastSettings } from '../config/podcast';
 import { dureeLisible, episodePath, getEpisodes } from '../lib/podcast';
 import { POINT_DU_JOUR_APPLE, POINT_DU_JOUR_SPOTIFY, POINT_DU_JOUR_URL } from '../lib/point-du-jour.mjs';
 import { chansonPath, chansons } from '../lib/ondes';
+import { contes, lireConte } from '../lib/contes';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
 import { inscriptionsOuvertes } from '../config/newsletter';
 import { editions } from '../lib/newsletter-editions';
@@ -29,7 +30,7 @@ export async function GET() {
 
   const body = `# Le Singe Du Numérique
 
-> Association loi 1901 qui aide chacun à mieux comprendre, utiliser et s’approprier le numérique : guides, BD, alertes arnaques, jeux de sensibilisation, lexique et outils libres. Ton bienveillant, sans jugement, contenus vérifiés.
+> Association loi 1901 qui aide chacun à mieux comprendre, utiliser et s’approprier le numérique : guides, BD, contes illustrés, podcast, chansons, alertes arnaques, jeux de sensibilisation, lexique et outils libres. Ton bienveillant, sans jugement, contenus vérifiés.
 
 Numéro RNA : W692012226. La mascotte de l’association s’appelle Octet. Les ressources du site sont gratuites.
 
@@ -79,6 +80,13 @@ Les BD d’Octet : une nouvelle planche chaque lundi pour comprendre le numériq
 ${planches.map((planche) => `- [${uneLigne(planche.data.title)}](${url(planchePath(planche))})`).join('\n')}
 - [Toutes les BD](${url('/bd/')})
 ${mangas.length ? `\nMangas d’Octet, à lire dans le navigateur :\n\n${mangas.map((m) => lien(m.data.title, url(mangaPath(m)), m.data.description ?? '')).join('\n')}` : ''}
+
+## Contes
+
+Les livres d’Octet (« ${lireConte(contes[0].id).collection} ») : des contes illustrés et interactifs à lire en ligne, gratuitement, en version livre ou lecture facile.
+
+${contes.map((c) => { const conte = lireConte(c.id); return lien(conte.titre, url(c.path), `${conte.tome}. ${conte.accroche} ${conte.public}.`); }).join('\n')}
+- [Tous les livres](${url('/livres/')})
 
 ## Outils
 
