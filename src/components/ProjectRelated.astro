@@ -9,7 +9,7 @@ const scam = project === 'signal-clair' || /\b(arnaques?|phishing|hameconnage|sm
 const ai = /\b(intelligence artificielle|ia)\b/.test(normalized);
 const signalHref = scam ? 'https://lesignalclair.fr/signalements' : ai ? 'https://lesignalclair.fr/?theme=intelligence-artificielle' : 'https://lesignalclair.fr/';
 const signalCta = scam ? 'Voir les arnaques signalées sur Le Signal Clair' : ai ? 'Suivre l’actualité de l’IA sur Le Signal Clair' : 'Explorer l’actualité sur Le Signal Clair';
-const selected = associationProjects.filter((item) => project ? item.id === project : item.id === 'rgaa-audit' ? accessibility : security);
+const selected = associationProjects.filter((item) => project ? item.id === project : item.id === 'rgaa-audit' ? accessibility : item.id === 'signal-clair' && security);
 ---
 {selected.map((item) => (
   <aside class="project-related" aria-label={`Pour aller plus loin avec ${item.name}`}>

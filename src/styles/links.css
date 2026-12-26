@@ -45,6 +45,10 @@ body :is(.boussole, .article-content, .brief-detail, .prose-block) a:any-link:no
 }
 
 /* Le lien d’évitement doit rester au-dessus du header commun, même sur les anciens gabarits. */
+/* Hors focus aussi : la couleur des liens est illisible sur son fond blanc. */
+body .skip-link:any-link {
+  color: #07131d;
+}
 body .skip-link:focus, body.avent-page .skip:focus {
   position: fixed;
   z-index: 1000 !important;

@@ -12,7 +12,7 @@ const derniere = editions[0];
 <div class="lettre-formulaire">
   <form novalidate data-lettre data-source={source} data-consentement={consentement.version}>
     <div class="lettre-champ">
-      <label for="lettre-email">Votre adresse e-mail</label>
+      <label for="lettre-email">Votre adresse e-mail (obligatoire)</label>
       <input id="lettre-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="lettre-erreur lettre-consentement" />
       <p id="lettre-erreur" class="lettre-erreur" data-lettre-erreur></p>
     </div>
