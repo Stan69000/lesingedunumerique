@@ -4,13 +4,15 @@ import externalPresence from '../data/external-presence.json';
 export const ORGANIZATION_ID = `${siteSettings.siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteSettings.siteUrl}/#website`;
 
-/** Seulement des profils déjà liés depuis le site (pied de page, page /asso/). */
+/** Seulement des profils déjà liés depuis le site (pied de page, pages /asso/ et /don/). */
 // Les plateformes du podcast décrivent l’émission (sameAs de PodcastSeries) et AI Lounge
 // le profil de Stan : aucun n’est un profil de l’association.
 const autreQueAssociation = /^https:\/\/(podcasts\.apple\.com|open\.spotify\.com|ai\.lounge\.ai)\//;
 const sameAs = [
   'https://www.facebook.com/profile.php?id=61596450785542',
   'https://www.instagram.com/lesingedunumerique/',
+  // Page de l’association sur HelloAsso, déduite de l’adresse du formulaire de don.
+  siteSettings.donUrl.replace(/\/formulaires\/.*$/, ''),
   ...externalPresence.map((item) => item.url).filter((href) => !autreQueAssociation.test(href)),
 ];
 
@@ -22,7 +24,7 @@ export const organizationSchema = {
   url: `${siteSettings.siteUrl}/`,
   logo: `${siteSettings.siteUrl}/logo.svg`,
   description:
-    'Association loi 1901 d’inclusion numérique : ressources gratuites (guides, BD, alertes arnaques, jeux de sensibilisation, lexique et outils libres) pour comprendre le numérique et se protéger, et appui numérique aux associations locales.',
+    'Association loi 1901 d’inclusion numérique : ressources gratuites (guides, BD, contes illustrés, podcast, chansons, alertes arnaques, jeux de sensibilisation, lexique et outils libres) pour comprendre le numérique et se protéger, et appui numérique aux associations locales.',
   identifier: {
     '@type': 'PropertyValue',
     propertyID: 'RNA',
