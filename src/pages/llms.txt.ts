@@ -93,8 +93,9 @@ ${contes.map((c) => { const conte = lireConte(c.id); return lien(conte.titre, ur
 - [Le Regard d’Octet](${url('/outils/regard-octet/')}): accompagnement éditorial indépendant (phase pilote) pour rendre un contenu numérique plus clair, utile et accessible. Rapport confidentiel avec preuves, plan d’action et exemples avant/après. Ni certification RGAA, ni avis juridique, ni garantie de référencement.
 - [Méthodologie du Regard d’Octet](${url('/outils/regard-octet/methodologie/')}): grille de lecture, quatre types de constats (observation, mesure, appréciation, point à vérifier), outils, place de l’IA, relecture humaine, confidentialité et limites.
 - [La Boussole d’Octet](${url('/outils/boussole/')}): pré-audit SEO et GEO gratuit d’une page publique, avec explications et plan d’action.
-- [RGAA Audit](https://stan69000.github.io/rgaa-audit/): pré-audit d’accessibilité RGAA 4.1.2 open source (extension Chrome et ligne de commande), développé par l’association.
-${astroA11y ? lien(astroA11y.name, astroA11y.href, astroA11y.description) : ''}
+- [RGAA Audit](${url('/outils/rgaa-audit/')}): pré-audit d’accessibilité RGAA 4.1.2 open source (extension Chrome et ligne de commande), développé par l’association.
+- [Les 13 thèmes du RGAA en clair](${url('/outils/rgaa-audit/criteres/')}): la question à se poser pour chaque thème, et ce que RGAA Audit sait vérifier parmi les 106 critères.
+${astroA11y ? lien(astroA11y.name, url(astroA11y.href), astroA11y.description) : ''}
 - [L’atelier d’Octet](${url('/outils/atelier/')}): fiches pas à pas pour automatiser les tâches d’une association sans être développeur.
 - [Tous nos outils](${url('/outils/')})
 

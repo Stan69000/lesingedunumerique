@@ -73,7 +73,7 @@ Le projet propose notamment :
 
 Le projet est développé bénévolement et son code est ouvert : chacun peut le consulter et proposer des améliorations.
 
-👉 [Découvrir RGAA Audit](https://stan69000.github.io/rgaa-audit/)
+👉 [Découvrir RGAA Audit](https://lesingedunumerique.fr/outils/rgaa-audit/)
 
 ### Un pré-audit, pas une baguette magique
 
@@ -195,7 +195,7 @@ Avec **RGAA Audit**, notre ambition est modeste et concrète : proposer un outil
 
 🐒 **Vous avez envie d’essayer, de nous faire un retour ou de participer ?**
 
-- [Découvrir RGAA Audit](https://stan69000.github.io/rgaa-audit/)
+- [Découvrir RGAA Audit](https://lesingedunumerique.fr/outils/rgaa-audit/)
 - [Consulter le projet sur GitHub](https://github.com/Stan69000/rgaa-audit)
 - [Contacter le Singe du Numérique](https://lesingedunumerique.fr/contact/)
 
