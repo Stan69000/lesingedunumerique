@@ -92,6 +92,40 @@
   },
   "games": [
     {
+      "slug": "la-caisse-fantome",
+      "name": "18 h 42 — La caisse fantôme",
+      "description": "La fête de quartier est gratuite. Pourtant, trois voisins ont déjà payé. Qui a changé le message ?",
+      "intro": "À Lyon, tu incarnes Camille. Fouille l’appartement, compare les annonces et aide Nora à réagir à un appel suspect. Octet peut te guider.",
+      "ageRange": "En famille ou en autonomie",
+      "tags": [
+        "hameçonnage",
+        "faux conseiller bancaire",
+        "enquête"
+      ],
+      "bodyMd": "Quatre parcours sont proposés, enfant, débutant, confirmé et expert. Active le guide si tu as besoin d’un coup de pouce. En groupe, projetez la scène et discutez des choix avant de jouer.\n\nUne seule partie est conservée par navigateur sur cet appareil. En mode enfant, la reprise est limitée à l’onglet. Sur un appareil partagé, efface la partie après avoir joué.",
+      "embedUrl": "https://admin.stan-bouchet.fr/jeux/la-caisse-fantome",
+      "cover": "/jeux/covers/la-caisse-fantome.webp",
+      "seoTitle": "18 h 42 — La caisse fantôme | Enquête cyber avec Octet",
+      "seoDescription": "Un lien de paiement suspect circule avant la fête. Mène l’enquête avec Octet et apprends à vérifier une information avant de la partager.",
+      "audiences": [
+        "enfants",
+        "ados",
+        "adultes",
+        "parents",
+        "seniors"
+      ],
+      "formats": [
+        "solo",
+        "groupe"
+      ],
+      "duration": "moyen",
+      "themes": [
+        "arnaques",
+        "vie-privee"
+      ],
+      "publishedAt": "2026-12-27"
+    },
+    {
       "slug": "les-deux-cotes-du-clic",
       "name": "Les deux côtés du clic",
       "description": "Camille attend un colis. Un SMS tombe au bon moment. Que feriez-vous à sa place ?",
