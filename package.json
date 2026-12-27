@@ -17,7 +17,7 @@
     "test:contact": "php -l public/contact.php && php -l public/contact-relay.php && php -l public/exploratoire-proposition.php && php tests/contact-relay.php && php tests/exploratoire-proposition.php",
     "test:liens": "node --test tests/liens-internes.test.mjs",
     "test:briefs": "node --test tests/brief-layout.test.mjs",
-    "test:atelier": "node --test tests/atelier.test.mjs tests/hote-jeu.test.mjs",
+    "test:atelier": "node --test tests/atelier.test.mjs tests/hote-jeu.test.mjs tests/hote-caisse.test.mjs",
     "test:palette": "node --test tests/command-palette.test.ts tests/recherche-rapide.test.ts",
     "test:ondes": "node --test tests/ondes.test.mjs",
     "test:contes": "node --test tests/contes.test.mjs",

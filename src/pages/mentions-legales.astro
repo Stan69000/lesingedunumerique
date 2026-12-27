@@ -54,13 +54,16 @@ import { inscriptionsOuvertes } from '../config/newsletter';
 
     <h3>Finalité</h3>
     <p>Pour savoir quelles pages et quels jeux sont utiles, et améliorer nos ressources, chaque page consultée envoie un signal à notre propre outil de statistiques, hébergé sur notre serveur. Les jeux signalent aussi des étapes anonymes (partie commencée, terminée, réussite aux questions, durée de jeu), comme le lecteur des contes d’Octet (histoire commencée, quart, moitié, trois quarts, fin).</p>
+    <p>Le jeu « 18 h 42 — La caisse fantôme » fait exception : il n’envoie ces étapes que si vous l’acceptez avant de jouer. Ce choix est décoché au départ et vous est reproposé à chaque ouverture du jeu. En mode Enfant, le jeu n’envoie aucune étape. La visite de la page qui le contient est comptée comme celle des autres pages.</p>
 
     <h3>Données traitées</h3>
     <ul>
       <li>Des totaux par jour : pages vues, visiteurs du jour, site de provenance (le nom du site seulement, jamais l’adresse précise de la page), type d’appareil (mobile, tablette, ordinateur), étapes de jeu et de lecture des contes.</li>
       <li>Une empreinte anonyme valable un jour, calculée à partir d’un nombre aléatoire changé chaque jour, pour ne pas compter deux fois le même visiteur dans la journée. L’adresse IP sert à ce calcul et à limiter les abus, sur le moment : elle n’est pas conservée.</li>
       <li>Dans votre navigateur, un stockage de session retient la provenance de la visite pour rattacher les pages suivantes à cette provenance. Si vous écoutez un podcast ou une chanson, il retient aussi la position, le volume et les étapes déjà comptées, jusqu’à la fermeture de l’onglet. Un stockage local retient la page où vous vous êtes arrêté dans un conte et vos réglages de lecture, vos réponses aux avis facultatifs (pour ne pas vous les redemander) et, si vous l’avez demandé, l’exclusion de votre navigateur.</li>
+      <li>Votre partie, pour les jeux qui permettent de la reprendre : elle est gardée dans votre navigateur et n’est pas envoyée à l’association. Elle disparaît à la fermeture de l’onglet, sauf pour « 18 h 42 — La caisse fantôme » : hors mode Enfant, elle y reste jusqu’à ce que vous l’effaciez, avec le bouton « Effacer la sauvegarde locale » du jeu ou dans les réglages du navigateur.</li>
       <li>Les avis facultatifs sous les jeux (note, « As-tu appris quelque chose ? », cadre de jeu) sont anonymes et comptés de façon globale.</li>
+      <li>Le commentaire facultatif sous les jeux : votre texte, le nom du jeu et la date d’envoi (voir <a href="#commentaires-jeux">Commentaires sous les jeux</a>).</li>
     </ul>
 
     <h3>Base et cadre</h3>
@@ -69,9 +72,13 @@ import { inscriptionsOuvertes } from '../config/newsletter';
     <h3>Durées de conservation</h3>
     <ul>
       <li>Empreintes du jour : supprimées chaque nuit.</li>
-      <li>Stockage de session : effacé à la fermeture de l’onglet, après 30 minutes sans activité, ou au changement de jour.</li>
+      <li>Provenance de la visite (stockage de session) : effacée à la fermeture de l’onglet, après 30 minutes sans activité, ou au changement de jour.</li>
       <li>Compteurs agrégés (totaux par jour) : conservés, car ils ne se rapportent à aucune personne.</li>
     </ul>
+
+    <h3 id="commentaires-jeux">Commentaires sous les jeux</h3>
+    <p>Le commentaire sert à l’équipe pour améliorer les jeux. Il n’est pas publié. Nous n’enregistrons avec lui ni nom, ni adresse e-mail, ni adresse IP : celle-ci sert seulement, sur le moment, à limiter les envois abusifs. Les liens, adresses e-mail et numéros de téléphone repérés dans le texte sont retirés ou masqués avant l’enregistrement. Merci de ne rien écrire qui permette de reconnaître une personne.</p>
+    <p>Les commentaires sont gardés 90 jours, puis effacés. Ils sont hébergés par Infomaniak, en Suisse. Une copie peut rester dans nos sauvegardes chiffrées jusqu’à leur échéance. Pour faire effacer un commentaire plus tôt, écrivez-nous par la page <a href="/contact/">Contact</a> en indiquant le jeu, la date et le début du texte.</p>
 
     <h3>Vous opposer à la mesure</h3>
     <p>La page <a href="/statistiques/">Mesure d’audience</a> permet d’exclure votre navigateur des statistiques et indique si l’exclusion est active sur votre appareil. Le réglage est à faire sur chaque navigateur et chaque appareil.</p>

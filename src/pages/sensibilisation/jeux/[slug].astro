@@ -5,6 +5,7 @@ import LettreInvitation from '../../../components/newsletter/LettreInvitation.as
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuTitle, jeuDescription, enPhrase, libelles, type Jeu } from '../../../lib/jeux';
 import { siteSettings } from '../../../config/site';
+import { CAISSE } from '../../../lib/hote-caisse.mjs';
 import '../../../styles/jeux.css';
 
 export function getStaticPaths() {
@@ -136,7 +137,7 @@ const questionsFin = [
       ></iframe>
     </div>
 
-    <section id="avis" class="game-rating reveal reveal-2" aria-labelledby="avis-titre" data-avis data-slug={jeu.slug} data-endpoint={avisEndpoint}>
+    <section id="avis" class="game-rating reveal reveal-2" aria-labelledby="avis-titre" data-avis data-slug={jeu.slug} data-endpoint={avisEndpoint} hidden={jeu.slug === CAISSE}>
       <h2 id="avis-titre">Ce jeu vous a plu ?</h2>
       <p class="avis-aide" data-avis-aide>Votre avis aide Octet à améliorer ses jeux.</p>
       <div class="avis-choix" role="group" aria-labelledby="avis-titre">
@@ -207,7 +208,8 @@ const questionsFin = [
 <script>
   import { codeAtelier, evenementARelayer, limiteur, valeurReponse } from '../../../lib/observatoire.mjs';
   import { API_ATELIER_SESSION } from '../../../lib/observatoire-api';
-  import { bonjour, repondre } from '../../../lib/hote-jeu.mjs';
+  import { bonjour, cleSauvegarde, repondre } from '../../../lib/hote-jeu.mjs';
+  import { CAISSE, hoteCaisse } from '../../../lib/hote-caisse.mjs';
 
   type Evenement = Record<string, unknown> & { v: 2; type: string };
 
@@ -275,7 +277,15 @@ const questionsFin = [
   };
 
   // --- Page hôte du jeu (cf. lib/hote-jeu.mjs) ----------------------------
-  const stockageOnglet = (() => { try { return sessionStorage; } catch { return null; } })();
+  // La caisse fantôme a ses propres règles d'accord et de sauvegarde (cf. lib/hote-caisse.mjs).
+  const caisse = slug === CAISSE ? hoteCaisse({ session: () => sessionStorage, local: () => localStorage }) : null;
+  const montrerAvis = (oui: boolean) => {
+    if (bloc) bloc.hidden = !oui;
+    const invitation = document.querySelector<HTMLElement>('[data-lettre-invitation]');
+    if (invitation && !oui) invitation.hidden = true;
+  };
+  if (caisse) window.addEventListener('storage', (event) => caisse.autreOnglet(event.key, cleSauvegarde(slug)));
+  const stockageOnglet = caisse?.stockage ?? (() => { try { return sessionStorage; } catch { return null; } })();
   // Origine opaque (bac à sable) : impossible de la nommer. Rien de secret ici.
   const versJeu = (message: object) => frame?.contentWindow?.postMessage(message, '*');
   // À chaque chargement du jeu, et tout de suite au cas où il serait déjà chargé.
@@ -283,6 +293,7 @@ const questionsFin = [
   versJeu(bonjour());
   window.addEventListener('message', (event) => {
     if (!frame || !stockageOnglet || event.source !== frame.contentWindow) return;
+    if (caisse && caisse.lire(event.data)) montrerAvis(caisse.adulte);
     const reponse = repondre(event.data, { slug: frame.dataset.slug ?? slug, stockage: stockageOnglet });
     if (reponse) versJeu(reponse);
   });
@@ -408,6 +419,12 @@ const questionsFin = [
       if (!frame || event.source !== frame.contentWindow) return;
       const data = event.data as { source?: unknown; v?: unknown; type?: unknown; event?: unknown } | null;
       if (!data || typeof data !== 'object' || data.source !== 'lsdn-game') return;
+
+      if (caisse) {
+        // Sans statistiques, la fin n'arrive pas par game_complete : le jeu la signale à part.
+        if (caisse.lire(data) === 'fin' && caisse.adulte && !caisse.partage) finDePartie();
+        if (!caisse.partage) return;
+      }
 
       if (data.v === 2) {
         // Contrat v2 : l'admin en déduit aussi les anciens compteurs, on ne
