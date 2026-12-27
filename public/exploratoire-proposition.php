@@ -83,6 +83,9 @@ function exploratoire_proposal_from_post(array $post): array
     if (in_array('', [$title, $url, $description, $interest, $theme, $format, $access], true) || ($author === '' && $organization === '')) {
         return ['ok' => false, 'status' => 'missing'];
     }
+    if (($post['charte'] ?? '') !== 'on') {
+        return ['ok' => false, 'status' => 'missing'];
+    }
     if (!exploratoire_valid_url($url)) {
         return ['ok' => false, 'status' => 'url'];
     }

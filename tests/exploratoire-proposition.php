@@ -23,6 +23,7 @@ $valide = [
     'resource_format' => 'Test interactif',
     'resource_access' => 'Je ne sais pas',
     'resource_audience' => ['Grand public', 'Inventé', 'Grand public'],
+    'charte' => 'on',
 ];
 
 $r = exploratoire_proposal_from_post($valide);
@@ -41,6 +42,7 @@ $cas = [
     'missing' => ['resource_title' => '  '],
     'missing ' => ['resource_author' => '', 'resource_organization' => ''],
     'missing  ' => ['resource_audience' => ['Inventé']],
+    'missing   ' => ['charte' => ''],
     'invalid' => ['resource_theme' => 'Thème inventé'],
     'invalid ' => ['resource_description' => str_repeat('x', 601)],
     'invalid  ' => ['resource_audience' => 'Grand public'],
