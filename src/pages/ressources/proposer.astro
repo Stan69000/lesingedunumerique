@@ -81,7 +81,7 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
       <fieldset>
         <legend>Pour qui, sous quelle forme</legend>
         <fieldset class="explo-checks" aria-describedby="aide-public">
-          <legend class="explo-field">Public concerné <strong aria-hidden="true">*</strong></legend>
+          <legend>Public concerné <strong aria-hidden="true">*</strong></legend>
           {taxonomies.audiences.map((a) => (
             <label><input type="checkbox" name="resource_audience[]" value={a} /> {a}</label>
           ))}
@@ -139,6 +139,11 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
       </fieldset>
 
       <label class="explo-consent">
+        <input type="checkbox" name="charte" required />
+        <span>J’ai lu la <a href="/ressources/charte/" target="_blank" rel="noopener">charte de sélection (nouvel onglet)</a>. <strong aria-hidden="true">*</strong></span>
+      </label>
+
+      <label class="explo-consent">
         <input type="checkbox" name="consent" required />
         <span>J’ai compris que ma proposition sera relue par l’association avant toute publication, et qu’elle peut ne pas être retenue. <strong aria-hidden="true">*</strong></span>
       </label>
@@ -172,7 +177,7 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
 
   const MESSAGES: Record<string, { texte: string; ok?: boolean }> = {
     sent: { texte: 'Merci ! Votre proposition est bien arrivée. Une personne de l’association va la relire ; nous vous écrirons si nous avons une question.', ok: true },
-    missing: { texte: 'Il manque une information obligatoire : titre, lien, auteur ou organisme, description, intérêt pédagogique, public, thématique, format, accès ou vos coordonnées.' },
+    missing: { texte: 'Il manque une information obligatoire : titre, lien, auteur ou organisme, description, intérêt pédagogique, public, thématique, format, accès, lecture de la charte ou vos coordonnées.' },
     url: { texte: 'Le lien doit être une adresse publique complète, commençant par https://.' },
     invalid: { texte: 'Certaines informations sont trop longues ou n’ont pas pu être vérifiées. Rechargez la page et réessayez.' },
     captcha: { texte: 'La vérification anti-robot n’a pas abouti. Réessayez dans un instant.' },

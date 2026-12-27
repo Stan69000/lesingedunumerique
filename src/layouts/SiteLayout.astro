@@ -198,7 +198,11 @@ const isVeillePage = currentPath.startsWith('/veille');
     --glow-opacity: 0.08;
   }
 
-  * {
+  /* Le style est limité à ce gabarit : sans :global, les champs des pages gardent content-box et débordent. */
+  *,
+  :global(input),
+  :global(select),
+  :global(textarea) {
     box-sizing: border-box;
   }
 

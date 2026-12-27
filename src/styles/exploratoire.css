@@ -365,6 +365,8 @@ body.light-mode .explo-form select {
 }
 
 .explo-field strong,
+.explo-form legend strong,
+.explo-consent strong,
 .explo-required {
   color: var(--brand-orange);
 }
