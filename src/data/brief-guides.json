@@ -1,0 +1,23 @@
+[
+  { "guide": "faux-support-technique", "titre": "Faux support technique : l’écran bloqué qui vous demande d’appeler", "motifs": [["support", "technique"]] },
+  { "guide": "fausse-amende-antai", "titre": "Fausse amende : le SMS « avis de contravention impayé »", "motifs": [["amende"], ["antai"]] },
+  { "guide": "faux-peage-flux-libre", "titre": "Faux SMS de péage impayé : l’arnaque au flux libre", "motifs": [["peage"]] },
+  { "guide": "faux-colis", "titre": "Faux SMS de colis : reconnaître l’arnaque et réagir", "motifs": [["colis"], ["livraison"]] },
+  { "guide": "faux-conseiller-bancaire", "titre": "Faux conseiller bancaire : l’appel qui vide votre compte", "motifs": [["conseiller", "bancaire"], ["opposition"]] },
+  { "guide": "fausse-assurance-maladie", "titre": "Faux messages de l’Assurance Maladie : carte Vitale, ameli, remboursements", "motifs": [["ameli"], ["vitale"], ["assurance", "maladie"]] },
+  { "guide": "faux-remboursement-impots", "titre": "Faux remboursement des impôts : reconnaître les messages et appels frauduleux", "motifs": [["impots"]] },
+  { "guide": "fausse-caf", "titre": "Faux SMS, faux site, faux conseiller de la Caf : les reconnaître", "motifs": [["caf"]] },
+  { "guide": "cpf", "titre": "Arnaque au CPF : reconnaître les faux conseillers et protéger vos droits", "motifs": [["cpf"]] },
+  { "guide": "faux-site-ants", "titre": "Carte grise, permis, passeport : les faux sites de l’ANTS", "motifs": [["ants"], ["carte", "grise"]] },
+  { "guide": "faux-site-crit-air", "titre": "Vignette Crit’Air, acte de naissance : les sites qui font payer le gratuit", "motifs": [["crit", "air"], ["demarches", "administratives"]] },
+  { "guide": "arnaque-renovation-energetique", "titre": "Rénovation énergétique, MaPrimeRénov’ : éviter les arnaques", "motifs": [["renovation"], ["maprimerenov"]] },
+  { "guide": "coucou-maman", "titre": "« Coucou maman, j’ai changé de numéro » : l’arnaque au faux proche", "motifs": [["enfant", "numero"], ["faux", "proche"]] },
+  { "guide": "compte-whatsapp-pirate", "titre": "Un « ami » vous demande un code reçu par SMS : votre compte est visé", "motifs": [["whatsapp"]] },
+  { "guide": "arnaque-aux-sentiments", "titre": "Arnaque aux sentiments : quand l’amour en ligne cache une escroquerie", "motifs": [["sentimentale"], ["sentiments"]] },
+  { "guide": "sextorsion", "titre": "Sextorsion et chantage à la webcam : ne payez pas, voici que faire", "motifs": [["webcam"], ["sextorsion"]] },
+  { "guide": "arnaque-leboncoin-vinted", "titre": "Leboncoin, Vinted : déjouer les arnaques entre particuliers", "motifs": [["acheteur"], ["leboncoin"], ["vinted"]] },
+  { "guide": "faux-site-de-vente", "titre": "Faux sites de vente en ligne : vérifier avant d’acheter", "motifs": [["promo"], ["promotions"], ["boutique"], ["site", "vente"]] },
+  { "guide": "faux-placements-livret-a", "titre": "Faux placements et faux Livret A : les promesses de rendement", "motifs": [["livret"], ["placement"], ["placements"], ["crypto"]] },
+  { "guide": "fausse-offre-emploi", "titre": "Fausses offres d’emploi et « tâches rémunérées » : les reconnaître", "motifs": [["emploi"]] },
+  { "guide": "fraude-au-president", "titre": "Fraude au président et faux changement de RIB : protéger votre structure", "motifs": [["president"]] }
+]
