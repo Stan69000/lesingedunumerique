@@ -8,11 +8,13 @@ import { publisherRef } from '../lib/schema-org';
 import BriefCard from '../components/BriefCard.astro';
 import { getPublishedBriefs } from '../lib/briefs';
 import { getVeilleData } from '../lib/veille.js';
+import { SIGNAL_CLAIR } from '../lib/signal-clair.mjs';
 
 const [latestBrief] = await getPublishedBriefs();
 const veille = await getVeilleData();
 const homeSectionKeys = new Set(['arnaques', 'failles']);
 const homeSections = veille.sections.filter((section) => homeSectionKeys.has(section.key));
+const parSignalClair = homeSections.some((section) => section.origine === 'signal-clair');
 const allArticles = homeSections.flatMap((section) => section.articles);
 
 function normalizeText(value = '') {
@@ -211,13 +213,25 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
     </ul>
   </section>
 
+  {latestBrief && <BriefCard brief={latestBrief} />}
+
   <section class="veille-guide" aria-labelledby="guide-title">
     <h2 id="guide-title">Comment se servir de cette veille</h2>
     <p>
-      <strong>Ce que vous trouvez ici.</strong> Des alertes sur les arnaques et les fuites de données, publiées
-      récemment par d’autres sites&nbsp;: médias, organismes officiels, sites spécialisés. La page les rassemble
-      automatiquement et chaque carte renvoie vers l’article d’origine, à lire sur son site
-      (<a href="/veille-sources/">voir nos sources</a>).
+      <strong>Ce que vous trouvez ici.</strong>
+      {parSignalClair ? (
+        <Fragment>
+          Les arnaques du moment, rassemblées par <a href={SIGNAL_CLAIR}>Le Signal Clair</a>, le fil d’actualité de
+          l’association&nbsp;: chaque carte ouvre sa page, avec les articles d’origine. Plus bas, les fuites de données
+          signalées par d’autres sites
+        </Fragment>
+      ) : (
+        <Fragment>
+          Des alertes sur les arnaques et les fuites de données, publiées récemment par d’autres sites&nbsp;: médias,
+          organismes officiels, sites spécialisés. Chaque carte renvoie vers l’article d’origine
+        </Fragment>
+      )}
+      (<a href="/veille-sources/">voir nos sources</a>). La sélection est automatique.
     </p>
     <p>
       <strong>Pour qui.</strong> Pour tout le monde, sans connaissance technique&nbsp;: vous vous demandez si un message
@@ -232,8 +246,6 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
       semaine.
     </p>
   </section>
-
-  {latestBrief && <BriefCard brief={latestBrief} />}
 
   <details class="veille-controls" data-warnings={publicWarnings.join(' | ') || undefined}>
     <summary>Filtrer les alertes</summary>
@@ -316,7 +328,7 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
               >
                 <header class="card-head">
                   <p class="card-meta">
-                    <span>{articleSource}</span>
+                    <span>{article.sourceCount ? `${article.sourceCount} source${article.sourceCount > 1 ? 's' : ''}` : articleSource}</span>
                     <span aria-hidden="true">•</span>
                     <time datetime={article.publishedAt}>
                       {new Date(article.publishedAt).toLocaleString('fr-FR', {
@@ -327,15 +339,18 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
                   </p>
                   <p class="card-title">{article.title}</p>
                 </header>
+                {section.origine === 'signal-clair' && article.summary && <p>{article.summary}</p>}
 
-                {articleTags.length > 0 && (
+                {section.origine !== 'signal-clair' && articleTags.length > 0 && (
                   <ul class="tags-list">
                     {articleTags.map((tag) => <li>#{tag}</li>)}
                   </ul>
                 )}
 
                 <div class="card-actions">
-                  {articleUrl ? (
+                  {section.origine === 'signal-clair' ? (
+                    <a href={articleUrl}>Lire sur Le Signal Clair<span class="nouvel-onglet-sr"> : {article.title}</span></a>
+                  ) : articleUrl ? (
                     <a href={articleUrl} target="_blank" rel="noopener noreferrer nofollow">Lire la source</a>
                   ) : (
                     <span aria-label="Source indisponible">Source indisponible</span>
@@ -354,6 +369,9 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
             </button>
           </div>
           </>
+        )}
+        {section.origine === 'signal-clair' && (
+          <p class="section-suite"><a href={SIGNAL_CLAIR}>Toute l’actualité sur Le Signal Clair</a></p>
         )}
       </section>
       );

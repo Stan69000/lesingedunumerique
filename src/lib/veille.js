@@ -1,3 +1,4 @@
+import { alertesSignalClair, remplacerArnaques } from './signal-clair.mjs';
 import { fetchInoreaderData, VEILLE_BLOCKS } from './inoreader.js';
 import {
   enrichArticlesIfNeeded,
@@ -143,6 +144,11 @@ function hasFlashSchema(enrichment) {
 }
 
 export async function getVeilleData() {
+  const [veille, alertes] = await Promise.all([getInoreaderVeille(), alertesSignalClair()]);
+  return remplacerArnaques(veille, alertes);
+}
+
+async function getInoreaderVeille() {
   const maxItemsPerSection = getEnvNumber('VEILLE_MAX_ITEMS_PER_SECTION', 50);
   const cacheTtlDays = getEnvNumber('VEILLE_CACHE_MAX_DAYS', 180);
   const fallbackMaxAgeDays = getEnvNumber('VEILLE_FALLBACK_MAX_AGE_DAYS', 30);

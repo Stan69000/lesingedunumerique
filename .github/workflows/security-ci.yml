@@ -36,7 +36,7 @@ jobs:
         run: python3 tests/audit_accueil_test.py
 
       - name: Décryptages d’Octet (mise en page)
-        run: npm run test:briefs
+        run: npm run test:briefs && npm run test:veille
 
       - name: L’atelier d’Octet (scripts Apps Script)
         run: npm run test:atelier
