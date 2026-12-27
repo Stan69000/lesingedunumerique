@@ -1,0 +1,75 @@
+[
+  {
+    "id": "contact",
+    "choix": "Mon e-mail, mon téléphone ou mon adresse",
+    "titre": "Vos coordonnées ont fuité",
+    "risque": "Vous risquez surtout de recevoir plus de faux messages et de faux appels. Ils peuvent citer votre nom ou votre adresse pour paraître vrais.",
+    "gestes": [
+      "Un message connaît votre nom ou votre numéro de client ? Cela ne prouve pas qu’il est vrai.",
+      "Ne cliquez pas sur le lien : ouvrez vous-même le site ou l’application concernés.",
+      "On vous appelle et on vous presse ? Raccrochez, puis rappelez au numéro officiel.",
+      "Votre téléphone perd le réseau sans raison ? Contactez vite votre opérateur : votre numéro a pu être détourné."
+    ]
+  },
+  {
+    "id": "mot-de-passe",
+    "choix": "Mon mot de passe",
+    "titre": "Votre mot de passe a fuité",
+    "risque": "Quelqu’un peut l’essayer sur ce site, et sur tous ceux où vous utilisez le même.",
+    "gestes": [
+      "Changez-le tout de suite sur le site concerné.",
+      "Changez-le aussi partout où vous utilisiez le même, en commençant par votre messagerie, votre banque et les impôts.",
+      "Activez la double authentification quand elle est proposée."
+    ],
+    "lien": { "href": "/blog/activer-la-2fa-sur-vos-comptes/", "label": "Activer la double authentification, pas à pas" }
+  },
+  {
+    "id": "iban",
+    "choix": "Mon IBAN",
+    "titre": "Votre IBAN a fuité",
+    "risque": "Un IBAN seul ne permet pas de vider un compte. Mais il peut servir à tenter un prélèvement en se faisant passer pour vous, ou à rendre crédible l’appel d’un faux conseiller.",
+    "gestes": [
+      "Prévenez votre banque : elle peut surveiller votre compte de plus près.",
+      "Regardez régulièrement vos relevés et la liste des organismes autorisés à vous prélever.",
+      "Un prélèvement que vous n’avez pas autorisé ? Demandez son remboursement à votre banque dès que vous le voyez, au plus tard 13 mois après (70 jours si l’argent est parti hors d’Europe).",
+      "Un « conseiller » vous appelle ? Raccrochez et rappelez votre banque au numéro inscrit sur vos relevés."
+    ]
+  },
+  {
+    "id": "carte",
+    "choix": "Ma carte bancaire",
+    "titre": "Votre carte bancaire a fuité",
+    "risque": "Quelqu’un peut tenter de payer en ligne avec ses numéros.",
+    "gestes": [
+      "Faites opposition sans attendre, auprès de votre banque ou depuis son application.",
+      "Vérifiez vos derniers paiements et signalez à votre banque ceux que vous ne reconnaissez pas.",
+      "Ne validez jamais un paiement que vous n’êtes pas en train de faire, même si on vous dit que c’est pour l’annuler."
+    ],
+    "lien": { "href": "/numeros-utiles/#carte", "label": "Faire opposition : les numéros et les étapes" }
+  },
+  {
+    "id": "identite",
+    "choix": "Ma pièce d’identité",
+    "titre": "Votre pièce d’identité a fuité",
+    "risque": "Quelqu’un peut tenter de se faire passer pour vous, par exemple pour ouvrir un compte ou demander un crédit.",
+    "gestes": [
+      "Gardez le message qui vous a prévenu de la fuite : il pourra servir de preuve.",
+      "Ouvrez tout courrier de banque, de crédit ou d’abonnement que vous n’attendiez pas.",
+      "Vous pouvez vérifier si un compte a été ouvert à votre nom sur impots.gouv.fr, dans votre espace particulier, rubrique « Autres services » (fichier FICOBA).",
+      "Quelqu’un s’est servi de votre identité ? Portez plainte, prévenez votre banque, puis faites annuler et renouveler la pièce utilisée."
+    ],
+    "lien": { "href": "/numeros-utiles/#vol", "label": "Identité usurpée : qui contacter" }
+  },
+  {
+    "id": "sante",
+    "choix": "Mon numéro de sécurité sociale ou mes données de santé",
+    "titre": "Votre numéro de sécurité sociale ou des données de santé ont fuité",
+    "risque": "Ces informations rendent plus crédibles les faux messages de l’Assurance Maladie, d’une mutuelle ou d’un soignant. Leur divulgation peut aussi être difficile à vivre : vous avez le droit d’en parler et d’être aidé.",
+    "gestes": [
+      "Un message parle de votre carte Vitale ou d’un remboursement ? Ne cliquez pas, ouvrez vous-même votre compte ameli.",
+      "Ne donnez jamais votre numéro de sécurité sociale à une personne qui vous appelle ou vous écrit.",
+      "On vous menace de publier ces informations ? Ne payez pas, gardez les preuves et portez plainte."
+    ],
+    "lien": { "href": "/numeros-utiles/#parler", "label": "Parler à quelqu’un" }
+  }
+]
