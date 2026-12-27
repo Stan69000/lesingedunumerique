@@ -1,0 +1,82 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const depot = 'https://github.com/Stan69000/astro-a11y';
+---
+<SiteLayout
+  title="astro-a11y : vérifier l’accessibilité d’un site Astro | Le Singe Du Numérique"
+  description="Un outil libre pour les développeurs : il vérifie l’accessibilité d’un site Astro à chaque construction, relie les problèmes au RGAA et explique comment les corriger."
+  eyebrow="Un outil du Singe · Pour les développeurs"
+  headline="L’accessibilité vérifiée"
+  accent="à chaque mise à jour"
+  intro="astro-a11y ouvre les pages de votre site Astro après chaque construction, signale les problèmes d’accessibilité et explique comment les corriger."
+>
+  <div slot="hero" class="actions">
+    <a class="cta-button" href="#installer">Installer</a>
+    <a class="cta-button cta-secondary" href={depot} target="_blank" rel="noopener noreferrer">Voir sur GitHub <span aria-hidden="true">↗</span><span class="sr"> (ouvre un nouvel onglet)</span></a>
+  </div>
+  <div class="aa">
+    <p class="aiguillage">Vous ne développez pas de site ? <a href="/outils/rgaa-audit/">RGAA Audit</a> vérifie n’importe quelle page depuis Chrome, avec une simple extension.</p>
+
+    <section id="installer" aria-labelledby="i">
+      <h2 id="i">Installer en trois étapes</h2>
+      <ol>
+        <li><h3>Ajouter l’outil et son navigateur de test</h3><pre tabindex="0"><code>{`pnpm add -D @astro-a11y/astro-integration
+npx astro-a11y install-browser`}</code></pre></li>
+        <li><h3>Le déclarer dans <code>astro.config.mjs</code></h3><pre tabindex="0"><code>{`import { defineConfig } from 'astro/config';
+import astroA11y from '@astro-a11y/astro-integration';
+
+export default defineConfig({
+  integrations: [astroA11y({ mode: 'balanced' })],
+});`}</code></pre></li>
+        <li><h3>Construire le site, puis lire le rapport</h3><pre tabindex="0"><code>pnpm astro build</code></pre><p>Les rapports sont dans <code>dist/astro-a11y/</code>.</p></li>
+      </ol>
+      <p>Sans rien ajouter au projet : <code>npx astro-a11y check ./dist</code></p>
+    </section>
+
+    <section aria-labelledby="r">
+      <h2 id="r">Un rapport qui explique</h2>
+      <p>Chaque problème dit qui est gêné, comment le constater soi-même et comment le corriger. Voici celui d’un petit site d’exemple, volontairement imparfait.</p>
+      <figure><img src="/outils/astro-a11y/example-report.png" width="1280" height="900" loading="lazy" alt="Rapport d’exemple : 2 pages analysées, 2 problèmes critiques, 5 majeurs. Le premier, un champ de formulaire sans étiquette, est relié au critère RGAA 11.1." /><figcaption><a href="/outils/astro-a11y/example-report.html">Ouvrir le rapport d’exemple complet</a></figcaption></figure>
+    </section>
+
+    <section aria-labelledby="v">
+      <h2 id="v">Ce qu’il vérifie</h2>
+      <dl>
+        <div><dt>87 règles reliées au RGAA 4.1.2</dt><dd>Images, couleurs, liens, formulaires, structure, navigation.</dd></div>
+        <div><dt>Le parcours au clavier</dt><dd>Pièges, repère visuel invisible, lien d’évitement cassé.</dd></div>
+        <div><dt>Les nouveaux problèmes seulement</dt><dd>Une liste de départ met de côté l’existant : seul ce qui s’ajoute bloque la mise en ligne.</dd></div>
+        <div><dt>Vos pull requests</dt><dd>Une GitHub Action publie le résultat en commentaire.</dd></div>
+      </dl>
+      <p class="rappel"><strong>Un garde-fou, pas un certificat.</strong> Un contrôle automatique ne remplace ni un audit humain, ni l’avis des personnes concernées. Nous l’utilisons sur ce site, et nous publions <a href="/accessibilite/suivi/">ce qu’il nous reste à corriger</a>.</p>
+    </section>
+
+    <section aria-labelledby="s"><h2 id="s">Documentation et code</h2>
+      <p><a href={`${depot}/blob/main/README.fr.md`}>Documentation en français</a> · <a href="https://www.npmjs.com/package/@astro-a11y/astro-integration">Intégration sur npm</a> · <a href="https://www.npmjs.com/package/astro-a11y">Ligne de commande sur npm</a> · <a href={`${depot}/issues`}>Signaler un problème</a></p></section>
+  </div>
+</SiteLayout>
+<style>
+  .actions a { gap: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.8rem; }
+  .aa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4rem; padding: 1rem 0; }
+  .aa > * { min-width: 0; margin: 0; }
+  section { scroll-margin-top: 110px; }
+  h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; }
+  h3 { margin: 0 0 .7rem; font-size: 1.1rem; }
+  p, dd { max-width: 68ch; color: var(--text-muted); line-height: 1.75; }
+  dt, p strong { color: var(--text-main); font-weight: 700; }
+  .aa .aiguillage, .rappel { max-width: none; padding: 18px 24px; border-radius: 16px; background: color-mix(in srgb, var(--brand-green) 10%, var(--bg-card)); }
+  .rappel { margin: 2rem 0 0; background: color-mix(in srgb, var(--brand-orange) 12%, var(--bg-card)); }
+  ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin: 0 0 1.4rem; padding-left: 1.4rem; }
+  ol li::marker { color: var(--brand-green); font-weight: 700; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: .92em; overflow-wrap: anywhere; }
+  pre { margin: 0; padding: 18px 20px; overflow-x: auto; border-radius: 12px; background: #0b1120; color: #e2e8f0; font-size: .9rem; line-height: 1.7; }
+  pre code { overflow-wrap: normal; }
+  pre:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  figure { margin: 1.4rem 0 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--border-color); border-radius: 16px; }
+  figcaption { margin-top: .8rem; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; margin: 0; }
+  dd { margin: .3rem 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 760px) { .aa { gap: 3rem; } dl { grid-template-columns: minmax(0, 1fr); } }
+</style>

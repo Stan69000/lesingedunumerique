@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="generator" content="astro-a11y-report">
+<title>Rapport astro-a11y</title>
+<style>
+body { font-family: Inter, system-ui, sans-serif; margin: 0; background: #f5f7fb; color: #172033; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 60px; }
+header, .kpis, .card { background: #fff; border: 1px solid #dde5f0; border-radius: 16px; }
+header { padding: 20px; margin-bottom: 18px; }
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 12px; padding: 16px; margin-bottom: 18px; }
+.kpi { background: #f8fafc; border-radius: 12px; padding: 12px; }
+.kpi .value { font-size: 28px; font-weight: 700; }
+.grid { display: grid; gap: 14px; }
+.card { padding: 18px; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.badge-critical { background: #ffe4e6; color: #9f1239; }
+.badge-major { background: #fff7ed; color: #9a3412; }
+.badge-minor { background: #eff6ff; color: #1d4ed8; }
+.badge-info { background: #ecfeff; color: #155e75; }
+.badge-new { background: #172033; color: #ffffff; }
+.example { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; }
+.node { border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 12px; }
+details summary { cursor: pointer; font-weight: 600; }
+a { color: #1d4ed8; }
+.criteria { margin-bottom: 18px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+tbody th { font-weight: 400; }
+.criterion { font-weight: 700; }
+.outcome-failed td:nth-child(3) { color: #9f1239; font-weight: 700; }
+.outcome-review td:nth-child(3) { color: #9a3412; }
+.note { color: #475569; font-size: 14px; }
+.intro { background: #eef6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 14px 18px; }
+.lesson dt { font-weight: 700; margin-top: 10px; }
+.lesson dd { margin: 4px 0 0; }
+.criterion-line { color: #334155; }
+.good { margin-top: 18px; border-color: #bbf7d0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(120px, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Rapport astro-a11y</h1>
+    <p><strong>Cible:</strong> ./dist</p>
+    <p><strong>Mode:</strong> learning · <strong>Généré le:</strong> 2026-12-27T17:04:35.327Z</p>
+    
+  </header>
+
+  <section class="kpis" aria-labelledby="summary-heading">
+    <h2 id="summary-heading" class="sr-only">Synthèse</h2>
+    <div class="kpi"><div class="value">2</div><div>Pages analysées</div></div>
+    <div class="kpi"><div class="value">2</div><div>Critique</div></div>
+    <div class="kpi"><div class="value">5</div><div>Majeur</div></div>
+    <div class="kpi"><div class="value">0</div><div>Mineur</div></div>
+    <div class="kpi"><div class="value">0</div><div>Info</div></div>
+  </section>
+
+  <p class="intro">Mode pédagogique : les problèmes sont regroupés par sujet et expliqués simplement. Commencez par les critiques, puis essayez chaque problème vous-même : c’est la meilleure façon de le comprendre.</p>
+  <section class="grid" aria-labelledby="fix-heading">
+    <h2 id="fix-heading">À corriger</h2>
+    
+    <article class="card lesson">
+      <div class="badge badge-critical">CRITIQUE</div>
+      <h3>1. Champ de formulaire sans étiquette</h3>
+      <p class="criterion-line">RGAA <strong>11.1</strong> — Chaque champ de formulaire a-t-il une étiquette ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Le lecteur d’écran annonce « zone de saisie » sans dire quoi saisir.</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes aveugles qui utilisent un lecteur d’écran</li><li>Personnes qui pilotent leur ordinateur à la voix</li><li>Personnes avec des troubles de l’attention ou cognitifs</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Cliquez sur le texte à côté du champ : si le curseur ne va pas dans le champ, l’étiquette n’est pas reliée.</dd>
+        <dt>Correction</dt><dd>Relier chaque champ à une étiquette &lt;label for=&quot;…&quot;&gt; visible.</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>&lt;input id=&quot;email&quot; type=&quot;email&quot;&gt;</pre></div>
+        <div><strong>Après</strong><pre>&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;&lt;input id=&quot;email&quot; type=&quot;email&quot;&gt;</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/contact/ — <code>input</code></li></ul>
+      </details>
+    </article>
+    <article class="card lesson">
+      <div class="badge badge-critical">CRITIQUE</div>
+      <h3>2. Bouton sans intitulé</h3>
+      <p class="criterion-line">RGAA <strong>11.9</strong> — Dans chaque formulaire, l’intitulé de chaque bouton est-il pertinent (hors cas particuliers) ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Le lecteur d’écran annonce « bouton » sans dire ce qu’il fait.</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes aveugles qui utilisent un lecteur d’écran</li><li>Personnes qui pilotent leur ordinateur à la voix</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Activez le lecteur d’écran de votre appareil (VoiceOver : Cmd+F5 sur Mac ; NVDA, gratuit, sous Windows) et écoutez l’élément.</dd>
+        <dt>Correction</dt><dd>Ajouter un texte visible, ou un aria-label pour un bouton-icône.</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>&lt;button&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;</pre></div>
+        <div><strong>Après</strong><pre>&lt;button aria-label=&quot;Close dialog&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/ — <code>button</code></li></ul>
+      </details>
+    </article>
+    <article class="card lesson">
+      <div class="badge badge-major">MAJEUR</div>
+      <h3>3. Page sans titre</h3>
+      <p class="criterion-line">RGAA <strong>8.5</strong> — Chaque page web a-t-elle un titre de page ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Le titre est la première chose annoncée : sans lui, on ne sait pas où l’on est.</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes aveugles qui utilisent un lecteur d’écran</li><li>Personnes avec des troubles de l’attention ou cognitifs</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Ouvrez plusieurs onglets : savez-vous lequel correspond à cette page ?</dd>
+        <dt>Correction</dt><dd>Donner à chaque page un &lt;title&gt; qui la décrit.</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>&lt;title&gt;&lt;/title&gt;</pre></div>
+        <div><strong>Après</strong><pre>&lt;title&gt;Contact – Example Company&lt;/title&gt;</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/contact/ — <code>html</code></li></ul>
+      </details>
+    </article>
+    <article class="card lesson">
+      <div class="badge badge-major">MAJEUR</div>
+      <h3>4. Langue de la page absente</h3>
+      <p class="criterion-line">RGAA <strong>8.3</strong> — Dans chaque page web, la langue par défaut est-elle présente ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Sans langue, la synthèse vocale lit le français avec un accent anglais.</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes aveugles qui utilisent un lecteur d’écran</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Écoutez la page avec un lecteur d’écran : le français est-il lu avec un accent anglais ?</dd>
+        <dt>Correction</dt><dd>Ajouter lang=&quot;fr&quot; sur la balise &lt;html&gt;.</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>&lt;html&gt;</pre></div>
+        <div><strong>Après</strong><pre>&lt;html lang=&quot;fr&quot;&gt;</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/contact/ — <code>html</code></li></ul>
+      </details>
+    </article>
+    <article class="card lesson">
+      <div class="badge badge-major">MAJEUR</div>
+      <h3>5. Contraste de couleur insuffisant</h3>
+      <p class="criterion-line">RGAA <strong>3.2</strong> — Dans chaque page web, le contraste entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Un texte peu contrasté est difficile à lire, en particulier pour les personnes malvoyantes ou en plein soleil.</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes malvoyantes</li><li>Tout le monde, sur téléphone ou en plein soleil</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Lisez la page sur votre téléphone en extérieur, ou baissez la luminosité de l’écran.</dd>
+        <dt>Correction</dt><dd>Atteindre un rapport de contraste d’au moins 4,5:1 (3:1 pour les grands textes).</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>.muted { color: #777; background: #888; }</pre></div>
+        <div><strong>Après</strong><pre>.muted { color: #1f2937; background: #ffffff; }</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/ — <code>p</code></li></ul>
+      </details>
+    </article>
+    <article class="card lesson">
+      <div class="badge badge-major">MAJEUR</div>
+      <h3>6. Cadre sans titre</h3>
+      <p class="criterion-line">RGAA <strong>2.1</strong> — Chaque cadre a-t-il un titre de cadre ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Sans titre, impossible de savoir ce que contient le cadre (vidéo, carte, formulaire…).</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes aveugles qui utilisent un lecteur d’écran</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Activez le lecteur d’écran de votre appareil (VoiceOver : Cmd+F5 sur Mac ; NVDA, gratuit, sous Windows) et écoutez l’élément.</dd>
+        <dt>Correction</dt><dd>Ajouter à l’iframe un attribut title court et explicite.</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>&lt;iframe src=&quot;https://example.com/embed&quot;&gt;&lt;/iframe&gt;</pre></div>
+        <div><strong>Après</strong><pre>&lt;iframe src=&quot;https://example.com/embed&quot; title=&quot;Video player&quot;&gt;&lt;/iframe&gt;</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/ — <code>iframe</code></li></ul>
+      </details>
+    </article>
+    <article class="card lesson">
+      <div class="badge badge-major">MAJEUR</div>
+      <h3>7. Image sans alternative textuelle</h3>
+      <p class="criterion-line">RGAA <strong>1.1</strong> — Chaque image porteuse d’information a-t-elle une alternative textuelle ?</p>
+      <dl>
+        <dt>Pourquoi</dt><dd>Une personne aveugle ne sait pas ce que montre ou apporte l’image.</dd>
+        <dt>Qui est gêné</dt><dd><ul><li>Personnes aveugles qui utilisent un lecteur d’écran</li></ul></dd>
+        <dt>Le constater soi-même</dt><dd>Désactivez les images dans le navigateur (ou écoutez la page avec un lecteur d’écran) : l’information est-elle toujours là ?</dd>
+        <dt>Correction</dt><dd>Ajouter un attribut alt qui transmet l’information, ou alt=&quot;&quot; si l’image est décorative.</dd>
+      </dl>
+      
+      <div class="example">
+        <div><strong>Avant</strong><pre>&lt;img src=&quot;/team.jpg&quot;&gt;</pre></div>
+        <div><strong>Après</strong><pre>&lt;img src=&quot;/team.jpg&quot; alt=&quot;Team gathered in the Lyon office&quot;&gt;</pre></div>
+      </div>
+      <details><summary>Où : 1 page(s), 1 élément(s)</summary>
+        <ul><li>/ — <code>img</code></li></ul>
+      </details>
+    </article>
+  </section>
+  <section class="card good" aria-labelledby="good-heading"><h2 id="good-heading">Ce qui fonctionne déjà (tests automatiques)</h2><ul><li><strong>1.3</strong> Pour chaque image porteuse d’information ayant une alternative textuelle, cette alternative est-elle pertinente (hors cas particuliers) ?</li><li><strong>7.1</strong> Chaque script est-il, si nécessaire, compatible avec les technologies d’assistance ?</li><li><strong>8.4</strong> Pour chaque page web ayant une langue par défaut, le code de langue est-il pertinent ?</li><li><strong>9.1</strong> Dans chaque page web, l’information est-elle structurée par l’utilisation appropriée de titres ?</li><li><strong>9.2</strong> Dans chaque page web, la structure du document est-elle cohérente (hors cas particuliers) ?</li><li><strong>10.4</strong> Dans chaque page web, le texte reste-t-il lisible lorsque la taille des caractères est augmentée jusqu’à 200 %, au moins (hors cas particuliers) ?</li><li><strong>10.7</strong> Dans chaque page web, pour chaque élément recevant le focus, la prise de focus est-elle visible ?</li><li><strong>12.6</strong> Les zones de regroupement de contenus présentes dans plusieurs pages web (zones d’en-tête, de navigation principale, de contenu principal, de pied de page et de moteur de recherche) peuvent-elles être atteintes ou évitées ?</li><li><strong>12.9</strong> Dans chaque page web, la navigation ne doit pas contenir de piège au clavier. Cette règle est-elle respectée ?</li></ul></section>
+  <section class="card" aria-labelledby="review-heading"><h2 id="review-heading">À vérifier à la main</h2><ul><li><strong>12.7</strong> Dans chaque page web, un lien d’évitement ou d’accès rapide à la zone de contenu principal est-il présent (hors cas particuliers) ?</li></ul></section>
+  <p class="note">RGAA 4.1.2. Tests automatiques uniquement : « Aucun problème détecté » ne veut pas dire conforme, la plupart des critères demandent aussi une vérification humaine.</p>
+  
+</main>
+</body>
+</html>

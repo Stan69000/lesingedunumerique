@@ -18,7 +18,7 @@ export const associationProjects = [
   },
   {
     id: 'rgaa-audit', name: 'RGAA Audit', icon: '♿',
-    href: 'https://stan69000.github.io/rgaa-audit/',
+    href: '/outils/rgaa-audit/',
     promise: 'Rendre son site plus accessible',
     description: 'Un outil gratuit et open source de pré-audit pour repérer les premiers problèmes d’accessibilité et comprendre où agir.',
     note: 'Un point de départ pour progresser, à compléter par des vérifications humaines.',
@@ -26,7 +26,7 @@ export const associationProjects = [
   },
   {
     id: 'astro-a11y', name: 'astro-a11y', icon: '🛠️',
-    href: 'https://stan69000.github.io/astro-a11y/',
+    href: '/outils/astro-a11y/',
     promise: 'Vérifier l’accessibilité d’un site Astro à chaque mise à jour',
     description: 'Un outil gratuit et open source pour les développeurs. Il analyse les pages d’un site Astro, signale les problèmes d’accessibilité, les relie aux critères du RGAA et explique comment les corriger.',
     note: 'S’ajoute au projet ou se lance en ligne de commande. Comme tout outil automatique, il ne remplace pas une vérification humaine.',
