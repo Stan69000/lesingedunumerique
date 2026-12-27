@@ -1,0 +1,120 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import situations from '../data/fuites-situations.json';
+
+// Conseils tirés des pages officielles citées en bas. À revérifier tous les six
+// mois avec les numéros utiles, puis mettre cette date à jour.
+const reviewDate = '27 décembre 2026';
+---
+
+<SiteLayout
+  title="Mes données ont fuité : que faire ? | Le Singe Du Numérique"
+  description="E-mail, mot de passe, IBAN, pièce d’identité : choisissez ce qui a fuité, Octet vous dit ce que vous risquez et quoi faire, sans jargon ni panique."
+  eyebrow="S’informer"
+  headline="Mes données ont fuité :"
+  accent="que faire ?"
+  intro="Un site vous annonce que vos données ont été volées ? Ce n’est pas votre faute, et il y a des gestes simples à faire. Choisissez ce qui vous ressemble : Octet vous dit quoi vérifier."
+>
+  <p class="fu-meta">Vérifié le {reviewDate}</p>
+
+  <section class="prose-block fu-bloc" id="concerne">
+    <h2>Suis-je concerné&nbsp;?</h2>
+    <ul>
+      <li><strong>Si la fuite présente un risque élevé pour vous</strong>, l’organisme doit en principe vous prévenir directement.</li>
+      <li><strong>Vous avez un doute&nbsp;?</strong> Posez-lui la question. Il est le mieux placé pour vous répondre&nbsp;: la CNIL ne peut pas vous dire si vos données sont dans une fuite.</li>
+      <li><strong>Le message qui vous prévient peut être un faux.</strong> Ne cliquez pas dessus&nbsp;: allez vous-même sur le site de l’organisme, ou appelez-le à son numéro habituel.</li>
+      <li><strong>Des sites proposent de vérifier si vous êtes dans une fuite.</strong> La CNIL déconseille ceux qui disent détenir les données volées.</li>
+    </ul>
+  </section>
+
+  <fieldset class="fu-choix" data-choix hidden>
+    <legend>Qu’est-ce qui a fuité&nbsp;?</legend>
+    <p id="fu-aide">Vous pouvez en cocher plusieurs. Le message de l’organisme le précise, en général.</p>
+    <div class="fu-options">
+      {situations.map((s) => (
+        <label><input type="checkbox" value={s.id} aria-describedby="fu-aide" /> <span>{s.choix}</span></label>
+      ))}
+    </div>
+    <p class="fu-statut" role="status" data-statut></p>
+  </fieldset>
+
+  {situations.map((s) => (
+    <section class="prose-block fu-bloc" id={s.id} data-situation>
+      <h2>{s.titre}</h2>
+      <p>{s.risque}</p>
+      <ol>{s.gestes.map((geste) => <li>{geste}</li>)}</ol>
+      {s.lien && <p class="fu-lien"><a href={s.lien.href}>{s.lien.label}</a></p>}
+    </section>
+  ))}
+
+  <section class="prose-block fu-bloc" id="aide">
+    <h2>Se faire aider, porter plainte</h2>
+    <ul>
+      <li><strong>On s’est servi de vos données&nbsp;?</strong> Gardez les preuves et portez plainte à la police ou à la gendarmerie. <a href="/numeros-utiles/">Qui appeler, selon votre situation</a></li>
+      <li><strong>L’organisme a mal protégé vos données&nbsp;?</strong> Vous pouvez <a href="https://www.cnil.fr/fr/adresser-une-plainte">adresser une plainte à la CNIL</a>.</li>
+      <li><strong>Un proche est peut-être concerné&nbsp;?</strong> Parlez-lui de ces gestes, surtout s’il utilise peu internet.</li>
+    </ul>
+  </section>
+
+  <section class="prose-block fu-bloc fu-sources">
+    <details>
+      <summary>Sources officielles consultées</summary>
+      <ul>
+        <li>Cybermalveillance.gouv.fr&nbsp;: <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/que-faire-en-cas-de-fuite-de-donnees-personnelles">fuite de données personnelles</a>, <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/usurpation-identite-que-faire">usurpation d’identité</a></li>
+        <li>CNIL&nbsp;: <a href="https://www.cnil.fr/fr/conseils-fuite-vol-donnees">fuite ou vol de données</a>, <a href="https://www.cnil.fr/fr/fuite-de-donnees-sur-internet-et-vol-de-votre-iban-comment-vous-proteger-si-vous-etes-concerne">vol de votre IBAN</a></li>
+        <li>Banque de France&nbsp;: <a href="https://www.banque-france.fr/fr/actualites/vous-avez-ete-victime-du-vol-de-vos-donnees-personnelles-la-banque-de-france-vous-aide">vol de données personnelles</a></li>
+        <li>Economie.gouv.fr&nbsp;: <a href="https://www.economie.gouv.fr/particuliers/mes-droits-conso/eviter-les-arnaques/operations-bancaires-distance-comment-vous-proteger-des-fraudes">fraudes aux opérations bancaires</a></li>
+      </ul>
+    </details>
+  </section>
+</SiteLayout>
+
+<script>
+  // Sans JavaScript, toutes les situations restent affichées, à la suite.
+  const choix = document.querySelector<HTMLFieldSetElement>('[data-choix]')!;
+  const cases = Array.from(choix.querySelectorAll<HTMLInputElement>('input'));
+  const blocs = Array.from(document.querySelectorAll<HTMLElement>('[data-situation]'));
+  const statut = choix.querySelector<HTMLElement>('[data-statut]')!;
+
+  const afficher = () => {
+    const coches = cases.filter((c) => c.checked).map((c) => c.value);
+    blocs.forEach((bloc) => { bloc.hidden = coches.length > 0 && !coches.includes(bloc.id); });
+    statut.textContent = coches.length === 0
+      ? 'Toutes les situations sont affichées ci-dessous.'
+      : `${coches.length} situation${coches.length > 1 ? 's' : ''} affichée${coches.length > 1 ? 's' : ''} ci-dessous.`;
+  };
+
+  choix.hidden = false;
+  choix.addEventListener('change', afficher);
+  afficher();
+</script>
+
+<style>
+  .fu-meta { margin: 0 0 1.5rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+  .fu-bloc { margin: 0 0 1.5rem; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .fu-bloc[hidden], .fu-choix[hidden] { display: none; }
+  .fu-bloc h2 { margin-bottom: .5rem; font-size: 1.45rem; line-height: 1.25; }
+  .fu-bloc ol, .fu-bloc ul { margin: .8rem 0 0; padding-left: 1.3rem; }
+  .fu-bloc li { margin: .5rem 0; }
+  .fu-bloc strong { color: var(--text-main); }
+  .fu-lien { margin: 1rem 0 0; }
+
+  .fu-choix { min-width: 0; margin: 0 0 1.5rem; padding: 1.2rem; border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); }
+  .fu-choix legend { float: left; width: 100%; margin: 0 0 .3rem; padding: 0; color: var(--text-main); font-size: 1.25rem; font-weight: 700; }
+  .fu-choix p { clear: both; margin: 0; color: var(--text-muted); }
+  .fu-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; }
+  .fu-options label { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--text-muted); border-radius: 22px; background: var(--bg-body); color: var(--text-main); font-weight: 500; line-height: 1.35; cursor: pointer; }
+  .fu-options label:hover, .fu-options label:has(:checked) { border-color: var(--brand-green); }
+  .fu-options label:has(:checked) { box-shadow: inset 0 0 0 1px var(--brand-green); }
+  .fu-options label:has(:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .fu-options input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--brand-green); }
+  .fu-options input:focus-visible { outline: none; }
+
+  .fu-sources summary { display: flex; align-items: center; min-height: 44px; color: var(--text-main); font-weight: 700; cursor: pointer; }
+  .fu-sources ul { font-size: .92rem; }
+
+  @media print {
+    .fu-choix, .fu-sources { display: none; }
+    .fu-bloc { break-inside: avoid; }
+  }
+</style>

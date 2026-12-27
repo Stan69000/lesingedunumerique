@@ -52,6 +52,7 @@ export async function GET() {
     ...(editions.length ? ['/newsletter/archives/'] : []),
     '/veille-sources/',
     '/numeros-utiles/',
+    '/mes-donnees-ont-fuite/',
     '/plan-du-site/',
     '/accessibilite/',
     '/mentions-legales/',
