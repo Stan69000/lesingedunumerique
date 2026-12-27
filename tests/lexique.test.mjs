@@ -103,3 +103,9 @@ test('inline definitions escape aliases and leave markup as plain text',()=>{
   assert.deepEqual(segments.filter(s=>s.terme).map(s=>s.terme),['C++','noindex']);
   assert.deepEqual(lexiqueSegments('Sans mot défini',[]),[{text:'Sans mot défini'}]);
 });
+
+test('every link to the Signal Clair lexicon starts from an existing word',()=>{
+  const anchors=new Set(all.map(e=>glossaryAnchor(e.terme)));
+  const links=load('lexique-signal-clair');
+  for(const [anchor,slug] of Object.entries(links)){assert.ok(anchors.has(anchor),anchor);assert.match(slug,/^[a-z0-9-]+$/);}
+});
