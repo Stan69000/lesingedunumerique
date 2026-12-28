@@ -9,7 +9,7 @@ pubDate: '2026-08-10'
 saison: 1
 numero: 2
 horsSerie: false
-planche: /bd/la-double-authentification-une-seconde-cle-pour-te-proteger-1798473252614.webp
+planche: /bd/la-double-authentification-une-seconde-cle-pour-te-proteger-1798486497898.webp
 plancheAlt: >-
   Planche verticale en six cases sur la double authentification. Octet, en sweat
   bleu marine marqué OCTET en jaune, montre qu’une seconde vérification peut
@@ -20,8 +20,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2729
 ---
 
 # S01E02 - DOUBLE AUTHENTIFICATION : UNE SECONDE CLÉ POUR TE PROTÉGER !
