@@ -10,8 +10,10 @@ interface Props {
   masquee?: boolean;
   /** Fond coloré, pour se détacher des cartes voisines. */
   accent?: boolean;
+  titre?: string;
+  /** Remplace l'accroche prévue pour l'emplacement. */
+  accroche?: string;
 }
-const { source, masquee = false, accent = false } = Astro.props;
 const ACCROCHES: Record<string, string> = {
   article: 'Cet article vous a aidé ? Octet en choisit d’autres pour vous, une fois par mois.',
   bd: 'Vous aimez les histoires d’Octet ? Retrouvez-en une dans sa lettre, une fois par mois.',
@@ -20,14 +22,19 @@ const ACCROCHES: Record<string, string> = {
   jeu: 'Bravo d’être allé au bout ! Octet propose un nouveau défi dans sa lettre, une fois par mois.',
   asso: 'Suivez la vie de l’association et ses nouvelles ressources, une fois par mois.',
 };
+const {
+  source, masquee = false, accent = false,
+  titre = 'Une petite place pour Octet dans votre boîte mail ?',
+  accroche = ACCROCHES[source],
+} = Astro.props;
 ---
 
 {inscriptionsOuvertes && (
   <section id="lettre" class:list={['lettre-invitation', accent && 'lettre-accent']} aria-labelledby="lettre-titre" data-lettre-invitation hidden={masquee}>
     <img src="/newsletter/octet.png" alt="" width="96" height="96" loading="lazy" decoding="async" />
     <div class="lettre-corps">
-      <h2 id="lettre-titre">Une petite place pour Octet dans votre boîte mail ?</h2>
-      {ACCROCHES[source] && <p>{ACCROCHES[source]}</p>}
+      <h2 id="lettre-titre">{titre}</h2>
+      {accroche && <p>{accroche}</p>}
       <p>Une fois par mois, retrouvez des conseils pratiques, des jeux, des histoires et des ressources gratuites pour mieux comprendre le numérique.</p>
       <p class="lettre-gratuit">Gratuit, sans publicité et sans jargon.</p>
       <LettreFormulaire source={source} />

@@ -4,6 +4,7 @@ import ChansonsLiees from '../../../components/ondes/ChansonsLiees.astro';
 import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuTitle, jeuDescription, enPhrase, libelles, type Jeu } from '../../../lib/jeux';
+import { autreVersion } from '../../../lib/salle-jeux';
 import { siteSettings } from '../../../config/site';
 import { CAISSE } from '../../../lib/hote-caisse.mjs';
 import '../../../styles/jeux.css';
@@ -35,6 +36,9 @@ const themes = libelles(jeu, 'theme').length ? libelles(jeu, 'theme') : jeu.tags
 const publics = libelles(jeu, 'public');
 const formats = libelles(jeu, 'format');
 const [duree] = libelles(jeu, 'duree');
+
+// Deux jeux proches se partagent une borne dans la salle de jeux.
+const autre = autreVersion(jeu.slug);
 
 const bodyHtml = markdownSur(jeu.bodyMd);
 
@@ -90,7 +94,7 @@ const questionsFin = [
     <article class="game-intro-card reveal reveal-0">
       <div class="game-top-row">
         {jeu.ageRange && <p class="game-badge">{jeu.ageRange}</p>}
-        <a href="/sensibilisation/jeux/" class="mini-link">Voir tous les jeux</a>
+        <a href="/sensibilisation/jeux/" class="mini-link">Retour à la salle de jeux</a>
       </div>
       <h2 id="game-title">Jouer pour déclencher la discussion</h2>
       {jeu.description && <p>{jeu.description}</p>}
@@ -115,6 +119,7 @@ const questionsFin = [
           {jeu.live ? 'Animer un atelier connecté' : 'Jouer en groupe'}
         </a>
       </div>
+      {autre && <p class="game-live">Sur le même sujet, autrement : <a href={autre.href}>{autre.nom}</a>.</p>}
       <p class="game-live">
         {jeu.live
           ? 'En atelier, projetez le jeu : chacun vote sur son téléphone avec Octet Live, sans compte ni nom.'

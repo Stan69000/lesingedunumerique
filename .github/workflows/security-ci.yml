@@ -61,6 +61,9 @@ jobs:
       - name: Liens internes et sitemap
         run: npm run test:liens
 
+      - name: La salle de jeux (aucun jeu oublié)
+        run: npm run test:jeux
+
       - name: Les Ondes d’Octet (catalogue, mesure, aucun brouillon en ligne)
         run: npm run test:ondes
 
