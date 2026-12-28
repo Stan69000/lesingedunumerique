@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import LettreInvitation from '../../components/newsletter/LettreInvitation.astro';
+import LettreExemple from '../../components/newsletter/LettreExemple.astro';
 import { inscriptionsOuvertes } from '../../config/newsletter';
 import { editions } from '../../lib/newsletter-editions';
 import { adresseEdition, moisEdition, numero } from '../../lib/newsletter.mjs';
@@ -24,6 +25,7 @@ const dernieres = editions.slice(0, 3);
     </section>
   )}
   <LettreInvitation source="page" />
+  {editions.length === 0 && <LettreExemple />}
 
   <section class="prose-block">
     <h2>Ce que vous y trouverez</h2>

@@ -141,3 +141,16 @@ export function autreVersion(slug: string): { href: string; nom: string } | null
   }
   return null;
 }
+
+const TEINTES: Record<RayonId, string> = { express: '#ff8a5c', grandes: '#ffd166', ensemble: '#5bbcff' };
+const IMAGES_VEDETTES: Record<string, string> = {
+  'la-caisse-fantome': '/jeux/salle/vue-centre.webp',
+  'les-deux-cotes-du-clic': '/jeux/salle/lyon.webp',
+};
+
+/** L'écran d'un jeu tel qu'on le voit dans la salle, pour le choix du jeu en atelier. */
+export function ecranDe(jeu: Jeu): { nomCourt: string; scene: string | null; image: string | null; teinte: string } {
+  const teinte = VEDETTES.includes(jeu.slug) ? '#2dd4bf' : OUTILS.includes(jeu.slug) ? '#8fd3ff' : TEINTES[rayonDe(jeu)];
+  const image = IMAGES_VEDETTES[jeu.slug] ?? jeu.cover;
+  return { nomCourt: court(jeu.name), scene: IMAGES_VEDETTES[jeu.slug] ? null : scenes[jeu.slug] ?? null, image, teinte };
+}

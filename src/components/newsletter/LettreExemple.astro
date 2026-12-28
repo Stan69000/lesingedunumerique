@@ -1,0 +1,70 @@
+---
+// Aperçu de la lettre, composé de contenus déjà publiés sur le site. Affiché
+// seulement tant qu'aucun vrai numéro n'est en ligne.
+import { getPlanches, planchePath } from '../../lib/bd';
+import { lexique } from '../../lib/lexique';
+
+const bd = (await getPlanches()).find((p) => p.id === 'mots-de-passe-les-bons-reflexes');
+const mot = lexique.find((e) => e.terme.toLowerCase().startsWith('hameçonnage'));
+---
+
+<section class="exemple" aria-labelledby="exemple-titre">
+  <h2 id="exemple-titre">À quoi ressemble la lettre ?</h2>
+  <p class="exemple-intro">Un exemple, avec des contenus déjà en ligne. Le premier numéro arrive bientôt.</p>
+  <div class="exemple-mail">
+    <div class="exemple-entete">
+      <img src="/newsletter/octet.png" alt="" width="56" height="56" loading="lazy" decoding="async" />
+      <p><strong>La Lettre d’Octet</strong><br />Un peu de numérique, beaucoup de bon sens.</p>
+      <span class="exemple-badge">Exemple</span>
+    </div>
+    <div class="exemple-colonnes">
+      <div>
+        <p class="exemple-rubrique">Le sujet du moment</p>
+        <h3>Un colis vous attend… vraiment ?</h3>
+        <p>Un SMS annonce un colis bloqué et demande un petit paiement. Quand on attend une livraison, il est facile de s’y laisser prendre.</p>
+        <div class="exemple-reflexe">
+          <p class="exemple-rubrique">Le réflexe à adopter</p>
+          <p>N’ouvrez pas le lien. Suivez votre colis depuis l’application ou le site du transporteur, que vous ouvrez vous-même.</p>
+        </div>
+        {mot && (
+          <>
+            <p class="exemple-rubrique">Le mot du mois</p>
+            <h3>{mot.terme}</h3>
+            <p>{mot.definition}</p>
+          </>
+        )}
+      </div>
+      {bd?.data.planche && (
+        <div class="exemple-bd">
+          <p class="exemple-rubrique">La BD à découvrir</p>
+          <h3><a href={planchePath(bd)}>{bd.data.title}</a></h3>
+          <img src={bd.data.planche} alt="" width={bd.data.plancheWidth} height={bd.data.plancheHeight} loading="lazy" decoding="async" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .exemple h2 { margin: 0 0 .4rem; font-size: 1.6rem; }
+  .exemple-intro { margin: 0 0 1rem; color: var(--text-muted); }
+  .exemple-mail { --link-color: #0f766e; overflow: hidden; border: 1px solid var(--border-color); border-radius: 20px; background: #fff; color: #1e293b; }
+  .exemple-entete { display: flex; align-items: center; gap: 16px; padding: 16px 24px; background: #0f766e; color: #fff; }
+  .exemple-entete img { border-radius: 50%; }
+  .exemple-entete p { margin: 0; line-height: 1.45; }
+  .exemple-entete strong { font-size: 1.2rem; }
+  .exemple-badge { margin-left: auto; padding: 4px 12px; border-radius: 6px; background: #ffd166; color: #12203a; font-weight: 700; }
+  .exemple-colonnes { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; padding: 26px 28px 30px; }
+  .exemple-colonnes p { margin: 0 0 1rem; line-height: 1.65; }
+  .exemple-colonnes h3 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.3; color: #12203a; }
+  .exemple-colonnes .exemple-rubrique { margin-bottom: .25rem; color: #b03a06; font-size: .92rem; font-weight: 700; }
+  .exemple-reflexe { margin: 0 0 1.4rem; padding: 16px 18px; border-left: 5px solid #0f766e; border-radius: 10px; background: #e6f5f2; }
+  .exemple-reflexe p:last-child { margin: 0; }
+  .exemple-bd img { display: block; width: 100%; height: 340px; border: 1px solid #cbd5e1; border-radius: 12px; object-fit: cover; object-position: top; }
+  @media (max-width: 720px) {
+    .exemple-colonnes { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 18px; }
+    .exemple-entete { flex-wrap: wrap; padding: 14px 18px; gap: 10px 12px; }
+    .exemple-entete p { flex: 1; }
+    .exemple-badge { order: -1; flex-basis: auto; margin: 0 100% 0 0; }
+  }
+</style>

@@ -146,16 +146,19 @@ if (hasMissingInoreaderAuthWarning) {
 const urgentActions = [
   {
     href: 'https://www.17cyber.gouv.fr/',
+    icone: '💬', teinte: '#2dd4bf',
     title: 'Obtenir de l’aide tout de suite',
     text: '17Cyber : un policier ou un gendarme vous répond en ligne, 24 h/24.',
   },
   {
     href: 'https://www.cybermalveillance.gouv.fr/signalement',
+    icone: '🚨', teinte: '#ff8a5c',
     title: 'Signaler une arnaque',
     text: 'Cybermalveillance.gouv.fr : un diagnostic et des conseils selon votre situation.',
   },
   {
     href: 'https://www.internet-signalement.gouv.fr/PharosS1/',
+    icone: '🚩', teinte: '#ffd166',
     title: 'Signaler un contenu illégal',
     text: 'PHAROS : le portail officiel pour signaler un contenu illicite en ligne.',
   },
@@ -183,15 +186,19 @@ function isFranceArticle(article) {
 <SiteLayout
   title={pageTitle}
   description={pageDescription}
-  eyebrow="La veille du Singe"
-  headline="Alertes arnaques"
-  accent="et fuites de données"
-  intro={`Les arnaques changent souvent de visage : faux colis, faux conseiller bancaire, faux message des impôts… Et quand un site se fait voler ses données, ses clients ne le savent pas toujours.
-
-Ici, le Singe Du Numérique rassemble ces alertes pour que chacun puisse les repérer à temps, sans jargon et sans jugement. Savoir, c’est déjà se protéger… et protéger les autres.
-La page se met à jour automatiquement plusieurs fois par jour.`}
+  headline="Alertes arnaques et fuites de données"
   showShare={false}
 >
+  <div slot="bandeau" class="veille-entete">
+    <div>
+      <p class="veille-surtitre">La veille du Singe</p>
+      <h1>Alertes arnaques <span>et fuites de données</span></h1>
+      <p>Les arnaques changent souvent de visage&nbsp;: faux colis, faux conseiller bancaire, faux message des impôts… Et quand un site se fait voler ses données, ses clients ne le savent pas toujours.</p>
+      <p>Ici, le Singe Du Numérique rassemble ces alertes pour que chacun puisse les repérer à temps, sans jargon et sans jugement. Savoir, c’est déjà se protéger… et protéger les autres.</p>
+      <p>La page se met à jour automatiquement plusieurs fois par jour.</p>
+    </div>
+    <img src="/jeux/salle/octet.webp" alt="" decoding="async" />
+  </div>
   <script type="application/ld+json" set:html={jsonLd(structuredData)} />
   <section id="actions-rapides" class="action-strip" aria-labelledby="actions-title">
     <h2 id="actions-title">Un doute ou déjà victime ? Les bons contacts</h2>
@@ -199,6 +206,7 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
       {urgentActions.map((action) => (
         <li>
           <a href={action.href} target="_blank" rel="noopener noreferrer nofollow">
+            <span class="action-icone" style={`background: ${action.teinte}`} aria-hidden="true">{action.icone}</span>
             <strong>{action.title}</strong>
             <span>{action.text}</span>
             <span class="new-tab-note">(nouvel onglet)</span>
@@ -215,40 +223,8 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
 
   {latestBrief && <BriefCard brief={latestBrief} />}
 
-  <section class="veille-guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">Comment se servir de cette veille</h2>
-    <p>
-      <strong>Ce que vous trouvez ici.</strong>
-      {parSignalClair ? (
-        <Fragment>
-          Les arnaques du moment, rassemblées par <a href={SIGNAL_CLAIR}>Le Signal Clair</a>, le fil d’actualité de
-          l’association&nbsp;: chaque carte ouvre sa page, avec les articles d’origine. Plus bas, les fuites de données
-          signalées par d’autres sites
-        </Fragment>
-      ) : (
-        <Fragment>
-          Des alertes sur les arnaques et les fuites de données, publiées récemment par d’autres sites&nbsp;: médias,
-          organismes officiels, sites spécialisés. Chaque carte renvoie vers l’article d’origine
-        </Fragment>
-      )}
-      (<a href="/veille-sources/">voir nos sources</a>). La sélection est automatique.
-    </p>
-    <p>
-      <strong>Pour qui.</strong> Pour tout le monde, sans connaissance technique&nbsp;: vous vous demandez si un message
-      reçu ressemble à une arnaque connue, vous êtes client d’un site touché par une fuite, ou vous aidez un proche à
-      garder les bons réflexes.
-    </p>
-    <p>
-      <strong>Comment s’en servir.</strong> Parcourez les titres, ou cherchez un mot avec «&nbsp;Filtrer les
-      alertes&nbsp;» (une banque, un transporteur, un site dont vous êtes client). Si une alerte vous concerne, lisez la
-      source, puis prenez le temps de vérifier par un autre moyen, en contactant vous-même l’organisme. Chaque
-      dimanche, le décryptage d’Octet, relu par l’association avant publication, fait le point sur les arnaques de la
-      semaine.
-    </p>
-  </section>
-
   <details class="veille-controls" data-warnings={publicWarnings.join(' | ') || undefined}>
-    <summary>Filtrer les alertes</summary>
+    <summary><span aria-hidden="true">🔎</span> Filtrer les alertes</summary>
     <div class="controls-card">
       <div class="filters-grid">
         <label class="field-group" for="veille-search">
@@ -301,7 +277,7 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
         </p>
         {section.key === 'failles' && (
           <p class="section-alert">
-            Client de ce site ? Vos infos peuvent fuiter ailleurs.
+            Client de ce site ? Vos infos peuvent fuiter ailleurs.{' '}
             <a href="/mes-donnees-ont-fuite/">Voyez quoi faire selon ce qui a fuité</a>.
             Changez vos mots de passe (surtout s’ils sont réutilisés) et utilisez-en un différent par service, avec
             une <a href="/blog/activer-la-2fa-sur-vos-comptes/">double sécurité</a>.
@@ -378,6 +354,43 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
       );
     })
   }
+
+  <section class="veille-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Comment se servir de cette veille</h2>
+    <div class="guide-colonnes">
+    <p>
+      <span class="guide-icone" aria-hidden="true">📰</span>
+      <strong>Ce que vous trouvez ici.</strong>
+      {parSignalClair ? (
+        <Fragment>
+          Les arnaques du moment, rassemblées par <a href={SIGNAL_CLAIR}>Le Signal Clair</a>, le fil d’actualité de
+          l’association&nbsp;: chaque carte ouvre sa page, avec les articles d’origine. S’y ajoutent les fuites de données
+          signalées par d’autres sites
+        </Fragment>
+      ) : (
+        <Fragment>
+          Des alertes sur les arnaques et les fuites de données, publiées récemment par d’autres sites&nbsp;: médias,
+          organismes officiels, sites spécialisés. Chaque carte renvoie vers l’article d’origine
+        </Fragment>
+      )}
+      (<a href="/veille-sources/">voir nos sources</a>). La sélection est automatique.
+    </p>
+    <p>
+      <span class="guide-icone" aria-hidden="true">👥</span>
+      <strong>Pour qui.</strong> Pour tout le monde, sans connaissance technique&nbsp;: vous vous demandez si un message
+      reçu ressemble à une arnaque connue, vous êtes client d’un site touché par une fuite, ou vous aidez un proche à
+      garder les bons réflexes.
+    </p>
+    <p>
+      <span class="guide-icone" aria-hidden="true">🔎</span>
+      <strong>Comment s’en servir.</strong> Parcourez les titres, ou cherchez un mot avec «&nbsp;Filtrer les
+      alertes&nbsp;» (une banque, un transporteur, un site dont vous êtes client). Si une alerte vous concerne, lisez la
+      source, puis prenez le temps de vérifier par un autre moyen, en contactant vous-même l’organisme. Chaque
+      dimanche, le décryptage d’Octet, relu par l’association avant publication, fait le point sur les arnaques de la
+      semaine.
+    </p>
+    </div>
+  </section>
 
   <ALire
     id="fond-title"
@@ -539,28 +552,19 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
 </SiteLayout>
 
 <style>
-  :global(.hero-section .hero-content) {
-    width: min(100%, 1320px);
-    text-align: left;
-  }
-
-  :global(.hero-section .hero-title) {
-    max-width: 100%;
-  }
-
-  :global(.hero-section .hero-desc) {
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    white-space: pre-line;
-    line-height: 1.65;
-  }
+  .veille-entete { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 48px; padding: 32px 0 0; }
+  .veille-entete img { display: block; width: auto; height: 300px; }
+  .veille-entete h1 { margin: 0 0 1rem; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .veille-entete h1 span, .veille-entete .veille-surtitre { color: var(--brand-green); }
+  .veille-entete .veille-surtitre { margin-bottom: 0.5rem; font-weight: 700; }
+  .veille-entete p { max-width: 68ch; margin: 0 0 0.7rem; color: var(--text-muted); line-height: 1.6; }
 
   .veille-controls {
     margin-bottom: 2rem;
   }
 
   .veille-controls summary {
+    gap: 0.5rem;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -579,10 +583,10 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
     margin-bottom: 0.75rem;
   }
 
-  .veille-guide {
-    margin: 0 0 1.75rem;
-    max-width: 75ch;
-  }
+  .veille-guide { margin: 2.5rem 0 1.75rem; }
+  .guide-colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .guide-icone { display: block; margin-bottom: 0.5rem; font-size: 2rem; line-height: 1; }
+  .guide-colonnes strong { display: block; margin-bottom: 0.25rem; }
 
   .veille-guide h2 {
     margin: 0 0 0.6rem;
@@ -723,16 +727,8 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
     height: 16px;
   }
 
-  .action-strip {
-    scroll-margin-top: 100px;
-    margin: 1.25rem 0 1.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 1rem;
-    background: color-mix(in srgb, var(--bg-card) 88%, transparent);
-    display: grid;
-    gap: 0.8rem;
-  }
+  .action-strip { scroll-margin-top: 100px; display: grid; gap: 1.1rem; margin: 0 0 1.75rem; padding: 1.5rem; border-radius: 20px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .action-strip-grid .action-icone { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 0.4rem; border-radius: 14px; font-size: 1.7rem; line-height: 1; }
 
   .action-strip h2 {
     margin: 0;
@@ -787,21 +783,10 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
     position: relative;
   }
 
-  .action-phones {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.6rem;
-    color: var(--text-muted);
-  }
+  .action-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem; margin: 0; padding: 0; list-style: none; color: var(--text-muted); }
 
-  .action-phones li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.5rem;
-  }
+  .action-phones li { display: grid; align-content: start; gap: 0.15rem; padding: 0 1rem; }
+  .action-phones li > a, .action-phones li > strong { font-size: 1.35rem; }
 
   .action-phones a,
   .action-phones strong {
@@ -916,12 +901,23 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
 
   .veille-card {
     border: 1px solid var(--border-color);
+    border-top: 5px solid var(--section-accent);
+    grid-template-rows: auto;
     border-radius: 16px;
     padding: 1rem;
     background: var(--bg-card);
     display: grid;
     gap: 0.8rem;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  }
+
+  .veille-card:has(> p),
+  .veille-card:has(> ul) {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .veille-card:not(:has(> p, > ul)) {
+    grid-template-rows: 1fr auto;
   }
 
   .veille-card[hidden] {
@@ -974,6 +970,7 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
   }
 
   .card-actions {
+    align-self: end;
     display: flex;
     justify-content: flex-end;
   }
@@ -1032,10 +1029,12 @@ La page se met à jour automatiquement plusieurs fois par jour.`}
   }
 
   @media (max-width: 768px) {
-    :global(.hero-section .hero-content) {
-      width: 100%;
-      text-align: left;
-    }
+    .veille-entete { grid-template-columns: minmax(0, 1fr); padding-top: 20px; }
+    .veille-entete img { order: -1; height: 120px; }
+    .action-strip { padding: 1.1rem; }
+    .action-strip-grid a { grid-template-columns: 52px minmax(0, 1fr); column-gap: 0.9rem; }
+    .action-strip-grid .action-icone { grid-row: 1 / span 2; margin: 0; }
+    .guide-colonnes { grid-template-columns: minmax(0, 1fr); }
 
     .filters-grid {
       grid-template-columns: 1fr;
