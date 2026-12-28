@@ -23,16 +23,15 @@ const schema = {
   eyebrow="Comprendre, à votre rythme"
   headline="Le lexique"
   accent="d’Octet"
-  intro="Un SMS de livraison douteux, des photos qui disparaissent, une appli trop curieuse… Octet part de votre quotidien pour mettre des mots sur ce qui se passe. De MCP aux faux colis, des titres HTML au clavier : piochez les mots qui vous sont utiles, sans avoir à tout connaître."
+  intro="Un SMS de livraison douteux, des photos qui disparaissent, une appli trop curieuse… Octet part de votre quotidien pour mettre des mots sur ce qui se passe. Piochez les mots qui vous sont utiles, sans avoir à tout connaître."
 >
   <script type="application/ld+json" set:html={jsonLd(schema)} />
 
-  <aside class="octet-intro"><strong>🐒 « Les mots compliqués, on les débrouille ensemble. »</strong><p>Pour chaque mot : une explication, une situation qui vous parle et un réflexe à emporter. Vous pouvez aussi chercher « colis », « photos » ou « association ».</p></aside>
+  <aside class="octet-intro"><strong>🐒 « Les mots compliqués, on les débrouille ensemble. »</strong><p>La page s’ouvre sur les mots essentiels : une explication, une situation qui vous parle et un réflexe à emporter. Cherchez « colis », « photos » ou « association » pour fouiller tout le lexique, ou affichez <a href="/lexique/?univers=tous">tous les mots</a>.</p></aside>
 
-  <aside class="octet-intro"><strong>🐒 Choisissez les mots dont vous avez besoin.</strong><p>Un seul lexique, plusieurs portes d’entrée : <a href="/lexique/?univers=numerique">numérique au quotidien</a>, <a href="/lexique/?univers=seo">SEO et GEO</a> <a href="/lexique/?univers=accessibilite">accessibilité et RGAA</a>, <a href="/lexique/?univers=arnaques">arnaques et manipulation</a> ou <a href="/lexique/?univers=jargon">IA et jargon technique</a>. Les filtres se combinent avec la recherche et les thèmes. Un mot peut appartenir à plusieurs univers sans être dupliqué.</p></aside>
-  <aside class="octet-intro"><strong>Comprendre les arnaques sans culpabiliser.</strong><p>Les situations décrites aident à repérer des signaux, pas à diagnostiquer avec certitude chaque message. Certains intitulés de manipulation sont pédagogiques : une urgence ou une demande de confidentialité ne prouvent pas seules une fraude. Si cela vous arrive, <a href="https://17cyber.gouv.fr/">17Cyber peut vous orienter</a>. Les fiches renvoient aux conseils officiels adaptés.</p></aside>
-  <LexiqueExplorer entries={lexique} searchPlaceholder="Un mot ou une situation : MCP, faux colis, code SMS, H1…" />
+  <LexiqueExplorer entries={lexique} searchPlaceholder="Un mot ou une situation : faux colis, code SMS, photos…" />
 
+  <aside class="lexique-sources"><h2>Une arnaque vous arrive ?</h2><p>Les situations décrites aident à repérer des signaux, pas à juger chaque message avec certitude. Si cela vous arrive, vous n’y êtes pour rien : <a href="/numeros-utiles/">voici qui peut vous aider</a>.</p></aside>
   <aside class="lexique-sources"><h2>Pour aller à la source</h2><p>Octet explique avec ses mots. Pour approfondir : <a href="https://www.cnil.fr/fr/definition">le vocabulaire de la CNIL</a> (vie privée et IA), <a href="https://www.cnil.fr/fr/definition/cookie">sa définition des cookies</a> et <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/10-mesures-essentielles-assurer-securite-numerique">les conseils de Cybermalveillance.gouv.fr</a> (comptes, sauvegardes et sécurité). Pour l’accessibilité : <a href="https://accessibilite.numerique.gouv.fr/">le RGAA officiel</a> et <a href="https://www.w3.org/WAI/">les ressources W3C WAI</a>. Les démarches et les services évoluent : les pages officielles restent le point de référence.</p></aside>
 
 </SiteLayout>

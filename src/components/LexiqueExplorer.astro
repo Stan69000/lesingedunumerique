@@ -11,6 +11,7 @@ const ancre = (terme: string) =>
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+import essentiels from '../data/lexique-essentiels.json';
 const domains = [...new Set(entrees.flatMap(domainsFor))];
 const themes = [...new Set(entrees.map((entree) => entree.theme))].sort((a, b) => a.localeCompare(b, 'fr'));
 const lettres = [...new Set(entrees.map((entree) => entree.terme[0].toUpperCase()))];
@@ -22,10 +23,10 @@ const premiereDeLaLettre = new Set(
     <label for="lexique-search">Chercher un mot</label>
     <input id="lexique-search" type="search" placeholder={searchPlaceholder} autocomplete="off" />
     <label for="lexique-domain">Choisir un univers</label>
-    <select id="lexique-domain"><option value="">Tous les univers</option>{Object.entries(domainLabels).filter(([key])=>domains.includes(key)).map(([key,label])=><option value={key}>{label}</option>)}</select>
+    <select id="lexique-domain"><option value="essentiels">Les mots essentiels</option><option value="" selected>Tous les univers</option>{Object.entries(domainLabels).filter(([key])=>domains.includes(key)).map(([key,label])=><option value={key}>{label}</option>)}</select>
     <label for="lexique-theme">Explorer un thème</label>
     <select id="lexique-theme"><option value="">Tous les thèmes</option>{themes.map((theme) => <option value={theme}>{theme}</option>)}</select>
-    <button id="lexique-reset" type="button" hidden>Tout afficher</button>
+    <button id="lexique-reset" type="button" hidden>Afficher les {entrees.length} mots</button>
     <nav aria-label="Aller à une lettre">
       <ul class="lexique-letters">
         {lettres.map((lettre) => <li><a data-letter={lettre} href={`#lettre-${lettre}`}>{lettre}</a></li>)}
@@ -39,7 +40,7 @@ const premiereDeLaLettre = new Set(
       <div
         class="lexique-entry"
         id={ancre(entree.terme)}
-        data-domain={domainsFor(entree).join(' ')}
+        data-domain={[...domainsFor(entree), ...(essentiels.includes(entree.terme) ? ['essentiels'] : [])].join(' ')}
         data-theme={entree.theme}
         data-search={[entree.terme, ...(entree.aussi ?? []), ...(entree.recherches ?? []), entree.definition, entree.situation, entree.reflexe, entree.theme].join(' ')}
       >
@@ -74,6 +75,8 @@ const premiereDeLaLettre = new Set(
     const entries = Array.from(document.querySelectorAll<HTMLElement>('.lexique-entry'));
     const status = document.getElementById('lexique-status');
     const empty = document.getElementById('lexique-empty');
+    // Une recherche porte sur tout le lexique, même quand seuls les mots essentiels sont affichés.
+    const dansUnivers = (entry: HTMLElement, query: string) => !domain.value || (domain.value === 'essentiels' && !!query) || entry.dataset.domain?.split(' ').includes(domain.value);
     const normalize = (value) =>
       (value || '')
         .normalize('NFD')
@@ -85,11 +88,11 @@ const premiereDeLaLettre = new Set(
       const query = normalize(input.value);
       let visible = 0;
       entries.forEach((entry) => {
-        const match = (!domain.value || entry.dataset.domain?.split(' ').includes(domain.value)) && (!theme.value || entry.getAttribute('data-theme') === theme.value) && (!query || query.split(/\s+/).every((word) => normalize(entry.getAttribute('data-search')).includes(word)));
+        const match = dansUnivers(entry, query) && (!theme.value || entry.getAttribute('data-theme') === theme.value) && (!query || query.split(/\s+/).every((word) => normalize(entry.getAttribute('data-search')).includes(word)));
         entry.hidden = !match;
         if (match) visible += 1;
       });
-      if (status) status.textContent = `${visible} mot${visible > 1 ? 's' : ''} ${query ? 'trouvé' : 'expliqué'}${visible > 1 ? 's' : ''}`;
+      if (status) status.textContent = `${visible} mot${visible > 1 ? 's' : ''} ${query ? 'trouvé' : 'expliqué'}${visible > 1 ? 's' : ''}${domain.value === 'essentiels' && !query ? `, sur ${entries.length}` : ''}`;
       if (empty) empty.hidden = visible !== 0;
       reset.hidden = !query && !theme.value && !domain.value;
       document.querySelectorAll('.lexique-letters a').forEach((link) => {
@@ -106,12 +109,12 @@ const premiereDeLaLettre = new Set(
     };
     const updateURL = () => {
       const url=new URL(location.href);
-      if(domain.value)url.searchParams.set('univers',domain.value);else url.searchParams.delete('univers');
+      if(domain.value==='essentiels')url.searchParams.delete('univers');else url.searchParams.set('univers',domain.value||'tous');
       try{history.replaceState(null,'',url);}catch{}
     };
     domain.addEventListener('change',()=>{updateThemes();filter();updateURL();});
-    const preset=new URLSearchParams(location.search).get('univers')||'';
-    if(Array.from(domain.options).some(o=>o.value===preset))domain.value=preset;
+    const preset=new URLSearchParams(location.search).get('univers')||'essentiels';
+    domain.value=Array.from(domain.options).some(o=>o.value===preset)?preset:'';
     updateThemes();filter();
     const revealHash = () => {
       let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}

@@ -24,6 +24,12 @@ test('search combines universe, accents, aliases and theme',()=>{
   assert.equal(matchesLexique(keyboard,{domain:'accessibilite',theme:'autre'}),false);
   assert.equal(normalizeLexique('  ÉCHANTILLON  '),'echantillon');
 });
+test('les mots essentiels existent tous dans le lexique et restent peu nombreux',()=>{
+  const essentiels=load('lexique-essentiels');
+  assert.equal(new Set(essentiels).size,essentiels.length);
+  for(const terme of essentiels)assert.ok(all.some(e=>e.terme===terme),terme);
+  assert.ok(essentiels.length<=60);
+});
 test('RGAA definitions include practical advice and official sources',()=>{
   for(const entry of rgaa){
     assert.ok(entry.definition&&entry.situation&&entry.reflexe&&entry.source.href);

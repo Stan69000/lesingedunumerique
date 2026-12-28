@@ -247,7 +247,7 @@
       "conteneur logiciel"
     ],
     "definition": "Un outil qui permet de faire fonctionner des applications dans des espaces séparés, avec ce dont elles ont besoin. Imaginez des boîtes de travail sur une même machine.",
-    "situation": "Cortex, un site et une base de données fonctionnent dans des conteneurs distincts sur votre VPS.",
+    "situation": "Une association fait tourner son site et sa base de données sur le même serveur, chacun dans sa boîte.",
     "reflexe": "Les conteneurs partagent les ressources de la machine. Leurs données doivent être conservées et sauvegardées au bon endroit.",
     "theme": "IA et jargon technique · Hébergement et outils",
     "domaines": [
