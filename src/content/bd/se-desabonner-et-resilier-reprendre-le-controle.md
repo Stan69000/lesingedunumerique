@@ -9,7 +9,7 @@ pubDate: '2026-12-28'
 saison: 1
 numero: 22
 horsSerie: false
-planche: /bd/se-desabonner-et-resilier-reprendre-le-controle-scheduled-20261026.webp
+planche: /bd/se-desabonner-et-resilier-reprendre-le-controle-1798486320904.webp
 plancheAlt: >-
   BD pédagogique en six cases avec Octet sur le thème des abonnements. Elle
   montre comment lister ses abonnements, comprendre l’intérêt de résilier ceux
@@ -21,8 +21,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2564
 ---
 
 # S01E22 — Se désabonner et résilier : reprendre le contrôle
