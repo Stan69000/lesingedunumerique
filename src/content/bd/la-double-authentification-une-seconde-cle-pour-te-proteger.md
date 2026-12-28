@@ -10,7 +10,7 @@ pubDate: '2026-08-10'
 saison: 1
 numero: 2
 horsSerie: false
-planche: /bd/la-double-authentification-une-seconde-cle-pour-te-proteger-1785662721270.webp
+planche: /bd/la-double-authentification-une-seconde-cle-pour-te-proteger-1798473252614.webp
 plancheAlt: >-
   Planche pédagogique sur la double authentification. Octet explique qu’un mot
   de passe volé ne suffit plus lorsqu’une seconde vérification est activée. Il
@@ -21,8 +21,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1536
-plancheHeight: 1024
+plancheWidth: 1024
+plancheHeight: 1536
 ---
 
 # S01E02 — La double authentification : une seconde clé pour te protéger !
