@@ -27,3 +27,12 @@ test('le nombre annoncé correspond aux bornes', { skip }, () => {
   const bornes = salle.split('class="borne"').length - 1;
   assert.equal(Number(annonce), vedettes + bornes);
 });
+
+test('l’ancienne page Sensibilisation mène à la salle, le menu aussi', { skip }, () => {
+  assert.equal(existsSync(`${racine}dist/sensibilisation/index.html`), false);
+  const regles = readFileSync(`${racine}dist/.htaccess`, 'utf8');
+  assert.match(regles, /RewriteRule \^\(sensibilisation\|jeux\)\/\?\$ \/sensibilisation\/jeux\/ \[L,R=301\]/);
+  const accueil = readFileSync(`${racine}dist/index.html`, 'utf8');
+  assert.ok(accueil.includes('href="/sensibilisation/jeux/"'));
+  assert.equal(accueil.includes('href="/sensibilisation/"'), false);
+});

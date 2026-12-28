@@ -174,43 +174,6 @@ export function facetteUtile(facette: Facette, parmi: Jeu[] = jeux): boolean {
   return optionsUtilisees(facette, parmi).length >= 2 && classes >= parmi.length / 2;
 }
 
-/** Thèmes abordés : les thèmes classés s'il y en a, sinon les tags libres. */
-export function nombreDeThemes(parmi: Jeu[] = jeux): number {
-  const classes = optionsUtilisees('theme', parmi).length;
-  if (classes > 0) return classes;
-  return new Set(parmi.flatMap((j) => j.tags.map((t) => t.toLowerCase()))).size;
-}
-
-/** Lien vers le catalogue déjà filtré. */
-export function lienCatalogue(facette: Facette, cle: string): string {
-  return `/sensibilisation/jeux/?${facette}=${encodeURIComponent(cle)}`;
-}
-
-// --- Mises en avant --------------------------------------------------------
-
-/** Les jeux mis en avant, dans l'ordre du catalogue. */
-export function jeuxALaUne(limite = 3): Jeu[] {
-  return jeux.slice(0, limite);
-}
-
-/** Fenêtre au-delà de laquelle un jeu n'est plus une nouveauté. */
-export const JOURS_NOUVEAUTE = 60;
-
-/**
- * Jeux mis en ligne depuis moins de `JOURS_NOUVEAUTE` jours, du plus récent
- * au plus ancien. Le site est reconstruit à chaque publication, la date de
- * build suffit comme « aujourd'hui ».
- */
-export function nouveautes(limite = 3, aujourdhui = new Date()): Jeu[] {
-  const seuil = new Date(aujourdhui.getTime() - JOURS_NOUVEAUTE * 86_400_000).toISOString().slice(0, 10);
-  return jeux
-    .map((jeu, ordre) => ({ jeu, ordre }))
-    .filter(({ jeu }) => jeu.publishedAt && jeu.publishedAt >= seuil)
-    .sort((a, b) => b.jeu.publishedAt.localeCompare(a.jeu.publishedAt) || a.ordre - b.ordre)
-    .slice(0, limite)
-    .map(({ jeu }) => jeu);
-}
-
 /** Origines à autoriser en `frame-src` — utilisé par le contrôle CSP. */
 export function embedOrigins(): string[] {
   const origins = new Set<string>();

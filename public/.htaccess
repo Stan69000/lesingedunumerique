@@ -15,6 +15,9 @@ RewriteRule ^mes-audits/([a-f0-9-]{36})/?$ audit-prive.php?id=$1 [L]
 # Ancienne page « Projets », remplacée par l'association.
 RewriteRule ^projets/?$ /asso/ [L,R=301]
 
+# La page « Sensibilisation » présentait les jeux : la salle de jeux la remplace.
+RewriteRule ^(sensibilisation|jeux)/?$ /sensibilisation/jeux/ [L,R=301]
+
 # Le suivi d'accessibilité était un fichier Markdown brut, c'est maintenant une page.
 RewriteRule ^ACCESSIBILITE_SUIVI\.md$ /accessibilite/suivi/ [L,R=301]
 

@@ -155,7 +155,9 @@
 .resultat button:hover { background: #5f110d; }
 .choix button[aria-pressed='true'] { background: #ffd166; color: var(--encre); }
 .salle .pupitre button:focus-visible { outline-color: #fff; }
-.octet { grid-area: 1 / 2 / 3 / 3; display: flex; align-items: flex-end; gap: 14px; }
+.sujets summary { width: fit-content; min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.salle .sujets summary:focus-visible { outline-color: #fff; }
+.octet { grid-area: 1 / 2 / 4 / 3; display: flex; align-items: flex-end; gap: 14px; }
 .octet img { width: 150px; height: auto; margin: -48px 0 -10px; }
 .octet .bouton { white-space: nowrap; }
 .resultat { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 46px; font-size: 1.1rem; font-weight: 700; }
@@ -264,7 +266,8 @@
 .sortie > * { padding: 24px; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--bg-card); }
 .salle .sortie :is(h2, summary) { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
 .atelier { display: grid; justify-items: start; gap: 14px; }
-.atelier p { color: var(--text-muted); }
+.atelier p, .demarche p { color: var(--text-muted); }
+.demarche { display: grid; grid-column: 1 / -1; gap: 10px; }
 .liste summary { cursor: pointer; }
 .liste ul { margin-top: 14px; padding-left: 20px; line-height: 2; }
 

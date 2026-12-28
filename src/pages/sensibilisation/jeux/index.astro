@@ -1,10 +1,12 @@
 ---
 import { jsonLd } from '../../../lib/markdown-sur.mjs';
 import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
+import ALire from '../../../components/ALire.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuPath, optionsUtilisees, taxonomie } from '../../../lib/jeux';
 import { enCompte } from '../../../lib/compte-jeux';
 import { nombreDeJeux, outils, rayons, vedettes, type Borne } from '../../../lib/salle-jeux';
+import { ARTICLES_DE_FOND } from '../../../config/articles-de-fond';
 import { siteSettings } from '../../../config/site';
 import '../../../styles/salle-jeux.css';
 
@@ -15,7 +17,8 @@ const questions = [
   { facette: 'public', titre: 'Qui joue ?', options: optionsUtilisees('public') },
   { facette: 'format', titre: 'Comment ?', options: optionsUtilisees('format') },
 ];
-// Les liens de /sensibilisation/ ouvrent la salle sur un sujet : son nom s'affiche alors.
+const sujets = optionsUtilisees('theme');
+// Un lien peut ouvrir la salle sur un sujet ou une durée : son nom s'affiche alors.
 const libellesLiens = Object.fromEntries([...taxonomie.themes, ...taxonomie.durations].map((o) => [o.key, o.label]));
 
 const facettes = (b: Borne) => ({
@@ -49,8 +52,7 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: 'Sensibilisation', item: `${siteSettings.siteUrl}/sensibilisation/` },
-    { '@type': 'ListItem', position: 3, name: 'Jeux de sensibilisation', item: `${siteSettings.siteUrl}/sensibilisation/jeux/` },
+    { '@type': 'ListItem', position: 2, name: 'La salle de jeux d’Octet', item: `${siteSettings.siteUrl}/sensibilisation/jeux/` },
   ],
 };
 
@@ -139,6 +141,16 @@ const itemListSchema = {
           </div>
         </div>
       ))}
+      {sujets.length >= 2 && (
+        <details class="sujets" data-question="theme">
+          <summary>Un sujet en tête ?</summary>
+          <div class="choix" role="group" aria-label="Choisir un sujet">
+            {sujets.map((o) => (
+              <button type="button" aria-pressed="false" data-valeur={o.key}>{o.label}</button>
+            ))}
+          </div>
+        </details>
+      )}
       <div class="octet">
         <img src="/jeux/salle/octet.webp" alt="" width="220" height="301" decoding="async" />
         <button type="button" class="bouton" data-hasard>Octet, choisis !</button>
@@ -243,8 +255,22 @@ const itemListSchema = {
         <summary>La liste complète, de A à Z</summary>
         <ul>{listeAZ.map((jeu) => <li><a href={jeuPath(jeu.slug)}>{jeu.name}</a></li>)}</ul>
       </details>
+      <section class="demarche" aria-labelledby="demarche-titre">
+        <h2 id="demarche-titre">Sensibiliser sans faire peur, ni minimiser</h2>
+        <p>
+          Nos jeux partent de situations réelles : un SMS d’arnaque, un inconnu trop sympathique, une vidéo
+          truquée qui circule. L’objectif n’est pas de tout interdire, mais de créer un moment de discussion
+          et d’installer des réflexes qui tiennent dans la durée.
+        </p>
+      </section>
     </div>
   </div>
+  <ALire
+    id="a-lire-titre"
+    titre="À lire avant ou après une partie"
+    intro="Pour prolonger la discussion, des guides de l’association pensés pour les familles, les proches et tous ceux qui les accompagnent."
+    articles={[ARTICLES_DE_FOND.enfants, ARTICLES_DE_FOND.seniors, ARTICLES_DE_FOND.securiser, ARTICLES_DE_FOND.aiAct]}
+  />
   <script type="application/json" id="libelles-liens" set:html={jsonLd(libellesLiens)} />
 </SiteLayout>
 
@@ -332,7 +358,7 @@ const itemListSchema = {
       const parmi = autres.length ? autres : possibles;
       const borne = parmi[Math.floor(Math.random() * parmi.length)];
       if (!borne) {
-        statut.textContent = 'Aucune borne allumée : changez un des deux choix.';
+        statut.textContent = 'Aucune borne allumée : changez un de vos choix.';
         return;
       }
       ouvrir(borne);
@@ -365,6 +391,8 @@ const itemListSchema = {
       cote.textContent = camille.hidden ? 'Revenir chez Camille' : 'Passer chez l’escroc';
     });
 
+    const volet = salle.querySelector<HTMLDetailsElement>('.sujets');
+    if (volet && choix.has('theme')) volet.open = true;
     appliquer();
   }
 </script>
