@@ -11,7 +11,7 @@ pubDate: '2026-08-24'
 saison: 1
 numero: 4
 horsSerie: false
-planche: /bd/faux-mail-reperer-les-signes-d-une-tentative-d-hameconnage-1798476554849.webp
+planche: /bd/faux-mail-reperer-les-signes-d-une-tentative-d-hameconnage-1798486485103.webp
 plancheAlt: >-
   Planche pédagogique verticale en six cases : « S01E04 — Faux mail : regarde
   les détails avant d’agir ! ». Octet reçoit un faux mail de livraison et
@@ -23,8 +23,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 3572
 ---
 
 # S01E04 — FAUX MAIL : REGARDE LES DÉTAILS AVANT D’AGIR !
