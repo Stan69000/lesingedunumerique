@@ -20,7 +20,7 @@ Cette page propose un livre pour débuter, un autre pour approfondir, et des pis
 ## Repères rapides
 
 * **pour débuter sans jargon** : *La cybersécurité pour les Nuls*
-* **pour approfondir** : *Sécurité informatique et cryptographie*
+* **pour approfondir** : *Sécurité informatique*, un livre technique
 
 ## Livres pour débuter
 
@@ -32,10 +32,12 @@ Cette page propose un livre pour débuter, un autre pour approfondir, et des pis
 
 ## Livres pour approfondir
 
-### Sécurité informatique et cryptographie
+### Sécurité informatique – Pour les DSI, RSSI et administrateurs
 
-* **Pour qui ?** Lecteurs plus techniques
-* **Pourquoi le lire ?** Utile si vous souhaitez passer de la sensibilisation à une compréhension plus structurée des mécanismes de protection. Demande quelques bases.
+* **Auteurs, éditeur :** Laurent Bloch, Christophe Wolfhugel et cinq autres spécialistes, Eyrolles (5e édition, 2016)
+* **Pour qui ?** Les personnes qui gèrent l'informatique d'une structure, ou qui ont déjà de bonnes bases techniques
+* **Pourquoi le lire ?** Il explique les menaces, le chiffrement, la sécurité des réseaux et la façon d'écrire des règles de sécurité, avec un modèle de charte d'utilisation à adapter.
+* **À savoir :** cette édition date de 2016. Les principes restent utiles, mais certains outils et exemples ont vieilli.
 
 ## Pour aller plus loin
 
