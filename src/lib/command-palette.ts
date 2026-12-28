@@ -16,8 +16,24 @@ const distance = (a: string, b: string): number => {
   }
   return row[b.length];
 };
+// Une personne en difficulté décrit sa situation : les pages d'aide passent devant les contenus à lire.
+const besoins: [RegExp, string[]][] = [
+  [/\b(fuite|fuites|fuite de donnees|donnees volees|donnees ont fuite)\b/, ['/mes-donnees-ont-fuite/', '/numeros-utiles/']],
+  [/\b(3018|3114|119|33700|17cyber|qui (appeler|contacter|prevenir)|numeros? (utile|urgence|d urgence)s?|porter plainte|plainte|victime|au secours|urgence|opposition|signaler)\b/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
+  [/\b(fait|fais|ete|suis) (\w+ )?(arnaquer|avoir|pirater|hacker|escroquer|voler|arnaquee?|piratee?|hackee?|escroquee?|volee?)\b/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
+  [/\b(carte|cb|compte|telephone|portable|identite|argent|facebook|instagram|messagerie|mail)\b.*\b(volee?s?|piratee?s?|hackee?s?|perdue?s?|usurpee?s?|debitee?s?)\b/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
+  [/\b(volee?|piratee?|hackee?|perdue?)\b.*\b(carte|cb|compte|telephone|portable|identite|argent|facebook|instagram|messagerie|mail)\b/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
+  [/^(piratee?|pirater|hackee?)$/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
+  [/\b(harcelement|cyberharcelement|harcelee?|sextorsion|chantage|suicide)\b/, ['/numeros-utiles/']],
+];
+export function pagesAide(query: string): string[] {
+  const phrase = normalizeSearch(query);
+  return besoins.find(([motif]) => motif.test(phrase))?.[1] ?? [];
+}
 export function scoreEntry(entry: SearchEntry, query: string): number {
   const phrase = normalizeSearch(query);
+  const aide = pagesAide(query).indexOf(entry.href);
+  if (aide >= 0) return 1000 - aide;
   const words = phrase.split(' ').filter(w => w && !ignored.has(w));
   if (!words.length) return 0;
   const title = normalizeSearch(entry.title);

@@ -23,3 +23,13 @@ test('chaque destination existe et chaque mot pointe vers sa définition', () =>
   if (hash) assert(readFileSync(file,'utf8').includes(`id="${hash}"`), entry.href);
  }
 });
+test('une personne en difficulté trouve d’abord les pages d’aide', () => {
+ for (const query of ['je me suis fait arnaquer', 'je me suis fait pirater', 'carte bancaire volée', 'qui appeler', 'porter plainte', 'victime', '3018', 'piraté', 'cyberharcèlement', 'chantage', 'faire opposition', 'compte Instagram piraté', 'on m’a volé mon téléphone', 'téléphone volé'])
+  assert.equal(search(query)[0]?.entry.href, '/numeros-utiles/', query);
+ assert.equal(search('mes données ont fuité')[0].entry.href, '/mes-donnees-ont-fuite/');
+ assert.equal(search('fuite de données')[0].entry.href, '/mes-donnees-ont-fuite/');
+});
+test('une recherche pour apprendre ne renvoie pas d’abord vers l’aide', () => {
+ for (const query of ['arnaque', 'mot de passe', 'compte', 'SMS suspect', 'téléphone', 'enfants'])
+  assert.notEqual(search(query)[0]?.entry.href, '/numeros-utiles/', query);
+});
