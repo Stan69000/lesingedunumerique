@@ -6,14 +6,14 @@ import { siteSettings } from '../config/site';
 const site = siteSettings.siteUrl;
 
 const phrase = 'Le Singe Du Numérique est une association loi 1901 qui aide chacun à comprendre le numérique et à se protéger des arnaques, avec des ressources gratuites et sans jargon.';
-const paragraphe = 'Le Singe Du Numérique est une association loi 1901 basée à Fleurieux-sur-l’Arbresle, dans le Rhône. Elle propose gratuitement des guides, des BD, des jeux, un podcast et des alertes sur les arnaques du moment, pour tous les publics. Elle soutient aussi les associations locales dans leurs usages numériques. Sa mascotte, Octet, accompagne les visiteurs avec bienveillance et sans jugement.';
-const presentation = `Comprendre le numérique sans jargon, et sans se sentir jugé : c’est l’idée du Singe Du Numérique, association loi 1901 basée à Fleurieux-sur-l’Arbresle, dans le Rhône.
+const paragraphe = 'Le Singe Du Numérique est une association loi 1901 créée en avril 2026 et basée à Fleurieux-sur-l’Arbresle, dans le Rhône. Elle propose gratuitement des guides, des BD, des jeux, un podcast et des alertes sur les arnaques du moment, pour tous les publics. Elle propose également d’accompagner les associations qui le souhaitent dans leurs usages numériques. Sa mascotte, Octet, accompagne les visiteurs avec bienveillance et sans jugement.';
+const presentation = `Comprendre le numérique sans jargon, et sans se sentir jugé : c’est l’idée du Singe Du Numérique, association loi 1901 créée en avril 2026 et basée à Fleurieux-sur-l’Arbresle, dans le Rhône.
 
 Elle est pilotée par un père et son fils. Stanislas Bouchet, président, est responsable informatique. Mikaël Bouchet, secrétaire, prépare en alternance un bac pro CIEL (cybersécurité, informatique et réseaux, électronique). Deux générations qui croisent leurs regards sur le numérique.
 
 Sur son site, tout est gratuit : guides pas à pas, BD, contes illustrés, podcast, chansons, lexique et alertes sur les arnaques. La salle de jeux d’Octet, la mascotte, permet de s’entraîner à repérer les pièges sans aucun risque, seul, en famille ou en groupe, sans créer de compte.
 
-L’association développe aussi des outils gratuits, dont la Boussole d’Octet, qui aide à améliorer la visibilité d’un site, et RGAA Audit, qui repère les premiers problèmes d’accessibilité.`;
+L’association développe aussi des outils gratuits, dont la Boussole d’Octet, qui aide à améliorer la visibilité d’un site, et RGAA Audit, qui repère les premiers problèmes d’accessibilité. Elle propose également d’accompagner dans leurs usages numériques les associations qui seraient intéressées.`;
 
 const lien = `Le Singe Du Numérique : des guides, des jeux et des alertes arnaques, gratuits et sans jargon. ${site}/`;
 const bulletin = `Un message étrange, un colis qui n’arrive pas, un appel de votre « banque » ? Le doute est un bon réflexe.
@@ -24,11 +24,11 @@ L’association Le Singe Du Numérique explique les arnaques du moment avec des 
 
 const faits = [
   ['Statut', 'Association loi 1901'],
+  ['Création', '3 avril 2026'],
   ['Numéro d’association', 'W692012226'],
   ['Siège', 'Fleurieux-sur-l’Arbresle (Rhône)'],
   ['Président', 'Stanislas Bouchet'],
   ['Secrétaire', 'Mikaël Bouchet'],
-  ['Mascotte', 'Octet, le petit singe'],
 ];
 
 const sujets = [
@@ -93,7 +93,7 @@ const visuels = [
     </ul>
     <div class="kit-contact">
       <p><strong>Une question, une interview&nbsp;?</strong> Écrivez-nous en précisant votre média et votre délai.</p>
-      <a href="/contact/">Nous contacter</a>
+      <a href="mailto:contact+presse@lesingedunumerique.fr">contact+presse@lesingedunumerique.fr</a>
     </div>
   </section>
 
@@ -206,6 +206,7 @@ const visuels = [
   .kit-sujets p { margin: .2rem 0 0; color: var(--text-muted); line-height: 1.55; }
   .kit-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 1.8rem; padding: 20px 24px; border: 1px solid var(--brand-green); border-radius: 18px; }
   .kit-contact p { margin: 0; line-height: 1.6; }
+  .kit-contact a { max-width: 100%; box-sizing: border-box; padding-block: 8px; overflow-wrap: anywhere; }
   .kit-bannieres { display: grid; gap: 18px; margin-bottom: 1.4rem; }
   .kit-bannieres li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
   .kit-bannieres img { display: block; width: 100%; height: auto; border-radius: 10px; }
