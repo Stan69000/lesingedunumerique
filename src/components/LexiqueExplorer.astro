@@ -1,6 +1,6 @@
 ---
 import { domainLabels, domainsFor } from '../lib/lexique-domains.mjs';
-interface Entry { liens?:{href:string;label:string}[]; recherches?:string[]; domaines?:string[]; terme:string; aussi?:string[]; definition:string; situation:string; reflexe:string; theme:string; lien?:{href:string;label:string}; source?:{href:string;label:string}; signalClair?:string; }
+interface Entry { liens?:{href:string;label:string}[]; recherches?:string[]; domaines?:string[]; terme:string; aussi?:string[]; definition:string; situation:string; reflexe:string; theme:string; lien?:{href:string;label:string}; source?:{href:string;label:string}; }
 interface Props { entries: Entry[]; searchPlaceholder?:string; }
 const { entries: lexique, searchPlaceholder = 'Un mot ou une situation : colis, photos, Wi-Fi…' } = Astro.props;
 const entrees = [...lexique].sort((a, b) => a.terme.localeCompare(b.terme, 'fr'));
@@ -55,7 +55,6 @@ const premiereDeLaLettre = new Set(
           <p><strong>Ça vous parle ?</strong> {entree.situation}</p>
           <p class="octet-reflexe"><strong>🐒 Le réflexe d’Octet</strong><br />{entree.reflexe}</p>
           {entree.source && <p><a href={entree.source.href} target="_blank" rel="noopener noreferrer">{entree.source.label} <span aria-hidden="true">↗</span><span class="nouvel-onglet-sr"> (ouvre un nouvel onglet)</span></a></p>}
-          {entree.signalClair && <p><a href={`https://lesignalclair.fr/lexique#${entree.signalClair}`} target="_blank" rel="noopener">La définition détaillée, sur Le Signal Clair <span aria-hidden="true">↗</span><span class="nouvel-onglet-sr"> (ouvre un nouvel onglet)</span></a></p>}
           <a class="lexique-permalink" href={`#${ancre(entree.terme)}`} aria-label={`Lien vers ce mot : ${entree.terme}`}>Lien vers ce mot</a>
           {(entree.liens?.length || entree.lien) && <div class="lexique-reading"><strong>Pour aller plus loin</strong><ul>{(entree.liens ?? (entree.lien ? [entree.lien] : [])).map(link => <li><a href={link.href}>{link.label} <span aria-hidden="true">→</span></a></li>)}</ul></div>}
         </dd>
