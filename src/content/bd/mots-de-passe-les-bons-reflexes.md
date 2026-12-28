@@ -10,7 +10,7 @@ pubDate: '2026-08-03'
 saison: 1
 numero: 1
 horsSerie: false
-planche: /bd/mots-de-passe-les-bons-reflexes-1785662385883.webp
+planche: /bd/mots-de-passe-les-bons-reflexes-1798486503895.webp
 plancheAlt: >-
   Planche pédagogique intitulée « Mots de passe : les bons réflexes ! ». Octet
   présente trois conseils : un mot de passe différent pour chaque compte, une
@@ -21,8 +21,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 1889
 ---
 
 # S01E01 — Mots de passe : les bons réflexes !
