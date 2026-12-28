@@ -10,7 +10,7 @@ pubDate: '2026-10-19'
 saison: 1
 numero: 12
 horsSerie: false
-planche: /bd/applications-inutiles-faire-regulierement-le-menage-1786008345083.webp
+planche: /bd/applications-inutiles-faire-regulierement-le-menage-1798486554970.webp
 plancheAlt: >-
   Planche pédagogique S01E12 intitulée « Applications inutiles : faire
   régulièrement le ménage ! ». Octet montre qu’une application oubliée peut
@@ -26,8 +26,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2198
 ---
 
 # S01E12 — Applications inutiles : faire régulièrement le ménage !
