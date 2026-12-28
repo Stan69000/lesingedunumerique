@@ -10,7 +10,7 @@ pubDate: '2026-11-02'
 saison: 1
 numero: 14
 horsSerie: false
-planche: /bd/telephone-perdu-ou-vole-etre-pret-avant-que-ca-arrive-1793037740970.webp
+planche: /bd/telephone-perdu-ou-vole-etre-pret-avant-que-ca-arrive-1798486549221.webp
 plancheAlt: >-
   Planche BD S01E14 intitulée « Téléphone perdu ou volé : être prêt avant que ça
   arrive ». Octet explique les risques liés à la disparition d’un téléphone :
@@ -23,8 +23,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1086
-plancheHeight: 1448
+plancheWidth: 1800
+plancheHeight: 2471
 ---
 
 # S01E14 — Téléphone perdu ou volé : être prêt avant que ça arrive
