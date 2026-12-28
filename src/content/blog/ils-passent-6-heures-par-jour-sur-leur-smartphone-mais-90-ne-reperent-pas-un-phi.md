@@ -1,11 +1,10 @@
 ---
 title: >-
-  Ils passent 6 heures par jour sur leur smartphone… mais 90 % ne repèrent pas
-  un phishing
+  Toujours sur leur smartphone… mais 90 % ne repèrent pas un phishing
 description: >-
   Une étude Pix révèle que savoir utiliser un smartphone ne signifie pas
-  maîtriser le numérique : 90 % des lycéens ne repèrent pas une tentative
-  d'hameçonnage.
+  maîtriser le numérique : 90 % des élèves de Terminale générale ne
+  repèrent pas une tentative d'hameçonnage.
 pubDate: '2026-06-13'
 rubrique: Articles
 tags:
@@ -16,16 +15,17 @@ tags:
 author: Stan Bouchet
 level: grandpublic
 readingTime: 4 min de lecture
+updatedDate: '2026-12-28'
 ---
 
-# Ils passent 6 heures par jour sur leur smartphone… mais 90 % ne repèrent pas un hameçonnage
+# Toujours sur leur smartphone… mais 90 % ne repèrent pas un hameçonnage
 
 On présente souvent les jeunes comme des « digital natives », nés avec Internet et les réseaux sociaux. Pourtant, une vaste étude publiée par Pix en 2026 dresse un tableau bien plus nuancé. Vous allez découvrir pourquoi savoir utiliser un smartphone ne signifie pas, loin de là, maîtriser le numérique.
 
 > **En résumé**
 >
-> - À la fin du collège, près de 80 % des élèves maîtrisent les compétences numériques attendues : c'est plutôt rassurant.
-> - En Terminale, ils ne sont plus que 24 % à atteindre le niveau attendu.
+> - À la fin du collège, près de 80 % des élèves maîtrisent les compétences numériques attendues, ou en sont proches : c'est plutôt rassurant.
+> - En Terminale, 24 % des élèves atteignent le niveau attendu, et 38 % en restent éloignés. Les autres sont entre les deux.
 > - Environ 90 % des élèves de Terminale générale ne reconnaissent pas une tentative d'hameçonnage (phishing).
 > - Des inégalités liées au genre et à l'origine sociale se creusent au lycée.
 
@@ -35,7 +35,9 @@ L'étude s'appuie sur les résultats de plus de 1,4 million d'élèves français
 
 Premier constat : à la fin du collège, la situation est plutôt rassurante. Près de 80 % des élèves de troisième maîtrisent, ou sont proches de maîtriser, les compétences numériques attendues pour leur âge.
 
-Mais le tableau se dégrade fortement quelques années plus tard. En Terminale, seulement 24 % des élèves atteignent le niveau attendu par l'Éducation nationale. Autrement dit, près de 2 lycéens sur 5 sont considérés comme éloignés du niveau de compétences numériques attendu à la sortie du lycée.
+En Terminale, le tableau est moins bon. Seuls 24 % des élèves atteignent le niveau attendu, et près de 2 sur 5 (38 %) en restent éloignés. Les autres s'en approchent.
+
+Attention à ne pas comparer directement 80 % et 24 % : le premier chiffre compte aussi les élèves « proches » du niveau, pas le second. Et le niveau demandé en Terminale est plus élevé qu'en troisième.
 
 ## Utiliser un smartphone ne veut pas dire comprendre le numérique
 
@@ -89,7 +91,7 @@ Utiliser un GPS ne fait de personne un cartographe. Utiliser ChatGPT ne fait pas
 
 À l'heure où l'intelligence artificielle, la cybersécurité et les réseaux sociaux occupent une place croissante dans nos vies, développer ces compétences devient aussi important que savoir lire, écrire ou compter.
 
-La bonne nouvelle ? Le collège semble aujourd'hui remplir une grande partie de cette mission. Le véritable défi commence ensuite : accompagner les adolescents jusqu'à l'entrée dans l'enseignement supérieur et le monde professionnel.
+La bonne nouvelle ? À la fin du collège, les bases sont là pour une grande partie des élèves. Le véritable défi commence ensuite : accompagner les adolescents jusqu'à l'entrée dans l'enseignement supérieur et le monde professionnel.
 
 ## Et vous, par où commencer ?
 
@@ -113,4 +115,4 @@ Vous n'avez pas besoin d'attendre l'école pour agir. Le premier réflexe utile 
 - Écart en Terminale générale : 41 % des garçons atteignent le niveau attendu contre 29 % des filles.
 - Écart pouvant atteindre 75 points Pix entre les établissements les plus favorisés et les plus défavorisés.
 
-*Article rédigé pour Le Singe du Numérique à partir des [données de l'Observatoire Pix 2026](https://pix.fr/observatoire).*
+*Article rédigé pour Le Singe du Numérique à partir des [données de l'Observatoire Pix 2026](https://pix.fr/observatoire-competences-numeriques-eleves).*

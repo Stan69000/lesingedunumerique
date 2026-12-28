@@ -9,6 +9,7 @@ tags:
   - Débutant
   - Ressources
 author: Stan Bouchet
+updatedDate: '2026-12-28'
 ---
 # Livres pour mieux comprendre la cybersécurité
 
@@ -19,7 +20,6 @@ Cette page propose quelques repères, des profils de livres différents et des p
 ## Repères rapides
 
 * **pour débuter sans jargon** : *La cybersécurité pour les Nuls*
-* **pour un cadre famille / prévention** : *Internet Sans Crainte*
 * **pour réfléchir aux enjeux** : *Cyber, paranoïa ou lucidité ?*
 * **pour approfondir** : *Cybersécurité – L'illusion des certitudes*
 
@@ -27,13 +27,9 @@ Cette page propose quelques repères, des profils de livres différents et des p
 
 ### La cybersécurité pour les Nuls
 
+* **Auteur, éditeur :** Joseph Steinberg, First
 * **Pour qui ?** Débutants, bénévoles, curieux
 * **Pourquoi le lire ?** Un point d'entrée simple pour comprendre le vocabulaire, les risques les plus fréquents et les bons réflexes essentiels. Idéal pour quelqu'un qui repart de zéro.
-
-### Internet Sans Crainte
-
-* **Pour qui ?** Familles, parents, médiateurs numériques
-* **Pourquoi le lire ?** Utile pour travailler des usages sûrs du numérique avec un angle très concret et transmissible — notamment avec des enfants ou des adolescents.
 
 ### Cyber, paranoïa ou lucidité ?
 
@@ -56,6 +52,7 @@ Cette page propose quelques repères, des profils de livres différents et des p
 
 Cette sélection se concentre sur les livres. Pour compléter avec d'autres formats :
 
+* [Internet Sans Crainte](https://www.internetsanscrainte.fr/), un site de ressources pour les familles et les médiateurs numériques
 * [Podcasts à suivre sur le numérique et la cybersécurité](/blog/podcasts-numerique-cyber/)
 * [Magazines, médias et ressources à suivre](/blog/magazines-et-ressources-a-suivre/)
 * [Films, séries et documentaires pour parler numérique autrement](/blog/films-series-documentaires-numerique/)

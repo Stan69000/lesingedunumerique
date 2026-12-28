@@ -9,6 +9,7 @@ tags:
   - Ressources
   - Débutant
 author: Stan Bouchet
+updatedDate: '2026-12-28'
 ---
 
 # Au-delà des écrans : une BD pour ouvrir la discussion avec les jeunes
@@ -31,8 +32,6 @@ Cette BD fait partie de celles-là. Elle permet d'aborder les écrans, les usage
 
 ## Pourquoi cette ressource fonctionne bien
 
-Ce type de billet a toute sa place ici parce qu'il permet de partager des ressources concrètes, simples à recommander et faciles à transmettre.
-
 Une bande dessinée a plusieurs avantages :
 
 - raconter des situations proches du vécu
@@ -46,14 +45,14 @@ Pour un atelier, un échange en famille ou un temps de médiation, c'est souvent
 
 Cette ressource permet d’ouvrir des conversations sur :
 
-- du temps d'écran
-- de l'attention
-- des réseaux sociaux
-- de la pression du groupe
-- de la publication de contenus
-- de la vie privée
+- le temps d'écran
+- l'attention
+- les réseaux sociaux
+- la pression du groupe
+- la publication de contenus
+- la vie privée
 
-Le plus important n'est pas qu'elle “explique tout”. Le plus important, c'est qu'elle rende ces sujets plus accessibles et plus discutables.
+Le plus important n'est pas qu'elle “explique tout”. Le plus important, c'est qu'elle rende ces sujets plus accessibles et plus faciles à discuter.
 
 ## Comment l’utiliser concrètement
 
@@ -78,14 +77,3 @@ Si vous voulez utiliser directement cette ressource :
 - [ouvrir le PDF](/docs/Au-dela-des-ecrans.pdf)
 - l'imprimer pour un atelier ou un échange en groupe
 - la partager à une famille ou à un proche
-
-## Pourquoi ce type de billet est utile
-
-Un site comme celui-ci ne doit pas seulement accueillir des guides pratiques et des conseils techniques. Il peut aussi donner une place à des ressources de transmission, des formats pédagogiques et des recommandations qui donnent envie d’ouvrir la discussion.
-
-Cette page s’inscrit exactement dans cette logique :
-
-- recommander une ressource utile
-- la rendre facile à trouver
-- la rendre facile à partager
-- et garder une logique de curation simple, utile et partageable
