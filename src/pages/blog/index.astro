@@ -163,7 +163,7 @@ const blogSchema = {
               const readingTimeMinutes = estimateReadingTimeMinutes(post.body);
               return (
                 <article
-                  class={`post-card ${index === 0 ? 'featured' : ''}`}
+                  class="post-card"
                   data-tags={post.data.tags.join('|')}
                   data-rubrique={post.data.rubrique}
                   data-themes={themesOf(post.data.tags).join('|')}
@@ -876,7 +876,7 @@ const blogSchema = {
 
   .posts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 24px;
   }
 
@@ -892,10 +892,6 @@ const blogSchema = {
     transform: translateY(-6px);
     border-color: rgba(45, 212, 191, 0.5);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-  }
-
-  .featured {
-    grid-column: span 2;
   }
 
   .card-top {
@@ -1115,12 +1111,6 @@ const blogSchema = {
   @media (min-width: 768px) {
     .brand-text {
       display: inline;
-    }
-  }
-
-  @media (max-width: 900px) {
-    .featured {
-      grid-column: span 1;
     }
   }
 
