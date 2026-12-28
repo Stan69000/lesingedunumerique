@@ -32,7 +32,6 @@ export async function GET() {
     ...(chansons.length ? ['/chansons/'] : []),
     '/veille/',
     '/veille/briefs/',
-    '/sensibilisation/',
     '/sensibilisation/jeux/',
     '/atelier/',
     '/atelier/declarer/',

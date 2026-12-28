@@ -29,7 +29,7 @@ export const navGroups: NavGroup[] = [
     { href: 'https://lesignalclair.fr/', label: 'Le Signal Clair', newTab: true },
   ] },
   { label: 'Expérimenter', items: [
-    { href: '/sensibilisation/', label: 'Jeux et simulations', matchPrefix: true },
+    { href: '/sensibilisation/jeux/', label: 'La salle de jeux d’Octet', matchPrefix: true },
     { href: '/atelier/', label: 'Jouer en groupe', matchPrefix: true },
     { href: '/outils/', label: 'Nos outils', matchPrefix: true },
     { href: '/outils/boussole/', label: 'La Boussole d’Octet' },

@@ -1,5 +1,4 @@
 import { jeux, jeuPath, libelles, taxonomie, enPhrase, type Facette, type Jeu } from './jeux';
-import { enCompte } from './compte-jeux';
 import { scenes } from '../data/scenes-jeux';
 
 /**
@@ -131,12 +130,6 @@ const jouables = [...vedettes, ...rayons.flatMap((r) => r.bornes)];
 
 /** Un jeu en deux versions compte une fois, les outils à part. */
 export const nombreDeJeux = jouables.length;
-
-/** Ce qui s'allume dans la salle pour un choix donné. */
-export function compter(facette: Facette, cle: string): string {
-  const garde = (b: Borne) => b.facettes[facette].includes(cle);
-  return enCompte(jouables.filter(garde).length, outils.filter(garde).length);
-}
 
 /** L'autre version d'un jeu en deux versions, pour sa page. */
 export function autreVersion(slug: string): { href: string; nom: string } | null {
