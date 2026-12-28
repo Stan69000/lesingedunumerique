@@ -9,7 +9,7 @@ pubDate: '2026-08-31'
 saison: 1
 numero: 5
 horsSerie: false
-planche: /bd/faux-sites-verifier-l-adresse-avant-de-se-connecter-1785864025544.webp
+planche: /bd/faux-sites-verifier-l-adresse-avant-de-se-connecter-1798486492090.webp
 plancheAlt: >-
   Planche pédagogique intitulée « S01E05 — Les faux sites : repérer les pièges
   ». Octet, un singe cartoon en sweat bleu marine, reçoit un message l’invitant
@@ -27,8 +27,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1402
-plancheHeight: 1122
+plancheWidth: 1800
+plancheHeight: 2276
 ---
 
 # S01E05 — Les faux sites : repérer les pièges
