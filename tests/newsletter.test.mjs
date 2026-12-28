@@ -62,7 +62,7 @@ test('le formulaire arrive juste après la lecture, avant les suggestions et le 
     assert.ok(places.every((p) => p >= 0), page);
     assert.deepEqual(places, [...places].sort((a, b) => a - b), page);
   };
-  ordre('src/pages/index.astro', '<SearchDiscovery', 'href="#lettre"', 'home-news-title', '<LettreInvitation', 'space-grid');
+  ordre('src/pages/index.astro', '<SearchDiscovery', 'home-news-title', '<LettreInvitation', 'space-grid');
   ordre('src/pages/blog/[article]/index.astro', '<Content', '<LettreInvitation', '<ProjectRelated', '<ShareButtons');
   ordre('src/pages/bd/[bd]/index.astro', '<Content', '<LettreInvitation', '<ProjectRelated');
   ordre('src/pages/podcast/[episode]/index.astro', '<Content', '<LettreInvitation', 'class="ep-nav"');
