@@ -1,23 +1,22 @@
 ---
 title: 'La double authentification : une seconde clé pour te protéger !'
 description: >-
-  Octet explique pourquoi la double authentification protège mieux un compte,
-  comment elle fonctionne et quelle méthode privilégier. Il recommande une
-  passkey ou une application d’authentification lorsqu’elles sont disponibles,
-  tout en rappelant que le SMS reste préférable à l’absence de seconde
-  protection.
+  Octet explique le principe de la double authentification : une seconde
+  vérification peut bloquer une connexion non autorisée. La planche présente des
+  exemples de comptes à protéger, les étapes pour l’activer, le choix d’une
+  application d’authentification et la conservation des codes de secours.
 pubDate: '2026-08-10'
 saison: 1
 numero: 2
 horsSerie: false
 planche: /bd/la-double-authentification-une-seconde-cle-pour-te-proteger-1798473252614.webp
 plancheAlt: >-
-  Planche pédagogique sur la double authentification. Octet explique qu’un mot
-  de passe volé ne suffit plus lorsqu’une seconde vérification est activée. Il
-  présente le principe, compare passkey ou clé de sécurité, application
-  d’authentification et SMS, puis propose quatre actions : ouvrir les paramètres
-  de sécurité, activer la double authentification, choisir de préférence une
-  passkey ou une appli et conserver les codes de récupération.
+  Planche verticale en six cases sur la double authentification. Octet, en sweat
+  bleu marine marqué OCTET en jaune, montre qu’une seconde vérification peut
+  bloquer la connexion d’un voleur de mot de passe. Il explique le principe,
+  présente des comptes à protéger et les étapes d’activation, puis conseille une
+  application d’authentification et la conservation des codes de secours.
+  Transcription complète sous l’image.
 tags: []
 author: Stan Bouchet
 draft: false
@@ -25,40 +24,72 @@ plancheWidth: 1024
 plancheHeight: 1536
 ---
 
-# S01E02 — La double authentification : une seconde clé pour te protéger !
+# S01E02 - DOUBLE AUTHENTIFICATION : UNE SECONDE CLÉ POUR TE PROTÉGER !
 
-Salut ! Moi c’est Octet, le singe du numérique.
+Le Singe du Numérique
 
-Aujourd’hui, je t’explique la double authentification.
+## Règle d’or
+Une seconde vérification protège mieux tes comptes.
 
-## 1. Pourquoi c’est important ?
-Si quelqu’un découvre ton mot de passe, il peut essayer de se connecter à ta place. La double authentification ajoute une seconde vérification qui peut bloquer l’accès.
+Un mot de passe peut être deviné ou volé. La double authentification ajoute une vérification pour mieux protéger ton compte.
 
-L’action : active la double authentification sur tes comptes importants.
+## Case 1. Un mot de passe, c’est bien…
+« Mon mot de passe est secret et bien compliqué ! »
 
-## 2. C’est quoi exactement ?
-En plus de ton mot de passe, on te demande un second élément pour vérifier que c’est bien toi : téléphone, application d’authentification, passkey ou clé de sécurité.
+Écran : Connexion. stan@exemple.com. Mot de passe masqué. Se connecter.
 
-## 3. Comment ça fonctionne ?
-Après ton mot de passe, une seconde vérification est demandée : passkey, application d’authentification, clé de sécurité, notification ou code temporaire.
+« Mais s’il est volé ou piraté, ça ne suffit plus… »
 
-## Quelle méthode choisir ?
-Privilégie une passkey ou une clé de sécurité lorsqu’elles sont proposées. Une application d’authentification est également une bonne solution. Le SMS reste préférable à l’absence de double authentification, mais il est moins sécurisé.
+## Case 2. …Mais ça ne suffit plus !
+Le voleur pense : « Avec ce mot de passe, j’ai accès à son compte ! »
 
-## 4. Fais-le maintenant
-1. Ouvre les paramètres de sécurité de ton compte.
-2. Active la double authentification.
-3. Choisis une passkey ou une application d’authentification si possible.
-4. Garde tes codes de récupération en lieu sûr.
+Écran : Connexion. stan@exemple.com. Mot de passe masqué. Code requis. Saisis le code de vérification envoyé.
 
-## En résumé
-- Un mot de passe protège ton compte.
-- La double authentification ajoute une protection supplémentaire.
-- Privilégie une passkey, une clé de sécurité ou une application d’authentification.
-- Utilise le SMS si aucune meilleure méthode n’est disponible.
-- Commence par tes comptes les plus importants.
+Une seconde vérification peut bloquer sa connexion.
 
-## Le conseil d’Octet
-Commence par la messagerie, la banque, les réseaux sociaux et les achats en ligne.
+## Case 3. La double authentification, comment ça marche ?
+1. Tu entres ton mot de passe.
+2. Le service t’envoie un code unique (par SMS, appli d’authentification, clé de sécurité…).
+3. Tu entres ce code. Et c’est toi qui valides !
 
-Le Singe du Numérique — Comprendre · Agir · Rester serein
+Code d’exemple affiché : 123 456.
+
+« Deux étapes, mais une sécurité bien plus forte ! »
+
+## Case 4. Des exemples du quotidien
+- Ma messagerie : Mes e-mails sont mieux protégés.
+- Mon stockage en ligne : Mes fichiers sont mieux protégés.
+- Ma banque : Mes comptes sont mieux protégés.
+
+« Active-la partout où c’est proposé ! »
+
+## Case 5. Comment l’activer ?
+1. Va dans les paramètres de sécurité de ton compte.
+2. Cherche “Double authentification” ou “Vérification en 2 étapes”.
+3. Choisis ta méthode préférée (appli recommandée !).
+4. Suis les étapes et sauvegarde tes codes de secours !
+
+« Quelques étapes pour mieux protéger tes comptes ! »
+
+## Case 6. À retenir
+- Active la double authentification partout : c’est ton meilleur bouclier.
+- Préfère une application d’authentification plutôt que le SMS.
+- Garde tes codes de secours dans un endroit sûr.
+- Ne transmets pas tes codes de connexion à une autre personne.
+
+« Une seconde clé qui change tout ! »
+
+## Octet résume
+Le mot de passe, c’est la 1re clé.
+La double authentification, c’est la 2e clé !
+Une seconde vérification peut bloquer une connexion non autorisée.
+
+## Action concrète
+Active dès aujourd’hui la double authentification sur tes comptes importants : email, banque, réseaux sociaux, cloud…
+C’est rapide et ça te protège vraiment !
+
+## Le petit plus d’Octet
+Les pirates comptent sur la rapidité et l’inattention. Avec la double authentification, tu reprends le contrôle et tu sécurises ta vie numérique !
+
+Le Singe du Numérique | Comprendre · Agir · Rester serein | lesingedunumerique.fr
+
