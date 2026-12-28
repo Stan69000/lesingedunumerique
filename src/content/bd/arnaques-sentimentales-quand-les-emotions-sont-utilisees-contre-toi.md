@@ -10,7 +10,7 @@ pubDate: '2026-12-07'
 saison: 1
 numero: 19
 horsSerie: false
-planche: /bd/arnaques-sentimentales-quand-les-emotions-sont-utilisees-contre-toi-1793038592368.webp
+planche: /bd/arnaques-sentimentales-quand-les-emotions-sont-utilisees-contre-toi-1798486541279.webp
 plancheAlt: >-
   BD pédagogique en six cases sur les arnaques sentimentales. Octet montre
   comment un fraudeur crée rapidement un lien affectif, invente une urgence puis
@@ -24,8 +24,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2724
 ---
 
 # S01E19 — Arnaques sentimentales : quand les émotions sont utilisées contre toi
