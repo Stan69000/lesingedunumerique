@@ -12,14 +12,8 @@ numero: 14
 horsSerie: false
 planche: /bd/telephone-perdu-ou-vole-etre-pret-avant-que-ca-arrive-1798486549221.webp
 plancheAlt: >-
-  Planche BD S01E14 intitulée « Téléphone perdu ou volé : être prêt avant que ça
-  arrive ». Octet explique les risques liés à la disparition d’un téléphone :
-  accès aux comptes, paiements, photos, messages et usurpation d’identité. Il
-  conseille d’activer le verrouillage, la localisation, les sauvegardes et de
-  noter l’IMEI. En cas de perte ou de vol, il faut verrouiller l’appareil à
-  distance, afficher un message de contact, effacer les données si nécessaire,
-  changer les mots de passe importants et prévenir l’opérateur. La checklist
-  finale rappelle qu’anticiper limite les dégâts.
+  Octet présente les précautions à prendre avant une perte et les démarches à
+  suivre en cas de vol.
 tags: []
 author: Stan Bouchet
 draft: false
@@ -29,61 +23,83 @@ plancheHeight: 2471
 
 # S01E14 — Téléphone perdu ou volé : être prêt avant que ça arrive
 
-## Règle d’or
 Anticiper, c’est protéger ses données et éviter bien des ennuis.
 
 ## 1. Si ça arrive, chaque minute compte
-Octet : « Oups… mon téléphone a disparu ! »
 
-### Les risques
+« Oups… mon téléphone a disparu ! »
+
+Les risques
+
 - Accès à tes comptes et à tes données.
+
 - Achats ou paiements à ton insu.
+
 - Accès à tes photos, messages et e-mails.
+
 - Usurpation d’identité.
 
 Plus tu réagis vite, moins les dégâts sont importants.
 
 ## 2. Prépare ton téléphone dès maintenant
+
 Quelques réglages simples peuvent faciliter les choses si ton téléphone disparaît.
 
-### Active le verrouillage
+Active le verrouillage
+
 Utilise un code PIN, un mot de passe ou la reconnaissance biométrique.
 
-### Active la localisation
-- iPhone : Localiser mon iPhone.
-- Android : Localiser mon appareil.
+Active la localisation
 
-### Sauvegarde régulièrement
+Configure la fonction qui aide à retrouver un appareil perdu.
+
+Sauvegarde régulièrement
+
 Tes données seront plus faciles à récupérer.
 
-### Note les informations utiles
-Conserve ton IMEI et tes identifiants importants dans un endroit sûr.
+Note les informations utiles
+
+Tape `*#06#` pour afficher le numéro IMEI ou retrouve-le sur la boîte. Note-le ailleurs que dans ton téléphone.
 
 Quelques minutes aujourd’hui peuvent t’éviter beaucoup de stress demain.
 
 ## 3. Que faire si ton téléphone disparaît ?
-1. Verrouille ton téléphone à distance avec le service de localisation.
-2. Affiche un message à l’écran avec un numéro pour te contacter.
-3. Efface les données à distance si nécessaire.
-4. Change les mots de passe de tes comptes importants.
-5. Contacte ton opérateur pour faire bloquer la ligne si besoin.
+
+« Je réagis vite et je limite les dégâts ! »
+
+1\. Si possible, verrouille ton téléphone à distance.
+
+2\. Préviens ton opérateur pour suspendre ta ligne.
+
+3\. Préviens ta banque si tu utilises des services bancaires sur ce téléphone.
+
+4\. Change les mots de passe de tes comptes importants.
+
+5\. Volé ? Porte plainte avec le numéro IMEI si tu l’as.
+
+6\. Si nécessaire, efface tes données à distance en dernier recours.
 
 Agis depuis un autre appareil : ordinateur, tablette ou téléphone d’un proche.
 
-Octet : « Je réagis vite et je limite les dégâts ! »
-
 ## 4. La checklist d’Octet
+
+« Anticiper, c’est ma meilleure protection ! »
+
 - Mon téléphone est verrouillé.
+
 - La localisation est activée.
+
 - Je fais des sauvegardes régulières.
+
 - Je connais mon IMEI.
+
 - Je sais quoi faire en cas de perte ou de vol.
+
 - Je reste vigilant au quotidien.
 
-Octet : « Anticiper, c’est ma meilleure protection ! »
-
 ## Le sais-tu ?
-Avec la fonctionnalité de localisation, tu peux voir la position de ton appareil sur une carte, le verrouiller à distance, afficher un message et parfois effacer toutes les données si nécessaire.
+
+Selon les réglages et la connexion, tu peux parfois voir la position de ton appareil sur une carte, le verrouiller à distance, afficher un message et parfois effacer toutes les données si nécessaire.
 
 En savoir plus : cybermalveillance.gouv.fr
 
