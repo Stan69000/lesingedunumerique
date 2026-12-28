@@ -13,18 +13,12 @@ numero: 3
 horsSerie: false
 planche: /bd/le-faux-sms-ne-clique-pas-trop-vite-1798475421949.webp
 plancheAlt: >-
-  Planche pédagogique intitulée « S01E03 — Le faux SMS : ne clique pas trop vite
-  ! ». Octet reçoit un SMS inattendu prétendant que son compte bancaire est
-  bloqué. La planche montre plusieurs signes d’alerte : message non attendu,
-  urgence artificielle, lien qui ne ressemble pas au site officiel et demande
-  inhabituelle. Octet vérifie ensuite par lui-même en ouvrant l’application ou
-  le site officiel de sa banque, sans passer par le lien du SMS. En cas de
-  doute, il contacte le numéro officiel de la banque trouvé sur sa carte
-  bancaire ou sur le site officiel, jamais le numéro reçu dans le message. Une
-  autre case présente les risques d’un clic : vol d’identifiants, accès au
-  compte bancaire, achats frauduleux et usurpation d’identité. La conclusion
-  rappelle de ne jamais cliquer sur un lien dans un SMS inattendu, de vérifier
-  par soi-même, d’appeler le numéro officiel et de signaler le SMS au 33700.
+  Planche pédagogique verticale en six cases : « S01E03 — Le faux SMS : ne
+  clique pas trop vite ! ». Octet reçoit un faux SMS bancaire et repère les
+  signes d’alerte : message inattendu, urgence et lien suspect. Il vérifie
+  depuis l’application ou le site officiel de sa banque et contacte son numéro
+  officiel. La planche présente les risques si l’on suit le faux message, puis
+  rappelle de vérifier par soi-même et de signaler le SMS frauduleux au 33700.
 tags: []
 author: Stan Bouchet
 draft: false
@@ -32,74 +26,87 @@ plancheWidth: 1024
 plancheHeight: 1536
 ---
 
-# S01E03 — Le faux SMS : ne clique pas trop vite !
+# S01E03 — LE FAUX SMS : NE CLIQUE PAS TROP VITE !
 
-Les pirates jouent sur l’urgence et la peur pour te piéger. Reste calme, vérifie et ne clique pas.
+Le Singe du Numérique
 
-## 1. Je reçois un SMS inattendu
+## Règle d’or
+SMS suspect : vérifie avant d’agir.
 
-Octet reçoit un message qui prétend venir de sa banque :
+Les pirates jouent sur l’urgence et la peur pour te piéger.
+Reste zen, vérifie, et ne clique pas !
 
-> Votre compte a été bloqué pour des raisons de sécurité. Confirmez vos informations ici. Action immédiate requise.
+## 1 — JE REÇOIS UN SMS INATTENDU
+« Tiens, un SMS de ma banque ? Je ne l’attendais pas… »
 
-Octet ne s’attendait pas à recevoir ce message. Il sent la pression, mais décide de ne pas cliquer.
+Faux SMS :
+> Votre compte a été bloqué pour des raisons de sécurité. Confirmez vos informations ici :
+> bit.ly/securiser-moncompte
+> Action immédiate requise !
 
-## 2. Je vérifie avant d’agir
+« Ça met la pression… Mais je ne clique pas ! »
 
-Plusieurs signes doivent alerter :
+## 2 — JE VÉRIFIE AVANT D’AGIR
+« Je prends quelques secondes pour vérifier. »
 
-- je ne m’attendais pas à ce message ;
-- le texte cherche à créer l’urgence avec des phrases comme « action immédiate » ;
-- le lien ne ressemble pas au site officiel ;
-- je n’ai demandé aucune opération particulière par SMS.
+- Je ne l’attendais pas : pas de commande, pas de démarche en cours.
+- Le message veut créer l’urgence : “Action immédiate”… méfiance !
+- Le lien ne ressemble pas au site officiel de ma banque.
+- Je n’ai rien demandé spécialement par SMS ? C’est louche.
 
-Le bon réflexe est de prendre quelques secondes pour vérifier.
+## 3 — JE VÉRIFIE PAR MOI-MÊME
+Par l’application officielle
+Je l’ouvre depuis mon téléphone ou mon ordinateur.
 
-## 3. Je vérifie par moi-même
+Ou le site officiel
+Je tape l’adresse moi-même dans mon navigateur.
 
-Je n’utilise pas le lien contenu dans le SMS.
+« Je vais sur l’appli ou le site officiel de ma banque, sans passer par le SMS. »
 
-J’ouvre moi-même l’application officielle du service ou je tape directement l’adresse du site officiel dans mon navigateur.
+RÈGLE D’OR : n’utilise pas le lien d’un SMS suspect. Vérifie par toi-même !
 
-Règle d’or : ne clique jamais sur un lien dans un SMS inattendu. Vérifie toujours par toi-même.
+## 4 — SI J’AI UN DOUTE…
+« Je contacte le numéro officiel de ma banque. »
 
-## 4. Si j’ai un doute
+Numéro officiel de ta banque
+(retrouvé sur ta carte bancaire ou le site officiel)
 
-Je contacte le numéro officiel du service concerné.
+N’utilise pas le numéro fourni dans le SMS suspect !
 
-Pour une banque, je retrouve ce numéro sur ma carte bancaire ou sur le site officiel.
+« Ils me confirment : il n’y a aucun problème sur mon compte. C’était une tentative d’arnaque ! »
 
-Je n’utilise jamais le numéro fourni dans le SMS suspect.
+## 5 — LES RISQUES SI TU SUIS LE FAUX MESSAGE
+- Vol de mes identifiants : mot de passe, code, numéro de carte…
+- Accès à mon compte et à mon argent
+- Achats frauduleux
+- Usurpation d’identité
 
-Le service officiel peut alors me confirmer s’il existe réellement un problème sur mon compte.
+Le pirate : « Mon but : lui faire donner ses informations ! »
 
-## 5. Les conséquences si on clique
+## 6 — À RETENIR
+- Un SMS peut mentir, même s’il a l’air officiel.
+- Une demande d’informations sensibles par SMS doit t’alerter.
+- Vérifie par toi-même : appli officielle ou site officiel.
+- En cas de doute, appelle le numéro officiel de ta banque.
+- Signale le SMS frauduleux au 33700.
 
-Un faux SMS peut conduire à :
+« Un petit réflexe qui protège tes informations et ton argent ! »
 
-- un vol de mot de passe ou de code ;
-- un accès frauduleux à un compte bancaire ;
-- des achats non autorisés ;
-- une usurpation d’identité.
+## OCTET RÉSUME
+N’utilise pas le lien d’un SMS suspect.
+Vérifie par toi-même avant d’agir.
+Prends le temps de vérifier.
 
-## 6. À retenir
+## ACTION CONCRÈTE
+Dès aujourd’hui : active la double authentification sur tes comptes importants : banque, email, réseaux sociaux, cloud…
+C’est un petit effort qui te protège beaucoup !
 
-- Un SMS peut mentir, même s’il semble officiel.
-- Une vraie entreprise ne demande pas tes informations sensibles par SMS.
-- Vérifie toujours depuis l’application ou le site officiel.
-- En cas de doute, appelle le numéro officiel du service.
-- Signale les SMS frauduleux au 33700.
+## LE PETIT PLUS D’OCTET
+Les pirates comptent sur l’urgence et la peur.
+En restant calme et en vérifiant, tu réduis les risques.
 
-## Octet résume
+« À bientôt pour une nouvelle aventure !
+— Octet »
 
-Ne clique jamais sur un lien dans un SMS inattendu. Vérifie toujours par toi-même avant d’agir. Dix secondes peuvent éviter de gros problèmes.
+Le Singe du Numérique | Comprendre · Agir · Rester serein | lesingedunumerique.fr
 
-## Action concrète
-
-Dès aujourd’hui, active la double authentification sur tes comptes importants : banque, messagerie, réseaux sociaux ou espace de stockage en ligne.
-
-## Le petit plus d’Octet
-
-Les pirates comptent sur l’urgence et la peur. En restant calme et en vérifiant, tu gardes le contrôle.
-
-Le Singe du Numérique — Comprendre · Agir · Rester serein
