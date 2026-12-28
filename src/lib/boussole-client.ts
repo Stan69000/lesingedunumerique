@@ -193,13 +193,18 @@ function updatePlanProgress(checks:Check[]){
   get('plan-progress').textContent=`${n} sur ${checks.length} action(s) déclarée(s) effectuée(s), à revérifier. Temps total indicatif : ${minutes} min. Le diagnostic reste inchangé.`;
 }
 get('plan-budget')?.addEventListener('change',renderPlan);
+const glossaryPlus=get<HTMLButtonElement>('audit-glossary-plus');
+let glossaryOuvert=false;
 const normalized=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function filterGlossary(){
   const query=normalized(get<HTMLInputElement>('audit-glossary-search').value);let count=0;
   document.querySelectorAll<HTMLDetailsElement>('[data-glossary-search]').forEach(entry=>{const visible=query.split(/\s+/).every(word=>normalized(entry.dataset.glossarySearch||'').includes(word));entry.hidden=!visible;if(visible)count++;});
-  get('audit-glossary-count').textContent=`${count} mot(s) trouvé(s)`;get('audit-glossary-empty').hidden=count!==0;
+  // Repliée, la liste montre six mots ; une recherche porte toujours sur tous.
+  get('audit-glossary-entries').classList.toggle('est-replie',!query&&!glossaryOuvert);if(glossaryPlus)glossaryPlus.hidden=Boolean(query);
+  get('audit-glossary-count').textContent=query?`${count} mot${count>1?'s trouvés':' trouvé'}`:`${count} mots expliqués`;get('audit-glossary-empty').hidden=count!==0;
 }
 get('audit-glossary-search')?.addEventListener('input',filterGlossary);
+glossaryPlus?.addEventListener('click',()=>{glossaryOuvert=!glossaryOuvert;glossaryPlus.setAttribute('aria-expanded',String(glossaryOuvert));glossaryPlus.textContent=glossaryOuvert?'Réduire la liste':`Voir les ${seoLexique.length} mots`;filterGlossary();});
 function exportReport(data:Report){if(siteReport)return {...siteReport,scope:'Échantillon de 5 pages au maximum, sans rendu JavaScript ni sitemap.',limitations:['Le site complet n’est pas nécessairement couvert.','Trafic, classement, vitesse et citations IA non mesurés.'],userChecklist:{kind:'self-reported-not-verified',page:data.url,completedCheckIds:[...declaredDone]}};return {...data,userChecklist:{kind:'self-reported-not-verified',completedCheckIds:[...declaredDone]},glossary:seoLexique.filter(e=>data.checks.some(c=>(glossaryByCheck[c.id as keyof typeof glossaryByCheck]||[]).includes(e.terme)))};}
 
 function markdown(data:Report){
