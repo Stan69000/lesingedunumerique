@@ -464,6 +464,22 @@
   list-style: none;
 }
 
+.obs-autres-jeux {
+  margin-top: 12px;
+}
+
+.obs-autres-jeux summary {
+  padding: 12px 0;
+  color: var(--text-main);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.obs-autres-jeux summary:focus-visible {
+  outline: 3px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
 .obs-jeu {
   position: relative;
   display: flex;

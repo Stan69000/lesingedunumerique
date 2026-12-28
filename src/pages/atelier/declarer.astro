@@ -116,7 +116,7 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
         </div>
         <div class="obs-field">
           <label for="d-duree">Durée approximative (minutes)</label>
-          <input id="d-duree" name="durationMin" type="number" inputmode="numeric" min="1" max="600" step="1" aria-describedby="d-duree-err" />
+          <input id="d-duree" name="durationMin" type="number" inputmode="numeric" min="5" max="600" step="1" aria-describedby="d-duree-err" />
           <p class="obs-erreur" id="d-duree-err"></p>
         </div>
         <div class="obs-field">
@@ -140,12 +140,12 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
       <div class="obs-field">
         <label for="d-souhaits">Ressources complémentaires souhaitées</label>
-        <textarea id="d-souhaits" name="wishes" maxlength="1000" rows="3" aria-describedby="d-libre"></textarea>
+        <textarea id="d-souhaits" name="wishes" maxlength="500" rows="3" aria-describedby="d-libre"></textarea>
       </div>
 
       <div class="obs-field">
         <label for="d-retour">Retour pédagogique</label>
-        <textarea id="d-retour" name="feedback" maxlength="2000" rows="4" aria-describedby="d-libre"></textarea>
+        <textarea id="d-retour" name="feedback" maxlength="1000" rows="4" aria-describedby="d-libre"></textarea>
         <p class="obs-aide" id="d-libre">Merci de n’y écrire ni nom, ni coordonnées, ni nom d’établissement.</p>
       </div>
 
@@ -218,7 +218,7 @@ const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       if (!context) erreurs.push(['d-context', 'Choisissez un contexte.']);
       const dureeBrute = valeur('durationMin');
       const duree = dureeBrute ? entier(dureeBrute) : null;
-      if (duree !== null && !(duree >= 1 && duree <= 600)) erreurs.push(['d-duree', 'Indiquez une durée entre 1 et 600 minutes, ou laissez vide.']);
+      if (duree !== null && !(duree >= 5 && duree <= 600)) erreurs.push(['d-duree', 'Indiquez une durée entre 5 et 600 minutes, ou laissez vide.']);
 
       for (const id of ['d-date', 'd-participants', 'd-structure', 'd-context', 'd-duree']) signaler(id, '');
       for (const [id, message] of erreurs) signaler(id, message);

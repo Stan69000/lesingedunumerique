@@ -1,9 +1,16 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { jeux, libelles, enPhrase, jeuPath } from '../../lib/jeux';
+import { CAISSE } from '../../lib/hote-caisse.mjs';
 import '../../styles/observatoire.css';
 
-const jeuxTries = [...jeux].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const tries = [...jeux].sort((a, b) => Number(b.live ?? false) - Number(a.live ?? false) || a.name.localeCompare(b.name, 'fr'));
+// Classement tenu dans l'admin : les jeux dits « en groupe » ou « en atelier » d'abord.
+const enGroupe = (jeu: (typeof jeux)[number]) => jeu.formats?.some((f) => f === 'groupe' || f === 'atelier') ?? false;
+const groupesDeJeux = [
+  { jeux: tries.filter(enGroupe), autres: false },
+  { jeux: tries.filter((jeu) => !enGroupe(jeu)), autres: true },
+].filter((g) => g.jeux.length > 0);
 const jeuxLive = jeux.filter((jeu) => jeu.live).map((jeu) => jeu.slug).join(' ');
 
 // Durées tenues par l'admin (core/observatoire/workshops.ts) : à changer des deux côtés.
@@ -13,7 +20,7 @@ const CONSERVATION_MOIS = 12;
 
 <SiteLayout
   title="Mode atelier : jouer en groupe | Le Singe Du Numérique"
-  description="Animez une séance avec un jeu du Singe Du Numérique : un code temporaire pour le groupe, une synthèse anonyme visible par vous seul. Gratuit, sans compte, sans nom."
+  description="Animez une séance avec un jeu du Singe Du Numérique : un code temporaire pour le groupe, une synthèse anonyme de la séance. Gratuit, sans compte, sans nom."
   eyebrow="Atelier"
   headline="Jouer en groupe"
   accent="avec un code d’atelier"
@@ -24,26 +31,10 @@ const CONSERVATION_MOIS = 12;
     <li>Gratuit</li>
     <li>Aucun compte, ni pour vous ni pour le groupe</li>
     <li>Aucun nom, aucune adresse e-mail</li>
-    <li>Synthèse visible par vous seul</li>
+    <li>Synthèse anonyme, sans résultat individuel</li>
   </ul>
 
-  <section class="prose-block" aria-labelledby="deroule-titre">
-    <h2 id="deroule-titre">Comment se passe une séance</h2>
-    <ol class="obs-etapes">
-      <li>
-        <h3>Avant (5 minutes)</h3>
-        <p>Choisissez un jeu et testez-le vous-même. Vérifiez que les appareils du groupe ouvrent bien le site. Créez l’atelier le jour même : le code reste valable de 1 à 8 heures.</p>
-      </li>
-      <li>
-        <h3>Pendant</h3>
-        <p>Projetez le code ou le QR code. Chacun le saisit ou le scanne, puis joue sur son appareil, seul ou en binôme. Vous suivez la synthèse, mise à jour toutes les 15 secondes.</p>
-      </li>
-      <li>
-        <h3>Après</h3>
-        <p>Terminez l’atelier : le code ne fonctionne plus. Imprimez le rapport pour animer la discussion. Votre lien de reprise rouvre la synthèse pendant {ACCES_JOURS} jours.</p>
-      </li>
-    </ol>
-  </section>
+  <p class="obs-note">Vous avez reçu un code ? <a href="/atelier/rejoindre/">Rejoindre un atelier</a>.</p>
 
   <section class="prose-block" aria-labelledby="creer-titre" data-creation>
     <h2 id="creer-titre" tabindex="-1">Créer un atelier</h2>
@@ -52,30 +43,43 @@ const CONSERVATION_MOIS = 12;
       <fieldset class="obs-field" aria-describedby="a-jeu-aide a-jeu-err">
         <legend>Jeu <span class="obs-requis" aria-hidden="true">*</span></legend>
         <p class="obs-aide" id="a-jeu-aide">Le lien « Tester » ouvre la fiche du jeu dans un nouvel onglet.</p>
-        <ul class="obs-jeux">
-          {jeuxTries.map((jeu) => {
-            const publics = libelles(jeu, 'public');
-            const [duree] = libelles(jeu, 'duree');
-            const details = [publics.length ? enPhrase(publics) : jeu.ageRange, duree].filter(Boolean).join(' · ');
-            return (
-              <li class="obs-jeu">
-                <label>
-                  <input type="radio" name="game" value={jeu.slug} data-nom={jeu.name} required />
-                  <span class="obs-jeu-texte">
-                    <span class="obs-jeu-nom">{jeu.name}</span>
-                    {details && <span class="obs-jeu-details">{details}</span>}
-                    {jeu.live && <span class="obs-jeu-live">Votes sur téléphone avec Octet Live</span>}
-                  </span>
-                </label>
-                <a href={jeuPath(jeu.slug)} target="_blank" rel="noopener" class="obs-jeu-tester">
-                  Tester<span class="obs-sr"> {jeu.name} (nouvel onglet)</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {groupesDeJeux.map((groupe) => {
+          const liste = (
+            <ul class="obs-jeux">
+              {groupe.jeux.map((jeu) => {
+                const publics = libelles(jeu, 'public');
+                const [duree] = libelles(jeu, 'duree');
+                const details = [publics.length ? enPhrase(publics) : jeu.ageRange, duree].filter(Boolean).join(' · ');
+                return (
+                  <li class="obs-jeu">
+                    <label>
+                      <input type="radio" name="game" value={jeu.slug} data-nom={jeu.name} required />
+                      <span class="obs-jeu-texte">
+                        <span class="obs-jeu-nom">{jeu.name}</span>
+                        {details && <span class="obs-jeu-details">{details}</span>}
+                        {jeu.live && <span class="obs-jeu-live">Votes sur téléphone avec Octet Live</span>}
+                        {jeu.slug === CAISSE && <span class="obs-jeu-details">Synthèse partielle : seules les parties dont le joueur accepte le partage sont comptées, jamais en mode Enfant.</span>}
+                      </span>
+                    </label>
+                    <a href={jeuPath(jeu.slug)} target="_blank" rel="noopener" class="obs-jeu-tester">
+                      Tester<span class="obs-sr"> {jeu.name} (nouvel onglet)</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          );
+          return groupe.autres ? (
+            <details class="obs-autres-jeux" data-autres-jeux>
+              <summary>Autres jeux, conçus pour jouer seul ({groupe.jeux.length})</summary>
+              {liste}
+            </details>
+          ) : liste;
+        })}
         <p class="obs-erreur" id="a-jeu-err"></p>
       </fieldset>
+      <details class="obs-autres-jeux" data-options>
+        <summary>Options : libellé, durée du code (4 heures par défaut)</summary>
       <div class="obs-pair">
         <div class="obs-field">
           <label for="a-libelle">Libellé (facultatif)</label>
@@ -89,6 +93,7 @@ const CONSERVATION_MOIS = 12;
           <p class="obs-erreur" id="a-heures-err"></p>
         </div>
       </div>
+      </details>
       <div class="obs-pot" aria-hidden="true">
         <label for="a-hp">Ne pas remplir ce champ</label>
         <input id="a-hp" type="text" name="hp" tabindex="-1" autocomplete="off" />
@@ -123,7 +128,7 @@ const CONSERVATION_MOIS = 12;
 
       <div class="obs-live" data-live hidden>
         <h3>Octet Live : voter sur les téléphones</h3>
-        <p>Ouvrez l’écran à projeter : le jeu s’y affiche avec le QR code de la salle. Les participants scannent le même code d’atelier et votent sur leur téléphone. Les résultats restent anonymes.</p>
+        <p><strong>Ouvrez cet écran avant de donner le code.</strong> Le jeu s’y affiche avec le QR code de la salle, et chacun vote sur son téléphone. Une personne entrée plus tôt verra une invitation à rejoindre le vote sur la page du jeu. Les résultats restent anonymes.</p>
         <div class="obs-actions">
           <button type="button" class="obs-bouton" data-live-ouvrir>Projeter avec Octet Live</button>
         </div>
@@ -138,7 +143,7 @@ const CONSERVATION_MOIS = 12;
         <button type="button" class="obs-bouton obs-secondaire" data-copier-reprise>Copier mon lien de reprise</button>
       </div>
       <p class="obs-statut" role="status" aria-live="polite" data-copie-reprise-statut></p>
-      <p class="obs-note">Sans ce lien, la synthèse ne reste ouverte que dans cet onglet. Nous ne pouvons pas la retrouver pour vous : seule une empreinte de votre clé est conservée, c’est voulu.</p>
+      <p class="obs-note">Sans ce lien, la synthèse n’est accessible que dans cet onglet. Nous ne pouvons pas recréer le lien : seule une empreinte de votre clé est conservée.</p>
     </div>
 
     <section class="obs-tableau" aria-labelledby="synthese-titre">
@@ -171,6 +176,24 @@ const CONSERVATION_MOIS = 12;
     </div>
   </dialog>
 
+  <section class="prose-block" aria-labelledby="deroule-titre">
+    <h2 id="deroule-titre">Comment se passe une séance</h2>
+    <ol class="obs-etapes">
+      <li>
+        <h3>Avant (5 minutes)</h3>
+        <p>Choisissez un jeu et testez-le vous-même. Vérifiez que les appareils du groupe ouvrent bien le site. Créez l’atelier le jour même : le code reste valable de 1 à 8 heures.</p>
+      </li>
+      <li>
+        <h3>Pendant</h3>
+        <p>Projetez le code ou le QR code. Chacun le saisit ou le scanne, puis joue sur son appareil, seul ou en binôme. Vous suivez la synthèse, mise à jour toutes les 15 secondes. Sur un poste partagé, rechargez la page du jeu entre deux participants.</p>
+      </li>
+      <li>
+        <h3>Après</h3>
+        <p>Terminez l’atelier quand chacun a fini : le code ne fonctionne plus et les parties en cours cessent d’être comptées. Imprimez le rapport pour animer la discussion. Votre lien de reprise rouvre la synthèse pendant {ACCES_JOURS} jours.</p>
+      </li>
+    </ol>
+  </section>
+
   <section class="prose-block" aria-labelledby="rejoindre-titre">
     <h2 id="rejoindre-titre">Vous participez ? Rejoindre un atelier</h2>
     <form class="obs-form" action="/atelier/rejoindre/" method="get">
@@ -190,7 +213,7 @@ const CONSERVATION_MOIS = 12;
     <dl class="obs-qui">
       <div>
         <dt>Vous, qui animez</dt>
-        <dd>La synthèse de votre atelier. À la création, une clé secrète est créée pour vous et gardée dans votre navigateur. Notre serveur n’en garde qu’une empreinte : il sait vérifier la clé, mais pas la retrouver.</dd>
+        <dd>La synthèse de votre atelier. À la création, une clé secrète est créée pour vous et gardée dans cet onglet. Votre lien de reprise la contient. Notre serveur n’en garde qu’une empreinte : il sait vérifier la clé, mais pas la retrouver.</dd>
       </div>
       <div>
         <dt>Les participants</dt>
@@ -202,7 +225,7 @@ const CONSERVATION_MOIS = 12;
       </div>
       <div>
         <dt>L’association</dt>
-        <dd>Les mêmes chiffres d’ensemble, pour savoir combien d’ateliers sont menés avec ses jeux et les améliorer. Jamais le résultat d’une personne.</dd>
+        <dd>Les mêmes totaux que vous, avec le code, le jeu, les horaires et le libellé de l’atelier. Ils servent à savoir combien d’ateliers sont menés avec nos jeux et à les améliorer. Jamais le résultat d’une personne.</dd>
       </div>
     </dl>
   </section>
@@ -213,7 +236,7 @@ const CONSERVATION_MOIS = 12;
       <article class="info-card">
         <h3>Mesuré, pour le groupe entier</h3>
         <ul>
-          <li>Les parties commencées et terminées, et les joueurs actifs.</li>
+          <li>Les parties commencées, terminées et en cours.</li>
           <li>Le temps de jeu, compté seulement quand l’écran est visible et que la personne joue.</li>
           <li>Selon le jeu : score moyen, réussite par question ou par compétence, indices utilisés. Si le jeu ne transmet pas ce détail, la synthèse vous le dit.</li>
           <li>Les réponses facultatives de fin de partie : « As-tu appris quelque chose ? » et « Dans quel cadre as-tu joué ? ».</li>
@@ -236,8 +259,8 @@ const CONSERVATION_MOIS = 12;
     <h2 id="duree-titre">Combien de temps c’est gardé</h2>
     <ul>
       <li><strong>Le code</strong> fonctionne de 1 à 8 heures, ou jusqu’à ce que vous terminiez l’atelier.</li>
-      <li><strong>La synthèse</strong> reste lisible avec votre lien de reprise pendant {ACCES_JOURS} jours après la fin. Ensuite, l’empreinte de votre clé et le libellé sont effacés : personne ne peut plus l’ouvrir depuis le site.</li>
-      <li><strong>Les chiffres d’ensemble</strong> de la séance sont supprimés au bout de {CONSERVATION_MOIS} mois.</li>
+      <li><strong>La synthèse</strong> reste lisible avec votre lien de reprise pendant {ACCES_JOURS} jours après la fin. Ensuite, l’empreinte de votre clé et le libellé sont effacés : le lien ne fonctionne plus.</li>
+      <li><strong>Les chiffres d’ensemble</strong> de la séance restent visibles par l’association, puis sont supprimés au bout de {CONSERVATION_MOIS} mois.</li>
     </ul>
     <p>Pensez à imprimer ou enregistrer le rapport si vous voulez le garder plus longtemps.</p>
   </section>
@@ -258,7 +281,7 @@ const CONSERVATION_MOIS = 12;
     </details>
     <details>
       <summary>J’ai fermé l’onglet. Ma synthèse est-elle perdue ?</summary>
-      <p>Pas si vous avez gardé votre lien de reprise : ouvrez-le, la synthèse revient. Sans ce lien, personne ne peut la retrouver, pas même l’association. C’est ce qui garantit que vous seul y avez accès.</p>
+      <p>Pas si vous avez gardé votre lien de reprise : ouvrez-le, la synthèse revient. Sans ce lien, nous ne pouvons pas vous rendre l’accès : vous n’avez pas de compte, et rien ne nous permet de vérifier que l’atelier est le vôtre.</p>
     </details>
     <details>
       <summary>Quelqu’un arrive en retard ou a perdu le code.</summary>
@@ -287,7 +310,7 @@ const CONSERVATION_MOIS = 12;
   import { etatSession, lienReprise, lireReprise, svgSur } from '../../lib/observatoire.mjs';
   import { ADMIN_URL, API_ATELIER_SESSION } from '../../lib/observatoire-api';
 
-  type Session = { code: string; organizerKey: string; joinUrl: string; expiresAt: string | number; qrSvg?: string; game: string; gameName: string; label?: string };
+  type Session = { code: string; organizerKey: string; joinUrl: string; expiresAt: string | number; qrSvg?: string; game: string; gameName: string; label?: string; repriseCopiee?: boolean };
   type Synthese = {
     game?: string; gameName?: string; label?: string | null; expiresAt?: string | number; endedAt?: string | number | null; accessUntil?: string | number | null;
     joinUrl?: string; qrSvg?: string;
@@ -295,8 +318,9 @@ const CONSERVATION_MOIS = 12;
     completionRate?: number | null; avgDuration?: number | null; medianDuration?: number | null; avgScore?: number | null;
     hints?: number | null;
     byCompetence?: Array<{ id: string; label?: string; attempts: number | null; firstTrySuccessRate: number | null }> | null;
-    hardestQuestions?: Array<{ id: string; attempts: number | null; errorRate: number | null }> | null;
-    stepsAbandon?: Array<{ step: string; count: number | null }> | null;
+    questionsAnswered?: number | null;
+    hardestQuestions?: Array<{ id: string; label?: string; attempts: number | null; errorRate: number | null }> | null;
+    stepsAbandon?: Array<{ step: string; label?: string; count: number | null }> | null;
     learned?: Record<string, number | null> | null; contexts?: Record<string, number | null> | null;
     smallSample?: boolean; notes?: string[] | null;
   };
@@ -414,7 +438,7 @@ const CONSERVATION_MOIS = 12;
     return frag;
   };
 
-  const LIBELLES_APPRIS: Record<string, string> = { beaucoup: 'Oui, beaucoup', un_peu: 'Oui, un peu', deja: 'Connaissaient déjà', pas_compris: 'Pas bien compris' };
+  const LIBELLES_APPRIS: Record<string, string> = { beaucoup: 'Oui, beaucoup', un_peu: 'Oui, un peu', deja: 'Je connaissais déjà', pas_compris: 'Je n’ai pas bien compris' };
   const LIBELLES_CADRE: Record<string, string> = { classe: 'En classe', maison: 'À la maison', mediatheque: 'En médiathèque', atelier: 'Pendant un atelier', travail: 'Au travail', autre: 'Autre' };
   const repartition = (donnees: Record<string, number | null> | null | undefined, libelles: Record<string, string>) =>
     donnees ? Object.entries(libelles).map(([k, l]) => [l, donnees[k] ?? 0] as const).filter(([, n]) => estNombre(n) && n > 0).map(([l, n]) => [l, nombre(n)]) : [];
@@ -422,10 +446,10 @@ const CONSERVATION_MOIS = 12;
   const afficherSynthese = (s: Synthese, etat: string) => {
     if (!synthese) return;
     synthese.replaceChildren();
-    const paires: Array<[string, string]> = etat === 'ouvert' ? [['Joueurs actifs maintenant', nombre(s.activeNow)]] : [];
+    const paires: Array<[string, string]> = etat === 'ouvert' ? [['Parties en cours', nombre(s.activeNow)]] : [];
     synthese.append(chiffres([
       ...paires,
-      ['Joueurs actifs au plus fort', nombre(s.peakActive)],
+      ['Parties en même temps au plus fort', nombre(s.peakActive)],
       ['Parties commencées', nombre(s.starts)],
       ['Parties terminées', nombre(s.completes)],
       ['Taux de parties terminées', taux(s.completionRate)],
@@ -435,21 +459,22 @@ const CONSERVATION_MOIS = 12;
       ['Indices utilisés', s.hints ? nombre(s.hints) : NM],
     ]));
     const competences = (s.byCompetence ?? []).map((c) => [c.label || c.id, nombre(c.attempts), taux(c.firstTrySuccessRate)]);
-    const questions = (s.hardestQuestions ?? []).map((q) => [q.id, nombre(q.attempts), taux(q.errorRate)]);
-    const abandons = (s.stepsAbandon ?? []).map((e) => [e.step, nombre(e.count)]);
+    const questions = (s.hardestQuestions ?? []).map((q) => [q.label || q.id, nombre(q.attempts), taux(q.errorRate)]);
+    const abandons = (s.stepsAbandon ?? []).map((e) => [e.label || e.step, nombre(e.count)]);
     const appris = repartition(s.learned, LIBELLES_APPRIS);
     const cadres = repartition(s.contexts, LIBELLES_CADRE);
     if (competences.length) synthese.append(tableau('Réussite par compétence', ['Compétence', 'Tentatives', 'Réussi du premier coup'], competences));
     if (questions.length) synthese.append(tableau('Questions les plus difficiles', ['Question', 'Tentatives', 'Taux d’erreur'], questions));
+    if (!questions.length && s.questionsAnswered) synthese.append(el('p', 'Aucune erreur aux questions posées pendant la séance.', 'obs-note'));
     if (abandons.length) synthese.append(tableau('Étapes où des parties se sont arrêtées', ['Étape', 'Parties'], abandons));
     if (appris.length) synthese.append(tableau('« As-tu appris quelque chose ? »', ['Réponse', 'Nombre'], appris));
     if (cadres.length) synthese.append(tableau('Cadre de jeu déclaré', ['Réponse', 'Nombre'], cadres));
-    if (!competences.length && !questions.length) {
+    if (!competences.length && !questions.length && !s.questionsAnswered) {
       synthese.append(el('p', (s.starts ?? 0) > 0
         ? 'Ce jeu ne transmet pas encore le détail par question ou par compétence : la synthèse se limite aux parties et au temps de jeu.'
         : etat === 'ouvert'
           ? 'Les chiffres apparaîtront dès que les participants auront lancé le jeu avec le code.'
-          : 'Aucune partie n’a été lancée avec ce code.', 'obs-note'));
+          : 'Aucune partie n’a été comptée avec ce code.', 'obs-note'));
     }
     if (!appris.length && (s.completes ?? 0) > 0) {
       synthese.append(el('p', 'Les questions de fin de partie (« As-tu appris quelque chose ? ») apparaissent sous le jeu : invitez le groupe à y répondre.', 'obs-note'));
@@ -612,7 +637,11 @@ const CONSERVATION_MOIS = 12;
       const ok = Number.isInteger(heures) && heures >= 1 && heures <= 8;
       erreurHeures.textContent = ok ? '' : 'Indiquez une durée entre 1 et 8 heures.';
       champHeures.setAttribute('aria-invalid', String(!ok));
-      if (!ok && !premier) premier = champHeures;
+      if (!ok) {
+        const options = champHeures.closest('details');
+        if (options) options.open = true;
+        premier ??= champHeures;
+      }
     }
     if (premier) { statut(creerStatut, 'Un champ est à corriger.', 'is-error'); premier.focus(); return; }
 
@@ -646,15 +675,22 @@ const CONSERVATION_MOIS = 12;
     try {
       await navigator.clipboard.writeText(texte);
       statut(cible, succes, 'is-success');
+      return true;
     } catch {
       statut(cible, `Copie impossible dans ce navigateur. Sélectionnez ce lien : ${texte}`, 'is-error');
+      return false;
     }
   };
   $('[data-copier-participants]')?.addEventListener('click', () => {
     if (courante) copier(lienParticipants(courante), $('[data-copie-participants-statut]'), 'Lien des participants copié. Vous pouvez le partager au groupe (ENT, messagerie…).');
   });
-  $('[data-copier-reprise]')?.addEventListener('click', () => {
-    if (courante) copier(lienReprise(location.origin, courante.code, courante.organizerKey), $('[data-copie-reprise-statut]'), 'Lien de reprise copié. Gardez-le pour vous, par exemple dans vos notes ou vos favoris.');
+  $('[data-copier-reprise]')?.addEventListener('click', async () => {
+    const session = courante;
+    if (!session) return;
+    const copie = await copier(lienReprise(location.origin, session.code, session.organizerKey), $('[data-copie-reprise-statut]'), 'Lien de reprise copié. Gardez-le pour vous, par exemple dans vos notes ou vos favoris.');
+    if (!copie || courante?.code !== session.code) return;
+    courante = { ...courante, repriseCopiee: true };
+    enregistrer(courante);
   });
 
   // --- Projection plein écran ----------------------------------------------------
@@ -709,7 +745,7 @@ const CONSERVATION_MOIS = 12;
   boutonTerminer?.addEventListener('click', async () => {
     const session = courante;
     if (!session) return;
-    if (!window.confirm('Terminer l’atelier ? Le code ne permettra plus de rejoindre le jeu. La synthèse reste consultable.')) return;
+    if (!window.confirm('Terminer l’atelier ? Le code ne permettra plus de rejoindre le jeu, et les parties encore en cours ne seront plus comptées. La synthèse reste consultable.')) return;
     try {
       const reponse = await fetch(`${API_ATELIER_SESSION}/${session.code}/end`, { method: 'POST', headers: enTetes(session) });
       if (!reponse.ok) throw new Error(String(reponse.status));
@@ -750,7 +786,10 @@ const CONSERVATION_MOIS = 12;
   });
 
   $('[data-fermer]')?.addEventListener('click', () => {
-    if (!window.confirm('Fermer cette synthèse ? Vous pourrez la rouvrir avec votre lien de reprise.')) return;
+    const question = courante?.repriseCopiee
+      ? 'Fermer cette synthèse ? Vous pourrez la rouvrir avec votre lien de reprise.'
+      : 'Vous n’avez pas copié votre lien de reprise. Sans lui, cette synthèse ne pourra plus être rouverte. Fermer quand même ?';
+    if (!window.confirm(question)) return;
     revenirAuFormulaire();
   });
 
@@ -768,7 +807,7 @@ const CONSERVATION_MOIS = 12;
       const s = await reponse.json() as Synthese;
       const session: Session = {
         code, organizerKey: cle, joinUrl: s.joinUrl ?? '', expiresAt: s.expiresAt ?? '', qrSvg: s.qrSvg,
-        game: s.game ?? '', gameName: s.gameName ?? s.game ?? '', label: s.label ?? '',
+        game: s.game ?? '', gameName: s.gameName ?? s.game ?? '', label: s.label ?? '', repriseCopiee: true,
       };
       statut(repriseStatut, '');
       enregistrer(session);
@@ -800,7 +839,11 @@ const CONSERVATION_MOIS = 12;
       // Lien depuis la fiche d'un jeu : jeu présélectionné.
       const jeuDemande = new URLSearchParams(location.search).get('jeu');
       const choix = choixJeux.find((c) => c.value === jeuDemande);
-      if (choix) choix.checked = true;
+      if (choix) {
+        choix.checked = true;
+        const replie = choix.closest('details');
+        if (replie) replie.open = true;
+      }
     }
   }
 </script>

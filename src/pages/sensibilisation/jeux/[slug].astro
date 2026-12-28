@@ -108,7 +108,7 @@ const questionsFin = [
       )}
       <div class="cta-row">
         <a href="#jouer-maintenant" class="cta-button cta-primary">Jouer maintenant</a>
-        <a href={jeu.embedUrl} class="cta-button cta-secondary" target="_blank" rel="noopener noreferrer">
+        <a href={jeu.embedUrl} class="cta-button cta-secondary" target="_blank" rel="noopener noreferrer" data-plein-ecran>
           Ouvrir en plein écran<span class="nouvel-onglet-sr"> (ouvre un nouvel onglet)</span>
         </a>
         <a href={atelierHref} class="cta-button cta-secondary">
@@ -122,7 +122,9 @@ const questionsFin = [
       </p>
     </article>
 
-    <p class="atelier-bandeau" data-atelier-bandeau role="status" aria-live="polite" hidden></p>
+    <p class="atelier-bandeau" data-atelier-bandeau role="status" aria-live="polite" data-live={jeu.live ? 'oui' : undefined} hidden></p>
+    <p class="atelier-bandeau" data-atelier-caisse hidden>Partie comptée dans l’atelier seulement si vous cochez « Partager mes statistiques de jeu » avant de commencer. C’est facultatif, et rien n’est transmis en mode Enfant.</p>
+    <p class="atelier-bandeau atelier-actif" data-atelier-vote role="status" aria-live="polite" hidden></p>
 
     <div id="jouer-maintenant" class="frame-shell reveal reveal-1">
       <iframe
@@ -207,7 +209,7 @@ const questionsFin = [
 
 <script>
   import { codeAtelier, evenementARelayer, limiteur, valeurReponse } from '../../../lib/observatoire.mjs';
-  import { API_ATELIER_SESSION } from '../../../lib/observatoire-api';
+  import { API_ATELIER_SESSION, lienVoteLive, salleLive } from '../../../lib/observatoire-api';
   import { bonjour, cleSauvegarde, repondre } from '../../../lib/hote-jeu.mjs';
   import { CAISSE, hoteCaisse } from '../../../lib/hote-caisse.mjs';
 
@@ -229,12 +231,52 @@ const questionsFin = [
   };
 
   // --- Mode atelier : ?atelier=CODE ----------------------------------------
+  // Dès que l'adresse porte un code, même périmé : pas d'inscription par e-mail,
+  // pas de texte libre, et des réponses qui ne restent pas sur le poste. Le
+  // groupe peut être mineur, et l'appareil servir au groupe suivant.
+  const enAtelier = new URLSearchParams(location.search).has('atelier');
   const bandeau = document.querySelector<HTMLElement>('[data-atelier-bandeau]');
   const montrerBandeau = (texte: string, actif: boolean) => {
     if (!bandeau) return;
     bandeau.textContent = texte;
     bandeau.classList.toggle('atelier-actif', actif);
     bandeau.hidden = false;
+  };
+
+  const attendre = (ms: number) => new Promise((suite) => { setTimeout(suite, ms); });
+
+  // La fenêtre du jeu seul garde le code : sans lui, la partie ne serait pas comptée.
+  const suivrePleinEcran = (code: string | null) => {
+    const lien = document.querySelector<HTMLAnchorElement>('[data-plein-ecran]');
+    if (!lien) return;
+    const adresse = new URL(lien.href);
+    if (code) adresse.searchParams.set('atelier', code);
+    else adresse.searchParams.delete('atelier');
+    lien.href = adresse.toString();
+  };
+
+  // Personne arrivée avant l'ouverture de l'écran projeté : on lui propose le
+  // vote dès que la salle s'ouvre, sans interrompre sa partie.
+  const guetterVote = async (code: string) => {
+    const annonce = document.querySelector<HTMLElement>('[data-atelier-vote]');
+    if (!annonce) return;
+    for (let essai = 0; essai < 180; essai += 1) {
+      if (!document.hidden && await salleLive(code)) {
+        const lien = document.createElement('a');
+        lien.href = lienVoteLive(code);
+        lien.textContent = 'Rejoindre le vote';
+        annonce.replaceChildren('Le vote du groupe est ouvert. ', lien);
+        annonce.hidden = false;
+        return;
+      }
+      // Écart aléatoire : une classe derrière une même connexion reste sous la limite du service.
+      await attendre(25_000 + Math.random() * 10_000);
+    }
+  };
+
+  const demanderSession = async (code: string) => {
+    const signal = 'timeout' in AbortSignal ? AbortSignal.timeout(6000) : undefined;
+    return fetch(`${API_ATELIER_SESSION}/${code}/join`, { signal });
   };
 
   const verifierAtelier = async (): Promise<string | null> => {
@@ -245,14 +287,21 @@ const questionsFin = [
       montrerBandeau('Ce code d’atelier n’est pas reconnu. Vous pouvez jouer normalement.', false);
       return null;
     }
+    suivrePleinEcran(code);
     try {
-      const signal = 'timeout' in AbortSignal ? AbortSignal.timeout(6000) : undefined;
-      const reponse = await fetch(`${API_ATELIER_SESSION}/${code}/join`, { signal });
+      const reponse = await demanderSession(code).catch(async () => {
+        await attendre(1500);
+        return demanderSession(code);
+      });
       const donnees = reponse.ok ? await reponse.json() as { ok?: boolean; game?: string } : null;
       if (donnees?.ok && donnees.game === slug) {
         montrerBandeau(`Vous participez à l’atelier ${code}.`, true);
+        const avisCaisse = document.querySelector<HTMLElement>('[data-atelier-caisse]');
+        if (avisCaisse) avisCaisse.hidden = slug !== CAISSE;
+        if (bandeau?.dataset.live) guetterVote(code);
         return code;
       }
+      suivrePleinEcran(null);
       montrerBandeau(
         donnees?.ok
           ? 'Ce code d’atelier concerne un autre jeu. Vous pouvez jouer normalement.'
@@ -260,7 +309,7 @@ const questionsFin = [
         false,
       );
     } catch {
-      montrerBandeau('Le code d’atelier n’a pas pu être vérifié. Vous pouvez jouer normalement.', false);
+      montrerBandeau('Le code d’atelier n’a pas pu être vérifié. Rechargez la page pour que votre partie soit comptée, ou jouez normalement.', false);
     }
     return null;
   };
@@ -300,6 +349,7 @@ const questionsFin = [
 
   // --- Commentaire libre ------------------------------------------------------
   const formCommentaire = document.querySelector<HTMLFormElement>('[data-commentaire]');
+  if (formCommentaire && enAtelier) formCommentaire.hidden = true;
   formCommentaire?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const statutCommentaire = formCommentaire.querySelector<HTMLElement>('[data-commentaire-statut]');
@@ -342,12 +392,12 @@ const questionsFin = [
       });
       if (statut) statut.textContent = 'Merci ! Votre avis est bien noté.';
     };
-    const deja = lireLocal(cle);
+    const deja = enAtelier ? null : lireLocal(cle);
     if (deja) merci(deja);
 
     boutons.forEach((bouton) => bouton.addEventListener('click', () => {
       const note = bouton.dataset.note ?? '';
-      ecrireLocal(cle, note);
+      if (!enAtelier) ecrireLocal(cle, note);
       merci(note);
       poster({ type: note });
     }));
@@ -381,7 +431,7 @@ const questionsFin = [
     fin?.querySelectorAll<HTMLElement>('[data-question]').forEach((question) => {
       const id = question.dataset.question ?? '';
       const cleQuestion = `lsdn-fin-${slug}-${id}`;
-      const dejaRepondu = lireLocal(cleQuestion);
+      const dejaRepondu = enAtelier ? null : lireLocal(cleQuestion);
       if (dejaRepondu) marquer(question, dejaRepondu);
 
       question.querySelectorAll<HTMLButtonElement>('[data-choix]').forEach((bouton) => bouton.addEventListener('click', () => {
@@ -389,7 +439,7 @@ const questionsFin = [
         const choix = bouton.dataset.choix ?? '';
         const value = valeurReponse(id, choix);
         if (!value) return;
-        ecrireLocal(cleQuestion, choix);
+        if (!enAtelier) ecrireLocal(cleQuestion, choix);
         marquer(question, choix);
         if (finStatut) finStatut.textContent = choix === 'passe' ? 'Question passée.' : 'Merci, votre réponse est enregistrée.';
         // Identifiant aléatoire de la page, en mémoire seulement : l'admin garde une
@@ -403,8 +453,9 @@ const questionsFin = [
 
     const finDePartie = () => {
       bloc.classList.add('avis-invite');
-      if (aide && !lireLocal(cle)) aide.textContent = 'Partie terminée ! Ce jeu vous a plu ?';
+      if (aide && (enAtelier || !lireLocal(cle))) aide.textContent = 'Partie terminée ! Ce jeu vous a plu ?';
       deplier(true);
+      if (enAtelier) return;
       if (groupe) groupe.hidden = false;
       const invitation = document.querySelector<HTMLElement>('[data-lettre-invitation]');
       if (invitation) invitation.hidden = false;
@@ -481,9 +532,11 @@ const questionsFin = [
   .avis-commentaire button:hover:not(:disabled) { border-color: var(--brand-green); }
   .avis-commentaire button:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
   .avis-commentaire button:disabled { cursor: default; opacity: .55; }
+  .avis-commentaire[hidden] { display: none; }
   .avis-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .game-live { margin: .8rem 0 0; color: var(--text-muted); }
   .atelier-bandeau { margin: 0 0 .8rem; padding: .7rem 1rem; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); color: var(--text-muted); }
   .atelier-bandeau.atelier-actif { border-color: var(--brand-green); color: var(--text-main); font-weight: 600; }
+  .atelier-bandeau a { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .game-rating { transition: none; } }
 </style>
