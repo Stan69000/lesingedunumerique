@@ -4,12 +4,12 @@ import consentement from '../../data/newsletter-consentement.json';
 import { editions } from '../../lib/newsletter-editions';
 import { adresseEdition } from '../../lib/newsletter.mjs';
 
-interface Props { source: string; }
-const { source } = Astro.props;
+interface Props { source: string; compact?: boolean; }
+const { source, compact = false } = Astro.props;
 const derniere = editions[0];
 ---
 
-<div class="lettre-formulaire">
+<div class:list={['lettre-formulaire', compact && 'lettre-court']}>
   <form novalidate data-lettre data-source={source} data-consentement={consentement.version}>
     <div class="lettre-champ">
       <label for="lettre-email">Votre adresse e-mail (obligatoire)</label>
@@ -20,8 +20,9 @@ const derniere = editions[0];
       <label for="lettre-hp">Ne pas remplir ce champ</label>
       <input id="lettre-hp" name="hp" type="text" tabindex="-1" autocomplete="off" />
     </div>
+    {compact && <button type="submit" class="lettre-bouton" data-lettre-envoyer>Je m’inscris</button>}
     <p id="lettre-consentement" class="lettre-consentement">{consentement.text} <a href="/mentions-legales/#newsletter">Vos données et vos droits</a>.</p>
-    <button type="submit" class="lettre-bouton" data-lettre-envoyer>Je m’inscris à La Lettre d’Octet</button>
+    {!compact && <button type="submit" class="lettre-bouton" data-lettre-envoyer>Je m’inscris à La Lettre d’Octet</button>}
   </form>
   <p class="lettre-statut" role="status" data-lettre-statut></p>
   <noscript><p>Le formulaire a besoin de JavaScript. Vous pouvez aussi <a href="/contact/">nous écrire</a> pour vous inscrire.</p></noscript>
@@ -92,5 +93,10 @@ const derniere = editions[0];
   .lettre-statut { margin: 0; padding: 16px; border: 1px solid var(--brand-green, var(--accent)); border-radius: 14px; color: var(--text-main); }
   .lettre-dernier { margin: 16px 0 0; }
   .lettre-pot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .lettre-court form { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; }
+  .lettre-court label { line-height: 24px; }
+  .lettre-court .lettre-bouton { align-self: start; margin-top: 32px; }
+  .lettre-court .lettre-consentement { grid-column: 1 / -1; font-size: .875rem; line-height: 1.45; }
+  @media (max-width: 640px) { .lettre-court form { grid-template-columns: minmax(0, 1fr); } .lettre-court .lettre-bouton { margin-top: 0; } }
   @media (max-width: 480px) { .lettre-bouton { width: 100%; } }
 </style>

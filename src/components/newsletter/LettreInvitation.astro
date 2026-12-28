@@ -10,6 +10,8 @@ interface Props {
   masquee?: boolean;
   /** Fond coloré, pour se détacher des cartes voisines. */
   accent?: boolean;
+  /** Version courte : une phrase, l'adresse et le bouton sur une ligne. */
+  compact?: boolean;
   titre?: string;
   /** Remplace l'accroche prévue pour l'emplacement. */
   accroche?: string;
@@ -23,21 +25,23 @@ const ACCROCHES: Record<string, string> = {
   asso: 'Suivez la vie de l’association et ses nouvelles ressources, une fois par mois.',
 };
 const {
-  source, masquee = false, accent = false,
+  source, masquee = false, accent = false, compact = false,
   titre = 'Une petite place pour Octet dans votre boîte mail ?',
   accroche = ACCROCHES[source],
 } = Astro.props;
 ---
 
 {inscriptionsOuvertes && (
-  <section id="lettre" class:list={['lettre-invitation', accent && 'lettre-accent']} aria-labelledby="lettre-titre" data-lettre-invitation hidden={masquee}>
+  <section id="lettre" class:list={['lettre-invitation', accent && 'lettre-accent', compact && 'lettre-compact']} aria-labelledby="lettre-titre" data-lettre-invitation hidden={masquee}>
     <img src="/newsletter/octet.png" alt="" width="96" height="96" loading="lazy" decoding="async" />
     <div class="lettre-corps">
       <h2 id="lettre-titre">{titre}</h2>
+      {compact ? <p>Une fois par mois, des conseils, des jeux et des histoires. Gratuit et sans publicité.</p> : <>
       {accroche && <p>{accroche}</p>}
       <p>Une fois par mois, retrouvez des conseils pratiques, des jeux, des histoires et des ressources gratuites pour mieux comprendre le numérique.</p>
       <p class="lettre-gratuit">Gratuit, sans publicité et sans jargon.</p>
-      <LettreFormulaire source={source} />
+      </>}
+      <LettreFormulaire source={source} compact={compact} />
     </div>
   </section>
 )}
@@ -52,8 +56,13 @@ const {
   .lettre-corps h2 { margin: 0 0 12px; color: var(--text-main); font-size: clamp(1.3rem, 3.5vw, 1.7rem); line-height: 1.25; }
   .lettre-corps p { margin: 0 0 12px; line-height: 1.6; }
   .lettre-gratuit { font-weight: 700; }
+  .lettre-compact { gap: 18px; padding: 20px 24px; }
+  .lettre-compact img { width: 56px; height: 56px; }
+  .lettre-compact h2 { margin-bottom: 4px; font-size: 1.25rem; }
   @media (max-width: 640px) {
     .lettre-invitation { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
     .lettre-invitation img { width: 72px; height: 72px; }
+    .lettre-invitation.lettre-compact { padding: 18px 16px; }
+    .lettre-invitation.lettre-compact img { display: none; }
   }
 </style>
