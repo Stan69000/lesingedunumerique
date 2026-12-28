@@ -1,5 +1,6 @@
 ---
 import { jsonLd } from '../../../lib/markdown-sur.mjs';
+import LettreInvitation from '../../../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jeux, jeuPath, optionsUtilisees, taxonomie } from '../../../lib/jeux';
 import { enCompte } from '../../../lib/compte-jeux';
@@ -217,6 +218,13 @@ const itemListSchema = {
         </div>
       </section>
     )}
+
+    <LettreInvitation
+      source="jeu"
+      accent
+      titre="Une nouvelle borne arrive ? Octet vous prévient."
+      accroche="Les nouveaux jeux sont annoncés dans La Lettre d’Octet."
+    />
 
     <div class="sortie">
       <section class="atelier" aria-labelledby="atelier-titre">

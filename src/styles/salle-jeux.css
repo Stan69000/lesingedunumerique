@@ -240,7 +240,9 @@
 .fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
 .fiche dt { font-weight: 700; }
 
-/* --- Outils, atelier, liste --- */
+/* --- Outils, lettre, atelier, liste --- */
+
+.salle section.lettre-invitation { margin: 0; }
 
 .comptoir { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .salle a.outil:any-link {
