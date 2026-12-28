@@ -7,7 +7,6 @@ import AudienceBeacon from '../components/AudienceBeacon.astro';
 import SearchDiscovery from '../components/SearchDiscovery.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getCollection } from 'astro:content';
 import MaintenanceContent from '../components/MaintenanceContent.astro';
@@ -241,8 +240,6 @@ const currentPath = Astro.url.pathname;
               </div>
             </section>
           )}
-
-          <LettreInvitation source="accueil" accent compact />
 
           <h2 class="sr-only" id="spaces-title">Les espaces du site</h2>
           <ul class="space-grid" aria-labelledby="spaces-title">
