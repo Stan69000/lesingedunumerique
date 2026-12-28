@@ -1,0 +1,304 @@
+/* La salle de jeux d'Octet (/sensibilisation/jeux/). */
+
+.salle {
+  --encre: #12203a;
+  --meuble: #1d2945;
+  --meuble-texte: #f1f5f9;
+  display: grid;
+  gap: 40px;
+}
+
+/* Le box-sizing du gabarit est limité à ses propres éléments. */
+.salle, .salle * { box-sizing: border-box; }
+.salle :is(h1, h2, h3, p, dl, dd, ul) { margin: 0; }
+.salle [hidden] { display: none; }
+.salle button { font: inherit; cursor: pointer; }
+.salle button:focus-visible,
+.salle a:focus-visible,
+.salle summary:focus-visible { outline: 3px solid var(--text-main); outline-offset: 3px; border-radius: 10px; }
+.salle .fiche:focus { outline: none; }
+
+.salle .enseigne { font-family: 'Bungee', 'Space Grotesk', sans-serif; font-weight: 400; line-height: 1.12; }
+.salle h2.enseigne { font-size: 1.65rem; }
+
+.salle-entete {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px 40px;
+  padding: 40px 0 8px;
+}
+.salle-entete h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.03; }
+.salle-entete p { color: var(--text-muted); font-size: 1.15rem; line-height: 1.45; }
+
+/* --- Boutons --- */
+
+.salle a.bouton:any-link,
+.salle button.bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 20px;
+  border: 2px solid var(--encre);
+  border-radius: 10px;
+  background: var(--encre);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.salle a.bouton:any-link:hover,
+.salle button.bouton:hover { background: #2b4570; }
+.salle a.bouton-vif:any-link { border-color: #2dd4bf; background: #2dd4bf; color: #06302c; }
+.salle a.bouton-vif:any-link:hover { border-color: #7ff0e2; background: #7ff0e2; }
+.salle a.bouton-contour:any-link { background: transparent; color: var(--encre); }
+.salle a.bouton-contour:any-link:hover { background: #fff; }
+
+/* --- Les deux jeux immersifs --- */
+
+.vedettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.vedette {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--meuble);
+  color: var(--meuble-texte);
+}
+.decor { position: relative; height: 380px; overflow: hidden; border-radius: 10px; background: #05080f; }
+.decor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.4s; }
+.etiquette {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #ffd166;
+  color: var(--encre);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.regarder { position: absolute; bottom: 12px; left: 12px; display: flex; gap: 8px; }
+.regarder button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--encre);
+  font-weight: 700;
+}
+.regarder button:hover { background: #ffd166; }
+.regarder button[aria-disabled='true'] { background: #b9c3d3; cursor: default; }
+.telephone {
+  position: absolute;
+  top: 26px;
+  right: 9%;
+  width: 182px;
+  height: 330px;
+  padding: 40px 13px;
+  border: 6px solid #0b0f18;
+  border-radius: 28px;
+  background: #1a2a4d;
+  color: #fff;
+  transform: rotate(4deg);
+}
+.telephone .heure { font-size: 2.6rem; line-height: 1.3; text-align: center; }
+.telephone .sms { margin-top: 18px; padding: 12px; border-radius: 12px; background: #fff; color: var(--encre); font-size: 0.95rem; line-height: 1.35; }
+.terminal {
+  position: absolute;
+  top: 58px;
+  right: 18px;
+  left: 18px;
+  padding: 18px;
+  border: 2px solid #2dd4bf;
+  border-radius: 10px;
+  background: #0a0f0d;
+  color: #9ff3e6;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.7;
+}
+.terminal span { color: #ffd166; }
+.vedette-texte { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px 8px 6px; }
+.vedette-texte .recit { flex: 1; color: #dbe3ef; font-size: 1.1rem; line-height: 1.45; }
+.vedette-texte .infos { color: #b6c4da; }
+
+/* --- Pupitre : qui joue, comment --- */
+
+.pupitre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 28px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #c02f25;
+  color: #fff;
+}
+.pupitre > [data-question] { grid-column: 1; }
+.salle .pupitre h2 { margin-bottom: 10px; font-size: 1.15rem; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix button,
+.resultat button {
+  min-height: 46px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 99px;
+  background: #7d1813;
+  color: #fff;
+  font-weight: 600;
+}
+.choix button:hover,
+.resultat button:hover { background: #5f110d; }
+.choix button[aria-pressed='true'] { background: #ffd166; color: var(--encre); }
+.salle .pupitre button:focus-visible { outline-color: #fff; }
+.octet { grid-area: 1 / 2 / 3 / 3; display: flex; align-items: flex-end; gap: 14px; }
+.octet img { width: 150px; height: auto; margin: -48px 0 -10px; }
+.octet .bouton { white-space: nowrap; }
+.resultat { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 46px; font-size: 1.1rem; font-weight: 700; }
+
+/* --- Les bornes --- */
+
+.rayon .sous-titre { margin-top: 4px; color: var(--text-muted); font-size: 1.1rem; }
+.rayon-express { --teinte: #ff8a5c; }
+.rayon-grandes { --teinte: #ffd166; }
+.rayon-ensemble { --teinte: #5bbcff; }
+
+/* La fiche suit sa borne dans la page ; « dense » fait remonter les bornes suivantes sur la même rangée. */
+.bornes {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+  padding-bottom: 12px;
+  border-bottom: 12px solid #26365c;
+}
+.borne {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--meuble-texte);
+  text-align: center;
+  scroll-margin-top: 100px;
+  transition: transform 0.18s;
+}
+.borne:hover { transform: translateY(-6px); }
+.fronton {
+  display: grid;
+  place-items: center;
+  height: 70px;
+  padding: 0 8px;
+  border-radius: 12px 12px 0 0;
+  background: var(--teinte);
+  color: var(--encre);
+  font-size: 1.02rem;
+  text-wrap: balance;
+  transition: background 0.3s;
+}
+.ecran { display: block; margin: 0 9px; padding: 11px 11px 13px; background: #05080f; }
+.ecran :is(svg, img, .ecran-vide) {
+  display: block;
+  width: 100%;
+  height: 122px;
+  border-radius: 7px;
+  background: var(--teinte);
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+.manettes { display: block; height: 46px; background: var(--teinte); clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%); }
+.manettes svg { display: block; width: 100%; height: 100%; }
+.socle { flex: 1; display: flex; flex-direction: column; margin: 0 9px; padding: 13px 8px 18px; background: var(--meuble); line-height: 1.35; }
+
+.borne.eteinte .fronton { background: #46536e; color: #e4eaf3; }
+.borne.eteinte .ecran :is(svg, img) { opacity: 0.13; }
+.borne.eteinte .manettes { filter: grayscale(1) brightness(0.6); }
+.borne.eteinte .socle { color: #b3bfd2; }
+.vedette.eteinte .decor img { filter: grayscale(1) brightness(0.35); }
+.outil.eteinte svg { filter: grayscale(1) brightness(0.45); }
+.borne[aria-expanded='true'] .fronton { background: #fff; color: var(--encre); box-shadow: inset 0 0 0 4px var(--teinte); }
+
+.fiche {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 40px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: var(--teinte);
+  color: var(--encre);
+}
+.fiche-texte { flex: 1 1 380px; min-width: 0; }
+.fiche-texte h3 { margin-bottom: 10px; font-size: 1.7rem; }
+.fiche-texte p { max-width: 58ch; font-size: 1.1rem; line-height: 1.5; }
+.fiche-jouer { flex: 0 1 330px; display: flex; flex-direction: column; gap: 12px; }
+.fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+.fiche dt { font-weight: 700; }
+
+/* --- Outils, atelier, liste --- */
+
+.comptoir { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.salle a.outil:any-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--meuble);
+  color: var(--meuble-texte);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.salle a.outil:any-link:hover { background: #2b3d68; }
+.outil :is(svg, img) { flex: 0 0 92px; width: 92px; height: 64px; border-radius: 8px; background: #8fd3ff; object-fit: cover; }
+
+.sortie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.sortie > * { padding: 24px; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--bg-card); }
+.salle .sortie :is(h2, summary) { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.atelier { display: grid; justify-items: start; gap: 14px; }
+.atelier p { color: var(--text-muted); }
+.liste summary { cursor: pointer; }
+.liste ul { margin-top: 14px; padding-left: 20px; line-height: 2; }
+
+.salle .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 940px) {
+  .salle-entete, .vedettes, .comptoir, .sortie { grid-template-columns: minmax(0, 1fr); }
+  .bornes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .salle { gap: 32px; }
+  .salle-entete { gap: 12px; padding-top: 24px; }
+  .decor { height: 290px; }
+  .telephone { top: 12px; right: 10px; width: 140px; height: 212px; padding: 10px 7px; border-width: 5px; border-radius: 20px; }
+  .telephone .heure { font-size: 1.6rem; }
+  .telephone .sms { margin-top: 6px; padding: 8px; font-size: 0.875rem; line-height: 1.3; }
+  .pupitre { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
+  .octet { grid-area: auto; }
+  .octet img { width: 80px; margin: 0 0 -16px; }
+  .bornes { gap: 18px 10px; }
+  .fronton { height: 68px; padding: 0 5px; font-size: 0.85rem; }
+  .ecran { margin: 0 5px; padding: 7px 7px 9px; }
+  .ecran :is(svg, img, .ecran-vide) { height: 88px; }
+  .socle { margin: 0 5px; padding: 10px 5px 14px; font-size: 0.95rem; }
+  .fiche { padding: 20px 16px; }
+  .fiche-texte, .fiche-jouer { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .borne, .borne:hover { transform: none; transition: none; }
+}
