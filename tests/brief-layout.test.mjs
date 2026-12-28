@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { layoutBrief, matchBd, statusTags } from '../src/lib/brief-layout.mjs';
+import { layoutBrief, matchBd, matchGuide, statusTags } from '../src/lib/brief-layout.mjs';
 
 const dir = new URL('../src/content/briefs/', import.meta.url);
 const read = (name) => readFileSync(new URL(name, dir), 'utf8');
@@ -70,6 +70,22 @@ test('a comic strip is suggested at most once per edition', () => {
 
 test('every suggested comic strip exists', () => {
   for (const { bd } of rules) readFileSync(new URL(`../src/content/bd/${bd}.md`, import.meta.url));
+});
+
+const guides = JSON.parse(readFileSync(new URL('../src/data/brief-guides.json', import.meta.url), 'utf8'));
+
+test('each scam gets the guide on the same subject, or none', () => {
+  const guide = (id) => matchGuide(id, guides)?.href.split('/').pop() ?? null;
+  const expected = {
+    'fausse-amende-antai': 'fausse-amende-antai', 'faux-numero-opposition': 'faux-conseiller-bancaire',
+    'faux-frais-livraison': 'faux-colis', 'colis-personnalise': 'faux-colis', 'faux-cpf-formation': 'cpf',
+    'faux-enfant-nouveau-numero': 'coucou-maman', 'faux-vote-whatsapp': 'compte-whatsapp-pirate',
+    'chantage-webcam': 'sextorsion', 'faux-livret-epargne': 'faux-placements-livret-a',
+    'faux-site-demarches-administratives': 'faux-site-crit-air', 'faux-acheteur-lien-paiement': 'arnaque-leboncoin-vinted',
+    'faux-policier-infraction': null, 'rappel-numero-surtaxe': null, 'detournement-ligne-mobile': null,
+    'qr-code-piege': null, 'fausse-location-immobiliere': null, 'faux-fichage-banque-france': null,
+  };
+  for (const [id, slug] of Object.entries(expected)) assert.equal(guide(id), slug, id);
 });
 
 test('raw HTML and unsafe links never reach the page', () => {

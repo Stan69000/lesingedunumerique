@@ -3,9 +3,10 @@ import BriefHelp from '../../../components/BriefHelp.astro';
 import LexiqueRelated from '../../../components/LexiqueRelated.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { getPublishedBriefs, formatBriefDay, formatBriefPeriod, formatBriefShortDate } from '../../../lib/briefs';
-import { layoutBrief, matchBd } from '../../../lib/brief-layout.mjs';
+import { layoutBrief, matchBd, matchGuide } from '../../../lib/brief-layout.mjs';
 import { getPlanches, planchePath } from '../../../lib/bd';
 import bdRules from '../../../data/brief-bd.json';
+import guideRules from '../../../data/brief-guides.json';
 
 export async function getStaticPaths() {
   const briefs = await getPublishedBriefs();
@@ -32,6 +33,7 @@ const recurrences = scamIds.map((id) => editions
 
 const planches = await getPlanches();
 const bdFor = matchBd(scamIds, bdRules).map((slug) => planches.find((planche) => planche.id === slug) ?? null);
+const guideFor = scamIds.map((id) => matchGuide(id, guideRules));
 
 const typeLabel = data.type === 'monthly' ? 'Mensuel' : data.type === 'weekly' ? 'Hebdomadaire' : 'Conseils pratiques';
 const minutes = Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
@@ -90,6 +92,7 @@ const shareText = (quoteHtml: string) => `« ${decode(quoteHtml)} » Le décrypt
 
     {layout.scams.map((scam, index) => {
       const bd = bdFor[index];
+      const guide = guideFor[index];
       const plain = scam.blocks.filter((block) => block.kind === 'trap' || block.kind === 'why');
       const example = scam.blocks.find((block) => block.kind === 'example');
       const others = scam.blocks.filter((block) => block.kind === 'alert' || block.kind === 'reflex');
@@ -124,12 +127,18 @@ const shareText = (quoteHtml: string) => `« ${decode(quoteHtml)} » Le décrypt
               : <section class="block block-alert"><h3><span aria-hidden="true">{icons[block.kind]}</span> {block.label}</h3><p set:html={block.html} /></section>)}
             {scam.notesHtml && <div class="scam-notes prose" set:html={scam.notesHtml} />}
           </div>
-          {bd && (
+          {(guide || bd) && (
             <footer class="scam-foot">
-              <a class="bd-link" href={planchePath(bd)}>
+              {guide && (
+                <a class="guide-link" href={guide.href}>
+                  <small>Le guide complet, sur Le Signal Clair</small>
+                  <strong>{guide.titre} <span aria-hidden="true">↗</span></strong>
+                </a>
+              )}
+              {bd && <a class="bd-link" href={planchePath(bd)}>
                 <img src={bd.data.planche} alt="" width="64" height="64" loading="lazy" decoding="async" />
                 <span><small>En BD avec Octet</small><strong>{bd.data.title}</strong></span>
-              </a>
+              </a>}
             </footer>
           )}
         </article>
@@ -251,12 +260,13 @@ const shareText = (quoteHtml: string) => `« ${decode(quoteHtml)} » Le décrypt
   .sms { margin: 0; padding: 1rem 1.1rem; border: 1px dashed var(--border-color); border-radius: 14px; }
   .sms figcaption { margin-bottom: .6rem; color: var(--text-muted); font-family: "JetBrains Mono", monospace; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
   .sms-bubble { position: relative; max-width: 34rem; margin: 0; padding: .7rem 1rem; border-radius: 18px 18px 18px 4px; background: color-mix(in srgb, var(--text-main) 9%, var(--bg-card)); font-size: .97rem; line-height: 1.5; }
-  .scam-foot { padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); }
+  .scam-foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem 1.5rem; align-items: center; padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); }
   .brief-detail .bd-link { display: inline-flex; gap: .8rem; align-items: center; color: inherit; text-decoration: none; }
   .bd-link img { width: 64px; height: 64px; object-fit: cover; object-position: top; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-body); }
-  .bd-link small { display: block; color: var(--text-muted); font-size: .78rem; }
-  .bd-link strong { color: var(--brand-green); }
-  .bd-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .brief-detail .guide-link { color: inherit; text-decoration: none; }
+  .bd-link small, .guide-link small { display: block; color: var(--text-muted); font-size: .78rem; }
+  .bd-link strong, .guide-link strong { color: var(--brand-green); }
+  .bd-link:hover strong, .guide-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 
   .retain { position: relative; margin: 3rem 0 1.5rem; padding: 2.25rem 2rem; border-radius: 24px; background: linear-gradient(135deg, var(--brand-green), color-mix(in srgb, var(--brand-green) 55%, var(--brand-blue))); color: var(--bg-body); overflow: hidden; }
   .retain-label { margin: 0 0 .5rem; font-weight: 400; font-family: "JetBrains Mono", monospace; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
