@@ -13,18 +13,13 @@ numero: 4
 horsSerie: false
 planche: /bd/faux-mail-reperer-les-signes-d-une-tentative-d-hameconnage-1798476554849.webp
 plancheAlt: >-
-  Planche pédagogique intitulée « S01E04 — Faux mail : regarde les détails avant
-  d’agir ! ». Octet, un singe cartoon portant un sweat bleu marine, reçoit un
-  email qui semble provenir d’un organisme connu. Il examine l’adresse complète
-  de l’expéditeur, les fautes, les formulations inhabituelles, le sentiment
-  d’urgence, les demandes de paiement ou d’informations personnelles et les
-  pièces jointes inattendues. La planche présente ensuite des arnaques courantes
-  comme un colis bloqué, un compte bancaire suspendu, une facture urgente, un
-  cadeau gagné ou un remboursement d’impôts. Octet conseille de ne pas répondre,
-  de ne cliquer sur aucun lien, de ne pas ouvrir de pièce jointe inattendue, de
-  supprimer le message et de le signaler sur Signal Spam. La conclusion rappelle
-  de toujours passer par le site ou l’application officielle et de protéger ses
-  mots de passe, codes et informations personnelles.
+  Planche pédagogique verticale en six cases : « S01E04 — Faux mail : regarde
+  les détails avant d’agir ! ». Octet reçoit un faux mail de livraison et
+  examine les signes d’alerte : adresse de l’expéditeur, fautes, urgence,
+  demandes d’informations et pièce jointe inattendue. Il conseille de vérifier
+  par le site ou l’application officielle, présente des exemples d’arnaques et
+  rappelle de ne pas transmettre ses mots de passe ou ses codes. En cas
+  d’arnaque, il signale le mail sur Signal Spam avant de le supprimer.
 tags: []
 author: Stan Bouchet
 draft: false
@@ -32,69 +27,111 @@ plancheWidth: 1024
 plancheHeight: 1536
 ---
 
-# S01E04 — Faux mail : regarde les détails avant d’agir
+# S01E04 — FAUX MAIL : REGARDE LES DÉTAILS AVANT D’AGIR !
+
+Le Singe du Numérique
 
 ## Règle d’or
+Prends le temps de vérifier avant d’agir.
 
-Un vrai expéditeur ne te met jamais la pression. Prends le temps de vérifier.
+Les pirates envoient des emails qui imitent des organismes connus pour te piéger.
+Apprends à repérer les indices avant d’agir !
 
-## 1. Le mail inquiétant
+## 1 — À PREMIÈRE VUE, TOUT SEMBLE NORMAL…
+« Un email de mon livreur… Ça a l’air sérieux ! »
 
-Octet reçoit un email intitulé « Alerte de sécurité ».
+Faux mail :
+> De : Chronopost <info@chronopost-suivi.com>
+> À : moi@example.com
+> Objet : Livraison impossible
+>
+> Bonjour,
+> Votre colis n’a pas pu être livré.
+> Merci de confirmer vos informations pour programmer une nouvelle livraison.
+>
+> Confirmer la livraison
 
-Le message affirme qu’une activité suspecte a été détectée sur son compte et annonce une suspension sous 24 heures s’il ne vérifie pas immédiatement ses informations.
+« Ça a l’air sérieux… Mais je regarde de plus près ! »
 
-Un lien « Cliquez ici » lui est proposé.
+## 2 — LES DÉTAILS QUI DOIVENT T’ALERTER
+### L’ADRESSE DE L’EXPÉDITEUR EST ÉTRANGE
+Le nom peut sembler officiel, mais l’adresse ne correspond pas.
+Exemple : chronopost-suivi.com ≠ chronopost.fr
 
-Octet pense :
+### DES FAUTES OU DES PHRASES BIZARRES
+Des fautes, une tournure inhabituelle, des traductions étranges…
 
-> Mon compte va être suspendu si je ne clique pas vite ? Ça sent l’arnaque…
+### ON VEUT TE FAIRE AGIR IMMÉDIATEMENT
+“Action requise”, “Dernier rappel”, “Compte bloqué”…
 
-## 2. Observe les détails
+### ON TE DEMANDE UN PAIEMENT OU DES INFORMATIONS PERSONNELLES
+Mot de passe, code, numéro de carte…
 
-### L’adresse de l’expéditeur
+### UNE PIÈCE JOINTE INATTENDUE
+Un fichier peut contenir un virus.
 
-L’adresse affichée ne correspond pas au domaine officiel du service.
+Un seul de ces signes doit te mettre la puce à l’oreille !
 
-Réflexe : vérifie toujours le nom de domaine complet.
+## 3 — LE BON RÉFLEXE
+« Avant d’agir, je vérifie par moi-même ! »
 
-### Le lien
+- Je tape moi-même l’adresse du site officiel dans mon navigateur.
+- Ou j’ouvre directement l’application officielle.
+- Je n’utilise pas les liens ou boutons du mail suspect.
 
-Le lien ne ressemble pas à une adresse officielle.
+Je vérifie avant de donner mes informations.
 
-Réflexe : ne clique jamais sur un lien présent dans un email suspect.
+## 4 — DES EXEMPLES D’ARNAQUES
+### Ton colis est bloqué
+“Cliquez ici pour reprogrammer la livraison.”
 
-### Le message
+### Ton compte bancaire est suspendu
+“Vérifiez vos informations immédiatement.”
 
-Le texte cherche à faire peur et à pousser à agir immédiatement.
+### Une facture urgente
+“Paiement en retard, évitez les frais.”
 
-Réflexe : la pression et l’urgence sont des techniques courantes des arnaqueurs.
+### Tu as gagné un cadeau
+“Félicitations ! Cliquez pour recevoir votre lot.”
 
-### La salutation
+### Un remboursement d’impôts
+“Recevez votre remboursement.”
 
-Le message commence par une formule très vague, comme « Bonjour ».
+« Les pirates jouent sur l’urgence, la peur ou la promesse d’un gain. »
 
-Réflexe : une salutation impersonnelle peut être un indice supplémentaire, mais elle ne suffit pas à elle seule pour conclure à une arnaque.
+## 5 — SI J’AI UN DOUTE
+- Je ne réponds pas.
+- Je ne clique sur aucun lien.
+- Je n’ouvre pas la pièce jointe.
+- Je ne transmets pas mes mots de passe ou mes codes.
+- Si c’est une arnaque, je la signale sur Signal Spam.
+- Puis je supprime le mail.
 
-## 3. Que faire ?
+## 6 — À RETENIR
+- Regarde l’adresse complète de l’expéditeur.
+- Méfie-toi de l’urgence.
+- N’ouvre pas de pièce jointe inattendue.
+- Ne transmets pas ton mot de passe ou tes codes par mail.
+- En cas de doute, passe par le site ou l’application officielle.
+- Si c’est une arnaque, signale-la sur Signal Spam.
 
-- Vérifie l’adresse complète de l’expéditeur et le nom de domaine.
-- Ne clique pas sur un lien suspect.
-- Va directement sur le site officiel en tapant toi-même l’adresse.
-- Signale le message comme indésirable ou frauduleux, notamment sur Signal Spam.
-- En cas de doute, demande conseil à un proche ou contacte le support officiel du service concerné.
+« Prendre le temps de vérifier peut t’éviter des problèmes ! »
 
-Quelques secondes de vérification peuvent éviter beaucoup de problèmes.
+## OCTET RÉSUME
+Les faux emails imitent des organismes connus pour te piéger.
+En observant les détails et en prenant le temps de vérifier, tu réduis les risques et protèges tes informations.
 
-## 4. Les bons réflexes
+## ACTION CONCRÈTE
+Garde cette liste de conseils près de ta messagerie.
+Avant chaque action sur un email, prends le temps de vérifier !
 
-- Regarde toujours l’adresse complète de l’expéditeur.
-- Ne clique jamais dans un email suspect.
-- Méfie-toi des messages qui te mettent sous pression.
-- En cas de doute, vérifie autrement et demande conseil.
+## LE PETIT PLUS D’OCTET
+Les pirates comptent sur l’inattention et la précipitation.
+Toi, tu comptes sur ta curiosité et ta vigilance.
+Ton meilleur antivirus, c’est toi !
 
-## Le conseil d’Octet
+« À bientôt pour un nouveau tip sécurité !
+— Octet »
 
-Réfléchis, vérifie et protège-toi.
+Le Singe du Numérique | Comprendre · Agir · Rester serein | lesingedunumerique.fr
 
-Le Singe du Numérique — Comprendre · Agir · Rester serein
