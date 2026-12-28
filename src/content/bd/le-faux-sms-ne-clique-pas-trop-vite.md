@@ -11,7 +11,7 @@ pubDate: '2026-08-17'
 saison: 1
 numero: 3
 horsSerie: false
-planche: /bd/le-faux-sms-ne-clique-pas-trop-vite-1798475421949.webp
+planche: /bd/le-faux-sms-ne-clique-pas-trop-vite-1798486477400.webp
 plancheAlt: >-
   Planche pédagogique verticale en six cases : « S01E03 — Le faux SMS : ne
   clique pas trop vite ! ». Octet reçoit un faux SMS bancaire et repère les
@@ -22,8 +22,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2819
 ---
 
 # S01E03 — LE FAUX SMS : NE CLIQUE PAS TROP VITE !
