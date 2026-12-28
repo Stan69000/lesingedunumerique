@@ -1,4 +1,4 @@
-import { jeux, jeuPath, libelles, libelle, taxonomie, enPhrase, type Facette, type Jeu } from './jeux';
+import { jeux, jeuPath, libelles, taxonomie, enPhrase, type Facette, type Jeu } from './jeux';
 import { enCompte } from './compte-jeux';
 import { scenes } from '../data/scenes-jeux';
 
@@ -44,22 +44,6 @@ const FICHES: Record<string, { rayon: RayonId; accroche: string; texte: string; 
   'qui-controle-internet': { rayon: 'ensemble', accroche: 'Suivez le trajet d’une vidéo', texte: 'Du serveur à votre écran : découvrez qui fait fonctionner, régule ou surveille Internet.' },
 };
 
-/** Annoncé mais pas encore jouable. Vider la liste pour retirer la borne. */
-const EN_PROJET = [
-  {
-    slug: 'la-rumeur',
-    nom: 'La rumeur',
-    rayon: 'ensemble' as RayonId,
-    accroche: 'Chacun sur son téléphone, tous ensemble',
-    texte: 'Une histoire passe de téléphone en téléphone et se transforme. À la fin, le grand écran montre où elle a dérapé.',
-    age: 'Dès 9 ans',
-    audiences: ['enfants', 'ados', 'adultes', 'parents', 'seniors'],
-    formats: ['groupe', 'atelier'],
-    themes: ['desinfo'],
-    duration: 'court',
-  },
-];
-
 export type Borne = {
   slug: string;
   nom: string;
@@ -74,7 +58,6 @@ export type Borne = {
   jouer: string;
   scene: string | null;
   vignette: string | null;
-  enProjet: boolean;
   liens: Array<{ href: string; texte: string }>;
   /** Valeurs sur lesquelles la salle s'allume ou s'éteint. */
   facettes: Record<Facette, string[]>;
@@ -109,7 +92,6 @@ function borne(jeu: Jeu): Borne {
     jouer: enPhrase(taxonomie.formats.filter((o) => formats.includes(o.key)).map((o) => o.label)),
     scene: scenes[jeu.slug] ?? null,
     vignette: jeu.cover,
-    enProjet: false,
     liens: duo
       ? [{ href: jeuPath(jeu.slug), texte: duo.bouton }, { href: jeuPath(duo.avec.slug), texte: duo.boutonAvec }]
       : [{ href: jeuPath(jeu.slug), texte: 'Jouer' }],
@@ -142,28 +124,10 @@ const enSalle = jeux
 
 export const rayons = RAYONS.map((rayon) => ({
   ...rayon,
-  bornes: [
-    ...enSalle.filter((j) => rayonDe(j) === rayon.id).map(borne),
-    ...EN_PROJET.filter((p) => p.rayon === rayon.id && !parSlug.has(p.slug)).map((p): Borne => ({
-      slug: p.slug,
-      nom: p.nom,
-      nomCourt: p.nom,
-      accroche: p.accroche,
-      texte: p.texte,
-      age: p.age,
-      duree: libelle('duree', p.duration),
-      dureeCourte: libelle('duree', p.duration),
-      jouer: enPhrase(p.formats.map((f) => libelle('format', f))),
-      scene: scenes[p.slug] ?? null,
-      vignette: null,
-      enProjet: true,
-      liens: [],
-      facettes: { public: p.audiences, format: p.formats, theme: p.themes, duree: [p.duration] },
-    })),
-  ],
+  bornes: enSalle.filter((j) => rayonDe(j) === rayon.id).map(borne),
 })).filter((r) => r.bornes.length > 0);
 
-const jouables = [...vedettes, ...rayons.flatMap((r) => r.bornes)].filter((b) => !b.enProjet);
+const jouables = [...vedettes, ...rayons.flatMap((r) => r.bornes)];
 
 /** Un jeu en deux versions compte une fois, les outils à part. */
 export const nombreDeJeux = jouables.length;

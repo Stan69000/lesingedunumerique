@@ -155,7 +155,7 @@ const itemListSchema = {
         <div class="bornes">
           {r.bornes.map((b) => (
             <>
-              <button type="button" class="borne" aria-expanded="false" aria-controls={`fiche-${b.slug}`} data-jeu data-projet={b.enProjet ? '' : undefined} {...facettes(b)}>
+              <button type="button" class="borne" aria-expanded="false" aria-controls={`fiche-${b.slug}`} data-jeu {...facettes(b)}>
                 <span class="fronton enseigne">{b.nomCourt}</span>
                 <span class="ecran">
                   {b.scene ? (
@@ -175,7 +175,7 @@ const itemListSchema = {
                 </span>
                 <span class="socle">
                   {b.accroche && <span>{b.accroche}</span>}
-                  <strong>{b.enProjet ? 'En projet' : b.dureeCourte || b.age}</strong>
+                  <strong>{b.dureeCourte || b.age}</strong>
                   <span class="sr-only" data-eteinte hidden>Hors de votre choix</span>
                 </span>
               </button>
@@ -195,7 +195,6 @@ const itemListSchema = {
                       {lien.texte}<span class="sr-only"> : {b.nom}</span>
                     </a>
                   ))}
-                  {b.enProjet && <p><strong>Ce jeu n’est pas encore jouable. Octet y réfléchit.</strong></p>}
                 </div>
               </div>
             </>
@@ -284,7 +283,7 @@ const itemListSchema = {
         jeu.classList.toggle('eteinte', !oui);
         const mention = jeu.querySelector<HTMLElement>('[data-eteinte]');
         if (mention) mention.hidden = oui;
-        if (!oui || jeu.dataset.projet !== undefined) return;
+        if (!oui) return;
         if (jeu.dataset.outil !== undefined) nbOutils += 1;
         else nbJeux += 1;
       });
@@ -320,7 +319,7 @@ const itemListSchema = {
     }));
 
     salle.querySelector('[data-hasard]')?.addEventListener('click', () => {
-      const possibles = bornes.filter((b) => allumee(b) && b.dataset.projet === undefined);
+      const possibles = bornes.filter(allumee);
       const autres = possibles.filter((b) => b.getAttribute('aria-expanded') !== 'true');
       const parmi = autres.length ? autres : possibles;
       const borne = parmi[Math.floor(Math.random() * parmi.length)];

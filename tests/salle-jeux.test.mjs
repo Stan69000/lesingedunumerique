@@ -21,14 +21,9 @@ test('chaque jeu a une seule entrée dans la salle, et une ligne dans la liste',
   }
 });
 
-test('le nombre annoncé correspond aux bornes jouables', { skip }, () => {
+test('le nombre annoncé correspond aux bornes', { skip }, () => {
   const [, annonce] = salle.match(/Tout est allumé : (\d+) jeu/) ?? [];
   const vedettes = salle.split('data-vedette').length - 1;
   const bornes = salle.split('class="borne"').length - 1;
-  const projets = salle.split('data-projet').length - 1;
-  assert.equal(Number(annonce), vedettes + bornes - projets);
-});
-
-test('un jeu en projet n’a ni lien ni page', { skip }, () => {
-  assert.equal(html.includes('/sensibilisation/jeux/la-rumeur/'), games.some((g) => g.slug === 'la-rumeur'));
+  assert.equal(Number(annonce), vedettes + bornes);
 });
