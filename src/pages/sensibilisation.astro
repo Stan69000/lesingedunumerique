@@ -5,14 +5,14 @@ import GameCard from '../components/GameCard.astro';
 import ALire from '../components/ALire.astro';
 import { ARTICLES_DE_FOND } from '../config/articles-de-fond';
 import {
-  jeux, jeuxALaUne, nouveautes, nombreDeThemes, optionsUtilisees, lienCatalogue, valeurs, type Facette,
+  jeuxALaUne, nouveautes, nombreDeThemes, optionsUtilisees, lienCatalogue, type Facette,
 } from '../lib/jeux';
+import { compter, nombreDeJeux } from '../lib/salle-jeux';
 import { siteSettings } from '../config/site';
 import '../styles/jeux.css';
 
 const recents = nouveautes(3);
 const misEnAvant = recents.length > 0 ? recents : jeuxALaUne(3);
-const autresJeux = jeux.length - misEnAvant.length;
 const themeCount = nombreDeThemes();
 
 // Entrées par besoin : la question qu'on se pose avant de choisir un jeu.
@@ -26,8 +26,8 @@ const BESOINS: Array<{ facette: Facette; cle: string; titre: string; texte: stri
 ];
 const besoins = BESOINS.map((b) => ({
   ...b,
-  jeux: jeux.filter((j) => valeurs(j, b.facette).includes(b.cle)).length,
-})).filter((b) => b.jeux > 0);
+  compte: compter(b.facette, b.cle),
+})).filter((b) => optionsUtilisees(b.facette).some((o) => o.key === b.cle));
 const themes = optionsUtilisees('theme');
 
 const breadcrumbSchema = {
@@ -65,7 +65,7 @@ const breadcrumbSchema = {
         de créer un moment de discussion et d'installer des réflexes qui tiennent dans la durée.
       </p>
       <ul class="hub-stats">
-        <li><strong>{jeux.length}</strong> {jeux.length > 1 ? 'jeux disponibles' : 'jeu disponible'}</li>
+        <li><strong>{nombreDeJeux}</strong> {nombreDeJeux > 1 ? 'jeux disponibles' : 'jeu disponible'}</li>
         <li><strong>{themeCount}</strong> {themeCount > 1 ? 'thèmes cyber abordés' : 'thème cyber abordé'}</li>
         <li><strong>100%</strong> gratuit et sans inscription</li>
       </ul>
@@ -76,14 +76,14 @@ const breadcrumbSchema = {
         <section aria-labelledby="besoins-titre">
           <p class="hub-kicker">Par où commencer ?</p>
           <h2 id="besoins-titre">Trouver le bon jeu</h2>
-          <p class="section-intro">Choisissez votre situation : le catalogue s'ouvre déjà filtré.</p>
+          <p class="section-intro">Choisissez votre situation : la salle de jeux s’allume pour vous.</p>
           <ul class="needs-grid">
             {besoins.map((b) => (
               <li>
                 <a class="need-tile" href={lienCatalogue(b.facette, b.cle)}>
                   <strong>{b.titre}</strong>
                   <span>{b.texte}</span>
-                  <small>{b.jeux} {b.jeux > 1 ? 'jeux' : 'jeu'}</small>
+                  <small>{b.compte}</small>
                 </a>
               </li>
             ))}
@@ -95,7 +95,7 @@ const breadcrumbSchema = {
                 {themes.map((t) => (
                   <li>
                     <a href={lienCatalogue('theme', t.key)}>
-                      {t.label} <span aria-hidden="true">·</span> <span>{t.jeux}<span class="sr-only"> {t.jeux > 1 ? 'jeux' : 'jeu'}</span></span>
+                      {t.label} <span aria-hidden="true">·</span> <span>{compter('theme', t.key)}</span>
                     </a>
                   </li>
                 ))}
@@ -112,26 +112,18 @@ const breadcrumbSchema = {
           <p class="hub-kicker">{recents.length > 0 ? 'Nouveautés' : 'Nos jeux pédagogiques'}</p>
           <h2 id="jeux-titre">{recents.length > 0 ? 'Les derniers jeux en ligne' : 'Apprendre en jouant'}</h2>
         </div>
-        <a href="/sensibilisation/jeux/" class="cta-button">Voir les {jeux.length} jeux</a>
+        <a href="/sensibilisation/jeux/" class="cta-button">Entrer dans la salle de jeux</a>
       </div>
 
       <p class="section-intro">
-        Chaque jeu se joue dans le navigateur, sans compte et sans collecte de données.
+        Chaque jeu se joue dans le navigateur, sans compte. Seules des statistiques anonymes sont comptées (<a href="/statistiques/">voir lesquelles</a>).
       </p>
 
       <div class="games-grid" role="list" aria-label={recents.length > 0 ? 'Derniers jeux en ligne' : 'Jeux mis en avant'}>
         {misEnAvant.map((jeu, index) => <GameCard jeu={jeu} index={index} />)}
       </div>
 
-      {
-        autresJeux > 0 && (
-          <p class="section-more">
-            <a href="/sensibilisation/jeux/">
-              {autresJeux > 1 ? `Voir les ${autresJeux} autres jeux` : "Voir l'autre jeu"} du catalogue
-            </a>
-          </p>
-        )
-      }
+      <p class="section-more"><a href="/sensibilisation/jeux/">Voir les autres jeux</a></p>
     </section>
 
     <div class="hub-bottom-grid">

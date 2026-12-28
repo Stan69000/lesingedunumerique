@@ -142,7 +142,7 @@ const visibleArticles = sortedArticles.filter((article) => bypassGeoFilter || is
             )}
 
             <a href={article.url} target="_blank" rel="noopener noreferrer" class="source-link">
-              Lire la source
+              {article.source === 'Le Signal Clair' ? 'Lire sur Le Signal Clair' : 'Lire la source'}
             </a>
           </article>
         ))}

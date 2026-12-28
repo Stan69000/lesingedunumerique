@@ -16,6 +16,7 @@ tags:
 author: Stan Bouchet
 level: grandpublic
 readingTime: 6 min de lecture
+updatedDate: '2026-12-28'
 ---
 
 # Protéger son enfant en ligne sans se ruiner : le duo gratuit qui tient la route
@@ -77,7 +78,7 @@ L'intérêt d'un profil séparé : vos propres appareils gardent vos réglages, 
 
 ### Étape B — Les réglages recommandés (pour une enfant d'environ 10 ans)
 
-**Onglet Sécurité (Security)** — on peut tout activer, c'est sans inconvénient :
+**Onglet Sécurité (Security)** — vous pouvez tout activer. Si un site utile se retrouve bloqué, vous pourrez l'autoriser dans la liste d'exceptions :
 - Renseignements sur les menaces, navigation sécurisée Google, protection contre le cryptojacking, l'usurpation de domaine, les fautes de frappe (typosquatting).
 - « Bloquer les domaines récemment enregistrés » : à activer, ça coupe une grande partie des sites d'arnaque.
 - Blocage des contenus pédocriminels : activé, évidemment.
@@ -88,7 +89,7 @@ L'intérêt d'un profil séparé : vos propres appareils gardent vos réglages, 
 
 **Onglet Contrôle parental (Parental Control)** — le cœur du sujet :
 - Cochez les catégories à bloquer : **pornographie, jeux d'argent, sites de rencontre, piratage**. Les réseaux sociaux aussi, à cet âge, par défaut.
-- Activez **SafeSearch** (recherche sécurisée) et **YouTube Restricted Mode** (mode restreint YouTube). Forcés ici, l'enfant ne peut pas les désactiver.
+- Activez **SafeSearch** (recherche sécurisée) et **YouTube Restricted Mode** (mode restreint YouTube). Réglés ici, ils s'appliquent sans passer par les paramètres du navigateur.
 - **Activez « Block Bypass Methods » (bloquer les méthodes de contournement)** : c'est le réglage le plus important. Il coupe les VPN, proxys et DNS alternatifs qui permettraient de contourner tout le filtrage.
 - Vous pouvez aussi bloquer des services précis (TikTok, Snapchat, Discord…) individuellement.
 
@@ -105,7 +106,7 @@ Sur Android, tout se joue dans un réglage qui s'appelle **DNS privé** :
 3. Saisissez l'identifiant de votre profil enfant : `abc123.dns.nextdns.io` (le vôtre se trouve dans l'onglet « Setup » / « Configuration » de votre tableau de bord NextDNS).
 4. Validez.
 
-Et voilà : le filtrage s'applique désormais à toute la tablette. Cerise sur le gâteau — sur un compte supervisé par Family Link, l'enfant **ne peut pas modifier ce réglage** sans votre code parent. Le filtrage est verrouillé.
+Et voilà : le filtrage s'applique désormais à toute la tablette. Vérifiez ensuite, depuis la tablette, si votre enfant peut modifier ce réglage : selon le modèle et la version d'Android, il n'est pas toujours protégé par votre code parent. Un coup d'œil de temps en temps reste utile.
 
 ---
 

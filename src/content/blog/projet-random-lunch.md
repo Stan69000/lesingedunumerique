@@ -1,55 +1,30 @@
 ---
 title: "Projet Random Lunch : quand passion et travail se confondent"
-description: "Retour sur un projet personnel ou professionnel né d’une envie de créer, d’expérimenter et de faire se rencontrer des usages concrets."
+description: "Random Lunch est une idée née au travail. Ce qu’elle m’a appris sur les petits projets, et pourquoi il ne faut pas hésiter à se lancer."
+updatedDate: 2026-12-28
 pubDate: 2026-03-29
 rubrique: "Articles"
-tags: ["Projet", "Retour d'expérience", "Vie de l'asso"]
+tags: ["Projet", "Retour d'expérience"]
 author: "Stan Bouchet"
 ---
 
 # Projet Random Lunch : quand passion et travail se confondent
 
-Certains projets naissent d'un besoin très clair. D'autres commencent plus simplement : une idée, une envie de tester quelque chose, un usage du quotidien, une intuition que l'on peut faire mieux.
+*Random Lunch* est une idée que j'ai eue au travail. Ce n'est pas un projet de l'association, mais il illustre bien une conviction que nous partageons ici : on apprend beaucoup en fabriquant.
 
-Le projet *Random Lunch* s'inscrit dans cette deuxième catégorie : un projet où curiosité, expérimentation et envie de construire se rencontrent.
+## Pourquoi se lancer dans un petit projet
 
-## Pourquoi ce type de projet compte
-
-Même lorsqu'un projet semble modeste, il peut être très formateur.
-
-Il permet de :
+Même modeste, un projet permet de :
 
 - tester une idée rapidement
-- confronter un besoin à une solution
+- partir d'un besoin du quotidien et lui chercher une solution
 - apprendre en construisant
-- faire émerger des usages auxquels on n'avait pas pensé
-
-## Ce que ce type de projet raconte
-
-Au-delà de l'outil lui-même, un projet comme celui-ci raconte quelque chose d'important :
-
-- le numérique n'est pas seulement un sujet théorique
-- on apprend beaucoup en fabriquant
-- un projet peut relier plaisir, méthode et utilité
-
-## Ce que l'on peut en tirer pour l'association
-
-Ce genre d'expérience peut nourrir la vie de l'association de plusieurs façons :
-
-- montrer comment une idée devient un projet
-- illustrer un apprentissage concret
-- donner envie à d'autres de contribuer
-- faire émerger des ateliers ou des échanges
+- découvrir des usages auxquels on n'avait pas pensé
 
 ## Ce qui compte le plus
 
-Le plus intéressant n'est pas seulement le résultat final.
+Le résultat final n'est pas le plus intéressant. Les choix faits en route, les essais ratés et les ajustements apprennent souvent davantage.
 
-Ce sont aussi :
+## Et vous ?
 
-- les choix faits en cours de route
-- les essais ratés
-- les ajustements
-- les usages réels que le projet vient rencontrer
-
-Dans un cadre associatif, cette logique est précieuse. Elle permet de rendre le numérique plus concret, plus incarné et plus partageable.
+Une idée vous trotte dans la tête, au travail, en famille ou dans votre association ? Commencez petit, montrez-la vite à quelqu'un, et ajustez. Et si vous voulez en parler, [écrivez-nous](/contact/).

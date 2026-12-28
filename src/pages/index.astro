@@ -7,7 +7,7 @@ import AudienceBeacon from '../components/AudienceBeacon.astro';
 import SearchDiscovery from '../components/SearchDiscovery.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import AssociationProjects from '../components/AssociationProjects.astro';
+import EntreesAccueil from '../components/EntreesAccueil.astro';
 import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import { inscriptionsOuvertes } from '../config/newsletter';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -92,13 +92,13 @@ const spaces = [
     cta: 'Jouer',
   },
   {
-    href: '/outils/regard-octet/',
+    href: '/outils/',
     icon: '🔎',
     tone: 'green',
-    name: 'Le Regard d’Octet',
-    what: 'Un accompagnement éditorial pour rendre vos contenus numériques plus clairs, utiles et accessibles. Découvrez nos méthodes et nos engagements.',
-    meta: 'Démarche pilote',
-    cta: 'Découvrir le Regard d’Octet',
+    name: 'Nos outils gratuits',
+    what: 'Vous gérez un site ou une association ? Des outils pour améliorer vos pages, les rendre plus accessibles et gagner du temps.',
+    meta: 'Pour les créateurs de sites et les associations',
+    cta: 'Découvrir les outils',
   },
   {
     href: '/asso/',
@@ -196,8 +196,10 @@ const currentPath = Astro.url.pathname;
 
           <p class="hero-desc">
             Le Singe Du Numérique est une association d’inclusion numérique. Les ressources pédagogiques sont gratuites et
-            pensées pour tous les niveaux. Voici ce que vous trouverez ici.
+            pensées pour tous les niveaux. Par où voulez-vous commencer ?
           </p>
+
+          <EntreesAccueil />
 
           <SearchDiscovery />
 
@@ -267,10 +269,6 @@ const currentPath = Astro.url.pathname;
             ))}
           </ul>
         </div>
-      </section>
-
-      <section class="content-section home-projects">
-        <div class="container"><AssociationProjects /></div>
       </section>
 
       {aLaUne.actif && (

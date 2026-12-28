@@ -36,7 +36,7 @@ jobs:
         run: python3 tests/audit_accueil_test.py
 
       - name: Décryptages d’Octet (mise en page)
-        run: npm run test:briefs
+        run: npm run test:briefs && npm run test:veille
 
       - name: L’atelier d’Octet (scripts Apps Script)
         run: npm run test:atelier
@@ -60,6 +60,9 @@ jobs:
 
       - name: Liens internes et sitemap
         run: npm run test:liens
+
+      - name: La salle de jeux (aucun jeu oublié)
+        run: npm run test:jeux
 
       - name: Les Ondes d’Octet (catalogue, mesure, aucun brouillon en ligne)
         run: npm run test:ondes

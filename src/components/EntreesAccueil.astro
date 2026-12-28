@@ -1,0 +1,54 @@
+---
+const portes = [
+  {
+    tone: 'orange', icon: '🆘', titre: 'J’ai un problème',
+    liens: [
+      { href: '/numeros-utiles/', label: 'Je me suis fait arnaquer ou pirater' },
+      { href: '/mes-donnees-ont-fuite/', label: 'Mes données ont fuité' },
+      { href: '/numeros-utiles/', label: 'Voir tous les numéros utiles' },
+    ],
+  },
+  {
+    tone: 'green', icon: '🌱', titre: 'Je veux apprendre',
+    liens: [
+      { href: '/lexique/', label: 'Comprendre les mots de base' },
+      { href: '/bd/', label: 'Lire une BD' },
+      { href: '/sensibilisation/', label: 'Jouer pour m’entraîner' },
+    ],
+  },
+  {
+    tone: 'blue', icon: '🤝', titre: 'J’accompagne quelqu’un',
+    liens: [
+      { href: '/blog/proteger-les-enfants-et-les-ados-en-ligne/', label: 'Un enfant ou un ado' },
+      { href: '/blog/cybersecurite-pour-les-seniors-et-leur-entourage/', label: 'Un parent ou un proche âgé' },
+      { href: '/atelier/', label: 'Un groupe ou une classe' },
+    ],
+  },
+];
+---
+<section class="entrees" aria-labelledby="entrees-title">
+  <h2 id="entrees-title" class="sr-only">Par où commencer ?</h2>
+  <ul class="entrees-grid">
+    {portes.map((porte) => (
+      <li class={`entree entree-${porte.tone}`}>
+        <h3><span aria-hidden="true">{porte.icon}</span> {porte.titre}</h3>
+        <ul>
+          {porte.liens.map((lien) => <li><a href={lien.href}>{lien.label} <span aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .entrees { width: 100%; margin: 0 0 32px; text-align: left; }
+  .entrees ul { list-style: none; margin: 0; padding: 0; }
+  .entrees-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .entree { --tone: var(--brand-green); padding: 20px; border: 1px solid var(--border-color); border-top: 4px solid var(--tone); border-radius: 20px; background: var(--bg-card); }
+  .entree-orange { --tone: var(--brand-orange, var(--brand-green)); }
+  .entree-blue { --tone: var(--brand-blue, var(--brand-green)); }
+  .entree h3 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.3; color: var(--text-main); }
+  .entree a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; font-size: 1rem; line-height: 1.4; color: var(--text-main); }
+  .entree li + li { border-top: 1px solid var(--border-color); }
+  .entree a:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; border-radius: 6px; }
+  @media (max-width: 800px) { .entrees-grid { grid-template-columns: 1fr; } }
+</style>

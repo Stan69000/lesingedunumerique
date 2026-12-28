@@ -38,7 +38,7 @@ La page d’un décryptage (`src/lib/brief-layout.mjs`) reconnaît les conventio
 - `## La phrase à retenir` suivi d’une citation `>` devient le bandeau ; `## Les réflexes d’Octet` affiche sa liste numérotée en étapes ; `## Vous avez déjà … ?` devient l’encadré d’urgence.
 - La ligne d’ouverture `**Édition du … — France.** Période de veille …` n’est pas répétée : les dates figurent déjà en tête de page.
 
-Deux ajouts sont calculés sans rien écrire dans le brief. Une arnaque dont l’identifiant figure dans une autre édition publiée renvoie vers elle (« Déjà traitée le … » / « Revue le … ») : réutiliser le même `id` pour une même arnaque d’une semaine à l’autre. Une planche BD d’Octet est proposée d’après les mots de l’identifiant, selon les règles de `src/data/brief-bd.json`, sans répéter la même planche dans une édition.
+Trois ajouts sont calculés sans rien écrire dans le brief. Une arnaque dont l’identifiant figure dans une autre édition publiée renvoie vers elle (« Déjà traitée le … » / « Revue le … ») : réutiliser le même `id` pour une même arnaque d’une semaine à l’autre. Une planche BD d’Octet est proposée d’après les mots de l’identifiant, selon les règles de `src/data/brief-bd.json`, sans répéter la même planche dans une édition. Le guide du Signal Clair qui traite la même arnaque est proposé d’après `src/data/brief-guides.json` : tous les mots d’un motif doivent figurer dans l’identifiant, sinon aucun guide n’est affiché. À compléter quand un guide sort sur Le Signal Clair.
 
 ## Préparation depuis l’admin (relecture humaine)
 

@@ -10,6 +10,12 @@ import '../../styles/observatoire.css';
     <p data-action><button type="button" class="obs-bouton">Je confirme mon inscription</button></p>
     <p class="obs-statut" role="status" tabindex="-1" data-statut></p>
     <p data-suite hidden><a href="/newsletter/" data-lien>Découvrir La Lettre d’Octet</a></p>
+    <aside class="mon-signal" aria-labelledby="mon-signal-titre" data-mon-signal hidden>
+      <p>Envie de nouvelles plus souvent&nbsp;?</p>
+      <h3 id="mon-signal-titre">Mon Signal, chaque semaine</h3>
+      <p>Choisissez vos sujets et vos appareils. Le Signal Clair, le fil d’actualité de l’association, résume votre semaine le lundi, et peut vous prévenir quand une faille exploitée les touche.</p>
+      <p><a href="https://lesignalclair.fr/mon-signal">Créer Mon Signal</a></p>
+    </aside>
     <noscript><p>Cette page a besoin de JavaScript. Vous pouvez aussi <a href="/contact/">nous écrire</a>.</p></noscript>
   </section>
 </SiteLayout>
@@ -47,6 +53,7 @@ import '../../styles/observatoire.css';
       trouver('[data-action]').hidden = true;
       trouver('[data-intro]').hidden = true;
     }
+    trouver('[data-mon-signal]').hidden = !r.ok;
     const derniere = r.donnees.latest;
     if (r.ok && derniere && ADRESSE_EDITION.test(derniere.slug)) {
       lien.href = `/newsletter/${derniere.slug}/`;
@@ -55,3 +62,10 @@ import '../../styles/observatoire.css';
     finir(r.ok ? 'C’est confirmé, bienvenue ! Un message de bienvenue arrive dans votre boîte.' : r.message, r.ok);
   });
 </script>
+
+<style>
+  .mon-signal { margin-top: 1.5rem; padding: 1.2rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-body); }
+  .mon-signal h3 { margin: .2rem 0 .4rem; font-size: 1.15rem; }
+  .mon-signal p { margin: 0; }
+  .mon-signal p:last-child { margin-top: .6rem; }
+</style>

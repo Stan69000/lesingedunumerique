@@ -13,6 +13,7 @@ tags:
 author: Stan Bouchet
 level: grandpublic
 readingTime: 4 min de lecture
+updatedDate: '2026-12-28'
 ---
 
 # Les meilleures ressources pour les associations (gratuites et payantes)
@@ -23,8 +24,8 @@ Faire vivre une association demande de la rigueur, mais rarement un gros budget.
 
 Ces plateformes vous permettent d'encaisser des cotisations, d'organiser des collectes et de suivre vos membres. Plusieurs sont entièrement gratuites pour les associations.
 
-- **HelloAsso** : plateforme française gratuite pour les adhésions, dons et billetterie, financée par des pourboires laissés par les donateurs.
-- **AssoConnect (offre Liberté)** : outil de gestion complet avec une formule de base gratuite.
+- **[HelloAsso](https://www.helloasso.com/)** : plateforme française gratuite pour les adhésions, dons et billetterie, financée par des pourboires laissés par les donateurs.
+- **[AssoConnect](https://www.assoconnect.com/) (offre Liberté)** : outil de gestion complet avec une formule de base gratuite.
 - **Yapla** : gestion des membres, paiements et événements, avec un forfait sans abonnement.
 - **Diacamma** : logiciel libre et gratuit, adapté aux associations qui souhaitent garder la main sur leurs données.
 
@@ -43,7 +44,7 @@ Pour partager des documents, organiser des réunions et coordonner les bénévol
 - **Google Workspace pour les associations** : messagerie, agenda et documents partagés, gratuits via le programme Google for Nonprofits.
 - **Slack** : messagerie d'équipe avec un forfait gratuit suffisant pour la plupart des associations.
 - **Microsoft 365** : disponible à tarif réduit, voire gratuit, via des partenaires dédiés aux associations.
-- **Solidatech** : programme français qui centralise des dons et réductions de logiciels pour les structures à but non lucratif.
+- **[Solidatech](https://www.solidatech.fr/)** : programme français qui centralise des dons et réductions de logiciels pour les structures à but non lucratif.
 
 ## Les outils payants à tarif associatif
 
@@ -52,7 +53,6 @@ Quand vos besoins grandissent, certains outils payants proposent des tarifs pré
 - **AssoConnect (versions pro)** : fonctionnalités avancées de gestion et de comptabilité.
 - **B-Association** : logiciel de gestion et de gestion financière pensé pour les associations.
 - **Salesforce.org** : CRM puissant proposé à conditions préférentielles aux organisations à but non lucratif.
-- **Canva Pro (tarifs associatifs)** : version étendue pour les besoins de communication plus importants.
 
 ## Comment choisir le bon outil
 
@@ -69,4 +69,4 @@ Face à cette offre abondante, quelques repères simples évitent de se disperse
 - Les solutions payantes ne se justifient que lorsque vos besoins dépassent les offres gratuites.
 - Vérifiez toujours l'éligibilité au tarif associatif et la compatibilité entre vos outils.
 
-Le meilleur point de départ reste de tester une ou deux solutions gratuites correspondant à votre besoin le plus urgent, puis d'élargir progressivement. Pour aller plus loin et sécuriser les outils que vous mettez en place, vous pouvez consulter notre article « Comment bien sécuriser sa vie numérique ».
+Le meilleur point de départ reste de tester une ou deux solutions gratuites correspondant à votre besoin le plus urgent, puis d'élargir progressivement. Pour aller plus loin et sécuriser les outils que vous mettez en place, vous pouvez consulter notre article [Comment bien sécuriser sa vie numérique](/blog/comment-bien-securiser-sa-vie-numerique/).

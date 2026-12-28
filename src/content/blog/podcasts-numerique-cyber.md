@@ -9,6 +9,7 @@ tags:
   - Veille
   - Cybersécurité
 author: Stan Bouchet
+updatedDate: '2026-12-28'
 ---
 
 # Podcasts à suivre sur le numérique et la cybersécurité
@@ -51,12 +52,6 @@ Si vous voulez commencer simplement :
 - **Pourquoi l’écouter ?** un podcast accessible sur les innovations, les outils et les usages.
 - **Public :** personnes qui veulent une veille plus conviviale
 - **Lien :** [Site officiel](https://niptech.com/)
-
-### Studio 404
-
-- **Pourquoi l’écouter ?** pour explorer les phénomènes numériques, culturels et médiatiques avec un angle plus éditorial.
-- **Public :** curieux, médiation, discussion collective
-- **Lien :** [Site officiel](https://www.studio404.org/)
 
 <h2 id="cyber-fr">Cybersécurité en français</h2>
 
@@ -106,7 +101,7 @@ Si vous voulez commencer simplement :
 
 ### Reply All
 
-- **Pourquoi l’écouter ?** pour ses récits sur internet, ses usages et les histoires humaines liées au numérique.
+- **Pourquoi l’écouter ?** pour ses récits sur internet, ses usages et les histoires humaines liées au numérique. L’émission s’est arrêtée en juin 2022 : ses épisodes se réécoutent.
 - **Public :** culture numérique, médiation
 - **Lien :** [Rechercher le podcast](https://duckduckgo.com/?q=Reply+All+podcast)
 
@@ -123,6 +118,6 @@ Une base très suffisante peut ressembler à ceci :
 Cette combinaison permet déjà de :
 
 - repérer des sujets utiles
-- alimenter le blog
+- nourrir une discussion en famille ou entre amis
 - préparer des ateliers
 - suivre les grandes tendances sans surcharge

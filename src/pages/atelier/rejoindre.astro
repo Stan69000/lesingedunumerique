@@ -37,7 +37,7 @@ const slugsLive = jeux.filter((jeu) => jeu.live).map((jeu) => jeu.slug).join(' '
 
 <script>
   import { codeAtelier } from '../../lib/observatoire.mjs';
-  import { ADMIN_URL, API_ATELIER_SESSION } from '../../lib/observatoire-api';
+  import { API_ATELIER_SESSION, lienVoteLive, salleLive } from '../../lib/observatoire-api';
 
   const form = document.querySelector<HTMLFormElement>('[data-rejoindre]');
   const champ = document.querySelector<HTMLInputElement>('#code');
@@ -46,18 +46,6 @@ const slugsLive = jeux.filter((jeu) => jeu.live).map((jeu) => jeu.slug).join(' '
   const bouton = document.querySelector<HTMLButtonElement>('[data-rejoindre-bouton]');
   const jeuxConnus = new Set((form?.dataset.jeux ?? '').split(' ').filter(Boolean));
   const jeuxLive = new Set((form?.dataset.jeuxLive ?? '').split(' ').filter(Boolean));
-
-  // Atelier connecté en cours : les téléphones votent sur la page Octet Live
-  // au lieu de jouer chacun de leur côté. En cas de doute, la fiche du jeu.
-  const salleLive = async (code: string) => {
-    try {
-      const signal = 'timeout' in AbortSignal ? AbortSignal.timeout(4000) : undefined;
-      const r = await fetch(`${ADMIN_URL}/octet-live/api/salle/${code}`, { signal, cache: 'no-store' });
-      return r.ok && (await r.json() as { live?: boolean }).live === true;
-    } catch {
-      return false;
-    }
-  };
 
   const signaler = (message: string) => {
     if (erreur) erreur.textContent = message;
@@ -79,8 +67,10 @@ const slugsLive = jeux.filter((jeu) => jeu.live).map((jeu) => jeu.slug).join(' '
       const d = reponse.ok ? await reponse.json() as { ok?: boolean; game?: string } : null;
       if (d?.ok && typeof d.game === 'string' && jeuxConnus.has(d.game)) {
         if (statut) statut.textContent = 'Code reconnu, ouverture du jeu…';
+        // Le bouton Retour doit revenir au formulaire, pas relancer le jeu.
+        history.replaceState(null, '', location.pathname);
         if (jeuxLive.has(d.game) && await salleLive(code)) {
-          location.assign(`${ADMIN_URL}/octet-live/participer/#${code}`);
+          location.assign(lienVoteLive(code));
           return;
         }
         location.assign(`/sensibilisation/jeux/${d.game}/?atelier=${code}`);

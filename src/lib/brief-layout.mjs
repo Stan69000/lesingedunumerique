@@ -113,3 +113,16 @@ export function matchBd(scamIds, rules) {
     return rule.bd;
   });
 }
+
+/**
+ * Associe à une arnaque le guide du Signal Clair qui la traite. Un motif demande
+ * tous ses mots dans l'identifiant : un guide à côté du sujet serait pire que rien.
+ * @param {string} scamId
+ * @param {{ guide: string, titre: string, motifs: string[][] }[]} rules dans l'ordre de préférence
+ * @returns {{ href: string, titre: string } | null}
+ */
+export function matchGuide(scamId, rules) {
+  const words = new Set(scamId.split('-'));
+  const rule = rules.find(({ motifs }) => motifs.some((motif) => motif.every((word) => words.has(word))));
+  return rule ? { href: `https://lesignalclair.fr/arnaques/${rule.guide}`, titre: rule.titre } : null;
+}
