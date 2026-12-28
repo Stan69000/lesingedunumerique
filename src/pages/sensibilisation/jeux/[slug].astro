@@ -144,7 +144,6 @@ const questionsFin = [
       <p class="avis-aide" data-avis-aide>Votre avis aide Octet à améliorer ses jeux.</p>
       <div class="avis-choix" role="group" aria-labelledby="avis-titre">
         <button type="button" data-note="rate_up"><span aria-hidden="true">😀</span> J’ai aimé</button>
-        <button type="button" data-note="rate_mid"><span aria-hidden="true">😐</span> Bof</button>
         <button type="button" data-note="rate_down"><span aria-hidden="true">🙁</span> Pas aimé</button>
       </div>
       <p class="avis-merci" role="status" aria-live="polite" data-avis-statut></p>
@@ -380,7 +379,7 @@ const questionsFin = [
   });
 
   if (bloc) {
-    // --- Note 😀 😐 🙁 : un avis par jeu et par navigateur ------------------
+    // --- Note 😀 🙁 : un avis par jeu et par navigateur ------------------
     const cle = `lsdn-avis-${slug}`;
     const statut = bloc.querySelector<HTMLElement>('[data-avis-statut]');
     const aide = bloc.querySelector<HTMLElement>('[data-avis-aide]');
