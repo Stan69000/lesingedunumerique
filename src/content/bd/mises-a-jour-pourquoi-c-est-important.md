@@ -11,7 +11,7 @@ pubDate: '2026-10-05'
 saison: 1
 numero: 10
 horsSerie: false
-planche: /bd/mises-a-jour-pourquoi-c-est-important-1786006285874.webp
+planche: /bd/mises-a-jour-pourquoi-c-est-important-1798486536522.webp
 plancheAlt: >-
   Planche pédagogique « S01E10 — Mises à jour : pourquoi c’est important ».
   Octet présente les bénéfices des mises à jour : correction des failles de
@@ -22,8 +22,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2001
 ---
 
 # S01E10 — Mises à jour : pourquoi c’est important
