@@ -1,7 +1,7 @@
 ---
 title: Livres pour mieux comprendre la cybersécurité
-description: Une sélection structurée de livres pour débuter, approfondir et
-  transmettre des repères utiles autour de la cybersécurité.
+description: Deux livres pour débuter ou approfondir la cybersécurité, et d'autres
+  formats pour continuer.
 pubDate: 2026-03-29
 rubrique: Veille
 tags:
@@ -15,13 +15,12 @@ updatedDate: '2026-12-28'
 
 Quand on commence à s'intéresser à la cybersécurité, on tombe vite sur deux extrêmes : des contenus très simplifiés d'un côté, des ouvrages très techniques de l'autre. Le plus utile, surtout pour un public associatif ou grand public, est de construire une petite bibliothèque progressive.
 
-Cette page propose quelques repères, des profils de livres différents et des pistes selon votre niveau de départ.
+Cette page propose un livre pour débuter, un autre pour approfondir, et des pistes vers d'autres formats.
 
 ## Repères rapides
 
 * **pour débuter sans jargon** : *La cybersécurité pour les Nuls*
-* **pour réfléchir aux enjeux** : *Cyber, paranoïa ou lucidité ?*
-* **pour approfondir** : *Cybersécurité – L'illusion des certitudes*
+* **pour approfondir** : *Sécurité informatique et cryptographie*
 
 ## Livres pour débuter
 
@@ -31,17 +30,7 @@ Cette page propose quelques repères, des profils de livres différents et des p
 * **Pour qui ?** Débutants, bénévoles, curieux
 * **Pourquoi le lire ?** Un point d'entrée simple pour comprendre le vocabulaire, les risques les plus fréquents et les bons réflexes essentiels. Idéal pour quelqu'un qui repart de zéro.
 
-### Cyber, paranoïa ou lucidité ?
-
-* **Pour qui ?** Grand public, personnes qui veulent prendre du recul
-* **Pourquoi le lire ?** Intéressant pour comprendre la frontière entre peur diffuse, vigilance utile et culture numérique plus lucide. Un bon livre à lire avant de passer aux guides pratiques.
-
 ## Livres pour approfondir
-
-### Cybersécurité – L'illusion des certitudes
-
-* **Pour qui ?** Personnes déjà sensibilisées, associations qui veulent aller plus loin
-* **Pourquoi le lire ?** Pour comprendre que la cybersécurité n'est pas seulement une affaire d'outils, mais aussi d'organisation, d'arbitrages et de limites acceptées.
 
 ### Sécurité informatique et cryptographie
 
