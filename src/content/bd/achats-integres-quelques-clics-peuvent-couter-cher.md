@@ -9,7 +9,7 @@ pubDate: '2026-12-21'
 saison: 1
 numero: 21
 horsSerie: false
-planche: /bd/achats-integres-quelques-clics-peuvent-couter-cher-1793038855461.webp
+planche: /bd/achats-integres-quelques-clics-peuvent-couter-cher-1798486529552.webp
 plancheAlt: >-
   BD pédagogique en six cases avec Octet, un singe en sweat bleu, sur les achats
   intégrés. Elle montre comment de petits achats dans les jeux, applications,
@@ -23,8 +23,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2484
 ---
 
 # S01E21 — Achats intégrés : quelques clics peuvent coûter cher
