@@ -9,6 +9,7 @@ tags:
   - Ressources
   - Débutant
 author: Stan Bouchet
+updatedDate: '2026-12-28'
 ---
 
 # Au-delà des écrans : une BD pour ouvrir la discussion avec les jeunes
@@ -19,19 +20,12 @@ Cette BD fait partie de celles-là. Elle permet d'aborder les écrans, les usage
 
 ## Accéder à la ressource
 
-- [Télécharger la BD Au-delà des écrans (PDF)](/docs/Au-dela-des-ecrans.pdf)
+*Au-delà des écrans : kit pour une jeunesse numérique éclairée* est une création de l'association [Africa Data Protection](https://www.africadataprotection.org/) (2024). Les personnages sont illustrés par Sop Brenton Jones. Le kit compte 24 pages, avec des mots croisés à la fin.
 
-<div class="pdf-embed">
-  <iframe
-    src="/docs/Au-dela-des-ecrans.pdf"
-    title="BD Au-delà des écrans"
-    loading="lazy"
-  ></iframe>
-</div>
+- [Télécharger le kit sur le site d'Africa Data Protection (PDF, 5 Mo)](https://www.africadataprotection.org/kit_numerique_jeunes_africadataprotection.pdf)
+- [Voir leurs autres kits pour les jeunes](https://www.africadataprotection.org/kits-jeunes.html), dont un sur le cyberharcèlement et un sur l'IA générative
 
 ## Pourquoi cette ressource fonctionne bien
-
-Ce type de billet a toute sa place ici parce qu'il permet de partager des ressources concrètes, simples à recommander et faciles à transmettre.
 
 Une bande dessinée a plusieurs avantages :
 
@@ -46,14 +40,16 @@ Pour un atelier, un échange en famille ou un temps de médiation, c'est souvent
 
 Cette ressource permet d’ouvrir des conversations sur :
 
-- du temps d'écran
-- de l'attention
-- des réseaux sociaux
-- de la pression du groupe
-- de la publication de contenus
-- de la vie privée
+- les données personnelles et les traces qu'on laisse en ligne
+- les réseaux sociaux et ce qu'on y publie
+- les mots de passe et les messages piégés
+- les fausses informations
+- le temps d'écran
+- le cyberharcèlement et la diffusion de photos intimes
 
-Le plus important n'est pas qu'elle “explique tout”. Le plus important, c'est qu'elle rende ces sujets plus accessibles et plus discutables.
+Le plus important n'est pas qu'elle “explique tout”. Le plus important, c'est qu'elle rende ces sujets plus accessibles et plus faciles à discuter.
+
+Le kit s'adresse à des jeunes de plusieurs pays et ne donne pas de numéro d'aide. En France, en cas de harcèlement ou de photo qui circule, le **3018** répond gratuitement, tous les jours de 9 h à 23 h.
 
 ## Comment l’utiliser concrètement
 
@@ -70,22 +66,3 @@ Quelques questions simples peuvent accompagner la lecture :
 - qu'est-ce qui paraît exagéré ?
 - qu'est-ce qui pose problème ?
 - qu'est-ce qu'on ferait à la place ?
-
-## Télécharger, partager, réutiliser
-
-Si vous voulez utiliser directement cette ressource :
-
-- [ouvrir le PDF](/docs/Au-dela-des-ecrans.pdf)
-- l'imprimer pour un atelier ou un échange en groupe
-- la partager à une famille ou à un proche
-
-## Pourquoi ce type de billet est utile
-
-Un site comme celui-ci ne doit pas seulement accueillir des guides pratiques et des conseils techniques. Il peut aussi donner une place à des ressources de transmission, des formats pédagogiques et des recommandations qui donnent envie d’ouvrir la discussion.
-
-Cette page s’inscrit exactement dans cette logique :
-
-- recommander une ressource utile
-- la rendre facile à trouver
-- la rendre facile à partager
-- et garder une logique de curation simple, utile et partageable

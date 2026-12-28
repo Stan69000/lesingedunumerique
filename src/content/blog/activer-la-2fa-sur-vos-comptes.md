@@ -10,6 +10,7 @@ tags:
   - Guide pratique
 author: Stan Bouchet
 featured: true
+updatedDate: '2026-12-28'
 ---
 # Comment activer la double authentification sur vos comptes
 
@@ -43,7 +44,7 @@ Si vous ne deviez le faire que sur quelques services, commencez par :
 * vos outils de travail
 * vos comptes administratifs importants (impôts, santé...)
 
-Mais faites le progressivement partout où c'est possible !
+Puis faites-le progressivement partout où c'est possible !
 
 ## Comment l'activer
 
@@ -59,7 +60,7 @@ Le chemin exact varie selon les services, mais la logique est toujours la même 
 
 ### Application d'authentification
 
-C'est souvent le meilleur compromis : plus fiable que le SMS, simple à utiliser, et fonctionne même sans connexion internet. Des applications comme Aegis (open source) ou Google Authenticator font l'affaire.
+C'est souvent le meilleur compromis : plus fiable que le SMS, simple à utiliser, et fonctionne même sans connexion internet. Par exemple Aegis (logiciel libre, sur Android uniquement) ou Google Authenticator (Android et iPhone).
 
 ### SMS
 
@@ -71,9 +72,9 @@ Très efficace, mais plus exigeante à mettre en place. Pertinente pour des comp
 
 ### Clé d'accès (passkey)
 
-La clé d'accès est une méthode plus récente qui remplace complètement le mot de passe. Au lieu de saisir un identifiant et un mot de passe, votre appareil confirme votre identité par empreinte digitale, reconnaissance faciale ou code PIN - sans rien envoyer sur le réseau.
+La clé d'accès est une méthode plus récente. Ce n'est pas une seconde étape : elle prend la place du mot de passe au moment de la connexion. Vous déverrouillez votre appareil comme d'habitude, avec votre empreinte, votre visage ou votre code, et c'est lui qui prouve au site que c'est bien vous. Votre empreinte et votre visage ne sont pas transmis au site.
 
-Concrètement, cela signifie qu'il n'y a plus de mot de passe à voler, plus de code à intercepter. La connexion est à la fois plus rapide et plus sûre.
+Concrètement, il n'y a pas de mot de passe à taper, ni de code à recopier sur un faux site. Vérifiez quand même comment retrouver votre accès si vous perdez votre appareil : certains comptes gardent aussi un mot de passe de secours, qui doit rester solide.
 
 **De plus en plus de services la proposent (Google, Apple, Microsoft, GitHub...). Si l'option est disponible, elle vaut largement la peine de l'essayer.**
 

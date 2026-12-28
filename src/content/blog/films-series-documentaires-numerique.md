@@ -9,6 +9,7 @@ tags:
   - Veille
   - Ressources
 author: Stan Bouchet
+updatedDate: '2026-12-28'
 ---
 # Films, séries et documentaires pour parler numérique autrement
 
@@ -24,6 +25,8 @@ Cette sélection est pensée pour donner envie, orienter vite et permettre de ch
 - **pour un film culte** : *WarGames* ou *Matrix*
 - **pour un documentaire sur la surveillance** : *Citizenfour*
 - **pour parler des réseaux sociaux et des données** : *The Great Hack* ou *The Social Dilemma*
+
+**Avant de regarder en famille :** plusieurs de ces titres s'adressent aux adultes ou aux grands adolescents (violence, sexualité, drogue ou thèmes durs, comme dans *Mr. Robot*). Vérifiez l'âge conseillé sur votre plateforme avant de lancer la lecture avec des plus jeunes.
 
 ## Séries recommandées
 
@@ -93,7 +96,7 @@ Une réflexion sur l'intelligence artificielle, ses promesses et ses dangers pot
 
 ### Zero Days (2016)
 
-Alexander Gibney enquête sur Stuxnet, le premier cyberarme connue ayant causé des dommages physiques. Fascinant pour comprendre la cyberguerre et les enjeux géopolitiques du numérique.
+Alex Gibney enquête sur Stuxnet, souvent présenté comme la première arme informatique connue à avoir causé des dégâts matériels. Fascinant pour comprendre la cyberguerre et les enjeux géopolitiques du numérique.
 
 ---
 
