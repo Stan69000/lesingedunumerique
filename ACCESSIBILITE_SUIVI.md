@@ -120,4 +120,4 @@ Reference:
 
 Le journal date par date est public: `src/pages/accessibilite/suivi.astro` (`/accessibilite/suivi/`). Y ajouter une entree a chaque correction publiee.
 
-Controle automatique: astro-a11y sur chaque PR (`.github/workflows/accessibilite.yml`, baseline `a11y-baseline.json`).
+Controle automatique: astro-a11y sur chaque PR (`.github/workflows/accessibilite.yml`, baseline `a11y-baseline.json`, videe le 29/12/2026 : tout defaut majeur bloque la PR).
