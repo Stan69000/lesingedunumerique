@@ -11,17 +11,8 @@ numero: 18
 horsSerie: false
 planche: /bd/faux-concours-et-cadeaux-trop-beau-pour-etre-vrai-1798531120409.webp
 plancheAlt: >-
-  BD pédagogique en six cases avec Octet sur les faux concours et cadeaux en
-  ligne. Une offre trop belle pour être vraie promet un voyage ou un smartphone
-  gratuit. Octet présente les signes d’alerte : cadeau improbable, frais à
-  payer, demande d’informations personnelles, lien suspect et urgence
-  artificielle. Il conseille de vérifier le site officiel, chercher des avis, ne
-  cliquer sur aucun lien reçu et contacter l’entreprise par ses coordonnées
-  officielles. Il rappelle de ne jamais donner mot de passe, coordonnées
-  bancaires, RIB, pièce d’identité ni argent pour recevoir un cadeau. En cas de
-  doute : parler à un proche, signaler sur Cybermalveillance.gouv.fr, supprimer
-  le message. La checklist finale invite à vérifier l’offre, ne rien payer et ne
-  transmettre aucune donnée personnelle.
+  Octet vérifie un concours qui promet un cadeau et repère les demandes
+  suspectes.
 tags: []
 author: Stan Bouchet
 draft: false
@@ -31,10 +22,12 @@ plancheHeight: 2700
 
 # S01E18 — Faux concours et cadeaux : trop beau pour être vrai ?
 
-## Règle d’or
+Règle d’or
+
 Si c’est trop beau pour être vrai, c’est probablement une arnaque !
 
 ## 1. Des promesses qui donnent envie…
+
 Octet découvre un message annonçant un séjour de rêve ou un smartphone gratuit.
 
 > « Wahou ! Un séjour de rêve ou un smartphone gratuit ? Je tente ma chance ! »
@@ -42,51 +35,81 @@ Octet découvre un message annonçant un séjour de rêve ou un smartphone gratu
 Attention : voyages, smartphones, cartes cadeaux… ces offres attirent ton attention pour te piéger.
 
 ## 2. Les signes qui doivent t’alerter
+
 - Cadeaux incroyables sans raison.
+
 - On te demande de payer des frais pour recevoir le cadeau.
+
 - On te demande des informations personnelles : adresse, téléphone, RIB…
+
 - Lien suspect ou message reçu d’un inconnu.
+
 - Pression ou urgence : « Offre limitée ! »
 
 > « Hum… ça sent l’arnaque tout ça ! »
 
 ## 3. Comment vérifier ?
+
 - Vérifie le site officiel de l’organisateur.
+
 - Cherche l’offre sur Internet et consulte les avis.
+
 - Ne réponds pas au message et ne clique sur aucun lien.
+
 - Contacte directement l’entreprise via ses coordonnées officielles.
 
 > « Un petit contrôle et je suis tranquille ! »
 
-## 4. Ne donne jamais…
-- Ton mot de passe.
-- Ton code de carte bancaire ou tes identifiants.
-- Tes données personnelles : RIB, pièce d’identité…
-- De l’argent pour recevoir un cadeau.
+## 4. Ce que tu gardes pour toi
 
-> « Tes infos sont précieuses : ne les donne jamais ! »
+- Ton mot de passe.
+
+- Ton code de carte bancaire ou tes identifiants.
+
+- Tes informations bancaires.
+
+Vérifie l’organisateur avant de donner une adresse de livraison.
+
+Ne paie pas pour débloquer un prétendu cadeau.
+
+> « Pour recevoir un cadeau, ne donne ni mot de passe ni code. »
 
 ## 5. En cas de doute
+
 - Parle-en à un proche.
-- Signale le site ou le message sur Cybermalveillance.gouv.fr.
+
+- SMS suspect : 33700. E-mail suspect : Signal Spam.
+
 - Supprime le message et ne clique sur rien.
 
 > « Mieux vaut poser une question que se faire piéger ! »
 
 ## 6. La check-list d’Octet
-- L’offre est-elle réaliste ?
-- Ai-je vérifié le site officiel ?
-- Ai-je cherché des avis en ligne ?
-- On ne me demande pas d’argent ?
-- Je ne communique aucune donnée personnelle ?
+
+« Un esprit critique aujourd’hui, des arnaques évitées demain ! »
+
+- J’ai vérifié que le concours existe.
+
+- J’ai consulté le site officiel de l’organisateur.
+
+- J’ai lu le règlement.
+
+- On ne me demande pas d’argent.
+
+- On ne me demande ni code ni mot de passe.
+
 - En cas de doute, je demande conseil !
 
-Message final : « Un esprit critique aujourd’hui, des arnaques évitées demain ! »
-
 ## Le sais-tu ?
-Les arnaques en ligne coûtent chaque année des millions d’euros aux victimes. En cas de doute, fais confiance à ton bon sens et prends le temps de vérifier.
 
-## Sources officielles
+Même si tu reconnais le logo, vérifie le concours directement auprès de l’organisateur.
+
+Sources officielles
+
 - Cybermalveillance.gouv.fr
+
 - DGCCRF
+
 - Service-Public.fr
+
+Le Singe du Numérique — Comprendre · Agir · Rester serein
