@@ -3,11 +3,14 @@ kind: recette
 etagere: adherents
 title: Un mail de bienvenue à chaque nouvelle adhésion
 description: Quelqu’un remplit votre formulaire d’adhésion, il reçoit dans la minute un mail de bienvenue personnalisé. Sans que personne n’ait à y penser.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 1
 duree: 15 min
-services: [Forms, Sheets, Gmail]
+services:
+  - Forms
+  - Sheets
+  - Gmail
 declencheur: Tout seul, à chaque réponse au formulaire
 compteGratuit: Oui, jusqu’à 100 mails par jour
 donnees: contacts
@@ -25,6 +28,9 @@ sources:
     url: https://developers.google.com/apps-script/reference/mail/mail-app
   - title: CNIL — Guide de sensibilisation au RGPD pour les associations (PDF)
     url: https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf
+verifieLe: '2026-12-29'
+empreinteTexte: 416c16b8fc0c7830
+empreinteScript: accc7d62cbd225d0
 ---
 
 ## Avant / après
