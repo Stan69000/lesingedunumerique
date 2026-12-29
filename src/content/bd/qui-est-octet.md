@@ -10,7 +10,7 @@ pubDate: '2026-07-27'
 saison: 1
 numero: 1
 horsSerie: true
-planche: /bd/qui-est-octet-1785159741776.webp
+planche: /bd/qui-est-octet-1798531143586.webp
 plancheAlt: >-
   Planche intitulée « Qui est Octet ? ». Octet, un singe cartoon souriant, se
   présente comme le guide numérique du Singe du Numérique. Il promet d’expliquer
@@ -27,8 +27,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 3153
 ---
 
 # S01HS02 — Qui est Octet ?
