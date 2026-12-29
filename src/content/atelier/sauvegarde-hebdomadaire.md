@@ -3,11 +3,13 @@ kind: recette
 etagere: securite
 title: Une sauvegarde automatique de vos tableaux chaque semaine
 description: Chaque dimanche, une copie datée du fichier des adhérents, de la trésorerie ou des inscriptions. Une fausse manipulation ou une suppression se rattrape en deux clics.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 1
 duree: 15 min
-services: [Drive, Sheets]
+services:
+  - Drive
+  - Sheets
 declencheur: Tout seul, une fois par semaine
 compteGratuit: Oui, dans la limite de l’espace Drive (15 Go partagés avec Gmail)
 donnees: contacts
@@ -23,6 +25,9 @@ sources:
     url: https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes
   - title: Google — Récupérer un fichier supprimé dans Drive
     url: https://support.google.com/drive/answer/2405957?hl=fr
+verifieLe: '2026-12-29'
+empreinteTexte: 83df77ef3abcf625
+empreinteScript: cc4496204955fdbc
 ---
 
 ## Avant / après
