@@ -3,8 +3,8 @@ kind: recette
 etagere: adherents
 title: Un mail de bienvenue à chaque nouvelle adhésion
 description: Quelqu’un remplit votre formulaire d’adhésion, il reçoit dans la minute un mail de bienvenue personnalisé. Sans que personne n’ait à y penser.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 1
 duree: 15 min
 services:
