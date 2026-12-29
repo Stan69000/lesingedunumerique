@@ -44,6 +44,31 @@
   },
   "resources": [
     {
+      "slug": "demarches-administratives-en-ligne-que-faire-en-cas-de-probleme-informatique",
+      "title": "Démarches administratives en ligne : que faire en cas de problème informatique ?",
+      "url": "https://www.dpannpc.fr/guide-demarches-administratives-en-ligne/",
+      "author": "Frédéric Moyon",
+      "organization": "Dpann PC",
+      "description": "Guide gratuit permettant d’identifier les difficultés informatiques rencontrées lors des démarches administratives en ligne. Il aborde la connexion Internet, FranceConnect, les justificatifs numériques, les erreurs de formulaire et la prévention des fraudes.",
+      "interest": "Aider les utilisateurs et leurs accompagnants à identifier progressivement l’origine d’un blocage, à effectuer les vérifications essentielles et à gagner en autonomie numérique. La liste de vérification peut servir de support lors d’un accompagnement individuel.",
+      "audience": [
+        "Grand public",
+        "Seniors",
+        "Aidants et médiateurs numériques",
+        "Associations"
+      ],
+      "theme": "Autonomie numérique",
+      "subtheme": "",
+      "format": "Fiche pratique",
+      "access": "Gratuit",
+      "accessDetails": "",
+      "license": "Consultation gratuite – droits réservés.",
+      "language": "Français",
+      "origin": "externe",
+      "checkedAt": "2026-12-29",
+      "publishedAt": "2026-12-29"
+    },
+    {
       "slug": "test-de-liberte-numerique",
       "title": "Le test de liberté numérique",
       "url": "https://therebelmarketer00.wixsite.com/the-rebel-marketer/post/test-de-liberte-numerique",
