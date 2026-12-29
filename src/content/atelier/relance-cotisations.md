@@ -3,11 +3,13 @@ kind: recette
 etagere: adherents
 title: Relancer les cotisations à échéance
 description: Un rappel quinze jours avant la fin de l’adhésion, un second une semaine après. Chaque adhérent reçoit au plus deux messages, et le tableau garde la trace de chaque relance.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 2
 duree: 20 min
-services: [Sheets, Gmail]
+services:
+  - Sheets
+  - Gmail
 declencheur: Tout seul, une fois par jour
 compteGratuit: Oui, jusqu’à 100 relances par jour ; les suivantes partent le lendemain
 donnees: contacts
@@ -25,6 +27,9 @@ sources:
     url: https://developers.google.com/apps-script/guides/triggers/installable
   - title: Google — Le service MailApp (en anglais)
     url: https://developers.google.com/apps-script/reference/mail/mail-app
+verifieLe: '2026-12-29'
+empreinteTexte: dfa2d41d7b1115f6
+empreinteScript: c7664e987e65c23f
 ---
 
 ## Avant / après
