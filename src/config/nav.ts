@@ -32,6 +32,7 @@ export const navGroups: NavGroup[] = [
     { href: '/sensibilisation/jeux/', label: 'La salle de jeux d’Octet', matchPrefix: true },
     { href: '/atelier/', label: 'Jouer en groupe', matchPrefix: true },
     { href: '/outils/', label: 'Nos outils', matchPrefix: true },
+    { href: '/outils/atelier/', label: 'Automatiser ses tâches', matchPrefix: true },
     { href: '/outils/boussole/', label: 'La Boussole d’Octet' },
     { href: '/outils/regard-octet/', label: 'Le Regard d’Octet' },
   ] },

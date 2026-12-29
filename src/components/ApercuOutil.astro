@@ -1,0 +1,67 @@
+---
+/** Petite fenêtre dessinée qui montre à quoi ressemble un outil. Décorative : le texte à côté dit tout. */
+interface Props { type: 'boussole' | 'scripts' | 'rgaa-audit' | 'astro-a11y' | 'signal-clair' }
+const { type } = Astro.props;
+const lignes = [['Camille', '12 mai'], ['Noé', '14 mai'], ['Inès', '14 mai'], ['Paul', '21 mai']];
+---
+<div class:list={['apercu', type]} aria-hidden="true">
+  <div class="fenetre">
+    {type === 'boussole' && <>
+      <p class="adresse"><span>votre-site.fr</span><b>Analyser</b></p>
+      <ul class="pistes">
+        <li><i class="ok">✓</i>Titre de la page</li>
+        <li><i class="agir">!</i>Description à compléter</li>
+        <li><i class="agir">!</i>Images sans texte</li>
+      </ul>
+    </>}
+    {type === 'scripts' && <>
+      <p class="menus"><span>Extensions</span><span>Aide</span><b>🐒 Octet</b></p>
+      <div class="feuille">
+        <ul>{lignes.map(([nom, date]) => <li><span>{nom}</span><span>{date}</span></li>)}</ul>
+        <p class="deroulant">Dire bonjour</p>
+      </div>
+      <p class="toast">🐒 Bonjour de la part d’Octet !</p>
+    </>}
+    {type === 'rgaa-audit' && <>
+      <p class="question">Le texte qui remplace cette image dit-il ce qu’elle apporte ?</p>
+      <p class="reponses"><span>Oui</span><span>Non</span><span>Je ne sais pas</span></p>
+    </>}
+    {type === 'astro-a11y' && <p class="terminal"><span>$ npx astro-a11y check ./dist</span></p>}
+    {type === 'signal-clair' && <>
+      <p class="lecteur"><i>▶</i><b>Le point du jour</b></p>
+      <p class="fil"><span></span><span></span></p>
+    </>}
+  </div>
+</div>
+<style>
+  .apercu { display: grid; place-items: center; box-sizing: border-box; min-height: 170px; padding: 24px; background: var(--teinte); }
+  .fenetre { position: relative; box-sizing: border-box; width: min(100%, 360px); padding: 14px; border-radius: 14px; background: #fff; color: #12203a; font-size: .86rem; line-height: 1.4; box-shadow: 0 12px 28px rgb(18 32 58 / .22); }
+  .apercu p, .apercu ul { margin: 0; padding: 0; list-style: none; color: #12203a; }
+  .adresse { display: flex; gap: 8px; }
+  .adresse span { flex: 1; padding: 7px 12px; border: 1px solid #7b8698; border-radius: 999px; }
+  .adresse b { padding: 7px 14px; border-radius: 999px; background: #0f766e; color: #fff; }
+  .apercu .pistes { display: grid; gap: 8px; margin-top: 14px; }
+  .pistes li { display: flex; align-items: center; gap: 10px; }
+  .pistes i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-style: normal; font-weight: 700; }
+  .ok { background: #0f766e; }
+  .agir { background: #b3400f; }
+  .menus { display: flex; align-items: center; gap: 14px; }
+  .menus b { padding: 4px 10px; border-radius: 8px; background: #d5f5ef; }
+  .feuille { position: relative; margin-top: 8px; }
+  .feuille li { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #cfd6e0; border-top-width: 0; }
+  .feuille li:first-child { border-top-width: 1px; }
+  .feuille span { padding: 5px 10px; }
+  .feuille span + span { border-left: 1px solid #cfd6e0; }
+  .apercu .deroulant { position: absolute; top: -4px; left: 124px; padding: 8px 16px; border: 1px solid #0f766e; border-radius: 8px; background: #fff; font-weight: 700; box-shadow: 0 6px 16px rgb(18 32 58 / .2); }
+  .apercu .toast { position: absolute; right: -10px; bottom: -14px; padding: 8px 14px; border-radius: 10px; background: #12203a; color: #fff; }
+  .question { font-weight: 700; }
+  .apercu .reponses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .reponses span { padding: 5px 11px; border: 1px solid #7b8698; border-radius: 999px; }
+  .apercu.astro-a11y .fenetre { background: #12203a; }
+  .apercu .terminal { padding: 12px 2px; color: #7ff0dc; font-family: 'JetBrains Mono', monospace; font-size: .78rem; }
+  .lecteur { display: flex; align-items: center; gap: 12px; }
+  .lecteur i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0f766e; color: #fff; font-style: normal; }
+  .apercu .fil { display: grid; gap: 8px; margin-top: 14px; }
+  .fil span { height: 9px; border-radius: 9px; background: #cfd6e0; }
+  .fil span + span { width: 65%; }
+</style>
