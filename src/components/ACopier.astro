@@ -1,0 +1,22 @@
+---
+interface Props { id: string; titre: string; note?: string; texte: string; code?: boolean }
+const { id, titre, note, texte, code = false } = Astro.props;
+---
+<div class="a-copier">
+  <div class="tete">
+    <h3 id={`${id}-titre`}>{titre}{note && <span class="note">{note}</span>}</h3>
+    <button type="button" data-copier={id}>Copier<span class="nouvel-onglet-sr"> : {titre}</span></button>
+  </div>
+  <p id={id} class:list={[{ code }]}>{texte}</p>
+</div>
+<style>
+  .a-copier { padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); }
+  .tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  h3 { margin: 0; font-size: 1.1rem; }
+  .note { display: block; color: var(--text-muted); font-size: .92rem; font-weight: 400; }
+  button { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid var(--text-muted); border-radius: 999px; background: transparent; color: var(--text-main); font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover { border-color: var(--brand-green); color: var(--brand-green); }
+  button:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  p { margin: 0; color: var(--text-main); line-height: 1.65; white-space: pre-line; }
+  p.code { font: .88rem/1.55 'JetBrains Mono', monospace; overflow-wrap: anywhere; color: var(--text-muted); }
+</style>

@@ -58,6 +58,7 @@ export const footerNav: NavItem[] = [
   { href: '/podcast/', label: 'Podcast d’Octet', matchPrefix: true },
   ...(chansons.length ? [{ href: '/chansons/', label: 'Chansons d’Octet', matchPrefix: true }] : []),
   ...(aventEnAvant() ? [{ href: AVENT_HREF, label: 'Calendrier de l’Avent', newTab: true }] : []),
+  { href: '/presse/', label: 'Presse et partenaires' },
   { href: '/flux/', label: 'Flux RSS' },
   { href: '/plan-du-site/', label: 'Plan du site' },
   { href: '/mentions-legales/', label: 'Mentions légales' },

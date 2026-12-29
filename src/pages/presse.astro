@@ -1,0 +1,238 @@
+---
+import ACopier from '../components/ACopier.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteSettings } from '../config/site';
+
+const site = siteSettings.siteUrl;
+
+const phrase = 'Le Singe Du Numérique est une association loi 1901 qui aide chacun à comprendre le numérique et à se protéger des arnaques, avec des ressources gratuites et sans jargon.';
+const paragraphe = 'Le Singe Du Numérique est une association loi 1901 créée en avril 2026 et basée à Fleurieux-sur-l’Arbresle, dans le Rhône. Elle propose gratuitement des guides, des BD, des jeux, un podcast et des alertes sur les arnaques du moment, pour tous les publics. Elle propose également d’accompagner les associations qui le souhaitent dans leurs usages numériques. Sa mascotte, Octet, accompagne les visiteurs avec bienveillance et sans jugement.';
+const presentation = `Comprendre le numérique sans jargon, et sans se sentir jugé : c’est l’idée du Singe Du Numérique, association loi 1901 créée en avril 2026 et basée à Fleurieux-sur-l’Arbresle, dans le Rhône.
+
+Elle est pilotée par un père et son fils. Stanislas Bouchet, président, est responsable informatique. Mikaël Bouchet, secrétaire, prépare en alternance un bac pro CIEL (cybersécurité, informatique et réseaux, électronique). Deux générations qui croisent leurs regards sur le numérique.
+
+Sur son site, tout est gratuit : guides pas à pas, BD, contes illustrés, podcast, chansons, lexique et alertes sur les arnaques. La salle de jeux d’Octet, la mascotte, permet de s’entraîner à repérer les pièges sans aucun risque, seul, en famille ou en groupe, sans créer de compte.
+
+L’association développe aussi des outils gratuits, dont la Boussole d’Octet, qui aide à améliorer la visibilité d’un site, et RGAA Audit, qui repère les premiers problèmes d’accessibilité. Elle propose également d’accompagner dans leurs usages numériques les associations qui seraient intéressées.`;
+
+const lien = `Le Singe Du Numérique : des guides, des jeux et des alertes arnaques, gratuits et sans jargon. ${site}/`;
+const bulletin = `Un message étrange, un colis qui n’arrive pas, un appel de votre « banque » ? Le doute est un bon réflexe.
+
+L’association Le Singe Du Numérique explique les arnaques du moment avec des mots simples, et propose des guides, des BD et des jeux pour s’entraîner en famille. C’est gratuit, et sans compte à créer.
+
+À retrouver sur lesingedunumerique.fr. Les numéros à appeler en cas de problème sont réunis sur lesingedunumerique.fr/numeros-utiles/.`;
+
+const faits = [
+  ['Statut', 'Association loi 1901'],
+  ['Création', '3 avril 2026'],
+  ['Numéro d’association', 'W692012226'],
+  ['Siège', 'Fleurieux-sur-l’Arbresle (Rhône)'],
+  ['Président', 'Stanislas Bouchet'],
+  ['Secrétaire', 'Mikaël Bouchet'],
+];
+
+const sujets = [
+  ['🚨', 'Les arnaques du moment', 'Faux colis, faux conseiller, QR codes piégés : les reconnaître et réagir.'],
+  ['👨‍👩‍👧', 'Parents, enfants et écrans', 'En parler en famille, sans peur et sans interdits systématiques.'],
+  ['🤝', 'Aider un proche', 'Accompagner une personne peu à l’aise, sans faire à sa place.'],
+  ['🎮', 'Apprendre par le jeu', 'S’entraîner à repérer un piège quand il n’y a rien à perdre.'],
+  ['♿', 'L’accessibilité des sites', 'Pourquoi elle compte, et par où commencer.'],
+  ['🧑‍🤝‍🧑', 'Un père et son fils', 'Deux générations, un projet associatif commun.'],
+];
+
+const bannieres = [
+  { id: 'alertes', nom: 'Alertes arnaques', href: '/veille/', alt: 'Alertes arnaques : les pièges du moment et les bons réflexes, sur lesingedunumerique.fr' },
+  { id: 'jeux', nom: 'La salle de jeux', href: '/sensibilisation/jeux/', alt: 'La salle de jeux : des jeux gratuits pour s’entraîner sans risque, sur lesingedunumerique.fr' },
+  { id: 'numeros', nom: 'Numéros utiles', href: '/numeros-utiles/', alt: 'Numéros utiles : qui appeler en cas d’arnaque ou de doute, sur lesingedunumerique.fr' },
+];
+const codeDe = (b: (typeof bannieres)[number]) =>
+  `<a href="${site}${b.href}"><img src="${site}/presse/banniere-${b.id}.png" width="600" height="150" style="max-width:100%;height:auto" alt="${b.alt}"></a>`;
+
+const visuels = [
+  { f: 'logo.png', nom: 'Logo seul', w: 1024, h: 1024, fond: 'clair' },
+  { f: 'logo-nom-fond-clair.png', nom: 'Logo et nom, pour fond clair', w: 1360, h: 440, fond: 'clair' },
+  { f: 'logo-nom-fond-sombre.png', nom: 'Logo et nom, pour fond sombre', w: 1360, h: 440, fond: 'sombre' },
+  { f: 'octet.png', nom: 'Octet, la mascotte', w: 220, h: 301, fond: 'clair' },
+  { f: 'capture-accueil.jpg', nom: 'Capture de l’accueil', w: 1600, h: 1000, fond: 'plein' },
+  { f: 'capture-jeux.jpg', nom: 'Capture de la salle de jeux', w: 1600, h: 1000, fond: 'plein' },
+];
+---
+
+<SiteLayout
+  title="Presse et partenaires : textes, logos et bannières | Le Singe Du Numérique"
+  description="Kit presse du Singe Du Numérique : présentation de l’association, faits utiles, sujets, logos, captures et bannières à reprendre sur votre site ou dans votre bulletin."
+  headline="Presse et partenaires"
+>
+  <div slot="bandeau" class="kit-entete">
+    <div>
+      <h1>Presse et <span>partenaires</span></h1>
+      <p>Vous préparez un article, un bulletin ou une page de liens&nbsp;? Voici de quoi parler du Singe Du Numérique&nbsp;: des textes à copier, des logos et des bannières.</p>
+      <ul class="kit-choix" role="list">
+        <li><a href="#journalistes">Je suis journaliste</a></li>
+        <li><a href="#sites">J’ai un site ou un bulletin</a></li>
+        <li><a href="#visuels">Je cherche un logo</a></li>
+      </ul>
+    </div>
+    <img src="/presse/logo.png" alt="" width="1024" height="1024" decoding="async" />
+  </div>
+
+  <section id="journalistes" aria-labelledby="t-journalistes">
+    <h2 id="t-journalistes">Pour les journalistes</h2>
+    <dl class="kit-faits">
+      {faits.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+    <div class="kit-textes">
+      <ACopier id="texte-phrase" titre="En une phrase" texte={phrase} />
+      <ACopier id="texte-paragraphe" titre="En un paragraphe" texte={paragraphe} />
+      <ACopier id="texte-presentation" titre="La présentation complète" texte={presentation} />
+    </div>
+
+    <h3 class="kit-inter">Nous pouvons vous parler de</h3>
+    <ul class="kit-sujets" role="list">
+      {sujets.map(([i, t, d]) => <li><span aria-hidden="true">{i}</span><div><strong>{t}</strong><p>{d}</p></div></li>)}
+    </ul>
+    <div class="kit-contact">
+      <p><strong>Une question, une interview&nbsp;?</strong> Écrivez-nous en précisant votre média et votre délai.</p>
+      <a href="mailto:contact+presse@lesingedunumerique.fr">contact+presse@lesingedunumerique.fr</a>
+    </div>
+  </section>
+
+  <section id="sites" aria-labelledby="t-sites">
+    <h2 id="t-sites">Pour votre site ou votre bulletin</h2>
+    <p class="kit-intro">Mairies, médiathèques, écoles, associations, blogs&nbsp;: reprenez ces textes et ces bannières librement et gratuitement.</p>
+    <div class="kit-textes deux">
+      <ACopier id="texte-lien" titre="Pour une page de liens" texte={lien} />
+      <ACopier id="texte-bulletin" titre="Pour un bulletin ou un journal" texte={bulletin} />
+    </div>
+    <h3 class="kit-inter">Trois bannières prêtes à poser</h3>
+    <p class="kit-intro">Copiez le code dans votre page, ou téléchargez l’image. Aucun script à installer.</p>
+    <ul class="kit-bannieres" role="list">
+      {bannieres.map((b) => (
+        <li>
+          <div>
+            <img src={`/presse/banniere-${b.id}.png`} alt={b.alt} width="1200" height="300" loading="lazy" decoding="async" />
+            <a href={`/presse/banniere-${b.id}.png`} download>Télécharger l’image<span class="nouvel-onglet-sr"> : {b.nom}</span></a>
+          </div>
+          <ACopier id={`code-${b.id}`} titre={`Code « ${b.nom} »`} texte={codeDe(b)} code />
+        </li>
+      ))}
+    </ul>
+    <p class="kit-intro">Pour afficher nos dernières publications automatiquement, utilisez <a href="/flux/">nos flux RSS</a>.</p>
+  </section>
+
+  <section id="visuels" aria-labelledby="t-visuels">
+    <div class="kit-visuels-tete">
+      <h2 id="t-visuels">Logos et images</h2>
+      <a class="kit-zip" href="/presse/kit-le-singe-du-numerique.zip" download>Tout télécharger (zip, 2,4 Mo)</a>
+    </div>
+    <ul class="kit-visuels" role="list">
+      {visuels.map((v) => (
+        <li>
+          <div class={`cadre ${v.fond}`}><img src={`/presse/${v.f}`} alt="" width={v.w} height={v.h} loading="lazy" decoding="async" /></div>
+          <a href={`/presse/${v.f}`} download>{v.nom}</a>
+          <span>{v.f.endsWith('png') ? 'PNG' : 'JPG'}, {v.w} × {v.h} pixels</span>
+        </li>
+      ))}
+    </ul>
+    <h3 class="kit-inter">Les règles, en clair</h3>
+    <div class="kit-regles">
+      <div>
+        <h4>Vous pouvez</h4>
+        <ul>
+          <li>reprendre les textes et les images de cette page pour parler de l’association, y compris dans un média payant&nbsp;;</li>
+          <li>raccourcir les textes, sans en changer le sens&nbsp;;</li>
+          <li>réduire ou agrandir le logo en gardant ses proportions.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Il est interdit</h4>
+        <ul>
+          <li>de modifier le logo ou Octet&nbsp;;</li>
+          <li>de laisser croire à un partenariat qui n’existe pas&nbsp;;</li>
+          <li>d’utiliser nos images pour vendre un produit ou un service.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="kit-intro">Les autres contenus du site suivent <a href="/mentions-legales/">leur propre licence</a>.</p>
+  </section>
+  <p class="nouvel-onglet-sr" role="status" id="kit-etat"></p>
+</SiteLayout>
+
+<script>
+  const etat = document.getElementById('kit-etat')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-copier]').forEach((bouton) => {
+    const initial = bouton.innerHTML;
+    bouton.addEventListener('click', async () => {
+      const source = document.getElementById(bouton.dataset.copier!)!;
+      try {
+        await navigator.clipboard.writeText(source.textContent!.trim());
+        bouton.textContent = 'Copié';
+        etat.textContent = 'Texte copié';
+      } catch {
+        // Sans accès au presse-papiers, le texte est sélectionné pour une copie au clavier.
+        getSelection()?.selectAllChildren(source);
+        bouton.textContent = 'Sélectionné';
+        etat.textContent = 'Texte sélectionné, à copier avec votre clavier';
+      }
+      setTimeout(() => { bouton.innerHTML = initial; etat.textContent = ''; }, 2500);
+    });
+  });
+</script>
+
+<style>
+  .kit-entete { display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 24px 48px; padding: 32px 0 0; }
+  .kit-entete img { display: block; width: 100%; height: auto; }
+  .kit-entete h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.12; letter-spacing: -.02em; }
+  .kit-entete h1 span { color: var(--brand-green); }
+  .kit-entete p { max-width: 62ch; margin: 0 0 1.2rem; color: var(--text-muted); line-height: 1.65; font-size: 1.08rem; }
+  .kit-choix, .kit-sujets, .kit-bannieres, .kit-visuels { margin: 0; padding: 0; list-style: none; }
+  .kit-choix { display: flex; flex-wrap: wrap; gap: 10px; }
+  .kit-choix a, .kit-zip, .kit-contact a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #0f766e; color: #fff; font-weight: 700; text-decoration: none; }
+  .kit-choix a:hover, .kit-zip:hover, .kit-contact a:hover { background: #115e59; }
+  .kit-choix a:focus-visible, .kit-zip:focus-visible, .kit-contact a:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  section { scroll-margin-top: 100px; }
+  section + section { margin-top: 2.5rem; }
+  section > h2, .kit-visuels-tete h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+  .kit-inter { margin: 2rem 0 .8rem; font-size: 1.3rem; }
+  .kit-intro { max-width: 75ch; margin: 0 0 1.1rem; color: var(--text-muted); line-height: 1.65; }
+  .kit-faits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; margin: 0 0 1.4rem; padding: 22px 26px; border-radius: 20px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .kit-faits dt { font-size: .92rem; }
+  .kit-faits dd { margin: 0; font-size: 1.1rem; font-weight: 700; }
+  .kit-textes { display: grid; gap: 14px; }
+  .kit-textes.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .kit-sujets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; }
+  .kit-sujets li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+  .kit-sujets li > span { font-size: 1.9rem; line-height: 1.1; }
+  .kit-sujets p { margin: .2rem 0 0; color: var(--text-muted); line-height: 1.55; }
+  .kit-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 1.8rem; padding: 20px 24px; border: 1px solid var(--brand-green); border-radius: 18px; }
+  .kit-contact p { margin: 0; line-height: 1.6; }
+  .kit-contact a { max-width: 100%; box-sizing: border-box; padding-block: 8px; overflow-wrap: anywhere; }
+  .kit-bannieres { display: grid; gap: 18px; margin-bottom: 1.4rem; }
+  .kit-bannieres li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .kit-bannieres img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .kit-bannieres a, .kit-visuels a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link-color, var(--brand-green)); font-weight: 700; }
+  .kit-visuels-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 1rem; }
+  .kit-visuels-tete h2 { margin: 0; }
+  .kit-visuels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .kit-visuels li { display: grid; align-content: start; }
+  .kit-visuels span { color: var(--text-muted); font-size: .92rem; }
+  .cadre { display: grid; place-items: center; height: 200px; padding: 16px; overflow: hidden; border: 1px solid var(--border-color); border-radius: 16px; }
+  .cadre img { max-width: 100%; max-height: 168px; width: auto; height: auto; }
+  .cadre.clair { background: #fff; }
+  .cadre.sombre { background: #0b1120; }
+  .cadre.plein { padding: 0; }
+  .cadre.plein img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: top; }
+  .kit-regles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 1.2rem; }
+  .kit-regles h4 { margin: 0 0 .5rem; font-size: 1.05rem; color: var(--brand-green); }
+  .kit-regles ul { margin: 0; padding-left: 1.2rem; }
+  .kit-regles li { margin-bottom: .4rem; line-height: 1.6; }
+  @media (max-width: 860px) {
+    .kit-entete, .kit-textes.deux, .kit-bannieres li, .kit-regles { grid-template-columns: minmax(0, 1fr); }
+    .kit-entete { padding-top: 20px; }
+    .kit-entete img { order: -1; width: 120px; }
+    .kit-faits, .kit-sujets, .kit-visuels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .kit-faits, .kit-sujets, .kit-visuels { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
