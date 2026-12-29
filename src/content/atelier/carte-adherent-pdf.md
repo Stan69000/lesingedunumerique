@@ -74,7 +74,7 @@ Enregistrez, revenez au tableau et rechargez la page : le menu **🐒 Octet** ap
 ## Ce que le script vérifie pour vous
 
 - **Un {{champ}} inconnu** dans le modèle, par exemple {{Prenom}} sans accent : le script refuse de commencer et vous dit lequel corriger.
-- **Les lignes déjà servies** : une ligne qui a un lien dans **Carte** n’est jamais refaite. Pour refaire une carte (nom mal orthographié), effacez son lien et relancez.
+- **Les lignes déjà servies** : une ligne qui a un lien dans **Carte** n’est jamais refaite. Pour refaire une carte (nom mal orthographié), effacez son lien, supprimez l’ancien PDF du dossier et relancez.
 - **La limite de 6 minutes** de Google : au-delà d’une soixantaine de cartes, le script s’arrête proprement et vous demande de relancer pour la suite.
 
 ## Si ça ne marche pas

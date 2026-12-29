@@ -29,15 +29,21 @@ const PREFIXE = 'Sauvegarde ';
 
 /** Copie chaque fichier dans un sous-dossier daté, puis range les plus anciennes. */
 function sauvegarder() {
+  // Une case oubliée sur l'écran d'autorisation ? Google la redemande maintenant,
+  // plutôt que de s'arrêter au milieu des copies.
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+
   const racine = DriveApp.getFolderById(extraireId_(REGLAGES.dossier));
   const date = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
   const dossierDuJour = racine.createFolder(PREFIXE + date);
 
+  let copies = 0;
   const echecs = [];
   for (const adresse of REGLAGES.fichiers) {
     try {
       const fichier = DriveApp.getFileById(extraireId_(adresse));
       const copie = fichier.makeCopy(fichier.getName(), dossierDuJour);
+      copies++;
       rangerFormulaireCopie_(copie, dossierDuJour);
     } catch (erreur) {
       echecs.push(`${adresse} : ${erreur.message}`);
@@ -45,10 +51,10 @@ function sauvegarder() {
   }
 
   const misALaCorbeille = nettoyer_(racine);
-  console.log(`Sauvegarde ${date} : ${REGLAGES.fichiers.length - echecs.length} fichier(s) copié(s), ${misALaCorbeille} ancienne(s) sauvegarde(s) mise(s) à la corbeille.`);
+  console.log(`Sauvegarde ${date} : ${copies} fichier(s) copié(s), ${misALaCorbeille} ancienne(s) sauvegarde(s) mise(s) à la corbeille.`);
   if (echecs.length) {
     // Faire échouer l'exécution : Google prévient alors par mail.
-    throw new Error(`Certains fichiers n’ont pas été sauvegardés :\n${echecs.join('\n')}`);
+    throw new Error(`Sauvegarde incomplète :\n${echecs.join('\n')}`);
   }
 }
 
