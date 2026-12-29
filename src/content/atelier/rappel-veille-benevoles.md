@@ -3,11 +3,13 @@ kind: recette
 etagere: evenements
 title: Un rappel la veille à chaque bénévole inscrit
 description: La veille de son créneau, chaque bénévole reçoit un mail avec l’heure et le lieu. Moins d’oublis le jour J, et une porte ouverte pour prévenir en cas d’empêchement.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 2
 duree: 15 min
-services: [Sheets, Gmail]
+services:
+  - Sheets
+  - Gmail
 declencheur: Tout seul, une fois par jour
 compteGratuit: Oui, jusqu’à 100 rappels par jour
 donnees: contacts
@@ -23,6 +25,9 @@ sources:
     url: https://developers.google.com/apps-script/guides/triggers/installable
   - title: Google — Le service MailApp (en anglais)
     url: https://developers.google.com/apps-script/reference/mail/mail-app
+verifieLe: '2026-12-29'
+empreinteTexte: f83a70d61cacd878
+empreinteScript: 7de7aa437ddd6fa4
 ---
 
 ## Avant / après
