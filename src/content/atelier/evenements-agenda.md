@@ -3,11 +3,13 @@ kind: recette
 etagere: evenements
 title: Les événements du tableau dans l’agenda partagé
 description: Vous tenez la liste des événements dans un tableau ? Un clic les envoie dans un agenda Google que bénévoles et adhérents peuvent suivre sur leur téléphone.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 1
 duree: 15 min
-services: [Sheets, Agenda]
+services:
+  - Sheets
+  - Agenda
 declencheur: À la demande, depuis le menu 🐒 Octet du tableau
 compteGratuit: Oui
 donnees: aucune
@@ -21,6 +23,9 @@ sources:
     url: https://support.google.com/calendar/answer/37095?hl=fr
   - title: Google — Le service Agenda d’Apps Script (en anglais)
     url: https://developers.google.com/apps-script/reference/calendar/calendar-app
+verifieLe: '2026-12-29'
+empreinteTexte: 93194b716e00ffd1
+empreinteScript: a27c2f0ed1f548ec
 ---
 
 ## Avant / après
