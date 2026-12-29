@@ -12,11 +12,11 @@ declencheur: Tout seul, à chaque réponse au formulaire
 compteGratuit: Oui, jusqu’à 100 mails par jour
 donnees: contacts
 autorisations:
-  - droit: Afficher et gérer les feuilles de calcul auxquelles cette application a été associée
+  - droit: Afficher et gérer les feuilles de calcul dans lesquelles cette application a été installée
     pourquoi: lire le prénom et l’adresse dans la réponse, et seulement dans ce tableau.
-  - droit: Envoyer des e-mails en votre nom
+  - droit: Envoyer des e-mails depuis votre adresse
     pourquoi: envoyer le mail de bienvenue. Le script ne peut pas lire votre boîte.
-  - droit: Autoriser cette application à s’exécuter lorsque vous n’êtes pas présent
+  - droit: Autoriser l'exécution de cette application en votre absence
     pourquoi: se lancer tout seul à chaque nouvelle réponse.
 sources:
   - title: Google — Déclencheur à l’envoi d’un formulaire (en anglais)
@@ -36,7 +36,8 @@ sources:
 ## Ce qu’il vous faut
 
 - Un **formulaire Google Forms** d’adhésion qui demande au moins le prénom et l’adresse e-mail.
-- Ses réponses **enregistrées dans un tableau Google Sheets** : dans le formulaire, onglet **Réponses**, cliquez sur **Associer à Sheets**.
+- Ses réponses **enregistrées dans un tableau Google Sheets** : dans le formulaire, onglet **Réponses**, cliquez sur **Lien vers Sheets**.
+- Le formulaire **publié** : bouton **Publier**, en haut à droite. Sans cela, il n’accepte aucune réponse.
 - Le tout avec le **compte Google de l’association** ([pourquoi ?](/outils/atelier/premier-script/)).
 
 ## 1. Repérer le titre des colonnes

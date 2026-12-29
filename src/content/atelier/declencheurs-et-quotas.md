@@ -36,7 +36,7 @@ Un déclencheur tourne **au nom de la personne qui l’a installé**, avec ses d
 
 Un script lancé par un déclencheur n’a personne devant l’écran pour voir l’erreur. Deux endroits pour la retrouver :
 
-- **Par mail** : Google écrit au propriétaire du déclencheur quand une exécution échoue. Dans la fenêtre du déclencheur, réglez **Paramètres de notification d’échec** sur **M’avertir immédiatement**, et vérifiez que quelqu’un lit cette boîte.
+- **Par mail** : Google écrit au propriétaire du déclencheur quand une exécution échoue. Dans la fenêtre du déclencheur, réglez **Paramètres de notification d’échec** sur **Recevoir une notification immédiatement**, et vérifiez que quelqu’un lit cette boîte.
 - **Dans l’historique** : l’icône **Exécutions** (une liste, à gauche de l’éditeur) affiche chaque lancement, sa durée et son éventuelle erreur.
 
 Nos scripts écrivent leurs erreurs en français. Un message comme « Onglet « Événements » introuvable » vous dit directement quoi corriger.

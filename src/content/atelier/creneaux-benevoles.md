@@ -12,14 +12,12 @@ declencheur: Tout seul, à chaque inscription
 compteGratuit: Oui
 donnees: contacts
 autorisations:
-  - droit: Afficher, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
+  - droit: Consulter, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
     pourquoi: lire les créneaux et les inscriptions, et noter le statut de chacun. Le script ne touche qu’à ce tableau, mais Google ne permet pas de limiter ce droit quand le script doit aussi modifier le formulaire.
-  - droit: Afficher, modifier, créer et supprimer tous vos formulaires Google Forms
+  - droit: Consulter et gérer vos formulaires dans Google Drive
     pourquoi: retirer les créneaux pleins de la question, et fermer le formulaire quand tout est complet.
-  - droit: Autoriser cette application à s’exécuter lorsque vous n’êtes pas présent
+  - droit: Autoriser l'exécution de cette application en votre absence
     pourquoi: se lancer tout seul à chaque inscription.
-  - droit: Afficher et exécuter du contenu Web tiers dans les invites et les barres latérales des applications Google
-    pourquoi: malgré son intitulé, c’est le droit d’afficher le menu 🐒 Octet. Aucun contenu extérieur n’est chargé.
 sources:
   - title: Google — Le service Forms d’Apps Script (en anglais)
     url: https://developers.google.com/apps-script/reference/forms/form-app
@@ -38,7 +36,8 @@ sources:
 ## Ce qu’il vous faut
 
 - **Un formulaire Google Forms** avec au moins le prénom, l’adresse e-mail, et une question **à choix multiples** (ou **liste déroulante**) intitulée **Créneau**. Les choix seront écrits par le script : mettez-en un provisoire.
-- **Ses réponses enregistrées dans un tableau** : dans le formulaire, onglet **Réponses**, **Associer à Sheets**.
+- **Ses réponses enregistrées dans un tableau** : dans le formulaire, onglet **Réponses**, **Lien vers Sheets**.
+- Le formulaire **publié** : bouton **Publier**, en haut à droite. Sans cela, il n’accepte aucune réponse.
 - Dans ce tableau, **un onglet Créneaux** que vous créez, une ligne par créneau :
 
 | Créneau | Date | Début | Fin | Lieu | Places |

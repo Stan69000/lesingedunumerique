@@ -12,12 +12,10 @@ declencheur: À la demande, depuis le menu 🐒 Octet du tableau
 compteGratuit: Oui, 100 destinataires par jour ; le script reprend le lendemain
 donnees: contacts
 autorisations:
-  - droit: Afficher et gérer les feuilles de calcul auxquelles cette application a été associée
+  - droit: Afficher et gérer les feuilles de calcul dans lesquelles cette application a été installée
     pourquoi: lire les destinataires et le message, et noter la date d’envoi, dans ce tableau seulement.
-  - droit: Envoyer des e-mails en votre nom
+  - droit: Envoyer des e-mails depuis votre adresse
     pourquoi: envoyer les messages. Le script ne peut pas lire votre boîte.
-  - droit: Afficher et exécuter du contenu Web tiers dans les invites et les barres latérales des applications Google
-    pourquoi: malgré son intitulé, c’est le droit d’afficher le menu 🐒 Octet, la demande de confirmation et le bilan. Aucun contenu extérieur n’est chargé.
 sources:
   - title: CNIL — Guide de sensibilisation au RGPD pour les associations (PDF)
     url: https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf
