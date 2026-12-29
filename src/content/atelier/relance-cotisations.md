@@ -3,8 +3,8 @@ kind: recette
 etagere: adherents
 title: Relancer les cotisations à échéance
 description: Un rappel quinze jours avant la fin de l’adhésion, un second une semaine après. Chaque adhérent reçoit au plus deux messages, et le tableau garde la trace de chaque relance.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 2
 duree: 20 min
 services:
