@@ -10,7 +10,7 @@ pubDate: '2026-07-27'
 saison: 1
 numero: 1
 horsSerie: true
-planche: /bd/c-est-quoi-une-ia-1785167009682.webp
+planche: /bd/c-est-quoi-une-ia-1798531147336.webp
 plancheAlt: >-
   Planche pédagogique intitulée « C’est quoi une IA ? ». Octet présente
   simplement l’intelligence artificielle et son fonctionnement à partir de
@@ -29,8 +29,8 @@ tags:
   - IA
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 1424
 ---
 
 # S01HS01 — C’est quoi une IA ?
