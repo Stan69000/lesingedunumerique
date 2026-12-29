@@ -10,7 +10,7 @@ pubDate: '2026-12-14'
 saison: 1
 numero: 20
 horsSerie: false
-planche: /bd/abonnements-eviter-les-mauvaises-surprises-1793038778320.webp
+planche: /bd/abonnements-eviter-les-mauvaises-surprises-1798531124779.webp
 plancheAlt: >-
   BD pédagogique S01E20 sur les abonnements. Octet découvre une offre à 0,99 €
   le premier mois puis 9,99 € par mois et explique que le petit prix peut cacher
@@ -24,8 +24,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2493
 ---
 
 # S01E20 — Abonnements : éviter les mauvaises surprises
