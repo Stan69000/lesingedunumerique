@@ -10,7 +10,7 @@ pubDate: '2026-10-26'
 saison: 1
 numero: 13
 horsSerie: false
-planche: /bd/verrouiller-ses-appareils-un-geste-tout-simple-1793037608796.webp
+planche: /bd/verrouiller-ses-appareils-un-geste-tout-simple-1798531116296.webp
 plancheAlt: >-
   Planche pédagogique intitulée « Verrouiller ses appareils : un geste tout
   simple ! ». Octet montre qu’un téléphone ou un ordinateur laissé déverrouillé
@@ -23,8 +23,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1086
-plancheHeight: 1448
+plancheWidth: 1800
+plancheHeight: 1910
 ---
 
 # S01E13 — Verrouiller ses appareils : un geste tout simple !
