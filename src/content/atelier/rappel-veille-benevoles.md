@@ -3,8 +3,8 @@ kind: recette
 etagere: evenements
 title: Un rappel la veille à chaque bénévole inscrit
 description: La veille de son créneau, chaque bénévole reçoit un mail avec l’heure et le lieu. Moins d’oublis le jour J, et une porte ouverte pour prévenir en cas d’empêchement.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 2
 duree: 15 min
 services:
