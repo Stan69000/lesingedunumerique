@@ -97,6 +97,7 @@ const ressources = [
     <div>
       <h2 id="asso-moment">En ce moment</h2>
       <p>L’association ne propose pas d’ateliers pour le moment. Nous sommes ouverts à tous en ligne, à travers les articles, les alertes, les jeux, les livres, le podcast et les chansons du site, ou sur rendez-vous pour parler d’un projet.</p>
+      <p>Vous êtes journaliste, ou vous voulez parler de nous sur votre site&nbsp;? Textes, logos et bannières sont prêts sur la page <a href="/presse/">Presse et partenaires</a>.</p>
     </div>
     <ul role="list">
       <li><a class="asso-contact" href="/contact/">Prendre contact</a></li>
@@ -152,6 +153,7 @@ const ressources = [
   .asso-moment { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px; padding: 26px 28px; border-radius: 20px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
   .asso-moment h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
   .asso-moment p { margin: 0; line-height: 1.65; }
+  .asso-moment p + p { margin-top: .75rem; }
   .asso-moment ul { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: 230px; }
   .asso-moment li:first-child { flex-basis: 100%; }
   .asso-moment li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

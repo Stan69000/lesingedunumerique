@@ -9,7 +9,7 @@
  * Ne modifiez que le bloc RAPPELS.
  *
  * atelier: accès complet assumé — ce script partage le projet de la recette des
- * créneaux, qui doit modifier le formulaire : @OnlyCurrentDoc, valable pour tout
+ * créneaux, qui doit modifier le formulaire : OnlyCurrentDoc, valable pour tout
  * le projet, la bloquerait. Seul, il se contente de ce tableau.
  */
 

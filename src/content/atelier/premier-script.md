@@ -38,7 +38,7 @@ C’est le choix le plus important, et on le fait souvent trop vite. **Un script
 On va ajouter un menu « 🐒 Octet » à un tableau. C’est exactement ce que font plusieurs recettes de l’atelier.
 
 1. Créez un nouveau tableau Google Sheets, vide, avec le compte de l’association.
-2. Ouvrez le menu **Extensions > Apps Script**. Un nouvel onglet s’ouvre : c’est l’éditeur. Il contient déjà une fonction vide `myFunction`.
+2. Ouvrez le menu **Extensions > Apps Script**. Un nouvel onglet s’ouvre : c’est l’éditeur. Il contient déjà une fonction vide `myFunction`. (Une page d’erreur à la place ? Si plusieurs comptes Google sont connectés dans votre navigateur, réessayez dans une fenêtre de navigation privée, avec le seul compte de l’association.)
 3. Effacez tout et collez ces lignes :
 
 ```js

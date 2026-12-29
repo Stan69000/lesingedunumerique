@@ -29,25 +29,32 @@ const PREFIXE = 'Sauvegarde ';
 
 /** Copie chaque fichier dans un sous-dossier daté, puis range les plus anciennes. */
 function sauvegarder() {
+  // Une case oubliée sur l'écran d'autorisation ? Google la redemande maintenant,
+  // plutôt que de s'arrêter au milieu des copies.
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+
   const racine = DriveApp.getFolderById(extraireId_(REGLAGES.dossier));
   const date = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
   const dossierDuJour = racine.createFolder(PREFIXE + date);
 
+  let copies = 0;
   const echecs = [];
   for (const adresse of REGLAGES.fichiers) {
     try {
       const fichier = DriveApp.getFileById(extraireId_(adresse));
-      fichier.makeCopy(fichier.getName(), dossierDuJour);
+      const copie = fichier.makeCopy(fichier.getName(), dossierDuJour);
+      copies++;
+      rangerFormulaireCopie_(copie, dossierDuJour);
     } catch (erreur) {
       echecs.push(`${adresse} : ${erreur.message}`);
     }
   }
 
   const misALaCorbeille = nettoyer_(racine);
-  console.log(`Sauvegarde ${date} : ${REGLAGES.fichiers.length - echecs.length} fichier(s) copié(s), ${misALaCorbeille} ancienne(s) sauvegarde(s) mise(s) à la corbeille.`);
+  console.log(`Sauvegarde ${date} : ${copies} fichier(s) copié(s), ${misALaCorbeille} ancienne(s) sauvegarde(s) mise(s) à la corbeille.`);
   if (echecs.length) {
     // Faire échouer l'exécution : Google prévient alors par mail.
-    throw new Error(`Certains fichiers n’ont pas été sauvegardés :\n${echecs.join('\n')}`);
+    throw new Error(`Sauvegarde incomplète :\n${echecs.join('\n')}`);
   }
 }
 
@@ -76,6 +83,17 @@ function extraireId_(adresse) {
   if (trouve) return trouve[1];
   if (/^[\w-]{10,}$/.test(texte)) return texte;
   throw new Error(`Impossible de lire un identifiant Drive dans « ${texte} ».`);
+}
+
+/**
+ * Copier un tableau qui reçoit les réponses d'un formulaire copie aussi ce
+ * formulaire, que Google dépose hors du dossier de sauvegarde. On le range avec
+ * la copie du tableau : il partira à la corbeille en même temps qu'elle.
+ */
+function rangerFormulaireCopie_(copie, dossierDuJour) {
+  if (copie.getMimeType() !== MimeType.GOOGLE_SHEETS) return;
+  const adresse = SpreadsheetApp.openById(copie.getId()).getFormUrl();
+  if (adresse) DriveApp.getFileById(extraireId_(adresse)).moveTo(dossierDuJour);
 }
 
 /** Met à la corbeille les sauvegardes au-delà de REGLAGES.garder (récupérables 30 jours). */

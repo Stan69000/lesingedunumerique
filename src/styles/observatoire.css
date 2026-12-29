@@ -60,6 +60,15 @@
   color: #0f172a;
 }
 
+/* Sans cela, Chrome dessine l’icône du calendrier en noir, invisible en thème sombre. */
+.obs-field input[type='date'] {
+  color-scheme: dark;
+}
+
+body.light-mode .obs-field input[type='date'] {
+  color-scheme: light;
+}
+
 .obs-field textarea {
   min-height: 120px;
   resize: vertical;

@@ -12,11 +12,11 @@ declencheur: Tout seul, une fois par jour
 compteGratuit: Oui, jusqu’à 100 rappels par jour
 donnees: contacts
 autorisations:
-  - droit: Afficher, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
+  - droit: Consulter, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
     pourquoi: lire les créneaux et les inscrits, et noter chaque rappel envoyé. Ce droit large vient de la recette des créneaux, qui partage le même projet ; ce script ne lit que ce tableau.
-  - droit: Envoyer des e-mails en votre nom
+  - droit: Envoyer des e-mails depuis votre adresse
     pourquoi: envoyer les rappels. Le script ne peut pas lire votre boîte.
-  - droit: Autoriser cette application à s’exécuter lorsque vous n’êtes pas présent
+  - droit: Autoriser l'exécution de cette application en votre absence
     pourquoi: passer chaque jour, même ordinateur éteint.
 sources:
   - title: Google — Les déclencheurs installables (en anglais)
@@ -70,7 +70,7 @@ Enregistrez.
 
 1. Lancez **testerRappel**. Vous recevez le rappel du premier créneau de l’onglet, adressé à « Camille ». Vérifiez la date et les heures : elles doivent s’afficher comme dans le tableau.
 2. Lancez **installerRappels**. À partir de ce soir, le script passera chaque jour à l’heure choisie.
-3. Dans l’icône **Déclencheurs** (le réveil), réglez **Paramètres de notification d’échec** sur **M’avertir immédiatement**.
+3. Dans l’icône **Déclencheurs** (le réveil), réglez **Paramètres de notification d’échec** sur **Recevoir une notification immédiatement**.
 
 Pour un vrai essai complet : ajoutez un créneau daté de demain, inscrivez-vous avec votre adresse, et attendez l’heure d’envoi. Une date apparaît dans la colonne **Rappel envoyé**, ajoutée par le script à droite des réponses.
 

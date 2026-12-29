@@ -9,7 +9,7 @@
  *
  * atelier: accès complet assumé — le script doit ouvrir le modèle Docs et
  * écrire dans un dossier Drive, deux fichiers distincts du tableau : la
- * restriction @OnlyCurrentDoc l'en empêcherait.
+ * restriction OnlyCurrentDoc l'en empêcherait.
  */
 
 // ── Réglages ─────────────────────────────────────────────────
@@ -40,7 +40,7 @@ function creerCartes() {
   const modele = DriveApp.getFileById(extraireId_(REGLAGES.modele));
   const dossier = DriveApp.getFolderById(extraireId_(REGLAGES.dossier));
   const { feuille, entetes, lignes } = lireTableau_();
-  const iCarte = entetes.indexOf(REGLAGES.colonneCarte);
+  const iCarte = entetes.indexOf(normaliser_(REGLAGES.colonneCarte));
 
   const inconnus = champsInconnus_(texteDuModele_(modele) + '\n' + REGLAGES.nomFichier, entetes);
   if (inconnus.length) {
@@ -93,8 +93,8 @@ function lireTableau_() {
   const feuille = SpreadsheetApp.getActive().getSheetByName(REGLAGES.onglet);
   if (!feuille) throw new Error(`Onglet « ${REGLAGES.onglet} » introuvable.`);
   const [entetes, ...lignes] = feuille.getDataRange().getValues();
-  const titres = entetes.map((titre) => String(titre).trim());
-  if (!titres.includes(REGLAGES.colonneCarte)) {
+  const titres = entetes.map(normaliser_);
+  if (!titres.includes(normaliser_(REGLAGES.colonneCarte))) {
     throw new Error(`Colonne « ${REGLAGES.colonneCarte} » introuvable en ligne 1 : ajoutez-la, vide.`);
   }
   return { feuille, entetes: titres, lignes };
@@ -109,7 +109,7 @@ function fabriquerPdf_(modele, dossier, nom, valeurs) {
       .filter((partie) => partie)
       .forEach((partie) => {
         for (const [champ, valeur] of Object.entries(valeurs)) {
-          remplacerLitteral_(partie, `\\{\\{\\s*${echapper_(champ)}\\s*\\}\\}`, valeur);
+          remplacerLitteral_(partie, motifDuChamp_(champ), valeur);
         }
       });
     doc.saveAndClose();
@@ -129,7 +129,7 @@ function texteDuModele_(modele) {
 
 /** Les {{champs}} d'un texte, dans l'ordre, sans doublon. */
 function champs_(texte) {
-  return [...new Set([...texte.matchAll(/\{\{\s*([^{}]+?)\s*\}\}/g)].map((m) => m[1]))];
+  return [...new Set([...texte.matchAll(/\{\{\s*([^{}]+?)\s*\}\}/g)].map((m) => normaliser_(m[1])))];
 }
 
 function champsInconnus_(texte, titres) {
@@ -137,7 +137,24 @@ function champsInconnus_(texte, titres) {
 }
 
 function remplir_(modele, valeurs) {
-  return modele.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (tout, nom) => (Object.prototype.hasOwnProperty.call(valeurs, nom) ? valeurs[nom] : tout));
+  return modele.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (tout, champ) => {
+    const nom = normaliser_(champ);
+    return Object.prototype.hasOwnProperty.call(valeurs, nom) ? valeurs[nom] : tout;
+  });
+}
+
+/**
+ * Google Docs remplace l'apostrophe droite (') par une apostrophe typographique
+ * (’) pendant la frappe : sans cela, {{Fin d’adhésion}} ne correspondrait pas
+ * à la colonne « Fin d'adhésion ».
+ */
+function normaliser_(titre) {
+  return String(titre).trim().replace(/[’‘]/g, "'");
+}
+
+/** Le motif qui retrouve un {{champ}} dans le modèle, quelle que soit son apostrophe. */
+function motifDuChamp_(champ) {
+  return `\\{\\{\\s*${echapper_(champ).replace(/'/g, "['’‘]")}\\s*\\}\\}`;
 }
 
 function formatJour_(d) {

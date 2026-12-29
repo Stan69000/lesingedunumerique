@@ -51,10 +51,18 @@ test('les scripts liés à un tableau se limitent à ce tableau, ou disent pourq
   for (const f of scripts) {
     const code = read(f);
     if (!code.includes('SpreadsheetApp.getActive()')) continue;
-    // L'annotation seule sur sa ligne : le mot peut aussi apparaître dans une explication.
     const restreint = /^\s*\*\s*@OnlyCurrentDoc\s*$/m.test(code);
     const exception = EXCEPTION.test(code);
     assert.ok(restreint !== exception, `${f} : @OnlyCurrentDoc, ou une exception commentée avec sa raison (pas les deux)`);
+  }
+});
+
+// Google lit @OnlyCurrentDoc n'importe où dans un commentaire, même au milieu
+// d'une phrase qui explique qu'on ne l'utilise pas, et restreint tout le projet.
+test('@OnlyCurrentDoc n’est jamais cité dans une explication', () => {
+  for (const f of scripts) {
+    const citations = read(f).split('\n').filter((l) => l.includes('@OnlyCurrentDoc') && !/^\s*\*\s*@OnlyCurrentDoc\s*$/.test(l));
+    assert.deepEqual(citations, [], `${f} : écrire « OnlyCurrentDoc », sans arobase`);
   }
 });
 
@@ -131,6 +139,34 @@ test('carte : champs du modèle, inconnus repérés, titres échappés', () => {
   const valeurs = valeursDeLaLigne_(titres, ['Camille', 'Martin', new Date(2027, 0, 31), '']);
   assert.equal(remplir_("Carte {{Prénom}} {{Nom}}, valable jusqu'au {{Fin d'adhésion}}", valeurs), "Carte Camille Martin, valable jusqu'au 31/01/2027");
   assert.ok(new RegExp(echapper_('Montant (€) [2027]')).test('Montant (€) [2027]'));
+});
+
+test('carte : apostrophe droite ou typographique, le champ est reconnu', () => {
+  const { champsInconnus_, remplir_, motifDuChamp_, normaliser_ } = charger('carte-adherent-pdf.gs', ['champsInconnus_', 'remplir_', 'motifDuChamp_', 'normaliser_']);
+  const titre = normaliser_(' Fin d’adhésion ');
+  assert.equal(titre, "Fin d'adhésion");
+  for (const champ of ["{{Fin d'adhésion}}", '{{Fin d’adhésion}}', '{{ Fin d‘adhésion }}']) {
+    assert.deepEqual([...champsInconnus_(champ, [titre])], [], champ);
+    assert.equal(remplir_(champ, { [titre]: '31/08/2027' }), '31/08/2027');
+    assert.match(champ, new RegExp(`^${motifDuChamp_(titre)}$`));
+  }
+});
+
+test('sauvegarde : le formulaire copié avec un tableau est rangé avec lui', () => {
+  const deplaces = [];
+  const executer = (type, adresse) => {
+    const context = vm.createContext({
+      MimeType: { GOOGLE_SHEETS: 'sheets' },
+      SpreadsheetApp: { openById: () => ({ getFormUrl: () => adresse }) },
+      DriveApp: { getFileById: (id) => ({ moveTo: (dossier) => deplaces.push([id, dossier]) }) },
+    });
+    vm.runInContext(`${read('sauvegarde-hebdomadaire.gs')}\n;rangerFormulaireCopie_`, context)({ getMimeType: () => type, getId: () => 'copie' }, 'du-jour');
+  };
+  executer('docs', 'https://docs.google.com/forms/d/1AbC_dEf-GhIjKlMnOp/viewform');
+  executer('sheets', null);
+  assert.deepEqual(deplaces, []);
+  executer('sheets', 'https://docs.google.com/forms/d/1AbC_dEf-GhIjKlMnOp/viewform');
+  assert.deepEqual(deplaces, [['1AbC_dEf-GhIjKlMnOp', 'du-jour']]);
 });
 
 test('créneaux : premier arrivé, premier servi, puis liste d’attente', () => {
