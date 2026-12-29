@@ -9,7 +9,7 @@ pubDate: '2026-11-30'
 saison: 1
 numero: 18
 horsSerie: false
-planche: /bd/faux-concours-et-cadeaux-trop-beau-pour-etre-vrai-1793038384419.webp
+planche: /bd/faux-concours-et-cadeaux-trop-beau-pour-etre-vrai-1798531120409.webp
 plancheAlt: >-
   BD pédagogique en six cases avec Octet sur les faux concours et cadeaux en
   ligne. Une offre trop belle pour être vraie promet un voyage ou un smartphone
@@ -25,8 +25,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1024
-plancheHeight: 1536
+plancheWidth: 1800
+plancheHeight: 2700
 ---
 
 # S01E18 — Faux concours et cadeaux : trop beau pour être vrai ?
