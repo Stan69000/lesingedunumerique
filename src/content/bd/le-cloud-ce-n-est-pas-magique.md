@@ -10,7 +10,7 @@ pubDate: '2026-11-16'
 saison: 1
 numero: 16
 horsSerie: false
-planche: /bd/le-cloud-ce-n-est-pas-magique-1793038075303.webp
+planche: /bd/le-cloud-ce-n-est-pas-magique-1798531138790.webp
 plancheAlt: >-
   BD éducative en six cases sur le cloud. Octet explique qu’il s’agit de
   services et de stockage sur des serveurs connectés à Internet. Il présente les
@@ -24,8 +24,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1086
-plancheHeight: 1448
+plancheWidth: 1800
+plancheHeight: 2484
 ---
 
 # S01E16 — Le cloud : ce n’est pas magique !
