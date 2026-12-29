@@ -1,5 +1,5 @@
 ---
-import { Code } from 'astro:components';
+import BlocCode from '../../../components/BlocCode.astro';
 import { markdownSur } from '../../../lib/markdown-sur.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { getFiches, fichePath, etagere, niveauLabel, donneesInfo, scriptFor, splitBody, statutFiche } from '../../../lib/atelier';
@@ -14,7 +14,8 @@ const { fiche, fiches } = Astro.props;
 const { data } = fiche;
 const script = scriptFor(fiche);
 const [avant, apres] = splitBody(fiche.body ?? '');
-const html = markdownSur;
+// Le code du texte sort du Markdown pour s'afficher dans le même bloc que les autres pages.
+const morceaux = (texte: string) => texte.split(/^```\w*\n([\s\S]*?)\n```$/m).map((contenu, i) => ({ contenu, code: i % 2 === 1 }));
 const etag = etagere(data.etagere);
 const donnees = data.donnees ? donneesInfo[data.donnees] : undefined;
 const automatique = Boolean(data.declencheur && !/menu|main/i.test(data.declencheur));
@@ -53,7 +54,7 @@ const statut = statutFiche(fiche);
     </div>
 
     {statut && (
-      <aside class="notice"><strong>{statut.label}{statut.detail ? ` ${statut.detail}` : ''}.</strong> {statut.label === 'Brouillon' ? 'Cette fiche n’a pas encore été vérifiée par l’équipe : elle' : 'Cette fiche'} n’apparaît pas sur le site publié. Sa vérification et sa publication se pilotent depuis l’admin.</aside>
+      <div class="notice"><strong>{statut.label}{statut.detail ? ` ${statut.detail}` : ''}.</strong> {statut.label === 'Brouillon' ? 'Cette fiche n’a pas encore été vérifiée par l’équipe : elle' : 'Cette fiche'} n’apparaît pas sur le site publié. Sa vérification et sa publication se pilotent depuis l’admin.</div>
     )}
 
     {data.kind === 'recette' && (
@@ -65,22 +66,11 @@ const statut = statutFiche(fiche);
       </dl>
     )}
 
-    <div class="prose" set:html={html(avant)} />
+    {morceaux(avant).map((m) => m.code ? <BlocCode code={m.contenu} lang="js" titre="Code.gs" copie="Copié. Collez-le dans l’éditeur Apps Script." /> : m.contenu.trim() && <div class="prose" set:html={markdownSur(m.contenu)} />)}
 
-    {script && (
-      <figure class="script" aria-labelledby="script-titre">
-        <figcaption>
-          <span id="script-titre"><span aria-hidden="true">📜</span> Le script complet <code>{nomFichier}</code></span>
-          <button type="button" class="btn" data-copy="script-code" aria-describedby="copy-status">Copier le script</button>
-          <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-        </figcaption>
-        <div id="script-code" class="code">
-          <Code code={script} lang="js" theme="github-dark" />
-        </div>
-      </figure>
-    )}
+    {script && <BlocCode code={script} lang="js" titre={nomFichier} bouton="Copier le script" copie="Script copié. Collez-le dans l’éditeur Apps Script." />}
 
-    <div class="prose" set:html={html(apres)} />
+    {morceaux(apres).map((m) => m.code ? <BlocCode code={m.contenu} lang="js" titre="Code.gs" copie="Copié. Collez-le dans l’éditeur Apps Script." /> : m.contenu.trim() && <div class="prose" set:html={markdownSur(m.contenu)} />)}
 
     {data.autorisations.length > 0 && (
       <section class="box box-rights" aria-labelledby="droits">
@@ -118,7 +108,7 @@ const statut = statutFiche(fiche);
 
     <nav class="next" aria-label="Suite">
       {suivant && <a class="next-link" href={fichePath(suivant)}><small>Étape suivante</small><strong>{suivant.data.title} →</strong></a>}
-      {data.kind === 'premiers-pas' && !suivant && fiches.some((f) => f.data.kind === 'recette') && <a class="next-link" href="/outils/atelier/#etageres"><small>Vous êtes prêt</small><strong>Choisir une recette sur les étagères →</strong></a>}
+      {data.kind === 'premiers-pas' && !suivant && fiches.some((f) => f.data.kind === 'recette') && <a class="next-link" href="/outils/atelier/#recettes"><small>Vous êtes prêt</small><strong>Choisir une recette →</strong></a>}
       {voisines.map((v) => <a class="next-link" href={fichePath(v)}><small>Sur la même étagère</small><strong>{v.data.title} →</strong></a>)}
       <a class="back" href="/outils/atelier/">← Retour à l’atelier</a>
     </nav>
@@ -128,21 +118,6 @@ const statut = statutFiche(fiche);
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((button) => {
     button.addEventListener('click', () => window.print());
-  });
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const code = document.getElementById(button.dataset.copy ?? '')?.querySelector('pre')?.textContent ?? '';
-      const status = document.getElementById('copy-status');
-      try {
-        await navigator.clipboard.writeText(code);
-        if (status) status.textContent = 'Script copié. Collez-le dans l’éditeur Apps Script.';
-      } catch {
-        const range = document.createRange();
-        const pre = document.getElementById(button.dataset.copy ?? '')?.querySelector('pre');
-        if (pre) { range.selectNodeContents(pre); getSelection()?.removeAllRanges(); getSelection()?.addRange(range); }
-        if (status) status.textContent = 'Copie automatique impossible : le script est sélectionné, faites Ctrl+C (ou Cmd+C).';
-      }
-    });
   });
 </script>
 
@@ -171,19 +146,12 @@ const statut = statutFiche(fiche);
   .prose :global(a) { color: var(--link-color); text-decoration: underline; text-underline-offset: 3px; }
   .prose :global(ol), .prose :global(ul) { padding-left: 1.4rem; }
   .prose :global(li) { margin-bottom: .45rem; }
-  .prose :global(code), .script figcaption code, .box code { padding: .1rem .35rem; border-radius: 6px; background: color-mix(in srgb, var(--text-main) 10%, transparent); font-family: 'JetBrains Mono', monospace; font-size: .88em; }
-  .prose :global(pre) { padding: 1rem; overflow-x: auto; border-radius: 12px; background: #0d1117; color: #e6edf3; }
-  .prose :global(pre code) { padding: 0; background: none; }
+  .prose :global(code), .box code { padding: .1rem .35rem; border-radius: 6px; background: color-mix(in srgb, var(--text-main) 10%, transparent); font-family: 'JetBrains Mono', monospace; font-size: .88em; }
   .prose :global(blockquote) { margin: 1.2rem 0; padding: .9rem 1.2rem; border-left: 4px solid var(--brand-green); border-radius: 0 12px 12px 0; background: var(--bg-card); }
   .prose :global(blockquote p) { margin: 0; }
   .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
   .prose :global(th), .prose :global(td) { padding: .55rem .7rem; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
   .prose :global(th) { background: var(--bg-card); }
-  .script { margin: 0; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
-  .script figcaption { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; padding: .8rem 1rem; background: var(--bg-card); font-weight: 700; }
-  .copy-status { flex-basis: 100%; color: var(--brand-green); font-weight: 500; font-size: .9rem; }
-  .copy-status:empty { display: none; }
-  .code :global(pre) { margin: 0; padding: 1.1rem; max-height: 520px; overflow: auto; font-size: .85rem; line-height: 1.6; }
   .box { padding: 1.3rem 1.5rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); }
   .box h2 { margin: 0 0 .7rem; font-size: 1.2rem; }
   .box p, .box li { color: var(--text-muted); line-height: 1.7; }
@@ -202,10 +170,8 @@ const statut = statutFiche(fiche);
   .next-link small { color: var(--text-muted); }
   .back { color: var(--link-color); text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
   @media print {
-    :global(header), :global(footer), :global(.share-buttons), .toolbar, .next, .btn, .copy-status { display: none !important; }
+    :global(header), :global(footer), :global(.share-buttons), .toolbar, .next, .btn { display: none !important; }
     :global(body), :global(body.light-mode) { background: #fff !important; color: #000 !important; }
-    .box, .summary div, .script figcaption { background: #fff; }
-    .code :global(pre) { max-height: none; overflow: visible; white-space: pre-wrap; background: #fff !important; }
-    .code :global(pre span) { color: #000 !important; }
+    .box, .summary div { background: #fff; }
   }
 </style>

@@ -1,21 +1,74 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ApercuOutil from '../../components/ApercuOutil.astro';
 import { associationProjects } from '../../config/projects';
 import { getFiches } from '../../lib/atelier';
-const tools = associationProjects;
+
+const lien = (id: string) => associationProjects.find((p) => p.id === id)!.href;
 // Visible en développement dès le premier brouillon, en production dès la première fiche publiée.
 const atelierOuvert = (await getFiches()).length > 0;
+const outils = [
+  { type: 'boussole', teinte: '#2dd4bf', pour: 'Vous avez un site', nom: 'La Boussole d’Octet', texte: 'Votre site est-il facile à trouver ? Un premier bilan, d’une à cinq pages, avec quoi améliorer et par où commencer.', cta: 'Analyser mon site', href: lien('boussole') },
+  ...(atelierOuvert ? [{ type: 'scripts', teinte: '#ffd166', pour: 'Vous tenez des tableaux Google', nom: 'L’atelier d’Octet', texte: 'Confiez les tâches répétitives de votre association à un petit script. On vous montre pas à pas, sans savoir programmer.', cta: 'Automatiser une tâche', href: '/outils/atelier/' }] : []),
+  { type: 'rgaa-audit', teinte: '#5bbcff', pour: 'Dans votre navigateur', nom: 'RGAA Audit', texte: 'Vérifiez si une page, la vôtre ou une autre, est lisible par tous.', cta: 'Vérifier une page', href: lien('rgaa-audit') },
+  { type: 'astro-a11y', teinte: '#c4b5fd', pour: 'Pour les développeurs Astro', nom: 'astro-a11y', texte: 'Contrôlez l’accessibilité de votre site à chaque mise à jour.', cta: 'L’ajouter au projet', href: lien('astro-a11y') },
+  { type: 'signal-clair', teinte: '#ff8a5c', pour: 'Chaque jour', nom: 'Le Signal Clair', texte: 'L’actualité tech, cybersécurité et arnaques, avec ses sources. À lire ou à écouter.', cta: 'Suivre l’actualité', href: lien('signal-clair') },
+] as const;
 ---
-<SiteLayout title="Nos outils gratuits et ressources numériques | Le Singe Du Numérique" description="Découvrez la Boussole d’Octet pour la visibilité de votre site, RGAA Audit et astro-a11y pour son accessibilité, et Le Signal Clair pour suivre l’actualité numérique." eyebrow="Comprendre et agir" headline="Nos outils," accent="à votre portée" intro="Vous souhaitez comprendre l’actualité numérique ou améliorer un site ? Retrouvez nos projets pour vous informer, rendre vos pages plus accessibles et améliorer leur visibilité.">
-  <section class="tools-grid" aria-label="Choisir un outil">
-    {tools.map(tool => <article><span aria-hidden="true">{tool.icon}</span><h2>{tool.name}</h2><p><strong>{tool.promise}</strong></p><p>{tool.description}</p><p>{tool.note}</p><a href={tool.href}>{tool.cta} →</a></article>)}
+<SiteLayout title="Nos outils gratuits et ressources numériques | Le Singe Du Numérique" description="La Boussole d’Octet pour la visibilité de votre site, des scripts pour automatiser les tâches de votre association, RGAA Audit et astro-a11y pour l’accessibilité, et Le Signal Clair pour l’actualité." eyebrow="Comprendre et agir" headline="Nos outils," accent="à votre portée" intro="Vérifier un site, se débarrasser d’une corvée, suivre l’actualité : choisissez ce que vous voulez faire.">
+  <ul class="outils" role="list">
+    {outils.map((o) => (
+      <li style={`--teinte: ${o.teinte}`}>
+        <ApercuOutil type={o.type} />
+        <div class="texte">
+          <p class="pour">{o.pour}</p>
+          <h2><a href={o.href}>{o.nom}</a></h2>
+          <p>{o.texte}</p>
+          <span class="cta" aria-hidden="true">{o.cta} {o.href.startsWith('/') ? '→' : '↗'}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <section class="regard" aria-labelledby="regard-titre">
+    <img src="/jeux/salle/octet.webp" alt="" width="110" height="150" loading="lazy" decoding="async" />
+    <div>
+      <h2 id="regard-titre">Besoin d’un regard humain ?</h2>
+      <p>Un outil donne des pistes, il ne remplace pas une relecture. Avec le Regard d’Octet, notre démarche pilote, nous vous aidons à rendre vos contenus plus clairs, utiles et accessibles.</p>
+      <p><a href="/outils/regard-octet/">Découvrir le Regard d’Octet</a></p>
+    </div>
   </section>
-  <section class="choisir" aria-labelledby="choisir-titre"><h2 id="choisir-titre">RGAA Audit ou astro-a11y ?</h2><dl><div><dt>Je veux vérifier une page, la mienne ou une autre</dt><dd><a href="/outils/rgaa-audit/">RGAA Audit</a>, dans le navigateur.</dd></div><div><dt>Je développe un site avec Astro</dt><dd><a href="/outils/astro-a11y/">astro-a11y</a>, à chaque mise à jour du site.</dd></div></dl></section>
-  <section class="prose-block"><h2>Le Regard d’Octet</h2><p>Notre démarche pilote d’accompagnement éditorial, pour rendre les contenus plus clairs, utiles et accessibles. Découvrez comment nous travaillons, avec quels outils et quelles limites.</p><p><a href="/outils/regard-octet/">Découvrir la méthodologie du Regard d’Octet</a></p></section>
-  {atelierOuvert && <section class="atelier-card" aria-labelledby="atelier-titre"><span aria-hidden="true">🛠️</span><div><h2 id="atelier-titre">L’atelier d’Octet</h2><p><strong>Automatiser les tâches répétitives de votre association</strong></p><p>Des fiches Google Apps Script expliquées pas à pas : ce qu’un script a le droit de faire, comment l’installer et comment l’arrêter.</p><a href="/outils/atelier/">Ouvrir l’atelier →</a></div></section>}
-  <section class="prose-block"><h2>Un point de départ pour progresser</h2><p>Les outils d’audit donnent des pistes à relire et à compléter avec les personnes qui utilisent votre site. Le Signal Clair rassemble l’actualité et ses sources pour approfondir. Chaque projet précise son fonctionnement et ses limites.</p><p>Un mot vous échappe ? <a href="/lexique/">Le lexique d’Octet</a> vous l’explique avec des exemples.</p></section>
+  <p class="lexique">Un mot vous échappe ? <a href="/lexique/">Le lexique d’Octet</a> vous l’explique avec des exemples.</p>
 </SiteLayout>
 <style>
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;margin-bottom:2rem}.tools-grid article{padding:28px;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-card);display:flex;flex-direction:column;align-items:flex-start}.tools-grid article>span{font-size:2rem}.tools-grid h2{font-size:1.5rem;margin:1rem 0}.tools-grid p{line-height:1.7;color:var(--text-muted)}.tools-grid strong{color:var(--text-main)}.tools-grid a{margin-top:auto;padding-top:1rem;color:var(--brand-green);text-decoration:underline;font-weight:700}.tools-grid a:focus-visible{outline:3px solid var(--brand-green);outline-offset:5px}.atelier-card{display:flex;gap:1.2rem;align-items:flex-start;padding:28px;margin-bottom:2rem;border:1px solid var(--brand-green);border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand-green) 10%,var(--bg-card)),var(--bg-card))}.atelier-card>span{font-size:2rem}.atelier-card h2{font-size:1.5rem;margin:0 0 .6rem}.atelier-card p{line-height:1.7;color:var(--text-muted)}.atelier-card strong{color:var(--text-main)}.atelier-card a{color:var(--brand-green);text-decoration:underline;font-weight:700}.atelier-card a:focus-visible{outline:3px solid var(--brand-green);outline-offset:5px}@media(max-width:640px){.tools-grid{grid-template-columns:1fr}.atelier-card{flex-direction:column}}
-.choisir{margin-bottom:2rem;padding:28px;border-radius:20px;background:color-mix(in srgb,var(--brand-green) 10%,var(--bg-card))}.choisir h2{margin:0 0 1rem;font-size:1.5rem}.choisir dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin:0}.choisir dt{font-weight:700}.choisir dd{margin:.3rem 0 0;color:var(--text-muted)}
+  .outils { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; margin: 0 0 2rem; padding: 0; list-style: none; }
+  .outils > li { position: relative; grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card); }
+  .outils > li:nth-child(-n + 2) { grid-column: span 3; }
+  .outils > li:nth-child(-n + 2) :global(.apercu) { min-height: 250px; }
+  .outils > li:hover { border-color: var(--brand-green); }
+  .outils > li:has(a:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .texte { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 24px 24px; }
+  .texte p { margin: 0 0 1rem; color: var(--text-muted); line-height: 1.6; }
+  .texte .pour { margin: 0 0 .35rem; color: var(--brand-green); font-size: .9rem; font-weight: 700; }
+  .texte h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
+  .outils > li:nth-child(-n + 2) h2 { font-size: 1.7rem; }
+  .texte h2 a { color: var(--text-main); text-decoration: none; }
+  .texte h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
+  .texte h2 a:focus-visible { outline: none; }
+  .cta { margin-top: auto; color: var(--brand-green); font-weight: 700; }
+  .outils > li:nth-child(-n + 2) .cta { padding: 11px 22px; border-radius: 999px; background: #0f766e; color: #fff; }
+  .regard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 28px; margin-bottom: 1.5rem; padding: 24px 28px; border-radius: 20px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .regard img { width: auto; height: 150px; }
+  .regard h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+  .regard p { max-width: 70ch; margin: 0 0 .6rem; line-height: 1.65; }
+  .regard a, .lexique a { color: var(--link-color, var(--brand-green)); font-weight: 700; text-decoration: underline; }
+  .lexique { margin: 0 0 2rem; color: var(--text-muted); }
+  @media (max-width: 960px) {
+    .outils { grid-template-columns: minmax(0, 1fr); }
+    .outils > li, .outils > li:nth-child(-n + 2) { grid-column: auto; }
+    .outils > li:nth-child(-n + 2) :global(.apercu) { min-height: 210px; }
+  }
+  @media (max-width: 600px) {
+    .regard { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+    .regard img { height: 110px; }
+  }
 </style>
