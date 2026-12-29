@@ -1,0 +1,84 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  code: string;
+  lang?: 'bash' | 'js';
+  /** Nom du fichier, ou « Terminal » par défaut pour des commandes. */
+  titre?: string;
+  bouton?: string;
+  /** Message affiché une fois le code copié. */
+  copie?: string;
+}
+const { code, lang = 'bash', titre = lang === 'bash' ? 'Terminal' : 'Code', bouton = 'Copier', copie = 'Copié' } = Astro.props;
+const terminal = lang === 'bash';
+
+// Le « $ » ne marque que le début d'une commande, pas ses lignes de suite ni les commentaires. Ajouté en CSS, il n'est jamais copié.
+const lignes = code.split('\n');
+const debut = lignes.map((l, i) => l.trim() !== '' && !l.startsWith('#') && !(i > 0 && lignes[i - 1].endsWith('\\')));
+const invite = { name: 'invite', line(node: any, n: number) { if (terminal && debut[n - 1]) node.properties.class = `${node.properties.class ?? ''} commande`.trim(); } };
+---
+<figure class="bloc-code" data-bloc-code>
+  <figcaption>
+    <span class="points" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="nom">{titre}</span>
+    <span class="retour" role="status" data-retour data-copie={copie}></span>
+    <button type="button" data-copier-code hidden>{bouton}<span class="sr"> le code de « {titre} »</span></button>
+  </figcaption>
+  <Code code={code} lang={lang} theme="github-dark-default" transformers={[invite]} />
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-bloc-code]').forEach((bloc) => {
+    const bouton = bloc.querySelector<HTMLButtonElement>('[data-copier-code]')!;
+    const retour = bloc.querySelector<HTMLElement>('[data-retour]')!;
+    const pre = bloc.querySelector('pre')!;
+    let attente = 0;
+    bouton.hidden = false;
+    bouton.addEventListener('click', async () => {
+      clearTimeout(attente);
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+        retour.textContent = retour.dataset.copie ?? '';
+        attente = window.setTimeout(() => { retour.textContent = ''; }, 5000);
+      } catch {
+        const selection = document.createRange();
+        selection.selectNodeContents(pre);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(selection);
+        retour.textContent = 'Code sélectionné : faites Ctrl+C (ou Cmd+C).';
+      }
+    });
+  });
+</script>
+
+<style>
+  .bloc-code { min-width: 0; margin: 0 0 1rem; overflow: hidden; border: 1px solid #30363d; border-radius: 14px; background: #0d1117; color: #e6edf3; }
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding: 8px 10px 8px 16px; border-bottom: 1px solid #30363d; background: #161b22; font-size: .85rem; }
+  .points { display: inline-flex; gap: 6px; }
+  .points i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .points i:nth-child(2) { background: #febc2e; }
+  .points i:nth-child(3) { background: #28c840; }
+  .nom { color: #c9d1d9; font-family: 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+  .retour { flex: 1; color: #7ff0dc; text-align: right; }
+  button { min-height: 36px; padding: 0 14px; border: 1px solid #6e7681; border-radius: 8px; background: #21262d; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover { border-color: #7ff0dc; }
+  button:focus-visible { outline: 3px solid #7ff0dc; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bloc-code :global(pre) { max-height: 520px; margin: 0; padding: 16px 18px; overflow: auto; font: 500 .88rem/1.75 'JetBrains Mono', monospace; }
+  .bloc-code :global(pre code) { padding: 0; background: none; font: inherit; }
+  .bloc-code :global(pre:focus-visible) { outline: 3px solid #7ff0dc; outline-offset: -3px; }
+  .bloc-code :global(.commande)::before { content: '$ '; content: '$ ' / ''; color: #7ff0dc; user-select: none; }
+  @media (max-width: 600px) {
+    .nom { flex: 1; }
+    .retour { flex: 1 0 100%; order: 3; text-align: left; }
+    .retour:empty { flex: 0 0 0; margin-left: -12px; }
+  }
+  @media print {
+    figcaption .points, button, .retour { display: none; }
+    .bloc-code, figcaption { background: #fff; color: #000; }
+    .nom { color: #000; }
+    .bloc-code :global(pre) { max-height: none; overflow: visible; white-space: pre-wrap; background: #fff !important; }
+    .bloc-code :global(pre span) { color: #000 !important; }
+  }
+</style>

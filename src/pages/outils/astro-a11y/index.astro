@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import BlocCode from '../../../components/BlocCode.astro';
 const depot = 'https://github.com/Stan69000/astro-a11y';
 ---
 <SiteLayout
@@ -20,17 +21,18 @@ const depot = 'https://github.com/Stan69000/astro-a11y';
     <section id="installer" aria-labelledby="i">
       <h2 id="i">Installer en trois étapes</h2>
       <ol>
-        <li><h3>Ajouter l’outil et son navigateur de test</h3><pre tabindex="0"><code>{`pnpm add -D @astro-a11y/astro-integration
-npx astro-a11y install-browser`}</code></pre></li>
-        <li><h3>Le déclarer dans <code>astro.config.mjs</code></h3><pre tabindex="0"><code>{`import { defineConfig } from 'astro/config';
+        <li><h3>Ajouter l’outil et son navigateur de test</h3><BlocCode code={`pnpm add -D @astro-a11y/astro-integration
+npx astro-a11y install-browser`} /></li>
+        <li><h3>Le déclarer dans <code>astro.config.mjs</code></h3><BlocCode code={`import { defineConfig } from 'astro/config';
 import astroA11y from '@astro-a11y/astro-integration';
 
 export default defineConfig({
   integrations: [astroA11y({ mode: 'balanced' })],
-});`}</code></pre></li>
-        <li><h3>Construire le site, puis lire le rapport</h3><pre tabindex="0"><code>pnpm astro build</code></pre><p>Les rapports sont dans <code>dist/astro-a11y/</code>.</p></li>
+});`} lang="js" titre="astro.config.mjs" /></li>
+        <li><h3>Construire le site, puis lire le rapport</h3><BlocCode code="pnpm astro build" /><p>Les rapports sont dans <code>dist/astro-a11y/</code>.</p></li>
       </ol>
-      <p>Sans rien ajouter au projet : <code>npx astro-a11y check ./dist</code></p>
+      <h3>Ou sans rien ajouter au projet</h3>
+      <BlocCode code="npx astro-a11y check ./dist" />
     </section>
 
     <section aria-labelledby="r">
@@ -68,10 +70,7 @@ export default defineConfig({
   .rappel { margin: 2rem 0 0; background: color-mix(in srgb, var(--brand-orange) 12%, var(--bg-card)); }
   ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin: 0 0 1.4rem; padding-left: 1.4rem; }
   ol li::marker { color: var(--brand-green); font-weight: 700; }
-  code { font-family: 'JetBrains Mono', monospace; font-size: .92em; overflow-wrap: anywhere; }
-  pre { margin: 0; padding: 18px 20px; overflow-x: auto; border-radius: 12px; background: #0b1120; color: #e2e8f0; font-size: .9rem; line-height: 1.7; }
-  pre code { overflow-wrap: normal; }
-  pre:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  code { padding: .1em .4em; border-radius: 6px; background: color-mix(in srgb, var(--text-main) 12%, transparent); font-family: 'JetBrains Mono', monospace; font-size: .9em; overflow-wrap: anywhere; }
   figure { margin: 1.4rem 0 0; }
   img { display: block; width: 100%; height: auto; border: 1px solid var(--border-color); border-radius: 16px; }
   figcaption { margin-top: .8rem; }

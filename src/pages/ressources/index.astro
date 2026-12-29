@@ -14,6 +14,8 @@ const facettes = [
   { id: 'format', label: 'Format', options: utilisees(resources.map((r) => r.format), taxonomies.formats) },
   { id: 'acces', label: 'Accès', options: utilisees(resources.map((r) => r.access), taxonomies.access) },
 ].filter((f) => f.options.length > 1);
+// Avec une poignée de ressources, tout se voit d’un coup d’œil : chercher ou filtrer n’apporte rien.
+const AFFICHER_FILTRES = resources.length >= 6;
 
 const description = 'Des ressources pédagogiques gratuites sur le numérique, repérées chez d’autres acteurs de la médiation et vérifiées par une personne de l’association Le Singe Du Numérique.';
 
@@ -84,7 +86,7 @@ const schema = {
       </div>
     ) : (
       <>
-        <div class="explo-filters" data-explo-filtres>
+        {AFFICHER_FILTRES && <div class="explo-filters" data-explo-filtres>
           <label class="explo-search" for="explo-recherche">
             Rechercher une ressource
             <input id="explo-recherche" type="search" autocomplete="off" placeholder="Mot de passe, arnaque, intelligence artificielle…" aria-describedby="explo-recherche-aide" />
@@ -106,9 +108,9 @@ const schema = {
             <span id="explo-compte" role="status">{resources.length} ressource{resources.length > 1 ? 's' : ''}</span>
             <button type="button" class="explo-chip" data-reinitialiser hidden>Effacer les filtres</button>
           </p>
-        </div>
+        </div>}
 
-        <ul class="explo-grid" aria-label="Ressources de l’Exploratoire">
+        <ul class:list={['explo-grid', resources.length === 1 && 'explo-seule']} aria-label="Ressources de l’Exploratoire">
           {resources.map((r) => (
             <li
               class="explo-card"
@@ -150,7 +152,7 @@ const schema = {
       restera le même.
     </p>
     <p>
-      Un lien ne fonctionne plus, une ressource a changé ? Signalez-le depuis sa fiche : nous la revérifions.
+      Un lien ne fonctionne plus, une ressource a changé ? Signalez-le depuis sa fiche : nous la revérifions.{' '}
       <a href="/ressources/charte/">Lire notre charte de sélection</a>.
     </p>
   </section>
@@ -158,7 +160,7 @@ const schema = {
   <section class="prose-block" aria-labelledby="explo-singe">
     <h2 id="explo-singe">Les créations du Singe</h2>
     <p>
-      Nos propres contenus ont leurs rubriques : <a href="/sensibilisation/">jeux et simulations</a>, <a href="/blog/">articles et guides</a>,
+      Nos propres contenus ont leurs rubriques : <a href="/sensibilisation/jeux/">jeux et simulations</a>, <a href="/blog/">articles et guides</a>,{' '}
       <a href="/bd/">BD d’Octet</a>, <a href="/podcast/">podcast</a> et <a href="/outils/">outils</a>.
     </p>
   </section>

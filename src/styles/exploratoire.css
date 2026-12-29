@@ -494,3 +494,12 @@ body a.cta-button:any-link:hover {
   color: var(--action-text);
   text-decoration: none;
 }
+
+/* Une seule ressource : la carte occupe toute la largeur, les détails à droite. */
+.explo-grid.explo-seule { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .explo-seule .explo-card { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 36px; padding: 26px; }
+  .explo-seule .explo-card > * { grid-column: 1; }
+  .explo-seule .explo-card .explo-meta { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; padding-left: 28px; border-left: 2px solid var(--brand-green); }
+  .explo-seule .explo-card h3 { font-size: 1.5rem; }
+}

@@ -12,9 +12,11 @@ declencheur: Tout seul, une fois par semaine
 compteGratuit: Oui, dans la limite de l’espace Drive (15 Go partagés avec Gmail)
 donnees: contacts
 autorisations:
-  - droit: Consulter, modifier, créer et supprimer tous vos fichiers Google Drive
+  - droit: Afficher, modifier, créer et supprimer des fichiers dans Google Drive
     pourquoi: copier les fichiers listés dans le dossier de sauvegarde et mettre à la corbeille les plus anciennes sauvegardes. C’est le droit le plus large de l’atelier, et le seul qui permette de copier un fichier ; lisez le script, il ne touche qu’aux fichiers et au dossier que vous lui indiquez.
-  - droit: Autoriser cette application à s’exécuter lorsque vous n’êtes pas présent
+  - droit: Consulter, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
+    pourquoi: savoir si le tableau copié est lié à un formulaire, pour ranger la copie du formulaire au même endroit. Le script ne modifie aucun tableau.
+  - droit: Autoriser l'exécution de cette application en votre absence
     pourquoi: lancer la sauvegarde chaque semaine, même ordinateur éteint.
 sources:
   - title: Cybermalveillance.gouv.fr — Les sauvegardes
@@ -58,7 +60,7 @@ Enregistrez.
 
 1. Choisissez **sauvegarder** dans la liste des fonctions, puis **Exécuter**. Autorisez ([l’écran expliqué](/outils/atelier/autoriser-un-script-sans-paniquer/)). Un dossier daté apparaît dans votre dossier de sauvegarde, avec les copies.
 2. Choisissez **installer**, puis **Exécuter**. C’est en place.
-3. Dans l’icône **Déclencheurs** (le réveil), ouvrez la ligne créée et réglez **Paramètres de notification d’échec** sur **M’avertir immédiatement**. Si un fichier ne peut pas être copié (supprimé, déplacé, accès retiré), le script échoue exprès pour que Google vous prévienne.
+3. Dans l’icône **Déclencheurs** (le réveil), ouvrez la ligne créée et réglez **Paramètres de notification d’échec** sur **Recevoir une notification immédiatement**. Si un fichier ne peut pas être copié (supprimé, déplacé, accès retiré), le script échoue exprès pour que Google vous prévienne.
 
 ## Restaurer une sauvegarde
 
@@ -69,6 +71,7 @@ Ouvrez le dossier de la date voulue et ouvrez la copie. Deux possibilités :
 
 ## Bon à savoir
 
+- Si un tableau reçoit les réponses d’un formulaire, Google copie aussi le formulaire. Le script le range dans le même dossier daté. Ne diffusez pas cette copie : les réponses n’arriveraient pas dans votre vrai tableau.
 - Les copies appartiennent au compte qui exécute le script et prennent la place de ce compte dans Drive.
 - Une sauvegarde contient les mêmes données personnelles que l’original : même prudence sur les partages, et ne gardez pas plus de semaines que nécessaire.
 - Les sauvegardes mises à la corbeille restent récupérables 30 jours.

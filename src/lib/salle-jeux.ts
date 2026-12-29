@@ -1,5 +1,4 @@
 import { jeux, jeuPath, libelles, taxonomie, enPhrase, type Facette, type Jeu } from './jeux';
-import { enCompte } from './compte-jeux';
 import { scenes } from '../data/scenes-jeux';
 
 /**
@@ -132,12 +131,6 @@ const jouables = [...vedettes, ...rayons.flatMap((r) => r.bornes)];
 /** Un jeu en deux versions compte une fois, les outils à part. */
 export const nombreDeJeux = jouables.length;
 
-/** Ce qui s'allume dans la salle pour un choix donné. */
-export function compter(facette: Facette, cle: string): string {
-  const garde = (b: Borne) => b.facettes[facette].includes(cle);
-  return enCompte(jouables.filter(garde).length, outils.filter(garde).length);
-}
-
 /** L'autre version d'un jeu en deux versions, pour sa page. */
 export function autreVersion(slug: string): { href: string; nom: string } | null {
   for (const premier of Object.keys(DUOS)) {
@@ -147,4 +140,17 @@ export function autreVersion(slug: string): { href: string; nom: string } | null
     if (slug === duo.avec.slug) return { href: jeuPath(premier), nom: parSlug.get(premier)!.name };
   }
   return null;
+}
+
+const TEINTES: Record<RayonId, string> = { express: '#ff8a5c', grandes: '#ffd166', ensemble: '#5bbcff' };
+const IMAGES_VEDETTES: Record<string, string> = {
+  'la-caisse-fantome': '/jeux/salle/vue-centre.webp',
+  'les-deux-cotes-du-clic': '/jeux/salle/lyon.webp',
+};
+
+/** L'écran d'un jeu tel qu'on le voit dans la salle, pour le choix du jeu en atelier. */
+export function ecranDe(jeu: Jeu): { nomCourt: string; scene: string | null; image: string | null; teinte: string } {
+  const teinte = VEDETTES.includes(jeu.slug) ? '#2dd4bf' : OUTILS.includes(jeu.slug) ? '#8fd3ff' : TEINTES[rayonDe(jeu)];
+  const image = IMAGES_VEDETTES[jeu.slug] ?? jeu.cover;
+  return { nomCourt: court(jeu.name), scene: IMAGES_VEDETTES[jeu.slug] ? null : scenes[jeu.slug] ?? null, image, teinte };
 }

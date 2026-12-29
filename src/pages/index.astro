@@ -1,15 +1,10 @@
 ---
 import { jsonLd } from '../lib/markdown-sur.mjs';
 import { organizationSchema, websiteSchema } from '../lib/schema-org';
-import ALire from '../components/ALire.astro';
-import { ORDRE_ARTICLES_DE_FOND } from '../config/articles-de-fond';
 import AudienceBeacon from '../components/AudienceBeacon.astro';
 import SearchDiscovery from '../components/SearchDiscovery.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import EntreesAccueil from '../components/EntreesAccueil.astro';
-import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
-import { inscriptionsOuvertes } from '../config/newsletter';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getCollection } from 'astro:content';
 import MaintenanceContent from '../components/MaintenanceContent.astro';
@@ -83,7 +78,7 @@ const spaces = [
     cta: 'Voir les alertes',
   },
   {
-    href: '/sensibilisation/',
+    href: '/sensibilisation/jeux/',
     icon: '🎮',
     tone: 'green',
     name: 'Jeux',
@@ -120,13 +115,6 @@ const spaces = [
   },
 ];
 
-const startGuides = [...posts]
-  .sort(
-    (a, b) =>
-      Number(b.data.featured) - Number(a.data.featured)
-      || b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  )
-  .slice(0, 3);
 const canonicalUrl = new URL('/', siteSettings.siteUrl).toString();
 const pageTitle = 'Comprendre le numérique, sans jargon | Le Singe Du Numérique';
 const pageDescription =
@@ -195,17 +183,10 @@ const currentPath = Astro.url.pathname;
           </h1>
 
           <p class="hero-desc">
-            Le Singe Du Numérique est une association d’inclusion numérique. Les ressources pédagogiques sont gratuites et
-            pensées pour tous les niveaux. Par où voulez-vous commencer ?
+            Des ressources gratuites, pour tous les niveaux.
           </p>
 
-          <EntreesAccueil />
-
           <SearchDiscovery />
-
-          {inscriptionsOuvertes && (
-            <p class="home-lettre"><span aria-hidden="true">💌</span> Une fois par mois, Octet vous écrit. <a href="#lettre">Recevoir sa lettre</a></p>
-          )}
 
           {(latestBd || latestPost || latestBrief) && (
             <section class="home-news" aria-labelledby="home-news-title">
@@ -251,8 +232,6 @@ const currentPath = Astro.url.pathname;
             </section>
           )}
 
-          <LettreInvitation source="accueil" accent />
-
           <h2 class="sr-only" id="spaces-title">Les espaces du site</h2>
           <ul class="space-grid" aria-labelledby="spaces-title">
             {spaces.map((space) => (
@@ -288,55 +267,17 @@ const currentPath = Astro.url.pathname;
                 <p class="eyebrow">À la une · {aLaUne.surtitre}</p>
                 <h2 id="spotlight-title">{aLaUne.titre}</h2>
                 <p class="spotlight-hook">{aLaUne.accroche}</p>
-                <p class="spotlight-text">{aLaUne.texte}</p>
-                {aLaUne.points.length > 0 && (
-                  <ul class="spotlight-points">
-                    {aLaUne.points.map((point) => <li>{point}</li>)}
-                  </ul>
+              </div>
+              <div class="spotlight-actions">
+                <a href={aLaUne.lien.href} class="spotlight-primary">{aLaUne.lien.label} <span aria-hidden="true">→</span></a>
+                {aLaUne.lienSecondaire && (
+                  <a href={aLaUne.lienSecondaire.href} class="spotlight-secondary">{aLaUne.lienSecondaire.label}</a>
                 )}
-                <div class="spotlight-actions">
-                  <a href={aLaUne.lien.href} class="spotlight-primary">{aLaUne.lien.label} <span aria-hidden="true">→</span></a>
-                  {aLaUne.lienSecondaire && (
-                    <a href={aLaUne.lienSecondaire.href} class="spotlight-secondary">{aLaUne.lienSecondaire.label}</a>
-                  )}
-                </div>
               </div>
             </div>
           </div>
         </section>
       )}
-
-      <section class="content-section home-guides" aria-labelledby="start-title">
-        <div class="container">
-          <div class="section-header">
-            <h2 id="start-title">Par où <span class="text-accent">commencer</span></h2>
-            <div class="line-deco"></div>
-            <a href="/blog/" class="section-more">Tous les articles <span aria-hidden="true">→</span></a>
-          </div>
-
-          <ul class="guide-grid">
-            {startGuides.map((post) => (
-              <li class="guide-card">
-                <p class="guide-meta">
-                  <span>{post.data.tags[0] ?? post.data.rubrique}</span>
-                  <span>{estimateReadingTimeMinutes(post.body)} min de lecture</span>
-                </p>
-                <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
-                <p class="guide-desc">{post.data.description}</p>
-                <span class="guide-cta" aria-hidden="true">Lire l’article →</span>
-              </li>
-            ))}
-          </ul>
-
-          <ALire
-            id="fond-title"
-            titre="Les guides de fond"
-            intro="Des articles plus longs, à lire à son rythme ou à partager avec un proche."
-            articles={ORDRE_ARTICLES_DE_FOND}
-            sauf={startGuides.map((post) => post.id)}
-          />
-        </div>
-      </section>
 
     </main>
 

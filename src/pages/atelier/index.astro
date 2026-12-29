@@ -2,7 +2,10 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { jeux, libelles, enPhrase, jeuPath } from '../../lib/jeux';
 import { CAISSE } from '../../lib/hote-caisse.mjs';
+import { ecranDe } from '../../lib/salle-jeux';
 import '../../styles/observatoire.css';
+import '../../styles/salle-jeux.css';
+import '../../styles/atelier-jeux.css';
 
 const tries = [...jeux].sort((a, b) => Number(b.live ?? false) - Number(a.live ?? false) || a.name.localeCompare(b.name, 'fr'));
 // Classement tenu dans l'admin : les jeux dits « en groupe » ou « en atelier » d'abord.
@@ -21,12 +24,19 @@ const CONSERVATION_MOIS = 12;
 <SiteLayout
   title="Mode atelier : jouer en groupe | Le Singe Du Numérique"
   description="Animez une séance avec un jeu du Singe Du Numérique : un code temporaire pour le groupe, une synthèse anonyme de la séance. Gratuit, sans compte, sans nom."
-  eyebrow="Atelier"
-  headline="Jouer en groupe"
-  accent="avec un code d’atelier"
-  intro="Vous animez une séance en classe, en médiathèque, en formation ou en association ? Créez un code temporaire : chacun rejoint le jeu sur son appareil, et vous suivez en direct une synthèse anonyme de la séance."
+  headline="Jouer en groupe avec un code d’atelier"
   showShare={false}
 >
+  <div slot="bandeau" class="salle atelier-entete">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" />
+    <div>
+      <p class="atelier-retour"><a href="/sensibilisation/jeux/">La salle de jeux d’Octet</a></p>
+      <h1 class="enseigne">Jouer en groupe</h1>
+      <p>Vous animez une séance en classe, en médiathèque, en formation ou en association ? Créez un code temporaire : chacun rejoint le jeu sur son appareil, et vous suivez en direct une synthèse anonyme de la séance.</p>
+    </div>
+    <img src="/jeux/salle/octet.webp" alt="" width="220" height="301" decoding="async" />
+  </div>
+
   <ul class="obs-promesses" aria-label="En résumé">
     <li>Gratuit</li>
     <li>Aucun compte, ni pour vous ni pour le groupe</li>
@@ -41,7 +51,7 @@ const CONSERVATION_MOIS = 12;
     <p class="obs-statut" role="status" aria-live="polite" data-reprise-statut></p>
     <form class="obs-form" novalidate data-creer>
       <fieldset class="obs-field" aria-describedby="a-jeu-aide a-jeu-err">
-        <legend>Jeu <span class="obs-requis" aria-hidden="true">*</span></legend>
+        <legend>Choisissez un jeu <span class="obs-requis" aria-hidden="true">*</span></legend>
         <p class="obs-aide" id="a-jeu-aide">Le lien « Tester » ouvre la fiche du jeu dans un nouvel onglet.</p>
         {groupesDeJeux.map((groupe) => {
           const liste = (
@@ -49,16 +59,23 @@ const CONSERVATION_MOIS = 12;
               {groupe.jeux.map((jeu) => {
                 const publics = libelles(jeu, 'public');
                 const [duree] = libelles(jeu, 'duree');
+                const ecran = ecranDe(jeu);
                 const details = [publics.length ? enPhrase(publics) : jeu.ageRange, duree].filter(Boolean).join(' · ');
                 return (
-                  <li class="obs-jeu">
+                  <li class="obs-jeu" style={`--teinte: ${ecran.teinte}`}>
                     <label>
-                      <input type="radio" name="game" value={jeu.slug} data-nom={jeu.name} required />
+                      <span class="obs-jeu-fronton">
+                        <input type="radio" name="game" value={jeu.slug} data-nom={jeu.name} aria-describedby={jeu.slug === CAISSE ? 'a-note-caisse' : undefined} required />
+                        <span class="enseigne">{ecran.nomCourt}</span>
+                      </span>
+                      <span class="obs-jeu-ecran">
+                        {ecran.scene ? <svg viewBox="0 0 160 100" aria-hidden="true" set:html={ecran.scene} /> : ecran.image && <img src={ecran.image} alt="" loading="lazy" decoding="async" />}
+                        <span class="obs-jeu-choisi" aria-hidden="true">✓ Choisi</span>
+                      </span>
                       <span class="obs-jeu-texte">
-                        <span class="obs-jeu-nom">{jeu.name}</span>
-                        {details && <span class="obs-jeu-details">{details}</span>}
-                        {jeu.live && <span class="obs-jeu-live">Votes sur téléphone avec Octet Live</span>}
-                        {jeu.slug === CAISSE && <span class="obs-jeu-details">Synthèse partielle : seules les parties dont le joueur accepte le partage sont comptées, jamais en mode Enfant.</span>}
+                        {details && <span>{details}</span>}
+                        {jeu.live && <strong>Votes sur téléphone avec Octet Live</strong>}
+                        {jeu.slug === CAISSE && <strong>Synthèse partielle</strong>}
                       </span>
                     </label>
                     <a href={jeuPath(jeu.slug)} target="_blank" rel="noopener" class="obs-jeu-tester">
@@ -76,6 +93,7 @@ const CONSERVATION_MOIS = 12;
             </details>
           ) : liste;
         })}
+        <p class="obs-note obs-note-caisse" id="a-note-caisse"><strong>La caisse fantôme, synthèse partielle :</strong> seules les parties dont le joueur accepte le partage sont comptées, jamais en mode Enfant.</p>
         <p class="obs-erreur" id="a-jeu-err"></p>
       </fieldset>
       <details class="obs-autres-jeux" data-options>

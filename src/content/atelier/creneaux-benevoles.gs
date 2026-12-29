@@ -7,7 +7,7 @@
  * Fin, Lieu, Places. Ne modifiez que le bloc REGLAGES.
  *
  * atelier: accès complet assumé — le script modifie le formulaire, un fichier
- * distinct du tableau : la restriction @OnlyCurrentDoc l'en empêcherait.
+ * distinct du tableau : la restriction OnlyCurrentDoc l'en empêcherait.
  */
 
 // ── Réglages ─────────────────────────────────────────────────

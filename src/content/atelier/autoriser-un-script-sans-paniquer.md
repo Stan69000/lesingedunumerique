@@ -2,7 +2,7 @@
 kind: premiers-pas
 ordre: 2
 title: Autoriser un script sans paniquer
-description: L’écran « Google n’a pas validé cette application » expliqué, les droits à lire avant de cliquer, et comment tout retirer.
+description: L’écran « Google n’a pas validé cette appli » expliqué, les droits à lire avant de cliquer, et comment tout retirer.
 pubDate: '2026-11-11'
 draft: false
 duree: 5 min
@@ -22,12 +22,12 @@ La première fois qu’un script veut toucher à vos données (un tableau, vos m
 
 ## L’écran pas à pas
 
-1. **« Autorisation requise »** : cliquez sur **Examiner les autorisations**.
-2. Choisissez le compte. Vérifiez que c’est bien **celui de l’association**, pas votre compte personnel.
-3. **« Google n’a pas validé cette application »**. C’est l’écran qui fait peur. Il apparaît parce que le script n’a pas été soumis à Google pour une vérification officielle, ce qu’on ne fait que pour les applications publiées au grand public. Pour un script que vous venez de coller vous-même, c’est normal.
-4. Cliquez sur **Paramètres avancés**, puis sur **Accéder à [nom du projet] (non sécurisé)**.
-5. **La liste des droits.** C’est le moment important : lisez-la. Google propose parfois des cases à cocher, droit par droit. Cochez ceux que la recette annonce, sinon le script s’arrêtera faute d’autorisation.
-6. Cliquez sur **Autoriser**.
+1. **« Autorisation nécessaire »** dans l’éditeur : cliquez sur **Examiner les autorisations**. Depuis le menu d’un tableau, le message est **« Autorisation requise »** : cliquez sur **OK**.
+2. Si Google vous le demande, choisissez le compte. Dans tous les cas, vérifiez que l’adresse affichée est bien **celui de l’association**, pas votre compte personnel.
+3. **« Google n’a pas validé cette appli »**. C’est l’écran qui fait peur. Il apparaît parce que le script n’a pas été soumis à Google pour une vérification officielle, ce qu’on ne fait que pour les applications publiées au grand public. Pour un script que vous venez de coller vous-même, c’est normal.
+4. Cliquez sur **Accéder à [nom du projet] (non sécurisée)**. Si ce lien n’apparaît pas, ouvrez d’abord **Paramètres avancés**.
+5. **La liste des droits.** C’est le moment important : lisez-la. Le plus souvent, chaque droit a sa case, **décochée au départ**. Si la liste correspond à celle de la recette, cochez **Tout sélectionner** : s’il manque un droit, le script s’arrêtera.
+6. Tout en bas de la page, cliquez sur **Continuer**.
 
 > 🐒 **Le réflexe d’Octet** : l’avertissement de l’étape 3 n’est rassurant **que si vous savez d’où vient le script**. Si quelqu’un vous a envoyé un lien ou un script « à autoriser vite », arrêtez-vous là.
 
@@ -37,9 +37,9 @@ Chaque recette de l’atelier affiche la liste exacte de ce qu’elle demande et
 
 | Ce que Google affiche | Ce que ça veut dire |
 | --- | --- |
-| Afficher et gérer les feuilles de calcul **auxquelles cette application a été associée** | Le script ne touche qu’au tableau dans lequel il est rangé. C’est le droit le plus limité. |
-| Afficher, modifier, créer et supprimer **toutes** vos feuilles de calcul | Tous vos tableaux. À réserver aux scripts qui en ont vraiment besoin. |
-| Envoyer des e-mails en votre nom | Le script peut envoyer, mais pas lire votre boîte. |
+| Afficher et gérer les feuilles de calcul **dans lesquelles cette application a été installée** | Le script ne touche qu’au tableau dans lequel il est rangé. C’est le droit le plus limité. |
+| Consulter, modifier, créer et supprimer **toutes** vos feuilles de calcul Google Sheets | Tous vos tableaux. À réserver aux scripts qui en ont vraiment besoin. |
+| Envoyer des e-mails depuis votre adresse | Le script peut envoyer, mais pas lire votre boîte. |
 | Consulter, rédiger, envoyer et supprimer **définitivement tous vos e-mails** | Accès complet à Gmail. Rarement justifié pour une tâche simple. |
 | Se connecter à un service externe | Le script peut envoyer des données sur Internet. Demandez-vous vers où. |
 

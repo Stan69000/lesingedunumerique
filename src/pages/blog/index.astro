@@ -98,19 +98,12 @@ const blogSchema = {
         <div class="glow-bg glow-orange"></div>
 
         <div class="container hero-content">
-          <p class="eyebrow">Le blog de l’association</p>
           <h1 class="hero-title">
             Articles <span class="gradient-text">et guides</span>
           </h1>
           <p class="hero-desc">
-            Des guides pas à pas, des sélections de ressources et des articles pour mieux comprendre le numérique au quotidien.
+            Pour mieux comprendre le numérique au quotidien. <a href="/lexique/">Un mot vous échappe ?</a>
           </p>
-
-          <p><a href="/lexique/">🐒 Un mot vous échappe ? Ouvrez le lexique d’Octet →</a></p>
-
-          <div class="hero-meta">
-            <span id="results-count" aria-live="polite">{posts.length} article{posts.length > 1 ? 's' : ''}</span>
-          </div>
 
           <form class="search-panel" id="blog-filters" action="/blog" method="get">
             <label class="sr-only" for="blog-search">Rechercher dans les articles et guides</label>
@@ -130,7 +123,7 @@ const blogSchema = {
             </div>
 
             <fieldset class="filter-group">
-              <legend class="filter-label">Que cherchez-vous&nbsp;?</legend>
+              <legend class="sr-only">Que cherchez-vous&nbsp;?</legend>
               <div class="tag-cloud">
                 <button type="button" class="cloud-tag is-active" data-theme="" aria-pressed="true">Tout voir</button>
                 {themes.filter((theme) => themeCounts[theme.slug] > 0).map((theme) => (
@@ -154,6 +147,7 @@ const blogSchema = {
           <div class="section-header">
             <h2>Les <span class="text-accent">articles</span></h2>
             <div class="line-deco"></div>
+            <span class="results-count" id="results-count" aria-live="polite">{posts.length} article{posts.length > 1 ? 's' : ''}</span>
           </div>
 
           <p class="empty-state" id="empty-state" hidden aria-live="polite">Aucun article ne correspond à cette recherche. <a href="/blog/">Tout afficher</a></p>
@@ -169,7 +163,7 @@ const blogSchema = {
               const readingTimeMinutes = estimateReadingTimeMinutes(post.body);
               return (
                 <article
-                  class={`post-card ${index === 0 ? 'featured' : ''}`}
+                  class="post-card"
                   data-tags={post.data.tags.join('|')}
                   data-rubrique={post.data.rubrique}
                   data-themes={themesOf(post.data.tags).join('|')}
@@ -266,6 +260,7 @@ const blogSchema = {
 
       function applyFilters() {
         const searchTerm = normalize(searchInput?.value || '');
+        const searchWords = searchTerm.split(/\s+/).filter(Boolean);
         const normalizedRubrique = normalize(selectedRubrique);
         const normalizedTag = normalize(selectedTag);
         let visibleCount = 0;
@@ -274,7 +269,7 @@ const blogSchema = {
           const searchable = normalize(card.dataset.searchable || '');
           const rubrique = normalize(card.dataset.rubrique || '');
           const tags = (card.dataset.tags || '').split('|').map(normalize);
-          const matchesSearch = !searchTerm || searchable.includes(searchTerm);
+          const matchesSearch = searchWords.every((word) => searchable.includes(word));
           const matchesRubrique = !normalizedRubrique || rubrique === normalizedRubrique;
           const matchesTag = !normalizedTag || tags.includes(normalizedTag);
           const matchesTheme = !selectedTheme || (card.dataset.themes || '').split('|').includes(selectedTheme);
@@ -668,20 +663,6 @@ const blogSchema = {
     line-height: 1.75;
   }
 
-  .hero-meta {
-    display: inline-flex;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    padding: 10px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    font-weight: 500;
-  }
-
   .search-panel {
     display: grid;
     gap: 16px;
@@ -895,7 +876,7 @@ const blogSchema = {
 
   .posts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 24px;
   }
 
@@ -911,10 +892,6 @@ const blogSchema = {
     transform: translateY(-6px);
     border-color: rgba(45, 212, 191, 0.5);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-  }
-
-  .featured {
-    grid-column: span 2;
   }
 
   .card-top {
@@ -1137,12 +1114,6 @@ const blogSchema = {
     }
   }
 
-  @media (max-width: 900px) {
-    .featured {
-      grid-column: span 1;
-    }
-  }
-
   @media (max-width: 640px) {
     .navbar {
       position: fixed;
@@ -1151,10 +1122,6 @@ const blogSchema = {
       right: 0;
       width: 100%;
       z-index: 120;
-    }
-
-    #main-content {
-      padding-top: var(--nav-height);
     }
 
     .footer-container,
@@ -1183,12 +1150,6 @@ const blogSchema = {
       padding-top: 3rem;
     }
 
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
     .footer-line {
       grid-template-columns: 1fr;
       gap: 6px;
@@ -1202,5 +1163,28 @@ const blogSchema = {
     .footer-socials {
       justify-content: flex-start;
     }
+  }
+
+  .hero-section { padding: 1.75rem 0 .5rem; }
+  .hero-title { margin-bottom: .5rem; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; }
+  .hero-desc { margin-bottom: 1.1rem; line-height: 1.6; }
+  .hero-desc a { color: var(--brand-green); text-decoration: underline; text-underline-offset: 4px; }
+  .hero-content { max-width: 1100px; }
+  .search-panel { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .search-bar { width: 100%; max-width: 640px; margin: 0 auto; gap: 10px; padding: 6px 6px 6px 14px; border-color: var(--field-input-border); border-radius: 14px; }
+  .search-input, .search-input:focus-visible { min-height: 44px; padding: 0; border: 0; background: transparent; box-shadow: none; outline: none; }
+  .search-bar:focus-within { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .search-button { min-height: 44px; padding: 8px 16px; border-radius: 10px; }
+  .filter-group .tag-cloud { gap: 8px; }
+  .cloud-tag { gap: 6px; padding: 6px 13px; font-size: .92rem; }
+  body.light-mode .cloud-tag.is-active { border-color: #0f766e; color: #0b4f49; }
+  .content-section { padding-top: 1.25rem; }
+  .section-header { margin-bottom: 1.25rem; }
+  .results-count { color: var(--text-muted); font-weight: 500; }
+  @media (max-width: 640px) {
+    .hero-section { padding-top: 1.5rem; }
+    .search-bar { flex-wrap: nowrap; }
+    .search-button { width: auto; padding: 8px 12px; font-size: .9rem; }
+    .section-header { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
   }
 </style>

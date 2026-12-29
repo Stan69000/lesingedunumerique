@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import BlocCode from '../../../components/BlocCode.astro';
 import couverture from '../../../data/rgaa-couverture.json';
 
 const extension = 'https://chromewebstore.google.com/detail/rgaa-audit/aiaiblaemmjcfeeobpjagdajbgbcabai?hl=fr';
@@ -78,14 +79,14 @@ const parts = [
       <h2 id="dev-titre">Pour les développeurs : la ligne de commande</h2>
       <p>Les mêmes contrôles que l’extension, sur plusieurs pages à la fois, avec en plus la navigation au clavier, le zoom à 200 % et l’affichage à 320 pixels. Node.js 20 ou plus.</p>
       <h3>Installer</h3>
-      <pre tabindex="0"><code>{`npm install -g @rgaa-audit/cli
-npx playwright install chromium`}</code></pre>
+      <BlocCode code={`npm install -g @rgaa-audit/cli
+npx playwright install chromium`} />
       <h3>Analyser une page et obtenir un rapport en langage clair</h3>
-      <pre tabindex="0"><code>{`rgaa-audit https://mon-site.fr -o json -s ./rapport.json \\
-  --vulgarized-save ./rapport-en-clair.html`}</code></pre>
+      <BlocCode code={`rgaa-audit https://mon-site.fr -o json -s ./rapport.json \\
+  --vulgarized-save ./rapport-en-clair.html`} />
       <details>
         <summary>Plusieurs pages, suivi des régressions, grille officielle</summary>
-        <pre tabindex="0"><code>{`# Plusieurs pages
+        <BlocCode code={`# Plusieurs pages
 rgaa-audit https://mon-site.fr --depth 8 -o json -s ./rapport.json
 
 # Échouer seulement si de nouveaux problèmes apparaissent
@@ -95,7 +96,7 @@ rgaa-audit https://mon-site.fr -d 8 -o json -s ./rapport.json \\
 # Préremplir la grille d’audit officielle
 rgaa-fill-grid --report ./p01.json --report ./p02.json \\
   --template ./rgaa4.1.2.modele-de-grille-d-audit.ods \\
-  --output ./grille-preremplie.ods`}</code></pre>
+  --output ./grille-preremplie.ods`} />
       </details>
       <p>Votre site est fait avec Astro ? <a href="/outils/astro-a11y/">astro-a11y</a> le vérifie à chaque mise à jour.</p>
       <p><a href={depot} target="_blank" rel="noopener noreferrer">Le code et la documentation sur GitHub<span class="nouvel-onglet-sr"> (ouvre un nouvel onglet)</span></a> · <a href="https://www.npmjs.com/package/@rgaa-audit/cli" target="_blank" rel="noopener noreferrer">Le paquet npm<span class="nouvel-onglet-sr"> (ouvre un nouvel onglet)</span></a> · Licence MIT</p>
@@ -147,8 +148,6 @@ rgaa-fill-grid --report ./p01.json --report ./p02.json \\
   .parts dd { margin: .5rem 0 0; }
   .ra .rappel { max-width: none; margin: 1.6rem 0 0; padding: 20px 24px; border-radius: 16px; background: color-mix(in srgb, var(--brand-orange) 12%, var(--bg-card)); }
   .dev { padding: 32px; border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); scroll-margin-top: 110px; }
-  pre { margin: 0 0 1rem; padding: 18px 20px; overflow-x: auto; border-radius: 12px; background: #0b1120; color: #e2e8f0; font: 500 .9rem/1.7 'JetBrains Mono', monospace; }
-  pre:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
   summary { padding: .6rem 0; cursor: pointer; font-weight: 700; }
   summary:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
   .suite { margin: 0; padding-left: 1.2rem; line-height: 2; }

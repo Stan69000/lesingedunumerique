@@ -4,45 +4,60 @@ import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { jsonLd } from '../lib/markdown-sur.mjs';
 import { organizationSchema } from '../lib/schema-org';
+
+const ressources = [
+  { href: '/blog/', icone: '📖', teinte: '#2dd4bf', nom: 'Articles et guides', texte: 'Des explications pas à pas pour comprendre le numérique et se protéger.' },
+  { href: '/veille/', icone: '🚨', teinte: '#ff8a5c', nom: 'Alertes arnaques', texte: 'Les arnaques du moment, et chaque dimanche les décryptages d’Octet.' },
+  { href: '/bd/', icone: '💬', teinte: '#5bbcff', nom: 'BD d’Octet', texte: 'Une planche chaque lundi, avec sa transcription.' },
+  { href: '/livres/', icone: '📚', teinte: '#ffd166', nom: 'Livres d’Octet', texte: 'Des contes illustrés et interactifs, à lire en famille.' },
+  { href: '/podcast/', icone: '🎧', teinte: '#5bbcff', nom: 'Podcast d’Octet', texte: 'De courtes histoires audio pour vivre une arnaque de l’intérieur, aussi sur Apple Podcasts et Spotify.' },
+  { href: '/chansons/', icone: '🎵', teinte: '#ff8a5c', nom: 'Chansons d’Octet', texte: 'Des chansons pour garder les bons réflexes, avec paroles et activités.' },
+  { href: '/sensibilisation/jeux/', icone: '🎮', teinte: '#ffd166', nom: 'Salle de jeux d’Octet', texte: 'Pour s’entraîner seul ou en groupe.' },
+  { href: '/lexique/', icone: '🐒', teinte: '#2dd4bf', nom: 'Lexique d’Octet', texte: 'Les mots du numérique expliqués simplement.' },
+  { href: '/outils/', icone: '🔎', teinte: '#5bbcff', nom: 'Outils gratuits', texte: 'La Boussole d’Octet, le Regard d’Octet et nos logiciels libres.' },
+];
 ---
 
 <SiteLayout
   title="L’association | Inclusion numérique et appui associatif"
   description="Mission, équipe et ressources du Singe Du Numérique, association d’inclusion numérique : guides, alertes arnaques, BD, contes, podcast, chansons et jeux, gratuits et sans jargon."
-  eyebrow="Association"
-  headline="Une association pour"
-  accent="rendre le numérique plus accessible"
-  intro="Le Singe Du Numérique agit pour la démocratisation et l’inclusion numérique pour tous les publics, et soutient aussi la transformation numérique du tissu associatif local."
+  headline="Une association pour rendre le numérique plus accessible"
 >
+  <div slot="bandeau" class="asso-entete">
+    <div>
+      <p class="asso-surtitre">Association</p>
+      <h1>Une association pour <span>rendre le numérique plus accessible</span></h1>
+      <p>Le Singe Du Numérique agit pour la démocratisation et l’inclusion numérique pour tous les publics, et soutient aussi la transformation numérique du tissu associatif local.</p>
+      <p>Son approche est pédagogique, accessible et ancrée dans les besoins du territoire, pour un numérique plus compréhensible, plus utile et plus éthique.</p>
+    </div>
+    <img src="/images/exploratoire-octet.webp" alt="" width="1000" height="563" decoding="async" />
+  </div>
+
   <script type="application/ld+json" set:html={jsonLd(organizationSchema)} />
-  <section class="prose-block">
-    <h2>Notre objet</h2>
-    <p>L’association a pour objet la démocratisation et l’inclusion numérique pour tous les publics, ainsi que le soutien à la transformation numérique du tissu associatif local.</p>
-    <p>Elle agit avec une approche pédagogique, accessible et ancrée dans les besoins du territoire, afin que le numérique soit plus compréhensible, plus utile et plus éthique.</p>
-  </section>
 
-  <section class="prose-block">
-    <h2>Ce que nous proposons</h2>
-    <p>Toutes les ressources du site sont gratuites.</p>
-    <ul>
-      <li><a href="/blog/">Articles et guides</a>&nbsp;: des explications pas à pas pour comprendre le numérique et se protéger.</li>
-      <li><a href="/veille/">Alertes arnaques</a>&nbsp;: les arnaques du moment, et chaque dimanche les décryptages d’Octet.</li>
-      <li><a href="/bd/">BD d’Octet</a>&nbsp;: une planche chaque lundi, avec sa transcription.</li>
-      <li><a href="/livres/">Livres d’Octet</a>&nbsp;: des contes illustrés et interactifs, à lire en famille.</li>
-      <li><a href="/podcast/">Podcast d’Octet</a>&nbsp;: de courtes histoires audio pour vivre une arnaque de l’intérieur, aussi sur Apple Podcasts et Spotify.</li>
-      <li><a href="/chansons/">Chansons d’Octet</a>&nbsp;: des chansons pour garder les bons réflexes, avec paroles et activités.</li>
-      <li><a href="/sensibilisation/">Jeux et simulations</a>&nbsp;: pour s’entraîner seul, ou <a href="/atelier/">en groupe</a>.</li>
-      <li><a href="/lexique/">Lexique d’Octet</a>&nbsp;: les mots du numérique expliqués simplement.</li>
-      <li><a href="/outils/">Outils gratuits</a>&nbsp;: la Boussole d’Octet, le Regard d’Octet et nos logiciels libres.</li>
+  <ul class="asso-publics" role="list">
+    <li><span aria-hidden="true">👥</span><div><h2>Pour tous les publics</h2><p>Guides pratiques, cybersécurité du quotidien, protection des données et accompagnement aux usages pour renforcer l’autonomie numérique.</p></div></li>
+    <li><span aria-hidden="true">🤝</span><div><h2>Pour les associations</h2><p>Conseil, assistance technique, choix d’outils, logiciels libres et automatisation pour aider les structures locales à mieux s’organiser.</p></div></li>
+    <li><span aria-hidden="true">📍</span><div><h2>Une approche utile et locale</h2><p>L’association adapte ses actions chaque année en fonction de ses moyens et des besoins locaux, sans figer une seule forme d’intervention.</p></div></li>
+  </ul>
+
+  <section aria-labelledby="asso-propose">
+    <h2 class="asso-titre" id="asso-propose">Ce que nous proposons</h2>
+    <p class="asso-sous-titre">Toutes les ressources du site sont gratuites.</p>
+    <ul class="asso-tuiles" role="list">
+      {ressources.map((r) => (
+        <li style={`--teinte: ${r.teinte}`}>
+          <span class="asso-icone" aria-hidden="true">{r.icone}</span>
+          <div><h3><a href={r.href}>{r.nom}</a></h3><p>{r.texte}</p></div>
+        </li>
+      ))}
     </ul>
+    <p class="asso-sous-titre">Vous animez un groupe ? <a href="/atelier/">Jouez ensemble avec le mode atelier</a>.</p>
   </section>
 
-  <section class="prose-block">
-    <h2>Qui sommes-nous&nbsp;?</h2>
-    <p>Aujourd’hui, l’association est pilotée par deux passionnés&nbsp;: Stan, le papa, et Mikaël, le fils. L’un est responsable informatique, l’autre est en bac pro CIEL en alternance.</p>
-    <p>Ensemble, nous développons le site, les contenus, les jeux… Nos générations différentes nous permettent de croiser nos regards sur le numérique.</p>
-  </section>
-
+  <section aria-labelledby="asso-equipe">
+    <h2 class="asso-titre" id="asso-equipe">Qui sommes-nous&nbsp;?</h2>
+    <p class="asso-sous-titre">Aujourd’hui, l’association est pilotée par deux passionnés&nbsp;: Stan, le papa, et Mikaël, le fils. L’un est responsable informatique, l’autre est en bac pro CIEL en alternance. Ensemble, nous développons le site, les contenus, les jeux… Nos générations différentes nous permettent de croiser nos regards sur le numérique.</p>
   <div class="info-grid team-grid">
     <article class="info-card team-card">
       <div class="team-header">
@@ -76,32 +91,20 @@ import { organizationSchema } from '../lib/schema-org';
     </article>
   </div>
 
-  <section class="prose-block">
-    <h2>En ce moment</h2>
-    <p>L’association ne propose pas d’ateliers pour le moment. Nous sommes ouverts à tous en ligne, à travers les articles, les alertes, les jeux, les livres, le podcast et les chansons du site, ou sur rendez-vous pour parler d’un projet.</p>
-    <p><a href="/contact/">Prendre contact</a></p>
-    <p>
-      Pour suivre nos nouveautés, retrouvez l’association sur
-      <a href="https://www.facebook.com/profile.php?id=61596450785542" target="_blank" rel="noopener noreferrer" aria-label="Facebook (ouvre un nouvel onglet)">Facebook</a>
-      et
-      <a href="https://www.instagram.com/lesingedunumerique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (ouvre un nouvel onglet)">Instagram</a>.
-    </p>
   </section>
 
-  <div class="info-grid">
-    <article class="info-card">
-      <h3>Pour tous les publics</h3>
-      <p>Guides pratiques, cybersécurité du quotidien, protection des données et accompagnement aux usages pour renforcer l’autonomie numérique.</p>
-    </article>
-    <article class="info-card">
-      <h3>Pour les associations</h3>
-      <p>Conseil, assistance technique, choix d’outils, logiciels libres et automatisation pour aider les structures locales à mieux s’organiser.</p>
-    </article>
-    <article class="info-card">
-      <h3>Une approche utile et locale</h3>
-      <p>L’association adapte ses actions chaque année en fonction de ses moyens et des besoins locaux, sans figer une seule forme d’intervention.</p>
-    </article>
-  </div>
+  <section class="asso-moment" aria-labelledby="asso-moment">
+    <div>
+      <h2 id="asso-moment">En ce moment</h2>
+      <p>L’association ne propose pas d’ateliers pour le moment. Nous sommes ouverts à tous en ligne, à travers les articles, les alertes, les jeux, les livres, le podcast et les chansons du site, ou sur rendez-vous pour parler d’un projet.</p>
+      <p>Vous êtes journaliste, ou vous voulez parler de nous sur votre site&nbsp;? Textes, logos et bannières sont prêts sur la page <a href="/presse/">Presse et partenaires</a>.</p>
+    </div>
+    <ul role="list">
+      <li><a class="asso-contact" href="/contact/">Prendre contact</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61596450785542" target="_blank" rel="noopener noreferrer" aria-label="Facebook (ouvre un nouvel onglet)">Facebook</a></li>
+      <li><a href="https://www.instagram.com/lesingedunumerique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (ouvre un nouvel onglet)">Instagram</a></li>
+    </ul>
+  </section>
 
   <AssociationProjects />
 
@@ -110,20 +113,72 @@ import { organizationSchema } from '../lib/schema-org';
     <p>L’association se réserve la liberté de choisir, chaque année, les actions qu’elle juge prioritaires en fonction de ses moyens et des besoins locaux.</p>
     <p>Les bénéfices éventuels des prestations de service sont intégralement réinvestis dans la réalisation de l’objet social.</p>
   </section>
-  <section class="prose-block">
-    <h2>Questions fréquentes</h2>
-    <ul>
-      <li><strong>Faut-il être expert&nbsp;?</strong> Non, nos actions sont ouvertes à tous les niveaux.</li>
-      <li><strong>Est-ce réservé aux associations&nbsp;?</strong> Non, l’association agit aussi pour les particuliers.</li>
-      <li><strong>Proposez-vous des ateliers&nbsp;?</strong> Pas pour le moment. Nous sommes ouverts à tous en ligne, ou sur rendez-vous pour parler d’un projet.</li>
-      <li><strong>Où êtes-vous&nbsp;?</strong> L’association est basée à Fleurieux-sur-l’Arbresle.</li>
-      <li><strong>Comment participer&nbsp;?</strong> Écrivez-nous via la page <a href="/contact/">Contact</a>. Les adhésions ne sont pas encore ouvertes&nbsp;: la page <a href="/adhesion/">Rejoindre</a> explique comment aider dès maintenant.</li>
-    </ul>
+  <section aria-labelledby="asso-questions">
+    <h2 class="asso-titre" id="asso-questions">Questions fréquentes</h2>
+    <div class="asso-faq">
+      <details><summary>Faut-il être expert&nbsp;?</summary><p>Non, nos actions sont ouvertes à tous les niveaux.</p></details>
+      <details><summary>Est-ce réservé aux associations&nbsp;?</summary><p>Non, l’association agit aussi pour les particuliers.</p></details>
+      <details><summary>Proposez-vous des ateliers&nbsp;?</summary><p>Pas pour le moment. Nous sommes ouverts à tous en ligne, ou sur rendez-vous pour parler d’un projet.</p></details>
+      <details><summary>Où êtes-vous&nbsp;?</summary><p>L’association est basée à Fleurieux-sur-l’Arbresle.</p></details>
+      <details><summary>Comment participer&nbsp;?</summary><p>Écrivez-nous via la page <a href="/contact/">Contact</a>. Les adhésions ne sont pas encore ouvertes&nbsp;: la page <a href="/adhesion/">Rejoindre</a> explique comment aider dès maintenant.</p></details>
+    </div>
   </section>
   <LettreInvitation source="asso" />
 </SiteLayout>
 
 <style>
+  .asso-entete { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px 40px; padding: 32px 0 0; }
+  .asso-entete img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .asso-entete h1 { margin: 0 0 1rem; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.12; letter-spacing: -.02em; }
+  .asso-entete h1 span, .asso-surtitre { color: var(--brand-green); }
+  .asso-entete p { margin: 0 0 .8rem; color: var(--text-muted); line-height: 1.65; }
+  .asso-entete .asso-surtitre { margin-bottom: .5rem; color: var(--brand-green); font-weight: 700; }
+  .asso-titre { margin: 1rem 0 .4rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+  .asso-sous-titre { max-width: 80ch; margin: 0 0 1.2rem; color: var(--text-muted); line-height: 1.65; }
+  .asso-publics, .asso-tuiles, .asso-moment ul { margin: 0; padding: 0; list-style: none; }
+  .asso-publics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .asso-publics > li { display: grid; align-content: start; gap: 10px; }
+  .asso-publics > li > span { font-size: 2.2rem; line-height: 1; }
+  .asso-publics h2 { margin: 0 0 .4rem; font-size: 1.2rem; }
+  .asso-publics p, .asso-tuiles p { margin: 0; color: var(--text-muted); line-height: 1.55; }
+  .asso-tuiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 1.2rem; }
+  .asso-tuiles li { position: relative; overflow: hidden; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-card); }
+  .asso-tuiles li:hover, .asso-tuiles li:focus-within { border-color: var(--brand-green); }
+  .asso-icone { display: grid; place-items: center; height: 88px; background: var(--teinte); font-size: 2.8rem; }
+  .asso-tuiles li > div { padding: 16px 18px 20px; }
+  .asso-tuiles h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+  .asso-tuiles h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+  .asso-tuiles h3 a:focus-visible { outline: none; }
+  .asso-tuiles li:has(a:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .asso-moment { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px; padding: 26px 28px; border-radius: 20px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .asso-moment h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+  .asso-moment p { margin: 0; line-height: 1.65; }
+  .asso-moment p + p { margin-top: .75rem; }
+  .asso-moment ul { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: 230px; }
+  .asso-moment li:first-child { flex-basis: 100%; }
+  .asso-moment li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .asso-moment li a.asso-contact:any-link { --link-color: #fff; justify-content: center; box-sizing: border-box; width: 100%; padding: 0 22px; border-radius: 999px; background: #0f766e; color: #fff; }
+  .asso-moment li a.asso-contact:any-link:hover { background: #115e59; color: #fff; }
+  .asso-faq { display: grid; gap: 10px; margin-top: 1rem; }
+  .asso-faq details { padding: 0 20px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); }
+  .asso-faq summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+  .asso-faq summary:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 2px; border-radius: 8px; }
+  .asso-faq p { margin: 0 0 16px; color: var(--text-muted); line-height: 1.65; }
+  @media (max-width: 860px) {
+    .asso-entete, .asso-publics, .asso-moment { grid-template-columns: minmax(0, 1fr); }
+    .asso-entete img { order: -1; }
+    .asso-publics > li { grid-template-columns: 48px minmax(0, 1fr); }
+    .asso-tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .asso-moment ul { max-width: none; }
+  }
+  @media (max-width: 600px) {
+    .asso-entete { padding-top: 20px; }
+    .asso-tuiles { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .asso-tuiles li { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+    .asso-icone { height: auto; font-size: 2.1rem; }
+    .asso-tuiles li > div { padding: 14px 16px; }
+  }
+
   .team-grid {
     margin-bottom: 2rem;
   }
