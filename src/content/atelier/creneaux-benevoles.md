@@ -3,11 +3,13 @@ kind: recette
 etagere: evenements
 title: Des créneaux bénévoles qui se ferment quand ils sont pleins
 description: Les bénévoles s’inscrivent par formulaire. Dès qu’un créneau est complet, il disparaît des choix, et le formulaire se ferme quand tout est pris. Fini les douze personnes au stand buvette et personne au rangement.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 2
 duree: 25 min
-services: [Forms, Sheets]
+services:
+  - Forms
+  - Sheets
 declencheur: Tout seul, à chaque inscription
 compteGratuit: Oui
 donnees: contacts
@@ -25,6 +27,9 @@ sources:
     url: https://developers.google.com/apps-script/reference/lock/lock-service
   - title: Google — Choisir où enregistrer les réponses d’un formulaire
     url: https://support.google.com/docs/answer/2917686?hl=fr
+verifieLe: '2026-12-29'
+empreinteTexte: 4307a8811bae00bd
+empreinteScript: b8653b2147bdd69d
 ---
 
 ## Avant / après
