@@ -10,7 +10,7 @@ pubDate: '2026-09-14'
 saison: 1
 numero: 7
 horsSerie: false
-planche: /bd/photos-d-enfants-en-ligne-protegeons-leur-vie-privee-1785867999594.webp
+planche: /bd/photos-d-enfants-en-ligne-protegeons-leur-vie-privee-1798531134701.webp
 plancheAlt: >-
   Planche pédagogique intitulée « S01E07 — Photos d’enfants en ligne :
   protégeons leur vie privée ! ». Octet explique qu’une photo publiée peut
@@ -27,8 +27,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1122
-plancheHeight: 1402
+plancheWidth: 1800
+plancheHeight: 1968
 ---
 
 # S01E07 — Photos d’enfants en ligne : protégeons leur vie privée !
