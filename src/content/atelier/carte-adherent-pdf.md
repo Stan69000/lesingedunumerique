@@ -3,8 +3,8 @@ kind: recette
 etagere: adherents
 title: Une carte d’adhérent en PDF pour chaque ligne du tableau
 description: Vous dessinez la carte une fois dans Google Docs. Le script la remplit pour chaque nouvel adhérent, l’enregistre en PDF dans Drive et note le lien dans le tableau.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 2
 duree: 25 min
 services:
