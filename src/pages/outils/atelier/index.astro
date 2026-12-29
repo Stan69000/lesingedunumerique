@@ -15,6 +15,14 @@ const etageresGarnies = etageres
 const avecRecettes = etageresGarnies.length > 0;
 const bananes = (n: number) => '🍌'.repeat(n);
 const teintes = { adherents: '#2dd4bf', evenements: '#ffd166', communication: '#5bbcff', tresorerie: '#c4b5fd', securite: '#ff8a5c' };
+// La page s'adapte au nombre de recettes : conseils et recherche n'arrivent que quand la liste devient longue.
+const VISIBLES = 9;
+const conseillees = recettes.length > VISIBLES ? recettes.filter((r) => r.data.ordre).slice(0, 3) : [];
+const liste = [...recettes.filter((r) => !conseillees.includes(r)), ...conseillees];
+const avecFiltres = recettes.length > 6;
+const avecRecherche = recettes.length >= 15;
+const debutantes = recettes.filter((r) => r.data.niveau === 1).length;
+const etagereDe = (r: (typeof recettes)[number]) => etageres.find((e) => e.id === r.data.etagere)!;
 const minutes = premiersPas.reduce((somme, f) => somme + (parseInt(f.data.duree ?? '', 10) || 0), 0);
 ---
 <SiteLayout
@@ -51,27 +59,61 @@ const minutes = premiersPas.reduce((somme, f) => somme + (parseInt(f.data.duree 
     <section aria-labelledby="premiers-pas">
       <h2 id="premiers-pas" class="titre">Vos premiers pas</h2>
       <p class="sous-titre">{premiersPas.length} guides à suivre dans l’ordre{minutes > 0 && `, ${minutes} minutes en tout`}.</p>
-      <ol class="pas" role="list">
+      <ol class:list={['pas', { court: avecRecettes }]} role="list">
         {premiersPas.map((fiche, i) => (
           <li>
             <p class="pas-tete"><span class="numero" aria-hidden="true">{i + 1}</span>{fiche.data.duree && <span>{fiche.data.duree}</span>}{statutFiche(fiche) && <span class="draft">{statutFiche(fiche)?.label}</span>}</p>
             <h3><a href={fichePath(fiche)}>{fiche.data.title}</a></h3>
-            <p>{fiche.data.description}</p>
+            {!avecRecettes && <p>{fiche.data.description}</p>}
           </li>
         ))}
       </ol>
     </section>
 
-    {avecRecettes && (
-      <section aria-labelledby="recettes">
-        <h2 id="recettes" class="titre">Les recettes prêtes à copier</h2>
-        <p class="sous-titre"><span aria-hidden="true">🍌</span> débutant · <span aria-hidden="true">🍌🍌</span> intermédiaire · <span aria-hidden="true">🍌🍌🍌</span> avancé</p>
-        <ul class="recettes" role="list">
-          {etageresGarnies.flatMap((e) => e.recettes.map((r) => (
-            <li style={`--teinte: ${teintes[e.id]}`}>
-              <span class="recette-icone" aria-hidden="true">{e.icone}</span>
+    {conseillees.length > 0 && (
+      <section aria-labelledby="conseillees">
+        <h2 id="conseillees" class="titre">Par où commencer</h2>
+        <p class="sous-titre">Des recettes simples, utiles dans presque toutes les associations.</p>
+        <ul class="conseils" role="list">
+          {conseillees.map((r) => (
+            <li style={`--teinte: ${teintes[etagereDe(r).id]}`}>
+              <span class="conseil-icone" aria-hidden="true">{etagereDe(r).icone}</span>
               <div>
-                <p class="etagere">{e.nom}</p>
+                <h3><a href={fichePath(r)}>{r.data.title}</a></h3>
+                <p>{r.data.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {avecRecettes && (
+      <section aria-labelledby="recettes" data-recettes data-visibles={VISIBLES}>
+        <h2 id="recettes" class="titre">{conseillees.length > 0 ? 'Toutes les recettes' : 'Les recettes prêtes à copier'}</h2>
+        <p class="sous-titre"><span aria-hidden="true">🍌</span> débutant · <span aria-hidden="true">🍌🍌</span> intermédiaire · <span aria-hidden="true">🍌🍌🍌</span> avancé</p>
+        {avecFiltres && (
+          <div class="tri" data-tri hidden>
+            {avecRecherche && (
+              <div class="recherche">
+                <label for="recette-recherche">Chercher une recette</label>
+                <input id="recette-recherche" type="search" autocomplete="off" />
+              </div>
+            )}
+            <div class="filtres" role="group" aria-label="Filtrer les recettes">
+              <button type="button" data-etagere="" aria-pressed="true">Toutes <span>{recettes.length}</span></button>
+              {etageresGarnies.map((e) => <button type="button" data-etagere={e.id} aria-pressed="false"><span class="filtre-icone" aria-hidden="true">{e.icone}</span>{e.nom} <span>{e.recettes.length}</span></button>)}
+              {debutantes > 0 && debutantes < recettes.length && <button type="button" class="debuter" data-debuter aria-pressed="false"><span class="filtre-icone" aria-hidden="true">🍌</span>Pour débuter <span>{debutantes}</span></button>}
+            </div>
+            <p class="etat" role="status" data-etat></p>
+          </div>
+        )}
+        <ul class="recettes" role="list">
+          {liste.map((r) => (
+            <li style={`--teinte: ${teintes[etagereDe(r).id]}`} data-etagere={r.data.etagere} data-niveau={r.data.niveau} data-texte={`${r.data.title} ${r.data.description} ${etagereDe(r).nom} ${r.data.services.join(' ')}`}>
+              <span class="recette-icone" aria-hidden="true">{etagereDe(r).icone}</span>
+              <div>
+                <p class="etagere">{etagereDe(r).nom}</p>
                 <h3><a href={fichePath(r)}>{r.data.title}</a></h3>
                 <p class="meta">
                   <span><span aria-hidden="true">{bananes(r.data.niveau)}</span><span class="sr-only">Niveau {niveauLabel(r.data.niveau).toLowerCase()}</span></span>
@@ -80,8 +122,9 @@ const minutes = premiersPas.reduce((somme, f) => somme + (parseInt(f.data.duree 
                 </p>
               </div>
             </li>
-          )))}
+          ))}
         </ul>
+        <button type="button" class="plus" data-plus hidden></button>
       </section>
     )}
 
@@ -107,6 +150,62 @@ const minutes = premiersPas.reduce((somme, f) => somme + (parseInt(f.data.duree 
     <p class="lexique">Un mot vous échappe ? <a href="/lexique/">Le lexique d’Octet</a> l’explique avec des exemples.</p>
   </div>
 </SiteLayout>
+
+<script>
+  const zone = document.querySelector<HTMLElement>('[data-recettes]');
+  if (zone) {
+    const visibles = Number(zone.dataset.visibles);
+    const cartes = [...zone.querySelectorAll<HTMLElement>('.recettes > li')];
+    const tri = zone.querySelector<HTMLElement>('[data-tri]');
+    const plus = zone.querySelector<HTMLButtonElement>('[data-plus]')!;
+    const etat = zone.querySelector<HTMLElement>('[data-etat]');
+    const recherche = zone.querySelector<HTMLInputElement>('#recette-recherche');
+    const parEtagere = [...zone.querySelectorAll<HTMLButtonElement>('button[data-etagere]')];
+    const debuter = zone.querySelector<HTMLButtonElement>('[data-debuter]');
+    const simple = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, ' ').toLowerCase();
+    const textes = new Map(cartes.map((c) => [c, simple(c.dataset.texte ?? '')]));
+    let etagere = '';
+    let tout = false;
+
+    const trouvees = () => {
+      const mots = simple(recherche?.value ?? '').split(/\s+/).filter(Boolean);
+      const facile = debuter?.getAttribute('aria-pressed') === 'true';
+      return cartes.filter((c) => (!etagere || c.dataset.etagere === etagere)
+        && (!facile || c.dataset.niveau === '1')
+        && mots.every((m) => textes.get(c)!.includes(m)));
+    };
+    const afficher = (annoncer = true) => {
+      const ok = trouvees();
+      const montrees = new Set(tout ? ok : ok.slice(0, visibles));
+      cartes.forEach((c) => { c.hidden = !montrees.has(c); });
+      plus.hidden = montrees.size === ok.length;
+      plus.textContent = `Voir les ${ok.length} recettes`;
+      if (etat && annoncer) etat.textContent = ok.length === 0
+        ? 'Aucune recette ne correspond. Essayez un autre mot ou un autre filtre.'
+        : `${ok.length} recette${ok.length > 1 ? 's' : ''}`;
+    };
+    const relancer = () => { tout = false; afficher(); };
+
+    parEtagere.forEach((b) => b.addEventListener('click', () => {
+      etagere = b.dataset.etagere ?? '';
+      parEtagere.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      relancer();
+    }));
+    debuter?.addEventListener('click', () => {
+      debuter.setAttribute('aria-pressed', String(debuter.getAttribute('aria-pressed') !== 'true'));
+      relancer();
+    });
+    recherche?.addEventListener('input', relancer);
+    plus.addEventListener('click', () => {
+      tout = true;
+      const suivante = trouvees()[visibles];
+      afficher();
+      suivante?.querySelector('a')?.focus();
+    });
+    if (tri) tri.hidden = false;
+    afficher(false);
+  }
+</script>
 
 <style>
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4rem; }
@@ -134,13 +233,40 @@ const minutes = premiersPas.reduce((somme, f) => somme + (parseInt(f.data.duree 
   .pas p { margin: 0; color: var(--text-muted); line-height: 1.55; }
   .pas .pas-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: 700; }
   .numero { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #2dd4bf; color: #12203a; font-size: 1.3rem; }
-  .recettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .recettes li { display: grid; grid-template-columns: 84px minmax(0, 1fr); overflow: hidden; }
-  .recette-icone { display: grid; place-items: center; background: var(--teinte); font-size: 2rem; }
-  .recettes li > div { padding: 16px 18px; }
-  .recettes .etagere { margin: 0 0 .25rem; color: var(--brand-green); font-size: .88rem; font-weight: 700; }
-  .recettes h3 { margin: 0 0 .5rem; font-size: 1.08rem; line-height: 1.35; }
-  .meta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0; color: var(--text-muted); font-size: .9rem; }
+  .pas.court li { padding: 16px 18px; }
+  .pas.court .pas-tete { float: left; flex-direction: column; gap: 2px; margin: 0 16px 0 0; font-size: .85rem; }
+  .pas.court .numero { width: 38px; height: 38px; font-size: 1.15rem; }
+  .pas.court h3 { margin: 0; font-size: 1.05rem; }
+  .conseils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .conseils li { position: relative; overflow: hidden; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-card); }
+  .conseil-icone { display: grid; place-items: center; height: 84px; background: var(--teinte); font-size: 2.5rem; }
+  .conseils li > div { padding: 18px 20px 20px; }
+  .conseils h3 { margin: 0 0 .4rem; font-size: 1.15rem; line-height: 1.35; }
+  .conseils p { margin: 0; color: var(--text-muted); line-height: 1.55; }
+  .conseils li:hover { border-color: var(--brand-green); }
+  .conseils li:has(a:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .conseils h3 a { color: var(--text-main); text-decoration: none; }
+  .conseils h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+  .conseils h3 a:focus-visible { outline: none; }
+  .tri:not([hidden]) { display: grid; gap: 14px; margin-bottom: 18px; }
+  .recherche { display: grid; gap: 6px; max-width: 420px; }
+  .recherche label { font-weight: 700; }
+  .recherche input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 18px; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtres button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 999px; background: transparent; color: var(--text-main); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .filtres button:hover { border-color: var(--brand-green); }
+  .filtres button[aria-pressed='true'] { border-color: #0f766e; background: #0f766e; color: #fff; }
+  .filtres button > span:last-child { font-weight: 400; }
+  .filtres button:focus-visible, .recherche input:focus-visible, .plus:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .etat { min-height: 1.5em; margin: 0; color: var(--text-muted); }
+  .recettes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .recettes li { padding: 16px; }
+  .recettes li:not([hidden]) { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
+  .recette-icone { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--teinte); font-size: 1.45rem; }
+  .recettes .etagere { margin: 0 0 .2rem; color: var(--brand-green); font-size: .84rem; font-weight: 700; }
+  .recettes h3 { margin: 0 0 .45rem; font-size: 1.02rem; line-height: 1.35; }
+  .meta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0; color: var(--text-muted); font-size: .88rem; }
+  .plus:not([hidden]) { display: block; min-height: 46px; margin: 20px auto 0; padding: 0 26px; border: 1px solid var(--brand-green); border-radius: 999px; background: transparent; color: var(--text-main); font: inherit; font-weight: 700; cursor: pointer; }
   .draft { padding: .1rem .5rem; border: 1px dashed currentColor; border-radius: 999px; font-size: .78rem; font-weight: 700; }
   .prudence { padding: 28px; border: 1px solid var(--border-color); border-top: 5px solid var(--brand-orange); border-radius: 20px; background: var(--bg-card); }
   .prudence strong { color: var(--text-main); }
@@ -158,8 +284,9 @@ const minutes = premiersPas.reduce((somme, f) => somme + (parseInt(f.data.duree 
   .idee a.idee-bouton:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
   .lexique { margin: -1.5rem 0 0; color: var(--text-muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (max-width: 1100px) and (min-width: 861px) { .recettes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
-    .quoi, .pas, .questions, .recettes { grid-template-columns: minmax(0, 1fr); }
+    .quoi, .pas, .questions, .recettes, .conseils { grid-template-columns: minmax(0, 1fr); }
     .quoi > :global(.apercu) { min-height: 240px; }
     .idee { grid-template-columns: auto minmax(0, 1fr); }
     .idee a.idee-bouton { grid-column: 1 / -1; justify-self: start; }
