@@ -11,7 +11,7 @@ pubDate: '2026-09-07'
 saison: 1
 numero: 6
 horsSerie: false
-planche: /bd/extensions-de-navigateur-choisir-verifier-et-faire-le-menage-1785915489829.webp
+planche: /bd/qr-codes-avant-de-scanner-verifie-1798531091995.webp
 plancheAlt: >-
   Planche pédagogique intitulée « S01E06 — QR codes : avant de scanner, vérifie
   ». Octet, singe cartoon portant un sweat bleu marine marqué OCTET, explique
@@ -29,8 +29,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1086
-plancheHeight: 1448
+plancheWidth: 1800
+plancheHeight: 2048
 ---
 
 # S01E06 — QR codes : avant de scanner, vérifie
