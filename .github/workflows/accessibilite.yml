@@ -39,7 +39,7 @@ jobs:
         run: npm run build
 
       - name: Scan astro-a11y
-        uses: Stan69000/astro-a11y@a3575dce16945119cb0cef07888da8c5932f39e7  # v0.2.3
+        uses: Stan69000/astro-a11y@f526b85051cecb7aaedb28dda0660567adf9d541  # v0.2.4
         with:
           target: dist
           lang: fr
