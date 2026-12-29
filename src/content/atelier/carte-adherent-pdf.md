@@ -12,14 +12,12 @@ declencheur: À la demande, depuis le menu 🐒 Octet du tableau
 compteGratuit: Oui, dans la limite de l’espace Drive
 donnees: contacts
 autorisations:
-  - droit: Afficher, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
+  - droit: Consulter, modifier, créer et supprimer toutes vos feuilles de calcul Google Sheets
     pourquoi: lire les adhérents et noter le lien de chaque carte. Le script ne touche qu’à l’onglet indiqué, mais Google ne permet pas de limiter ce droit au seul tableau quand le script doit aussi ouvrir d’autres fichiers.
-  - droit: Afficher, modifier, créer et supprimer tous vos documents Google Docs
+  - droit: Consulter, modifier, créer et supprimer tous vos documents Google Docs
     pourquoi: remplir la copie du modèle. Le modèle lui-même n’est jamais modifié.
-  - droit: Consulter, modifier, créer et supprimer tous vos fichiers Google Drive
+  - droit: Afficher, modifier, créer et supprimer des fichiers dans Google Drive
     pourquoi: copier le modèle, enregistrer le PDF dans le dossier des cartes et mettre la copie intermédiaire à la corbeille.
-  - droit: Afficher et exécuter du contenu Web tiers dans les invites et les barres latérales des applications Google
-    pourquoi: malgré son intitulé, c’est le droit d’afficher le menu 🐒 Octet, la confirmation et le bilan. Aucun contenu extérieur n’est chargé.
 sources:
   - title: Google — Le service Document d’Apps Script (en anglais)
     url: https://developers.google.com/apps-script/reference/document/document-app
@@ -81,6 +79,7 @@ Enregistrez, revenez au tableau et rechargez la page : le menu **🐒 Octet** ap
 
 ## Si ça ne marche pas
 
+- **« Aucune colonne ne porte ce titre »** : le champ du modèle et l’en-tête du tableau doivent être identiques, accents et majuscules compris. L’apostrophe droite (') ou typographique (’) ne change rien.
 - **« Impossible de lire un identifiant Drive »** : l’adresse collée dans `modele` ou `dossier` est incomplète. Recopiez-la depuis la barre d’adresse.
 - **Un champ reste affiché tel quel** sur la carte : Google Docs a coupé le texte en plusieurs morceaux de mise en forme (une partie en gras, par exemple). Retapez le {{champ}} d’un seul tenant, sans changer la mise en forme au milieu.
 - **Les dates s’affichent mal** : vérifiez que la colonne contient de vraies dates (alignées à droite).

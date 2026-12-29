@@ -12,12 +12,10 @@ declencheur: À la demande, depuis le menu 🐒 Octet du tableau
 compteGratuit: Oui
 donnees: aucune
 autorisations:
-  - droit: Afficher et gérer les feuilles de calcul auxquelles cette application a été associée
+  - droit: Afficher et gérer les feuilles de calcul dans lesquelles cette application a été installée
     pourquoi: lire les événements et noter leur identifiant, dans ce tableau seulement.
-  - droit: Consulter, modifier, partager et supprimer définitivement tous les agendas auxquels vous avez accès
+  - droit: Afficher, modifier, partager et supprimer définitivement tous les agendas auxquels vous pouvez accéder dans Google Agenda
     pourquoi: créer et mettre à jour les événements. C’est le seul droit que Google propose pour le service Agenda d’Apps Script, d’où l’intérêt de l’installer avec le compte de l’association plutôt qu’un compte personnel.
-  - droit: Afficher et exécuter du contenu Web tiers dans les invites et les barres latérales des applications Google
-    pourquoi: malgré son intitulé, c’est le droit d’afficher le menu 🐒 Octet et le bilan des erreurs. Aucun contenu extérieur n’est chargé.
 sources:
   - title: Google — Créer un agenda partagé
     url: https://support.google.com/calendar/answer/37095?hl=fr

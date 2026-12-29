@@ -12,11 +12,11 @@ declencheur: Tout seul, une fois par jour
 compteGratuit: Oui, jusqu’à 100 relances par jour ; les suivantes partent le lendemain
 donnees: contacts
 autorisations:
-  - droit: Afficher et gérer les feuilles de calcul auxquelles cette application a été associée
+  - droit: Afficher et gérer les feuilles de calcul dans lesquelles cette application a été installée
     pourquoi: lire les dates de fin d’adhésion et noter chaque relance, dans ce tableau seulement.
-  - droit: Envoyer des e-mails en votre nom
+  - droit: Envoyer des e-mails depuis votre adresse
     pourquoi: envoyer les relances. Le script ne peut pas lire votre boîte.
-  - droit: Autoriser cette application à s’exécuter lorsque vous n’êtes pas présent
+  - droit: Autoriser l'exécution de cette application en votre absence
     pourquoi: passer chaque jour, même ordinateur éteint.
 sources:
   - title: CNIL — Guide de sensibilisation au RGPD pour les associations (PDF)
@@ -73,7 +73,7 @@ Enregistrez.
 2. Lancez **simulerRelances**. Le journal en bas de l’éditeur liste les personnes qui recevraient une relance aujourd’hui, **sans rien envoyer**. C’est le moment de repérer une date mal saisie ou un ancien adhérent oublié.
 3. Si la liste vous convient, lancez **installer**. Les relances partiront dès le lendemain, à l’heure choisie.
 
-Dans l’icône **Déclencheurs** (le réveil), réglez les **Paramètres de notification d’échec** sur **M’avertir immédiatement** : si une adresse est invalide, Google vous préviendra.
+Dans l’icône **Déclencheurs** (le réveil), réglez les **Paramètres de notification d’échec** sur **Recevoir une notification immédiatement** : si une adresse est invalide, Google vous préviendra.
 
 ## Quand quelqu’un renouvelle
 

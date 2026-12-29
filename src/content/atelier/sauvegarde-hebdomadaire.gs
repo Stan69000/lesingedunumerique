@@ -37,7 +37,8 @@ function sauvegarder() {
   for (const adresse of REGLAGES.fichiers) {
     try {
       const fichier = DriveApp.getFileById(extraireId_(adresse));
-      fichier.makeCopy(fichier.getName(), dossierDuJour);
+      const copie = fichier.makeCopy(fichier.getName(), dossierDuJour);
+      rangerFormulaireCopie_(copie, dossierDuJour);
     } catch (erreur) {
       echecs.push(`${adresse} : ${erreur.message}`);
     }
@@ -76,6 +77,17 @@ function extraireId_(adresse) {
   if (trouve) return trouve[1];
   if (/^[\w-]{10,}$/.test(texte)) return texte;
   throw new Error(`Impossible de lire un identifiant Drive dans « ${texte} ».`);
+}
+
+/**
+ * Copier un tableau qui reçoit les réponses d'un formulaire copie aussi ce
+ * formulaire, que Google dépose hors du dossier de sauvegarde. On le range avec
+ * la copie du tableau : il partira à la corbeille en même temps qu'elle.
+ */
+function rangerFormulaireCopie_(copie, dossierDuJour) {
+  if (copie.getMimeType() !== MimeType.GOOGLE_SHEETS) return;
+  const adresse = SpreadsheetApp.openById(copie.getId()).getFormUrl();
+  if (adresse) DriveApp.getFileById(extraireId_(adresse)).moveTo(dossierDuJour);
 }
 
 /** Met à la corbeille les sauvegardes au-delà de REGLAGES.garder (récupérables 30 jours). */
