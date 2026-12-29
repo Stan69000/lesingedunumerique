@@ -3,11 +3,13 @@ kind: recette
 etagere: communication
 title: Un mail personnalisé à chaque personne du tableau
 description: Le même message, envoyé à chacun séparément avec son prénom, son créneau ou son montant. Personne ne voit les adresses des autres, et le script sait où il s’est arrêté.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 1
 duree: 20 min
-services: [Sheets, Gmail]
+services:
+  - Sheets
+  - Gmail
 declencheur: À la demande, depuis le menu 🐒 Octet du tableau
 compteGratuit: Oui, 100 destinataires par jour ; le script reprend le lendemain
 donnees: contacts
@@ -21,6 +23,9 @@ sources:
     url: https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf
   - title: Google — Quotas des services Apps Script (en anglais)
     url: https://developers.google.com/apps-script/guides/services/quotas
+verifieLe: '2026-12-29'
+empreinteTexte: c97922bac96ea3f2
+empreinteScript: 388a06a9b64bd49d
 ---
 
 ## Avant / après
