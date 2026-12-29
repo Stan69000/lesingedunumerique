@@ -3,8 +3,8 @@ kind: recette
 etagere: communication
 title: Un mail personnalisé à chaque personne du tableau
 description: Le même message, envoyé à chacun séparément avec son prénom, son créneau ou son montant. Personne ne voit les adresses des autres, et le script sait où il s’est arrêté.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 1
 duree: 20 min
 services:
