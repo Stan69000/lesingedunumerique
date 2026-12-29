@@ -3,8 +3,8 @@ kind: recette
 etagere: evenements
 title: Les événements du tableau dans l’agenda partagé
 description: Vous tenez la liste des événements dans un tableau ? Un clic les envoie dans un agenda Google que bénévoles et adhérents peuvent suivre sur leur téléphone.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 1
 duree: 15 min
 services:
