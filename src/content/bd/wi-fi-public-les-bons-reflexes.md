@@ -12,7 +12,7 @@ pubDate: '2026-09-28'
 saison: 1
 numero: 9
 horsSerie: false
-planche: /bd/wi-fi-public-les-bons-reflexes-1785915744166.webp
+planche: /bd/wi-fi-public-les-bons-reflexes-1798531104241.webp
 plancheAlt: >-
   Planche pédagogique intitulée « S01E09 — Wi‑Fi public : les bons réflexes ».
   Octet utilise un ordinateur et un téléphone dans un lieu public. La première
@@ -28,8 +28,8 @@ plancheAlt: >-
 tags: []
 author: Stan Bouchet
 draft: false
-plancheWidth: 1086
-plancheHeight: 1448
+plancheWidth: 1800
+plancheHeight: 2208
 ---
 
 # S01E09 — Wi‑Fi public : les bons réflexes
