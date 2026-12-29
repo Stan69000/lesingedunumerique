@@ -3,11 +3,14 @@ kind: recette
 etagere: adherents
 title: Une carte d’adhérent en PDF pour chaque ligne du tableau
 description: Vous dessinez la carte une fois dans Google Docs. Le script la remplit pour chaque nouvel adhérent, l’enregistre en PDF dans Drive et note le lien dans le tableau.
-pubDate: 2026-11-11
+pubDate: '2026-11-11'
 draft: true
 niveau: 2
 duree: 25 min
-services: [Sheets, Docs, Drive]
+services:
+  - Sheets
+  - Docs
+  - Drive
 declencheur: À la demande, depuis le menu 🐒 Octet du tableau
 compteGratuit: Oui, dans la limite de l’espace Drive
 donnees: contacts
@@ -25,6 +28,9 @@ sources:
     url: https://developers.google.com/apps-script/reference/drive/drive-app
   - title: CNIL — Guide de sensibilisation au RGPD pour les associations (PDF)
     url: https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf
+verifieLe: '2026-12-29'
+empreinteTexte: ab5efddee8ffcf80
+empreinteScript: b6a7d6411fb065f7
 ---
 
 ## Avant / après
