@@ -3,8 +3,8 @@ kind: recette
 etagere: securite
 title: Une sauvegarde automatique de vos tableaux chaque semaine
 description: Chaque dimanche, une copie datée du fichier des adhérents, de la trésorerie ou des inscriptions. Une fausse manipulation ou une suppression se rattrape en deux clics.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 1
 duree: 15 min
 services:
