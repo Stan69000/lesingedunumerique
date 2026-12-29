@@ -3,8 +3,8 @@ kind: recette
 etagere: evenements
 title: Des créneaux bénévoles qui se ferment quand ils sont pleins
 description: Les bénévoles s’inscrivent par formulaire. Dès qu’un créneau est complet, il disparaît des choix, et le formulaire se ferme quand tout est pris. Fini les douze personnes au stand buvette et personne au rangement.
-pubDate: '2026-11-11'
-draft: true
+pubDate: '2026-12-29'
+draft: false
 niveau: 2
 duree: 25 min
 services:
