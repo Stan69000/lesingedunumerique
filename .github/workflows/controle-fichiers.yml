@@ -1,0 +1,40 @@
+name: Contrôle des fichiers en ligne
+
+# Compare chaque jour le site en ligne au dernier déploiement réussi. Lecture
+# seule. Un écart fait échouer le contrôle, et GitHub prévient par mail.
+on:
+  schedule:
+    - cron: '42 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: controle-fichiers
+  cancel-in-progress: false
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Comparer le site en ligne au dernier déploiement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOIEMENT: deploy-o2switch.yml
+          ARTEFACT: last-known-good-dist
+          REGLAGES: .github/controle-fichiers.json
+          FTPS_NOM: iguane.o2switch.net
+          FTP_SERVER: ${{ secrets.O2SWITCH_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.O2SWITCH_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.O2SWITCH_FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.O2SWITCH_REMOTE_DIR }}
+        run: python3 scripts/controle-fichiers.py
