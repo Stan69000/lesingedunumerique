@@ -1,0 +1,11 @@
+{
+  "autorises": [
+    ".ftp-deploy-sync-state.json",
+    ".ftpquota",
+    "error_log",
+    "*/error_log",
+    ".well-known/acme-challenge/*",
+    ".well-known/pki-validation/*",
+    "contact-config.local.php"
+  ]
+}
