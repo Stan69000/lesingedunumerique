@@ -33,6 +33,8 @@ TAILLE_MAX = 200 * 1024 * 1024
 FICHIERS_MAX = 20000
 # Seule, une connexion ne lit qu'un fichier toutes les 1,5 s environ.
 CONNEXIONS = 4
+REPRISES = 3
+PAUSE_S = 10
 
 
 class Illisible(Exception):
@@ -117,9 +119,22 @@ def repartir(connexions, action, elements):
     """Applique action(ftp, racine, element) en partageant entre les connexions."""
     elements = list(elements)
 
+    def tenter(i, element):
+        for reprise in range(REPRISES + 1):
+            try:
+                if reprise:
+                    time.sleep(PAUSE_S * reprise)
+                    connexions[i][0].close()
+                    connexions[i] = connecter()
+                return action(*connexions[i], element)
+            # O2Switch laisse parfois un transfert sans réponse : une coupure
+            # isolée ne doit pas déclencher une fausse alerte.
+            except (OSError, EOFError, ftplib.error_temp) as e:
+                if isinstance(e, ssl.SSLCertVerificationError) or reprise == REPRISES:
+                    raise
+
     def lot(i):
-        ftp, racine = connexions[i]
-        return [action(ftp, racine, e) for e in elements[i::len(connexions)]]
+        return [tenter(i, e) for e in elements[i::len(connexions)]]
 
     with ThreadPoolExecutor(len(connexions)) as groupe:
         return [r for l in groupe.map(lot, range(len(connexions))) for r in l]
