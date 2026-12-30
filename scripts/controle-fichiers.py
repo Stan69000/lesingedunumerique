@@ -24,12 +24,15 @@ import sys
 import tempfile
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
 
 ESSAIS = 3
 ATTENTE_S = int(os.environ.get("ATTENTE_S", "300"))
 TAILLE_MAX = 200 * 1024 * 1024
 FICHIERS_MAX = 20000
+# Seule, une connexion ne lit qu'un fichier toutes les 1,5 s environ.
+CONNEXIONS = 4
 
 
 class Illisible(Exception):
@@ -110,22 +113,37 @@ def connecter():
     return ftp, ftp.pwd()
 
 
-def lister(ftp, racine):
+def repartir(connexions, action, elements):
+    """Applique action(ftp, racine, element) en partageant entre les connexions."""
+    elements = list(elements)
+
+    def lot(i):
+        ftp, racine = connexions[i]
+        return [action(ftp, racine, e) for e in elements[i::len(connexions)]]
+
+    with ThreadPoolExecutor(len(connexions)) as groupe:
+        return [r for l in groupe.map(lot, range(len(connexions))) for r in l]
+
+
+def lister(connexions):
     """Renvoie {chemin: type} ; un dossier vide n'est pas une anomalie."""
-    trouves, a_voir = {}, [""]
-    while a_voir:
-        dossier = a_voir.pop()
-        for nom, faits in ftp.mlsd(posixpath.join(racine, dossier), ["type"]):
-            genre = faits.get("type", "").lower()
-            if genre in ("cdir", "pdir") or nom in (".", ".."):
-                continue
-            chemin = posixpath.join(dossier, nom)
-            if genre == "dir":
-                a_voir.append(chemin)
-            else:
-                trouves[chemin] = genre
-            if len(trouves) > FICHIERS_MAX:
-                raise Illisible(f"plus de {FICHIERS_MAX} fichiers en ligne")
+    def contenu(ftp, racine, dossier):
+        return [(posixpath.join(dossier, nom), faits.get("type", "").lower())
+                for nom, faits in ftp.mlsd(posixpath.join(racine, dossier), ["type"])
+                if nom not in (".", "..")]
+
+    trouves, niveau = {}, [""]
+    while niveau:
+        suivant = []
+        for entrees in repartir(connexions, contenu, niveau):
+            for chemin, genre in entrees:
+                if genre == "dir":
+                    suivant.append(chemin)
+                elif genre not in ("cdir", "pdir"):
+                    trouves[chemin] = genre
+        if len(trouves) + len(suivant) > FICHIERS_MAX:
+            raise Illisible(f"plus de {FICHIERS_MAX} fichiers en ligne")
+        niveau = suivant
     return trouves
 
 
@@ -170,10 +188,11 @@ def lire_reference(dossier):
     return attendus
 
 
-def comparer(ftp, racine, attendus, autorises):
-    en_ligne = lister(ftp, racine)
+def comparer(connexions, attendus, autorises):
+    en_ligne = lister(connexions)
     manquants = sorted(set(attendus) - set(en_ligne))
     if ".htaccess" in manquants:
+        ftp, racine = connexions[0]
         try:
             empreinte_distante(ftp, posixpath.join(racine, ".htaccess"))
         except ftplib.error_perm:
@@ -184,14 +203,14 @@ def comparer(ftp, racine, attendus, autorises):
         c for c in en_ligne
         if c not in attendus and not any(fnmatchcase(c, m) for m in autorises)
     )
-    modifies = []
-    for chemin in sorted(set(attendus) & set(en_ligne)):
-        if en_ligne[chemin] != "file":
-            modifies.append(chemin)
-            continue
-        if empreinte_distante(ftp, posixpath.join(racine, chemin)) != attendus[chemin]:
-            modifies.append(chemin)
-    return {"modifies": modifies, "manquants": manquants, "inattendus": inattendus}
+
+    def differe(ftp, racine, c):
+        return c, en_ligne[c] != "file" or empreinte_distante(
+            ftp, posixpath.join(racine, c)) != attendus[c]
+
+    lus = repartir(connexions, differe, sorted(set(attendus) & set(en_ligne)))
+    return {"modifies": sorted(c for c, ecart in lus if ecart),
+            "manquants": manquants, "inattendus": inattendus}
 
 
 def masquer(chemin, attendus):
@@ -258,11 +277,14 @@ def controler():
             attendus = lire_reference(dossier)
         finally:
             shutil.rmtree(dossier, ignore_errors=True)
-        ftp, racine = connecter()
+        connexions = []
         try:
-            ecarts = comparer(ftp, racine, attendus, autorises)
+            for _ in range(CONNEXIONS):
+                connexions.append(connecter())
+            ecarts = comparer(connexions, attendus, autorises)
         finally:
-            ftp.close()
+            for ftp, _ in connexions:
+                ftp.close()
         # Un déploiement parti pendant la lecture fausse la comparaison.
         if etat() != (False, run):
             print("Un déploiement a démarré pendant le contrôle, nouvel essai.")
