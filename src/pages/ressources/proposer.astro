@@ -12,6 +12,9 @@ const turnstileSiteKey = (
 const hasTurnstileSiteKey = turnstileSiteKey !== '';
 // « Je ne sais pas » : accepté par contact.php, laissé vide pour la relecture.
 const acces = [...taxonomies.access, 'Je ne sais pas'];
+// Valeurs contrôlées par exploratoire-proposition.php : à changer des deux côtés.
+const relations = ['Je l’ai découverte ou utilisée', 'J’en suis l’auteur ou l’éditeur', 'Je travaille pour son éditeur ou je suis rémunéré pour la proposer'];
+const commercial = ['Non', 'Oui', 'Je ne sais pas'];
 ---
 
 <SiteLayout
@@ -41,6 +44,7 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
     >
       <input type="hidden" name="form_kind" value="exploratoire" />
       <input type="hidden" name="form_started_at" value="" />
+      <input type="hidden" name="form_referrer" value="" />
       <input type="hidden" name="csrf_token" value="" />
       <p id="proposer-obligatoire" class="explo-hint"><span class="explo-required" aria-hidden="true">*</span> Champ obligatoire.</p>
 
@@ -117,10 +121,37 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
       </fieldset>
 
       <fieldset>
+        <legend>Transparence</legend>
+        <label class="explo-field">
+          <span>Votre lien avec cette ressource <strong aria-hidden="true">*</strong></span>
+          <select name="resource_relation" required>
+            <option value="">Choisir…</option>
+            {relations.map((r) => <option value={r}>{r}</option>)}
+          </select>
+        </label>
+        <label class="explo-field">
+          <span>L’auteur ou l’éditeur vend-il un produit ou un service en rapport&nbsp;? <strong aria-hidden="true">*</strong></span>
+          <select name="resource_commercial" required aria-describedby="aide-commercial">
+            <option value="">Choisir…</option>
+            {commercial.map((c) => <option value={c}>{c}</option>)}
+          </select>
+          <span id="aide-commercial" class="explo-hint">
+            Répondre « Oui » n’écarte pas la ressource : nous avons besoin de le savoir pour l’évaluer. Les liens externes de l’Exploratoire
+            sont en «&nbsp;nofollow&nbsp;» : ils ne visent pas à améliorer le référencement des sites cités.
+          </span>
+        </label>
+        <label class="explo-field">
+          <span>Comment nous avez-vous connus&nbsp;?</span>
+          <input type="text" name="discovery" maxlength="120" autocomplete="off" />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Vos coordonnées</legend>
         <p class="explo-hint">
           Elles servent uniquement à vous répondre ou à vous poser une question. Elles restent dans l’espace privé de l’association, ne sont jamais
-          publiées et sont effacées au plus tard un an après notre décision.
+          publiées et sont effacées au plus tard un an après notre décision. Pour repérer les envois automatisés, nous recevons aussi le temps
+          passé sur ce formulaire et l’adresse de la page qui vous y a conduit.
         </p>
         <div class="explo-pair">
           <label class="explo-field">
@@ -177,7 +208,7 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
 
   const MESSAGES: Record<string, { texte: string; ok?: boolean }> = {
     sent: { texte: 'Merci ! Votre proposition est bien arrivée. Une personne de l’association va la relire ; nous vous écrirons si nous avons une question.', ok: true },
-    missing: { texte: 'Il manque une information obligatoire : titre, lien, auteur ou organisme, description, intérêt pédagogique, public, thématique, format, accès, lecture de la charte ou vos coordonnées.' },
+    missing: { texte: 'Il manque une information obligatoire : titre, lien, auteur ou organisme, description, intérêt pédagogique, public, thématique, format, accès, lien avec la ressource, activité commerciale, lecture de la charte ou vos coordonnées.' },
     url: { texte: 'Le lien doit être une adresse publique complète, commençant par https://.' },
     invalid: { texte: 'Certaines informations sont trop longues ou n’ont pas pu être vérifiées. Rechargez la page et réessayez.' },
     captcha: { texte: 'La vérification anti-robot n’a pas abouti. Réessayez dans un instant.' },
@@ -197,6 +228,13 @@ const acces = [...taxonomies.access, 'Je ne sais pas'];
   if (form) {
     const started = form.querySelector<HTMLInputElement>('input[name="form_started_at"]');
     if (started) started.value = String(Date.now());
+
+    // Domaine et chemin seulement : les paramètres d'une adresse peuvent contenir des données personnelles.
+    const referrer = form.querySelector<HTMLInputElement>('input[name="form_referrer"]');
+    if (referrer && document.referrer) {
+      const { origin, pathname } = new URL(document.referrer);
+      referrer.value = origin + pathname;
+    }
 
     // Même jeton CSRF (double cookie) que la page Contact : contact.php compare les deux.
     const csrf = form.querySelector<HTMLInputElement>('input[name="csrf_token"]');

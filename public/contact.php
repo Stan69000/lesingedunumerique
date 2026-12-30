@@ -327,7 +327,7 @@ $message = trim((string) ($_POST['message'] ?? ''));
 $proposal = null;
 
 if ($isExploratoire) {
-    $proposal = exploratoire_proposal_from_post($_POST);
+    $proposal = exploratoire_proposal_from_post($_POST, $elapsed);
     if (!$proposal['ok']) {
         redirect_with_status($proposal['status']);
     }

@@ -25,3 +25,15 @@ test('le catalogue du dépôt ne contient que des champs publics', () => {
     assert.match(r.url, /^https:\/\//);
   }
 });
+
+test('les listes « Transparence » sont identiques dans le formulaire et dans le contrôle PHP', () => {
+  const lire = (chemin) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
+  const page = lire('../src/pages/ressources/proposer.astro');
+  const php = lire('../public/exploratoire-proposition.php');
+  for (const [js, constante] of [['relations', 'EXPLORATOIRE_RELATIONS'], ['commercial', 'EXPLORATOIRE_COMMERCIAL']]) {
+    const listeJs = page.match(new RegExp(`const ${js} = (\\[.*\\]);`))?.[1];
+    const listePhp = php.match(new RegExp(`const ${constante} = (\\[.*\\]);`))?.[1];
+    assert.ok(listeJs && listePhp, constante);
+    assert.equal(listeJs, listePhp);
+  }
+});

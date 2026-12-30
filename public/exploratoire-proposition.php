@@ -25,6 +25,11 @@ const EXPLORATOIRE_THEMES = [
 const EXPLORATOIRE_FORMATS = ['Test interactif', 'Jeu', 'Guide', 'Fiche pratique', 'Vidéo', 'Podcast', 'Cours ou parcours', 'Outil', 'Article', 'Autre'];
 const EXPLORATOIRE_AUDIENCES = ['Grand public', 'Seniors', 'Jeunes', 'Parents', 'Enseignants et formateurs', 'Aidants et médiateurs numériques', 'Associations'];
 const EXPLORATOIRE_ACCESS = ['Gratuit', 'Gratuit avec inscription', 'Gratuit avec contenus payants', 'Payant', 'Je ne sais pas'];
+/** Listes identiques à celles de proposer.astro (vérifié par tests/exploratoire.test.mjs). */
+const EXPLORATOIRE_RELATIONS = ['Je l’ai découverte ou utilisée', 'J’en suis l’auteur ou l’éditeur', 'Je travaille pour son éditeur ou je suis rémunéré pour la proposer'];
+const EXPLORATOIRE_COMMERCIAL = ['Non', 'Oui', 'Je ne sais pas'];
+/** En dessous, un formulaire aussi long a sans doute été collé ou rempli par un programme : simple repère, jamais un refus. */
+const EXPLORATOIRE_FAST_SECONDS = 60;
 
 /** Texte nettoyé, ou null s'il n'est pas une chaîne ou dépasse la borne. */
 function exploratoire_text(array $post, string $key, int $max): ?string
@@ -60,10 +65,32 @@ function exploratoire_valid_url(string $url): bool
     return true;
 }
 
+/** Durée lisible entre l'ouverture de la page et l'envoi, déclarée par le navigateur. */
+function exploratoire_duration_label(int $elapsedMs): string
+{
+    $seconds = intdiv(max(0, $elapsedMs), 1000);
+    if ($seconds < EXPLORATOIRE_FAST_SECONDS) {
+        return $seconds . ' s (très rapide)';
+    }
+    $minutes = intdiv($seconds, 60);
+    return $minutes < 60 ? $minutes . ' min ' . ($seconds % 60) . ' s' : intdiv($minutes, 60) . ' h ' . ($minutes % 60) . ' min';
+}
+
+/** Page précédente réduite au domaine et au chemin : ni paramètres ni ancre. */
+function exploratoire_referrer_label(mixed $referrer): string
+{
+    $parts = is_string($referrer) ? parse_url(trim($referrer)) : false;
+    if (!is_array($parts) || !in_array($parts['scheme'] ?? '', ['http', 'https'], true) || ($parts['host'] ?? '') === '') {
+        return 'inconnue ou accès direct';
+    }
+    $label = preg_replace('/[\x00-\x1F\x7F]/', '', $parts['host'] . ($parts['path'] ?? ''));
+    return mb_substr((string) $label, 0, 120);
+}
+
 /**
  * @return array{ok: true, resource: array<string, mixed>, message: string}|array{ok: false, status: string}
  */
-function exploratoire_proposal_from_post(array $post): array
+function exploratoire_proposal_from_post(array $post, int $elapsedMs): array
 {
     $title = exploratoire_text($post, 'resource_title', 160);
     $url = exploratoire_text($post, 'resource_url', 1000);
@@ -75,12 +102,15 @@ function exploratoire_proposal_from_post(array $post): array
     $theme = exploratoire_text($post, 'resource_theme', 80);
     $format = exploratoire_text($post, 'resource_format', 60);
     $access = exploratoire_text($post, 'resource_access', 60);
+    $relation = exploratoire_text($post, 'resource_relation', 80);
+    $commercial = exploratoire_text($post, 'resource_commercial', 20);
+    $discovery = exploratoire_text($post, 'discovery', 120);
 
-    $fields = [$title, $url, $author, $organization, $description, $interest, $license, $theme, $format, $access];
+    $fields = [$title, $url, $author, $organization, $description, $interest, $license, $theme, $format, $access, $relation, $commercial, $discovery];
     if (in_array(null, $fields, true)) {
         return ['ok' => false, 'status' => 'invalid'];
     }
-    if (in_array('', [$title, $url, $description, $interest, $theme, $format, $access], true) || ($author === '' && $organization === '')) {
+    if (in_array('', [$title, $url, $description, $interest, $theme, $format, $access, $relation, $commercial], true) || ($author === '' && $organization === '')) {
         return ['ok' => false, 'status' => 'missing'];
     }
     if (($post['charte'] ?? '') !== 'on') {
@@ -90,6 +120,9 @@ function exploratoire_proposal_from_post(array $post): array
         return ['ok' => false, 'status' => 'url'];
     }
     if (!in_array($theme, EXPLORATOIRE_THEMES, true) || !in_array($format, EXPLORATOIRE_FORMATS, true) || !in_array($access, EXPLORATOIRE_ACCESS, true)) {
+        return ['ok' => false, 'status' => 'invalid'];
+    }
+    if (!in_array($relation, EXPLORATOIRE_RELATIONS, true) || !in_array($commercial, EXPLORATOIRE_COMMERCIAL, true)) {
         return ['ok' => false, 'status' => 'invalid'];
     }
 
@@ -128,6 +161,13 @@ function exploratoire_proposal_from_post(array $post): array
         'Public : ' . implode(', ', $audience),
         'Accès : ' . $access,
         'Licence : ' . ($license !== '' ? $license : 'non précisée'),
+        '',
+        'Repères pour le tri',
+        'Lien avec la ressource : ' . $relation,
+        'Produit ou service payant associé : ' . $commercial,
+        'Nous a connus par : ' . ($discovery !== '' ? $discovery : 'non précisé'),
+        'Temps passé sur le formulaire : ' . exploratoire_duration_label($elapsedMs),
+        'Page précédente : ' . exploratoire_referrer_label($post['form_referrer'] ?? ''),
         '',
         'Description :',
         $description,
