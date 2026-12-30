@@ -1,56 +1,25 @@
-const INOREADER_STREAMS_BASE = 'https://www.inoreader.com/reader/api/0/stream/contents';
-const INOREADER_OAUTH_TOKEN_URL_DEFAULT = 'https://www.inoreader.com/oauth2/token';
-import { getEnv, getEnvNumber } from './env.js';
-
 export const VEILLE_BLOCKS = [
   {
     key: 'arnaques',
     title: 'Dernières arnaques',
-    forcedStream:
-      'https://www.inoreader.com/feed/https%3A%2F%2Fwww.google.fr%2Falerts%2Ffeeds%2F01273499914718871183%2F5082566693348274241',
-    forceOnlyStream: true,
-    labelEnv: 'INOREADER_LABEL_SCAMS',
-    streamEnv: 'INOREADER_STREAM_SCAMS',
-    extraStreamsEnv: 'INOREADER_EXTRA_STREAMS_SCAMS',
-    defaultExtraStreams: [],
-    suggestedLabel: 'site-asso-arnaques',
+    flux: 'https://www.google.fr/alerts/feeds/01273499914718871183/5082566693348274241',
   },
   {
     key: 'failles',
     title: 'Dernières fuites de données',
-    labelEnv: 'INOREADER_LABEL_VULNERABILITIES',
-    streamEnv: 'INOREADER_STREAM_VULNERABILITIES',
-    extraStreamsEnv: 'INOREADER_EXTRA_STREAMS_VULNERABILITIES',
-    defaultExtraStreams: ['https://www.inoreader.com/feed/https%3A%2F%2Fbonjourlafuite.eu.org%2Ffeed.xml'],
-    suggestedLabel: 'site-asso-failles',
+    flux: 'https://bonjourlafuite.eu.org/feed.xml',
   },
   {
     key: 'cyber',
     title: 'Actu',
-    labelEnv: 'INOREADER_LABEL_CYBER',
-    streamEnv: 'INOREADER_STREAM_CYBER',
-    extraStreamsEnv: 'INOREADER_EXTRA_STREAMS_CYBER',
-    defaultExtraStreams: [
-      'https://news.google.com/rss/search?q=(cybers%C3%A9curit%C3%A9%20OR%20ran%C3%A7ongiciel%20OR%20vuln%C3%A9rabilit%C3%A9)%20(site:cert.ssi.gouv.fr%20OR%20site:anssi.gouv.fr%20OR%20site:numerama.com%20OR%20site:lemonde.fr)&hl=fr&gl=FR&ceid=FR:fr',
-    ],
-    suggestedLabel: 'site-asso-cyber',
+    flux: 'https://news.google.com/rss/search?q=(cybers%C3%A9curit%C3%A9%20OR%20ran%C3%A7ongiciel%20OR%20vuln%C3%A9rabilit%C3%A9)%20(site:cert.ssi.gouv.fr%20OR%20site:anssi.gouv.fr%20OR%20site:numerama.com%20OR%20site:lemonde.fr)&hl=fr&gl=FR&ceid=FR:fr',
   },
   {
     key: 'associations',
     title: 'Actu associations',
-    labelEnv: 'INOREADER_LABEL_ASSOCIATIONS',
-    streamEnv: 'INOREADER_STREAM_ASSOCIATIONS',
-    extraStreamsEnv: 'INOREADER_EXTRA_STREAMS_ASSOCIATIONS',
-    defaultExtraStreams: [
-      'https://news.google.com/rss/search?q=(association%20num%C3%A9rique%20OR%20cybers%C3%A9curit%C3%A9%20associations)%20(site:associations.gouv.fr%20OR%20site:service-public.fr%20OR%20site:banque-france.fr)&hl=fr&gl=FR&ceid=FR:fr',
-    ],
-    suggestedLabel: 'site-asso-associations',
+    flux: 'https://news.google.com/rss/search?q=(association%20num%C3%A9rique%20OR%20cybers%C3%A9curit%C3%A9%20associations)%20(site:associations.gouv.fr%20OR%20site:service-public.fr%20OR%20site:banque-france.fr)&hl=fr&gl=FR&ceid=FR:fr',
   },
 ];
-
-const ENRICHED_LABEL_ENV = 'INOREADER_LABEL_ENRICHED';
-const ENRICHED_STREAM_ENV = 'INOREADER_STREAM_ENRICHED';
-const ENRICHED_LABEL_SUGGESTED = 'site-asso-enrichi';
 
 function decodeHtmlEntities(input = '') {
   return input
@@ -365,17 +334,6 @@ function decodeXmlEntities(input = '') {
     .replaceAll('&amp;', '&');
 }
 
-function extractExternalFeedUrlFromInoreaderFeed(stream = '') {
-  if (!stream.startsWith('https://www.inoreader.com/feed/')) return '';
-  const encoded = stream.split('/feed/')[1] || '';
-  if (!encoded) return '';
-  try {
-    return decodeURIComponent(encoded);
-  } catch {
-    return '';
-  }
-}
-
 function extractXmlTagValue(block, tagName) {
   const regex = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'i');
   const match = block.match(regex);
@@ -480,147 +438,6 @@ function parseExternalRss(xml) {
   return items;
 }
 
-function resolveStreamUrl({ label, stream }) {
-  if (stream) {
-    if (stream.startsWith('https://www.inoreader.com/feed/')) {
-      const feedPart = stream.split('/feed/')[1];
-      if (feedPart) {
-        return `${INOREADER_STREAMS_BASE}/feed/${feedPart}`;
-      }
-    }
-
-    if (stream.startsWith('http://') || stream.startsWith('https://')) {
-      return `${INOREADER_STREAMS_BASE}/feed/${encodeURIComponent(stream)}`;
-    }
-    return `${INOREADER_STREAMS_BASE}/${stream.replace(/^\//, '')}`;
-  }
-
-  return `${INOREADER_STREAMS_BASE}/user/-/label/${encodeURIComponent(label)}`;
-}
-
-function parseExtraStreams(value) {
-  if (!value) return [];
-  return String(value)
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
-
-async function fetchInoreaderStream(target, authorizationHeader, { pageSize, maxPages }) {
-  const externalFromInoreader = extractExternalFeedUrlFromInoreaderFeed(target.stream || '');
-  if (externalFromInoreader) {
-    const response = await fetch(externalFromInoreader);
-    if (!response.ok) {
-      const errorBody = await response.text();
-      throw new Error(
-        `External RSS ${externalFromInoreader} failed (${response.status}): ${errorBody.slice(0, 200)}`,
-      );
-    }
-    const xml = await response.text();
-    return parseExternalRss(xml);
-  }
-
-  if (target.stream && /^https?:\/\//i.test(target.stream) && !target.stream.includes('inoreader.com/feed/')) {
-    const response = await fetch(target.stream);
-    if (!response.ok) {
-      const errorBody = await response.text();
-      throw new Error(
-        `External RSS ${target.stream} failed (${response.status}): ${errorBody.slice(0, 200)}`,
-      );
-    }
-    const xml = await response.text();
-    return parseExternalRss(xml);
-  }
-
-  const allItems = [];
-  let continuation = null;
-  let page = 0;
-  const baseUrl = resolveStreamUrl(target);
-
-  while (page < maxPages) {
-    const url = new URL(baseUrl);
-    url.searchParams.set('n', String(pageSize));
-
-    if (continuation) {
-      url.searchParams.set('c', continuation);
-    }
-
-    const response = await fetch(url, {
-      headers: {
-        Authorization: authorizationHeader,
-      },
-    });
-
-    if (!response.ok) {
-      const errorBody = await response.text();
-      throw new Error(
-        `Inoreader ${target.label || target.stream || 'stream'} failed (${response.status}): ${errorBody.slice(0, 200)}`,
-      );
-    }
-
-    const payload = await response.json();
-    const items = Array.isArray(payload?.items) ? payload.items : [];
-    allItems.push(...items);
-
-    continuation = payload?.continuation || null;
-    page += 1;
-
-    if (!continuation || items.length === 0) {
-      break;
-    }
-  }
-
-  return allItems;
-}
-
-async function fetchBlockItems(block, authorizationHeader, { pageSize, maxPages }) {
-  if (block.forceOnlyStream && block.stream) {
-    const items = await fetchInoreaderStream(
-      { label: block.label, stream: block.stream },
-      authorizationHeader,
-      { pageSize, maxPages },
-    );
-    return { items, errors: [], configured: true };
-  }
-
-  const targets = [];
-  if (block.stream) {
-    targets.push({ label: block.label, stream: block.stream });
-  } else if (block.label) {
-    targets.push({ label: block.label, stream: '' });
-  }
-
-  const configuredExtraStreams = parseExtraStreams(getEnv(block.extraStreamsEnv) || '');
-  const defaultExtraStreams = Array.isArray(block.defaultExtraStreams) ? block.defaultExtraStreams : [];
-  const extraStreams = [...new Set([...defaultExtraStreams, ...configuredExtraStreams])];
-
-  for (const stream of extraStreams) {
-    targets.push({ label: block.label, stream });
-  }
-
-  const results = await Promise.allSettled(
-    targets.map((target) => fetchInoreaderStream(target, authorizationHeader, { pageSize, maxPages })),
-  );
-
-  const items = [];
-  const errors = [];
-  if (targets.length === 0) {
-    return { items, errors, configured: false };
-  }
-
-  for (let index = 0; index < results.length; index += 1) {
-    const result = results[index];
-    const target = targets[index];
-    if (result.status === 'fulfilled') {
-      items.push(...result.value);
-    } else {
-      errors.push(`${target.stream || target.label}: ${result.reason?.message || 'unknown error'}`);
-    }
-  }
-
-  return { items, errors, configured: true };
-}
-
 function dedupeArticles(articles) {
   const byId = new Map();
   const byUrl = new Map();
@@ -651,136 +468,36 @@ function dedupeArticles(articles) {
   );
 }
 
-async function resolveInoreaderAuthorizationHeader() {
-  const legacyToken = getEnv('INOREADER_TOKEN');
-  if (legacyToken) {
-    return `GoogleLogin auth=${legacyToken}`;
-  }
-
-  const directAccessToken = getEnv('INOREADER_ACCESS_TOKEN');
-  if (directAccessToken) {
-    return `Bearer ${directAccessToken}`;
-  }
-
-  const clientId = getEnv('INOREADER_CLIENT_ID');
-  const clientSecret = getEnv('INOREADER_CLIENT_SECRET');
-  const refreshToken = getEnv('INOREADER_REFRESH_TOKEN');
-
-  if (!clientId || !clientSecret || !refreshToken) {
-    throw new Error(
-      'Missing Inoreader auth: set INOREADER_TOKEN (legacy) or INOREADER_CLIENT_ID + INOREADER_CLIENT_SECRET + INOREADER_REFRESH_TOKEN',
-    );
-  }
-
-  const tokenUrl = getEnv('INOREADER_OAUTH_TOKEN_URL') || INOREADER_OAUTH_TOKEN_URL_DEFAULT;
-  const response = await fetch(tokenUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: new URLSearchParams({
-      grant_type: 'refresh_token',
-      refresh_token: refreshToken,
-      client_id: clientId,
-      client_secret: clientSecret,
-    }),
-  });
-
-  if (!response.ok) {
-    const errorBody = await response.text();
-    throw new Error(`Inoreader OAuth token refresh failed (${response.status}): ${errorBody.slice(0, 220)}`);
-  }
-
-  const payload = await response.json();
-  const accessToken = payload?.access_token;
-  if (!accessToken) {
-    throw new Error('Inoreader OAuth token response missing access_token');
-  }
-
-  return `Bearer ${accessToken}`;
+async function lireFlux(url) {
+  const reponse = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+  return parseExternalRss(await reponse.text());
 }
 
-export async function fetchInoreaderData() {
-  const authorizationHeader = await resolveInoreaderAuthorizationHeader();
-
-  const pageSize = getEnvNumber('INOREADER_PAGE_SIZE', 100);
-  const maxPages = getEnvNumber('INOREADER_MAX_PAGES', 10);
-
-  const blockLabels = VEILLE_BLOCKS.map((block) => ({
-    ...block,
-    label: getEnv(block.labelEnv) || '',
-    stream: block.forcedStream || getEnv(block.streamEnv) || '',
-  }));
-
-  const sections = [];
+/** Lit les flux publics de chaque rubrique ; une rubrique en panne ne bloque pas les autres. */
+export async function lireFluxVeille() {
   const errors = [];
-
-  for (const block of blockLabels) {
-    const blockResult = await fetchBlockItems(block, authorizationHeader, { pageSize, maxPages });
-    const hasAnyData = blockResult.items.length > 0;
-
-    if (!blockResult.configured) {
-      sections.push({
-        key: block.key,
-        title: block.title,
-        label: null,
-        stream: null,
-        articles: [],
-        live: false,
-      });
-      continue;
-    }
-
-    if (hasAnyData) {
-      const normalized = blockResult.items.map((item) => normalizeArticle(item, block.key));
-      const cleaned = normalized;
-      sections.push({
-        key: block.key,
-        title: block.title,
-        label: block.label,
-        stream: block.stream || null,
-        articles: dedupeArticles(cleaned),
-        live: true,
-      });
-      errors.push(...blockResult.errors);
-    } else {
-      sections.push({
-        key: block.key,
-        title: block.title,
-        label: block.label,
-        stream: block.stream || null,
-        articles: [],
-        live: false,
-      });
-      if (blockResult.errors.length > 0) {
-        errors.push(...blockResult.errors);
-      } else {
-        errors.push(`${block.key}: stream returned no items`);
+  const sections = await Promise.all(
+    VEILLE_BLOCKS.map(async ({ key, title, flux }) => {
+      let items = [];
+      try {
+        items = await lireFlux(flux);
+        if (items.length === 0) errors.push(`${key}: flux vide`);
+      } catch (erreur) {
+        errors.push(`${key}: ${erreur?.message || erreur}`);
       }
-    }
-  }
-
-  const enrichedLabel = getEnv(ENRICHED_LABEL_ENV) || '';
-  const enrichedStream = getEnv(ENRICHED_STREAM_ENV) || '';
-  let enrichmentIds = [];
-
-  if (enrichedLabel || enrichedStream) {
-    try {
-      const enrichItems = await fetchInoreaderStream(
-        { label: enrichedLabel, stream: enrichedStream },
-        authorizationHeader,
-        { pageSize, maxPages },
-      );
-      enrichmentIds = [...new Set(enrichItems.map((item) => String(item?.id || '')).filter(Boolean))];
-    } catch (error) {
-      errors.push(`enrichment: ${error?.message || 'unknown error'}`);
-    }
-  }
+      return {
+        key,
+        title,
+        articles: dedupeArticles(items.map((item) => normalizeArticle(item, key))),
+        live: items.length > 0,
+      };
+    }),
+  );
 
   return {
     generatedAt: new Date().toISOString(),
     sections,
-    enrichmentIds,
     errors,
     liveAvailable: sections.some((section) => section.live),
   };

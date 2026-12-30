@@ -132,16 +132,9 @@ const structuredData = {
   publisher: publisherRef,
 };
 
-const hasMissingInoreaderAuthWarning = (veille.warnings || []).some((warning) =>
-  String(warning || '').toLowerCase().includes('missing inoreader auth'),
-);
 const publicWarnings = (veille.warnings || [])
   .map((warning) => String(warning || '').trim())
-  .filter(Boolean)
-  .filter((warning) => !warning.toLowerCase().includes('missing inoreader auth'));
-if (hasMissingInoreaderAuthWarning) {
-  publicWarnings.unshift('Alimentation en direct temporairement indisponible. Affichage depuis le cache.');
-}
+  .filter(Boolean);
 
 const urgentActions = [
   {

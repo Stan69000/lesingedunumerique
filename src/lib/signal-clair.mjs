@@ -60,7 +60,7 @@ export function alertesSignalClair() {
       if (alertes.length < MIN_ITEMS) throw new Error(`${alertes.length} alerte(s) seulement`);
       return alertes;
     } catch (erreur) {
-      console.warn(`[veille] Le Signal Clair indisponible, repli sur Inoreader : ${erreur?.message || erreur}`);
+      console.warn(`[veille] Le Signal Clair indisponible, repli sur le flux des arnaques : ${erreur?.message || erreur}`);
       return null;
     }
   })();
