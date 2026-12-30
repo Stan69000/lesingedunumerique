@@ -1,5 +1,5 @@
 import { alertesSignalClair, remplacerArnaques } from './signal-clair.mjs';
-import { fetchInoreaderData, VEILLE_BLOCKS } from './inoreader.js';
+import { lireFluxVeille, VEILLE_BLOCKS } from './flux-veille.js';
 import {
   enrichArticlesIfNeeded,
   purgeOldCacheEntries,
@@ -144,11 +144,11 @@ function hasFlashSchema(enrichment) {
 }
 
 export async function getVeilleData() {
-  const [veille, alertes] = await Promise.all([getInoreaderVeille(), alertesSignalClair()]);
+  const [veille, alertes] = await Promise.all([getFluxVeille(), alertesSignalClair()]);
   return remplacerArnaques(veille, alertes);
 }
 
-async function getInoreaderVeille() {
+async function getFluxVeille() {
   const maxItemsPerSection = getEnvNumber('VEILLE_MAX_ITEMS_PER_SECTION', 50);
   const cacheTtlDays = getEnvNumber('VEILLE_CACHE_MAX_DAYS', 180);
   const fallbackMaxAgeDays = getEnvNumber('VEILLE_FALLBACK_MAX_AGE_DAYS', 30);
@@ -157,24 +157,14 @@ async function getInoreaderVeille() {
   const autoEnrichScamsMaxAgeHours = Math.max(0, getEnvNumber('VEILLE_AUTO_ENRICH_SCAMS_MAX_AGE_HOURS', 0));
 
   let cache = await readEnrichedCache();
-  let sourceMode = 'live';
-  let warnings = [];
-  let inoreaderPayload = null;
+  const flux = await lireFluxVeille();
+  const warnings = flux.errors;
 
-  try {
-    inoreaderPayload = await fetchInoreaderData();
-    warnings = inoreaderPayload.errors || [];
-  } catch (error) {
-    sourceMode = 'cache-only';
-    warnings = [error?.message || 'inoreader unavailable'];
-  }
-
-  if (!inoreaderPayload?.liveAvailable) {
+  if (!flux.liveAvailable) {
     const fallbackMap = indexCacheByBlocks(cache);
     const sections = VEILLE_BLOCKS.map((block) => ({
       key: block.key,
       title: block.title,
-      label: block.defaultLabel,
       live: false,
       articles: sortByDateDesc((fallbackMap.get(block.key) || []).filter((article) => isRecentEnough(article, fallbackMaxAgeDays))).slice(0, maxItemsPerSection),
     }));
@@ -197,7 +187,7 @@ async function getInoreaderVeille() {
 
     return {
       generatedAt: new Date().toISOString(),
-      sourceMode,
+      sourceMode: 'cache-only',
       warnings,
       sections: dedupedSections,
       allArticles: dedupedSections.flatMap((section) => section.articles),
@@ -205,8 +195,8 @@ async function getInoreaderVeille() {
     };
   }
 
-  const allArticles = inoreaderPayload.sections.flatMap((section) => section.articles);
-  const arnaquesSection = inoreaderPayload.sections.find((section) => section.key === 'arnaques');
+  const allArticles = flux.sections.flatMap((section) => section.articles);
+  const arnaquesSection = flux.sections.find((section) => section.key === 'arnaques');
   const now = Date.now();
   const recentScamCandidates = (arnaquesSection?.articles || [])
     .slice(0, maxItemsPerSection)
@@ -230,7 +220,7 @@ async function getInoreaderVeille() {
     ? recentScamCandidates.slice(0, autoEnrichScamsLimit).map((item) => item.article.id)
     : [];
   const enrichmentTargetIds = enableEnrichment
-    ? [...new Set([...(inoreaderPayload.enrichmentIds || []), ...autoScamTargetIds])]
+    ? [...new Set(autoScamTargetIds)]
     : [];
 
   const cacheBeforePurgeJson = JSON.stringify(cache);
@@ -257,7 +247,7 @@ async function getInoreaderVeille() {
     await writeEnrichedCache(cache);
   }
 
-  const sectionsWithCache = inoreaderPayload.sections.map((section) => ({
+  const sectionsWithCache = flux.sections.map((section) => ({
     ...section,
     articles: section.articles
       .map((article) => withCacheEntry(article, cache[article.id]))
@@ -330,8 +320,8 @@ async function getInoreaderVeille() {
   }
 
   return {
-    generatedAt: inoreaderPayload.generatedAt,
-    sourceMode: inoreaderPayload.liveAvailable ? 'live' : 'cache-only',
+    generatedAt: flux.generatedAt,
+    sourceMode: 'live',
     warnings,
     sections: dedupedSections,
     allArticles: dedupedSections.flatMap((section) => section.articles),
