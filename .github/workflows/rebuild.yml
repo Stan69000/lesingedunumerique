@@ -33,7 +33,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build website (refresh veille + cache)
         env:
@@ -44,8 +44,6 @@ jobs:
           INOREADER_CLIENT_SECRET: ${{ secrets.INOREADER_CLIENT_SECRET }}
           INOREADER_REFRESH_TOKEN: ${{ secrets.INOREADER_REFRESH_TOKEN }}
           INOREADER_OAUTH_TOKEN_URL: ${{ vars.INOREADER_OAUTH_TOKEN_URL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           VEILLE_ENABLE_ENRICHMENT: "false"
         run: npm run build
 

@@ -27,7 +27,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies (root)
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Test Boussole and unified lexicon
         run: npm run test:boussole
@@ -74,9 +74,12 @@ jobs:
         run: |
           set -euo pipefail
           GITLEAKS_VERSION="8.30.1"
+          # À changer avec la version : gitleaks_<version>_checksums.txt de la publication.
+          GITLEAKS_SHA256="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
           ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           BASE_URL="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
           curl -sSL "${BASE_URL}/${ARCHIVE}" -o "${ARCHIVE}"
+          echo "${GITLEAKS_SHA256}  ${ARCHIVE}" | sha256sum --check --strict
           tar -xzf "${ARCHIVE}" gitleaks
           chmod +x gitleaks
           ./gitleaks version
