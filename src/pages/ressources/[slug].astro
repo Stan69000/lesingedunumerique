@@ -114,7 +114,7 @@ const faits: [string, string][] = [
       </div>
     )}
     <p>
-      <a class="cta-button" href={r.url} rel="noopener noreferrer external" target="_blank" data-explo-sortie={r.slug}>
+      <a class="cta-button" href={r.url} rel={r.origin === 'externe' ? 'nofollow noopener noreferrer external' : 'noopener noreferrer external'} target="_blank" data-explo-sortie={r.slug}>
         Ouvrir « {r.title} » sur {host}<span class="sr-only"> (nouvel onglet)</span> ↗
       </a>
     </p>
