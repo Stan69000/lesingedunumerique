@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 from fnmatch import fnmatchcase
 
 ESSAIS = 3
@@ -46,14 +47,63 @@ class FTPS(ftplib.FTP_TLS):
         return conn, taille
 
 
-def connecter():
-    contexte = ssl.create_default_context(cafile=os.environ.get("FTPS_CA") or None)
-    # La reprise de session de ftplib n'est fiable qu'en TLS 1.2.
-    contexte.maximum_version = ssl.TLSVersion.TLSv1_2
+def openssl(*args, entree=None):
+    return subprocess.run(["openssl", *args], input=entree, capture_output=True)
+
+
+def ouvrir(contexte):
     ftp = FTPS(context=contexte, timeout=60)
     ftp.connect(os.environ["FTP_SERVER"], int(os.environ.get("FTP_PORT") or 21))
     # Le certificat porte le nom du serveur O2Switch, pas celui du site.
     ftp.host = os.environ["FTPS_NOM"]
+    ftp.auth()
+    return ftp
+
+
+def intermediaires():
+    """Reconstitue la chaîne que le serveur FTP d'O2Switch n'envoie pas.
+
+    Il ne présente que son propre certificat, ce que Linux refuse. Les
+    intermédiaires viennent de Let's Encrypt, et rien n'est accepté tant
+    qu'openssl ne remonte pas jusqu'à une autorité connue du système.
+    """
+    sans_controle = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    sans_controle.check_hostname = False
+    sans_controle.verify_mode = ssl.CERT_NONE
+    # Sert à lire le certificat : aucun identifiant ne passe par cette connexion.
+    ftp = ouvrir(sans_controle)
+    serveur = ssl.DER_cert_to_PEM_cert(ftp.sock.getpeercert(binary_form=True))
+    ftp.close()
+    chaine, dernier = [], serveur
+    with tempfile.TemporaryDirectory() as d:
+        feuille, autres = pathlib.Path(d, "serveur.pem"), pathlib.Path(d, "autres.pem")
+        feuille.write_text(serveur)
+        for _ in range(3):
+            infos = openssl("x509", "-noout", "-text", entree=dernier.encode()).stdout.decode()
+            m = re.search(r"CA Issuers - URI:(http://[a-z0-9.-]+\.lencr\.org/[\w./-]*)", infos)
+            if not m:
+                break
+            with urllib.request.urlopen(m[1], timeout=30) as r:
+                dernier = ssl.DER_cert_to_PEM_cert(r.read(100_000))
+            chaine.append(dernier)
+            autres.write_text("".join(chaine))
+            if openssl("verify", "-untrusted", str(autres), str(feuille)).returncode == 0:
+                return "".join(chaine)
+    raise Illisible("certificat du serveur FTP non reconnu")
+
+
+def connecter():
+    contexte = ssl.create_default_context(cafile=os.environ.get("FTPS_CA") or None)
+    # La reprise de session de ftplib n'est fiable qu'en TLS 1.2.
+    contexte.maximum_version = ssl.TLSVersion.TLSv1_2
+    try:
+        ftp = ouvrir(contexte)
+    except ssl.SSLCertVerificationError as e:
+        # 20 et 21 : intermédiaire absent. Tout autre défaut reste un refus.
+        if e.verify_code not in (20, 21):
+            raise
+        contexte.load_verify_locations(cadata=intermediaires())
+        ftp = ouvrir(contexte)
     ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
     ftp.prot_p()
     ftp.cwd(os.environ.get("FTP_DIR") or "/")
