@@ -966,5 +966,27 @@
     "theme": "IA et information",
     "situation": "Vous lisez une information surprenante sur les réseaux sociaux et vous vous demandez si elle est réelle avant de la partager.",
     "reflexe": "Avant de relayer une information, cherchez si une source fiable l'a déjà vérifiée, et croisez toujours plusieurs sources."
+  },
+  {
+    "terme": "Stéganographie",
+    "aussi": [
+      "Steganography",
+      "dissimulation d’informations"
+    ],
+    "definition": "Technique qui consiste à cacher une information dans une image, un son, une vidéo ou un document numérique, de manière à ce que sa présence passe inaperçue.",
+    "situation": "Imaginez un message écrit à l’encre invisible sur une feuille de papier. En informatique, on peut faire quelque chose de similaire en modifiant très légèrement les couleurs de certains pixels d’une photographie. À l’œil nu, rien ne semble avoir changé, mais un programme adapté peut retrouver le message caché.",
+    "reflexe": "La stéganographie peut servir à protéger une création numérique comme à dissimuler des informations malveillantes. La présence d’un message caché ne rend pas automatiquement une image dangereuse. Il est inutile de chercher à examiner toutes vos photos. Maintenir ses appareils et ses applications à jour reste un bon réflexe.",
+    "theme": "Comptes et sécurité",
+    "domaines": [
+      "numerique"
+    ],
+    "source": {
+      "href": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8375048/steganographie",
+      "label": "La stéganographie — Office québécois de la langue française"
+    },
+    "lien": {
+      "href": "/bd/mises-a-jour-pourquoi-c-est-important/",
+      "label": "Découvrir avec Octet pourquoi les mises à jour sont importantes"
+    }
   }
 ]
