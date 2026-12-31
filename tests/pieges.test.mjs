@@ -78,5 +78,6 @@ test('les extraits s’arrêtent à une fin de phrase et sans balise', () => {
   assert.equal(extrait('Un <strong>mot</strong>. Une suite.'), 'Un mot.');
   assert.equal(extrait('Court. Une suite plus longue. Fin.', 20), 'Court. Une suite plus longue.');
   assert.equal(enTexte('L&#39;ami &amp; moi'), 'L’ami & moi');
+  assert.ok(!enTexte('<<b>script>alert(1)<script').includes('<'));
   assert.equal(themeDe('faux-colis', regles.themes), 'Achats et colis');
 });

@@ -57,7 +57,9 @@ export function chercher(pieges, recherche, theme = '') {
 }
 
 const ENTITES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': '’' };
-export const enTexte = (html = '') => html.replace(/<[^>]+>/g, '').replace(/&(?:amp|lt|gt|quot|#39);/g, (e) => ENTITES[e]).trim();
+// Tout « < » disparaît, même celui d'une balise jamais fermée.
+const sansBalises = (html) => html.split('<').map((bout, i) => (i ? bout.slice(bout.indexOf('>') + 1) : bout)).join('');
+export const enTexte = (html = '') => sansBalises(html).replace(/&(?:amp|lt|gt|quot|#39);/g, (e) => ENTITES[e]).trim();
 
 /** Premières phrases entières, jusqu'à dépasser `minimum` caractères. */
 export function extrait(html, minimum = 0) {
