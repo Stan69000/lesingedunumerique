@@ -71,3 +71,9 @@ test('la page ne cite aucun numéro de version et ses images existent', () => {
     assert.ok(existsSync(new URL(`../public${d.image}`, import.meta.url)), d.image);
   }
 });
+
+test('les cartes des réseaux disent la même chose que la page', () => {
+  const [{ reseaux }] = JSON.parse(lireFichier('src/data/grands-decryptages.json'));
+  const texte = page.replaceAll('&nbsp;', ' ');
+  for (const t of [...reseaux.essentiel, reseaux.notion.titre, reseaux.question.question, ...reseaux.question.choix]) assert.ok(texte.includes(t), t);
+});

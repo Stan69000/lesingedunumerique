@@ -52,7 +52,7 @@ Cette préparation remplace l’automatisation Codex décrite ci-dessous, à dé
 
 Un seul sujet expliqué à fond, avec une lecture Tout public, une lecture Junior et un jeu. Deux origines, réunies par `src/lib/grands.ts` pour la page des décryptages, le plan du site, la recherche et `llms.txt` :
 
-- une page faite à la main, comme `ce-que-cachent-les-images.astro`, déclarée dans `src/data/grands-decryptages.json` ;
+- une page faite à la main, comme `ce-que-cachent-les-images.astro`, déclarée dans `src/data/grands-decryptages.json`. Son champ `reseaux` contient les textes des cartes Instagram et Facebook, lus par l'admin : les garder identiques à la page ;
 - un fichier `src/content/mensuels/<adresse>.json` écrit par l'admin après relecture, affiché par `src/pages/veille/briefs/[mensuel].astro`.
 
 Le schéma `mensuels` de `src/content.config.ts` refuse un texte vide ou une source sans https : la construction échoue et rien n'est mis en ligne. Les mots du lexique sont reliés tout seuls à leur première apparition (`src/lib/grands-texte.mjs`). Les textes viennent du fichier et sont affichés comme du texte, jamais comme du HTML.
