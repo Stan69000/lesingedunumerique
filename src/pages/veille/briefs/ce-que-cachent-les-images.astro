@@ -1,0 +1,748 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import appareils from '../../../data/mises-a-jour.json';
+import grands from '../../../data/grands-decryptages.json';
+
+// Faits relus le 31 décembre 2026 sur l'enquête d'iVerify et les pages citées en bas.
+// Aucun numéro de version ici : il serait vite dépassé, et l'appareil le sait mieux que nous.
+const page = grands.find((d) => d.slug === 'ce-que-cachent-les-images')!;
+
+const raisons = [
+  { id: 'curieux', public: 'Je m’informe', junior: 'On est juste curieux' },
+  { id: 'page', public: 'J’ai ouvert une page douteuse', junior: 'On a ouvert une page bizarre' },
+  { id: 'code', public: 'J’ai reçu un code ou une alerte de connexion', junior: 'Un message parle d’une connexion' },
+  { id: 'touche', public: 'Je pense que mon appareil est touché', junior: 'On pense que l’appareil a un problème' },
+];
+const etapes = [
+  'Une personne ouvre une fausse page de vidéos sur un iPhone vulnérable.',
+  'La page profite d’un défaut du système et P7 démarre.',
+  'P7 télécharge la copie d’un logo.',
+  'Il lit des adresses cachées dans les pixels.',
+  'Il envoie les données volées à ces adresses.',
+];
+const cas = [
+  { question: 'Un proche vous envoie une image avec le logo d’une marque.', verifier: false, pourquoi: 'Dans cette affaire, voir le logo ne suffit pas : c’est le logiciel déjà installé qui va le chercher. Gardez simplement votre appareil à jour.' },
+  { question: 'Un code de connexion arrive, vous n’avez rien demandé.', verifier: true, pourquoi: 'Quelqu’un essaie peut-être d’entrer dans ce compte, ou s’est trompé d’adresse. Ouvrez vous-même le service pour regarder. Ce n’est pas un signe de P7.' },
+  { question: 'Votre téléphone est à jour et fonctionne comme d’habitude.', verifier: false, pourquoi: 'Rien de plus à faire. Une infection peut passer inaperçue, mais rien ici ne donne de raison de s’inquiéter.' },
+  { question: 'Votre téléphone n’a pas été mis à jour depuis longtemps.', verifier: true, pourquoi: 'C’est le geste le plus utile de cette page. Un téléphone en retard n’est pas forcément touché, mais il garde des défauts déjà réparés ailleurs.' },
+  { question: 'Un appareil inconnu figure dans la liste de votre compte.', verifier: true, pourquoi: 'C’est parfois un ancien téléphone ou celui d’un proche. Si personne ne le reconnaît, retirez-le et changez le mot de passe.' },
+];
+const verdict = (verifier: boolean) => (verifier ? 'Oui, un coup d’œil est utile.' : 'Rien à vérifier.');
+const enfants = [
+  ['Octet vous envoie un dessin. Peut-il cacher un mot dedans ?', 'Oui, et ce n’est pas dangereux. Un message caché reste un message. Qui veut essayer avec le paysage de la page ?'],
+  ['Pourquoi les voleurs cachaient-ils l’adresse au lieu de l’écrire en clair ?', 'Pour que les personnes qui surveillent le réseau ne la remarquent pas. Une image, ça passe inaperçu. Quelles autres cachettes connaissez-vous ?'],
+  ['Une amie a appuyé sur un bouton et n’ose pas le dire. On lui dit quoi ?', 'Il n’y a pas une seule bonne phrase. L’important est qu’elle ne reste pas seule avec ça. Quelle phrase aimeriez-vous entendre à sa place ?'],
+];
+---
+
+<SiteLayout
+  title={`${page.title} | Le Singe du Numérique`}
+  description={page.description}
+  image={page.image}
+  eyebrow="Le grand décryptage d’Octet"
+  headline="Ce que cachent"
+  accent="les images"
+>
+  <Fragment slot="hero">
+    <p class="im-chapeau" data-lecture="public">Un logiciel espion lisait des adresses secrètes dans des copies de logos Nike, Facebook et Telegram. Voir ces logos ne suffisait pas à infecter un téléphone. Alors, à quoi servaient-ils&nbsp;?</p>
+    <p class="im-chapeau" data-lecture="junior">J’ai caché quelque chose dans un paysage. Tu peux le regarder de tout près, tu ne verras rien. Viens, je te montre comment on fait.</p>
+    <ul class="im-dates">
+      <li>Enquête du <time datetime="2026-12-29">29 décembre 2026</time></li>
+      <li>Vérifié le <time datetime="2026-12-31">31 décembre 2026</time></li>
+      <li data-lecture="public">5 min de lecture</li><li data-lecture="junior">3 min de lecture</li>
+    </ul>
+  </Fragment>
+
+  <p class="im-fil"><a href="/veille/briefs/">← Tous les décryptages</a></p>
+
+  <div class="im-barre">
+    <div class="im-lectures" role="group" aria-label="Choisir sa lecture" data-avec-js hidden>
+      <button type="button" data-choix-lecture="public" aria-pressed="true">Tout public</button>
+      <button type="button" data-choix-lecture="junior" aria-pressed="false">Junior</button>
+    </div>
+    <nav aria-label="Dans ce décryptage"><a href="#comprendre">Comprendre</a><a href="#pixel">Le pixel</a><a href="#experimenter">Expérimenter</a><a href="#chez-moi">Et chez moi</a><a href="#proteger">Se protéger</a><a href="#jouer">Jouer</a><a href="#sources">Sources</a></nav>
+  </div>
+  <noscript><p>Les essais, le jeu et la lecture Junior ont besoin de JavaScript. Tout le reste se lit sans.</p></noscript>
+
+  <section class="prose-block im-bloc im-deux" aria-labelledby="essentiel">
+    <div>
+      <h2 id="essentiel">L’essentiel en 30 secondes</h2>
+      <ul class="im-cles" data-lecture="public"><li>Dans cette affaire, regarder un logo ne suffit pas à infecter un iPhone.</li><li>Le logiciel P7, déjà installé, y lit les adresses où envoyer les données volées.</li><li>Le geste utile est d’installer les mises à jour. Pas de trier ses photos.</li></ul>
+      <ul class="im-cles" data-lecture="junior"><li>Dans cette histoire, regarder le dessin ne suffisait pas à faire entrer l’espion.</li><li>Un programme espion, déjà entré, y lisait une adresse secrète.</li><li>Les mises à jour réparent les défauts qui le laissent entrer.</li></ul>
+    </div>
+    <figure class="im-scene">
+      <canvas width="800" height="608" data-couverture role="img" aria-label="Un coucher de soleil sur un lac, dessiné en gros pixels. Une loupe montre que chaque pixel cache un 0 ou un 1."></canvas>
+      <figcaption data-avec-js hidden><span data-lecture="public">Promenez la loupe sur l’image.</span><span data-lecture="junior">Promène la loupe sur l’image.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="prose-block im-bloc" id="comprendre">
+    <h2><span data-lecture="public">Le logo servait de carnet d’adresses</span><span data-lecture="junior">Un billet secret dans un dessin</span></h2>
+    <div data-lecture="public">
+      <div class="im-deux im-haut">
+        <div>
+          <p>Tout commence souvent sur un faux site de vidéos ou de livres. Sur un iPhone dont le système n’est pas à jour, ouvrir la page peut suffire à lancer une tentative, sans mot de passe à taper ni application à installer. Une visite ne veut pas dire que la tentative réussit.</p>
+          <p>Si elle réussit, un <a href="/lexique/#logiciel-malveillant">logiciel malveillant</a> appelé P7 démarre. Il cherche des mots de passe enregistrés, des notes, des portefeuilles de cryptomonnaies.</p>
+        </div>
+        <div>
+          <p>Il lui faut alors une adresse où envoyer tout cela. Il télécharge une copie de logo, déposée par les pirates sur un espace de stockage en ligne, et lit l’adresse dans ses couleurs. Pour changer d’adresse, il suffit aux pirates de changer l’image.</p>
+          <p>Cacher un message de cette façon s’appelle la <a href="/lexique/#steganographie">stéganographie</a>. Les sites officiels des marques ne sont pas en cause&nbsp;: rien n’indique qu’ils aient été piratés.</p>
+        </div>
+      </div>
+      <details><summary>Combien de téléphones sont touchés&nbsp;?</summary><p>Au 29 décembre 2026, les chercheurs d’iVerify parlaient de milliers d’iPhone, dans plus de 90 pays et territoires, dont la France. C’est une estimation&nbsp;: ils comptent les appareils qui envoient des données à ces serveurs, et un second logiciel utilise les mêmes. Le nombre de victimes de P7 en France n’est donc pas connu.</p></details>
+      <details><summary>Et sur Android, Windows ou Mac&nbsp;?</summary><p>P7 vise les iPhone. D’autres campagnes, sans lien avec lui, ont déjà caché des données dans des images&nbsp;: <a hreflang="en" href="https://securelist.com/necro-trojan-is-back-on-google-play/113881/">Necro sur Android en 2024</a>, <a hreflang="en" href="https://www.eset.com/blog/en/research/worok-big-picture/">Worok sur Windows en 2022</a> et <a hreflang="en" href="https://www.intego.com/mac-security-blog/verymal-mac-attack-hides-data-within-a-picture/">VeryMal sur Mac en 2019</a> (trois pages en anglais).</p></details>
+    </div>
+    <div data-lecture="junior">
+      <p>Tu connais l’encre invisible&nbsp;? On écrit un mot sur une feuille, et personne ne le voit. Avec un dessin numérique, c’est possible aussi.</p>
+      <p>Des voleurs s’en sont servis pour laisser une adresse à leur programme espion. Cacher un message comme ça porte un drôle de nom&nbsp;: la <a href="/lexique/#steganographie">stéganographie</a>.</p>
+      <div class="im-octet"><img src="/decryptages/octet-explique.webp" alt="" width="260" height="258" loading="lazy" decoding="async" /><p><strong>Sté-ga-no-gra-phie.</strong> Essaie de le dire trois fois de suite. Moi, je me trompe toujours à la deuxième.</p></div>
+    </div>
+  </section>
+
+  <section class="prose-block im-bloc im-deux" id="pixel">
+    <div>
+      <h2>C’est quoi, un pixel&nbsp;?</h2>
+      <div data-lecture="public">
+        <p>Une image sur un écran est une mosaïque. Elle est faite de petits carrés collés les uns aux autres, trop petits pour qu’on les voie un par un. Chaque carré s’appelle un <strong>pixel</strong> et n’a qu’une seule couleur. L’écran d’un téléphone en compte souvent plusieurs millions.</p>
+        <p>Pour l’appareil, une couleur est une recette&nbsp;: une dose de rouge, une dose de vert, une dose de bleu, chacune notée de 0 à 255. Ajoutez une seule dose de bleu et la recette change. L’œil, lui, ne voit pas la différence.</p>
+        <p>C’est dans ces écarts invisibles que le message se cache.</p>
+      </div>
+      <div data-lecture="junior">
+        <p>Tu as déjà vu une mosaïque, ou un dessin en perles&nbsp;? De loin, on voit un animal. De près, on voit des petites pièces de couleur.</p>
+        <p>Une image sur un écran, c’est pareil. Ses petites pièces sont des carrés, et on les appelle des <strong>pixels</strong>. Chaque pixel a une seule couleur.</p>
+        <p>Si je change un tout petit peu la couleur d’un pixel, tu ne le vois pas. C’est là que je cache mes secrets.</p>
+      </div>
+      <div data-avec-js hidden>
+        <label for="im-zoom"><span data-lecture="public">Zoomez sur Octet pour voir les pixels</span><span data-lecture="junior">Zoome sur moi pour voir les pixels</span></label>
+        <input type="range" id="im-zoom" min="0" max="100" value="0" autocomplete="off" data-zoom />
+        <output for="im-zoom" class="im-zoom-texte" data-zoom-texte></output>
+      </div>
+    </div>
+    <canvas width="720" height="720" data-portrait data-avec-js hidden role="img" aria-label="Portrait d’Octet. En zoomant, l’image se change en carrés de couleur unie."></canvas>
+  </section>
+
+  <section class="prose-block im-bloc" id="experimenter" data-avec-js hidden>
+    <h2><span data-lecture="public">Un des deux paysages a été modifié</span><span data-lecture="junior">Quel dessin ai-je modifié&nbsp;?</span></h2>
+    <p><span data-lecture="public">Quelques pixels du soleil ont changé, d’un seul cran de bleu sur 255. Choisissez une image, même au hasard.</span><span data-lecture="junior">J’ai changé la couleur de quelques pixels du soleil. Approche-toi, plisse les yeux. Alors&nbsp;?</span></p>
+    <div class="im-paire">
+      <button type="button" data-devine="0"><canvas width="100" height="76"></canvas>Image A</button>
+      <button type="button" data-devine="1"><canvas width="100" height="76"></canvas>Image B</button>
+    </div>
+    <div class="im-rang"><button type="button" class="im-bouton" data-devine="2">Je ne vois aucune différence</button><button type="button" class="im-bouton" data-rejouer hidden>Recommencer</button></div>
+    <p role="status" class="im-dit" data-trouve></p>
+    <div class="im-outil" data-loupe hidden>
+      <label for="im-ampli">Amplifier la différence</label>
+      <input type="range" id="im-ampli" min="1" max="100" value="1" autocomplete="off" data-ampli />
+      <output for="im-ampli" data-ampli-texte></output>
+    </div>
+
+    <h3><span data-lecture="public">Cachez votre propre mot</span><span data-lecture="junior">Cache ton propre mot</span></h3>
+    <p><span data-lecture="public">Tapez un mot. Il sera vraiment rangé dans les pixels de l’image, puis relu. Rien ne quitte votre appareil.</span><span data-lecture="junior">Écris un mot. Je le range dans les pixels du paysage. Il reste sur cette page, il n’est envoyé à personne.</span></p>
+    <form class="im-rang" data-cacher>
+      <label for="im-mot">Mot à cacher</label>
+      <input type="text" id="im-mot" maxlength="24" value="banane" autocomplete="off" data-mot />
+      <button class="cta-button">Cacher dans l’image</button>
+    </form>
+    <div data-cachette hidden>
+      <div class="im-paire"><div><canvas width="100" height="76" data-avant></canvas>Avant</div><div><canvas width="100" height="76" data-apres></canvas>Après</div></div>
+      <p role="status" data-bilan></p>
+      <div class="im-rang"><button type="button" class="cta-button" data-lire>Lire le message caché</button><output class="im-secret" data-secret></output></div>
+      <p><button type="button" class="im-bouton" aria-expanded="false" aria-controls="im-carte" data-ou>Montrer où il est caché</button></p>
+      <div class="im-outil" id="im-carte" data-carte hidden>
+        <p><span data-lecture="public">Le mot commence tout en haut à gauche de l’image «&nbsp;Après&nbsp;», où les pixels modifiés sont maintenant en orange. Les voici agrandis.</span><span data-lecture="junior">Regarde tout en haut à gauche de l’image «&nbsp;Après&nbsp;». J’ai mis en orange les pixels que j’ai changés pour écrire ton mot. Sans l’orange, personne ne les voit.</span></p>
+        <div data-lecture="public">
+          <p>Le petit nombre est la quantité de bleu. S’il est pair, le pixel porte un 0. S’il est impair, il porte un 1. Huit pixels suffisent pour une lettre sans accent.</p>
+          <div class="im-groupes" data-groupes></div>
+          <p class="im-petit">Un contour orange signale un pixel modifié. Les autres avaient déjà la bonne valeur. Ici, seul le bleu sert, pour que ce soit plus simple à suivre. P7 se servait du rouge, du vert et du bleu, et son message était en plus chiffré.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-block im-bloc" id="chez-moi">
+    <h2><span data-lecture="public">Et chez moi&nbsp;?</span><span data-lecture="junior">Et à la maison&nbsp;?</span></h2>
+    <div data-avec-js hidden>
+      <p><span data-lecture="public">Deux questions pour aller droit au bon geste. Vos réponses restent sur cette page. Ce guide ne détecte pas les infections.</span><span data-lecture="junior">À faire avec un adulte. Choisissez un appareil de la maison, je vous dis où regarder.</span></p>
+      <fieldset class="im-choix"><legend>Quel appareil&nbsp;?</legend><div class="im-pilules">
+        {appareils.map((a) => <label><input type="radio" name="im-appareil" value={a.id} autocomplete="off" /><span>{a.nom}</span></label>)}
+      </div></fieldset>
+      <fieldset class="im-choix"><legend><span data-lecture="public">Qu’est-ce qui vous amène&nbsp;?</span><span data-lecture="junior">Que s’est-il passé&nbsp;?</span></legend><div class="im-pilules">
+        {raisons.map((r) => <label><input type="radio" name="im-raison" value={r.id} autocomplete="off" /><span><span data-lecture="public">{r.public}</span><span data-lecture="junior">{r.junior}</span></span></label>)}
+      </div></fieldset>
+    </div>
+    <div role="status">
+      <div class="im-conseil" data-raison="curieux">
+        <div data-lecture="public"><h3>Le geste du jour, en deux minutes</h3><p>Regardez si une mise à jour vous attend. Si c’est le cas, lancez-la quand l’appareil est branché. Sinon, vous avez terminé.</p></div>
+        <div data-lecture="junior"><h3>Trouvez le menu ensemble</h3><p>Si une mise à jour attend, l’adulte peut la lancer ce soir, quand l’appareil est branché.</p></div>
+      </div>
+      <div class="im-conseil" data-raison="page">
+        <div data-lecture="public"><h3>Fermer la page, puis vérifier les mises à jour</h3><p>Ouvrir une page ne veut pas dire que l’attaque a réussi. Il n’y a aucune raison de supprimer vos photos.</p></div>
+        <div data-lecture="junior"><h3>Fermez la page, tout simplement</h3><p>Ouvrir une page ne veut pas dire que l’appareil est touché. Tu as bien fait d’en parler. Ensuite, regardez ensemble si une mise à jour attend.</p></div>
+      </div>
+      <div class="im-conseil im-chaud" data-raison="code">
+        <div data-lecture="public"><h3>Vérifier le compte, sans passer par le message</h3><ol><li>Ouvrez vous-même l’application ou le site du service.</li><li>Regardez la liste des appareils connectés. C’est parfois un ancien téléphone.</li><li>Si un appareil reste inconnu, retirez-le et changez le mot de passe.</li></ol><p>Une telle alerte concerne votre compte. Elle ne dit pas que votre téléphone est infecté. Pour un compte Apple, <a href="https://support.apple.com/fr-fr/102560">suivez ces étapes</a>.</p></div>
+        <div data-lecture="junior"><h3>Montre le message à un adulte</h3><p>C’est peut-être la nouvelle tablette de la maison. L’adulte ouvre lui-même l’application du compte, sans toucher au lien du message, et regarde la liste des appareils connectés.</p></div>
+      </div>
+      <div class="im-conseil im-chaud" data-raison="touche">
+        <div data-lecture="public"><h3>Se faire accompagner</h3><ol><li>Installez les mises à jour.<span data-pour-iphone> Sur un iPhone, redémarrez-le d’abord&nbsp;: selon iVerify, un redémarrage arrête P7. Il ne rattrape pas ce qui a déjà été volé.</span></li><li>Changez les mots de passe importants depuis un autre appareil, en commençant par la messagerie.</li><li>Faites le point avec <a href="https://17cyber.gouv.fr/">17Cyber</a>, même sans savoir nommer le problème.</li></ol></div>
+        <div data-lecture="junior"><h3>Appelle un adulte de confiance</h3><p>Tu peux dire&nbsp;: «&nbsp;Je ne sais pas trop ce qui s’est passé. On regarde ensemble&nbsp;?&nbsp;» Ce n’est pas ta faute.</p><p><strong>Pour l’adulte.</strong> «&nbsp;Merci de me l’avoir dit&nbsp;» est une bonne première réponse. <a href="https://17cyber.gouv.fr/">17Cyber</a> vous guide ensuite.</p></div>
+      </div>
+      {appareils.map((a) => (
+        <div class="im-menu" data-menu={a.id} hidden>
+          <p>Le menu des mises à jour&nbsp;:</p>
+          <p class="im-chemin">{a.chemin.join(' → ')}</p>
+          <p class="im-petit">Chemin donné à titre indicatif&nbsp;: il peut changer selon l’appareil et avec le temps. S’il ne correspond pas, tapez «&nbsp;mise à jour&nbsp;» dans la recherche {a.recherche ?? 'des réglages'}. <a href={`/suis-je-a-jour/#${a.id}`}>S’entraîner à trouver ce menu</a>.</p>
+          {!['iphone', 'autre'].includes(a.id) && <p class="im-petit">L’enquête sur P7 concerne des iPhone. Elle n’indique pas que cet appareil soit visé.</p>}
+        </div>
+      ))}
+    </div>
+    <p><span data-lecture="public">Besoin d’aide&nbsp;? <a href="/contact/">Écrivez-nous</a>. Pour les autres appareils et les rappels d’agenda, voyez <a href="/suis-je-a-jour/">Suis-je à jour&nbsp;?</a></span><span data-lecture="junior">Besoin d’aide&nbsp;? L’adulte peut nous écrire&nbsp;: <a href="/contact/">contacter l’association</a>.</span></p>
+  </section>
+
+  <section class="prose-block im-bloc" id="proteger">
+    <h2>Se protéger, sans tout surveiller</h2>
+    <div data-lecture="public">
+      <div class="im-deux im-haut">
+        <div>
+          <h3>Installer les mises à jour</h3>
+          <p>Une <a href="/lexique/#mise-a-jour">mise à jour</a> répare les défauts connus. Ceux dont P7 se servait, d’après l’enquête, étaient déjà corrigés par Apple.</p>
+          <p>Pas besoin de retenir un numéro de version. Prenez plutôt <a href="/suis-je-a-jour/#rendez-vous">rendez-vous avec vos appareils</a>&nbsp;: tous les vendredis, par exemple, ou le premier dimanche du mois. Ce jour-là, ouvrez les réglages&nbsp;: l’appareil cherche lui-même ce qui lui manque.</p>
+          <p>Il arrive qu’un défaut serve avant d’être réparé. Un appareil à jour peut donc être touché. Dans ce cas, vous n’avez rien fait de travers.</p>
+        </div>
+        <div>
+          <h3>Limiter les dégâts d’un vol</h3>
+          <p>Utilisez un <a href="/lexique/#mot-de-passe">mot de passe</a> différent pour chaque compte&nbsp;: un mot de passe volé n’ouvre alors qu’une seule porte.</p>
+          <p>Activez la <a href="/lexique/#double-authentification">double authentification</a> quand le service la propose. Ces deux gestes n’empêchent pas l’attaque du téléphone. Ils compliquent la suite pour le voleur.</p>
+        </div>
+      </div>
+      <h3>Deux idées reçues</h3>
+      <details><summary>«&nbsp;J’aurais dû repérer le logo modifié.&nbsp;»</summary><p>Personne ne le peut à l’œil nu. L’essai plus haut dans la page le montre.</p></details>
+      <details><summary>«&nbsp;Si ça m’arrive, c’est que j’ai fait une erreur.&nbsp;»</summary><p>Le défaut se trouve dans le téléphone, pas chez la personne qui le tient. On peut être très attentif et être touché.</p></details>
+    </div>
+    <div data-lecture="junior">
+      <p>Tu peux continuer à regarder tes photos et tes dessins. Personne n’a besoin d’y chercher des messages.</p>
+      <p>Ce qui aide vraiment, ce sont les <a href="/lexique/#mise-a-jour">mises à jour</a>. Elles rebouchent les petits trous par lesquels un programme espion pourrait passer.</p>
+      <p>Et si vous en faisiez un rendez-vous en famille&nbsp;? Le premier dimanche du mois, par exemple. Tu peux être la personne qui le rappelle à tout le monde.</p>
+      <div class="im-octet"><img src="/decryptages/octet-ecoute.webp" alt="" width="260" height="258" loading="lazy" decoding="async" /><p><strong>Un site te demande d’installer quelque chose&nbsp;?</strong> Montre-le à un adulte avant de toucher au bouton. Et si tu as déjà appuyé, montre-le quand même. Tu as bien fait d’en parler.</p></div>
+    </div>
+  </section>
+
+  <section class="prose-block im-bloc" id="jouer">
+    <div class="im-titre"><h2><span data-lecture="public">Remettez l’attaque dans l’ordre</span><span data-lecture="junior">Trouve les lettres cachées</span></h2><button type="button" class="im-bouton" data-projeter data-avec-js hidden>Projeter pour un groupe</button></div>
+    <div data-lecture="public">
+      <p data-avec-js hidden>Touchez les étapes dans l’ordre où elles se produisent.</p>
+      <ol class="im-etapes" data-etapes>{etapes.map((e, i) => <li><i aria-hidden="true">{i + 1}</i><span>{e}</span></li>)}</ol>
+      <div class="im-restantes" data-restantes></div>
+      <p role="status" data-ordre></p>
+      <p data-fin-ordre><strong>Le logo n’arrive qu’à la troisième étape.</strong> À ce moment-là, le téléphone est déjà touché. C’est à la deuxième que la mise à jour peut tout arrêter.</p>
+
+      <h3 class="im-grand">Faut-il vérifier quelque chose&nbsp;?</h3>
+      <p>Cinq situations. Votre avis d’abord, l’explication ensuite.</p>
+      {cas.map((c, i) => (
+        <div class="im-cas" role="group" aria-labelledby={`im-cas-${i}`} data-cas>
+          <p id={`im-cas-${i}`}><strong>{c.question}</strong></p>
+          <div class="im-rang" data-avec-js hidden><button type="button" class="im-bouton" aria-pressed="false">À vérifier</button><button type="button" class="im-bouton" aria-pressed="false">Rien à faire</button></div>
+          <div role="status"><p data-pourquoi><strong>{verdict(c.verifier)}</strong> {c.pourquoi}</p></div>
+        </div>
+      ))}
+    </div>
+    <div data-lecture="junior">
+      <div class="im-octet"><img src="/decryptages/octet-loupe.webp" alt="" width="260" height="258" loading="lazy" decoding="async" /><p><strong>J’ai caché 5 lettres dans ce paysage.</strong> Fais glisser ma loupe dessus pour les trouver. Ensemble, elles forment un mot.</p></div>
+      <ul class="im-cases" aria-label="Le mot secret" data-cases>{[1, 2, 3, 4, 5].map(() => <li>?</li>)}</ul>
+      <canvas class="im-chasse" width="800" height="608" tabindex="0" role="application" aria-label="Paysage à explorer. Les flèches du clavier déplacent la loupe." aria-describedby="im-chasse-dit" data-chasse></canvas>
+      <p id="im-chasse-dit" role="status" class="im-dit" data-chasse-dit></p>
+      <div class="im-rang"><button type="button" class="im-bouton" data-aide>Un coup de main</button><button type="button" class="im-bouton" data-encore hidden>Recommencer</button></div>
+    </div>
+  </section>
+
+  <section class="prose-block im-bloc" id="sources">
+    <h2>Pour continuer</h2>
+    <ul class="im-suite">
+      <li><a href="/suis-je-a-jour/">Suis-je à jour&nbsp;?</a>Vérifier son téléphone ou son ordinateur, et créer un rappel.</li>
+      <li><a href="/bd/mises-a-jour-pourquoi-c-est-important/">Mises à jour, pourquoi c’est important</a>Une BD d’Octet à lire en deux minutes.</li>
+      <li><a href="/blog/activer-la-2fa-sur-vos-comptes/">Activer la double authentification</a>Le guide pas à pas, compte par compte.</li>
+      <li><a href="/sensibilisation/jeux/les-deux-cotes-du-clic/">Les deux côtés du clic</a>Un jeu pour voir un piège des deux côtés.</li>
+    </ul>
+    <h3>L’actualité qui a tout déclenché</h3>
+    <p><a href="https://lesignalclair.fr/news/thousands-of-iphones-infected-with-malware-that-reads-c2-addresses-hidden-in-1798621628194">Des milliers d’iPhone infectés, l’article du Signal Clair</a>, le site d’actualité de l’association.</p>
+    <h3>Ce que nous avons lu</h3>
+    <ul class="im-sources">
+      <li><a hreflang="en" href="https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos">iVerify, enquête sur P7</a><small>29 décembre 2026, en anglais. Recherche originale d’une entreprise de sécurité.</small></li>
+      <li><a href="https://support.apple.com/fr-fr/126776">Apple, protéger son iPhone des attaques sur Internet</a><small>Conseils généraux, la page ne parle pas de P7.</small></li>
+      <li><a href="https://support.apple.com/fr-fr/102560">Apple, si votre compte semble compromis</a><small>Les étapes pour reprendre la main.</small></li>
+      <li><a href="https://17cyber.gouv.fr/">17Cyber, diagnostic et accompagnement</a><small>Service public.</small></li>
+    </ul>
+    <p class="im-petit">Les paysages sont dessinés pour cette page. Ils ne contiennent ni programme ni adresse.</p>
+  </section>
+
+  <template data-questions-junior>{enfants.map(([q, r]) => <div><p>{q}</p><p>{r}</p></div>)}</template>
+  <dialog class="im-projection" aria-label="Mode projection" data-projection>
+    <div>
+      <div class="im-titre"><span data-p-numero></span><button type="button" class="im-bouton" data-p-quitter>Quitter</button></div>
+      <div class="im-p-milieu"><p class="im-p-question" data-p-question></p><p class="im-p-reponse" role="status" data-p-reponse></p></div>
+      <div class="im-rang"><button type="button" class="cta-button" data-p-montrer>Montrer l’explication</button><button type="button" class="im-bouton" data-p-avant>Précédente</button><button type="button" class="im-bouton" data-p-apres>Suivante</button><span class="im-petit">Vote à main levée. Rien n’est enregistré.</span></div>
+    </div>
+  </dialog>
+</SiteLayout>
+
+<script>
+  import { COEUR, FORMES, HAUTEUR, LARGEUR, LETTRES, bleuir, cacher, differences, groupes, lire, paysage, pixelsLettre, remplir } from '../../../lib/images-cachees.mjs';
+
+  type Image = Uint8ClampedArray<ArrayBuffer>;
+  const un = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const tous = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel));
+  const ecrire = (sel: string, texte: string) => { un(sel).textContent = texte; };
+  const pinceau = (c: HTMLCanvasElement) => c.getContext('2d')!;
+  const poser = (c: HTMLCanvasElement, image: Uint8ClampedArray) => pinceau(c).putImageData(new ImageData(image as Image, LARGEUR, HAUTEUR), 0, 0);
+  const planche = (image: Uint8ClampedArray) => {
+    const c = document.createElement('canvas');
+    c.width = LARGEUR; c.height = HAUTEUR;
+    poser(c, image);
+    return c;
+  };
+  const encre = (image: Uint8ClampedArray, i: number, seuil: number) => (image[i] * .3 + image[i + 1] * .6 + image[i + 2] * .1 > seuil ? '#0b1120' : '#f1f5f9');
+  const racine = document.documentElement;
+  const junior = () => racine.classList.contains('im-junior');
+  const source = paysage();
+  const fond = planche(source);
+
+  /* Ouverture : la loupe montre le vrai dernier bit de bleu, où une phrase est rangée. */
+  const phrase = remplir(source, 'Bravo, vous avez trouvé la phrase cachée par Octet. ');
+  const couverture = un<HTMLCanvasElement>('[data-couverture]');
+  function loupe(mx: number, my: number) {
+    const g = pinceau(couverture);
+    const rayon = 128, cote = 32;
+    g.imageSmoothingEnabled = false;
+    g.drawImage(fond, 0, 0, 800, 608);
+    g.save();
+    g.beginPath(); g.arc(mx, my, rayon, 0, 7); g.clip();
+    g.fillStyle = '#0b1120'; g.fill();
+    g.font = '700 17px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const cx = mx / 8, cy = my / 8;
+    for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) {
+      const px = Math.floor(cx) + i, py = Math.floor(cy) + j;
+      const k = (Math.min(HAUTEUR - 1, Math.max(0, py)) * LARGEUR + Math.min(LARGEUR - 1, Math.max(0, px))) * 4;
+      const X = mx + (px - cx) * cote, Y = my + (py - cy) * cote;
+      g.fillStyle = `rgb(${phrase[k]},${phrase[k + 1]},${phrase[k + 2]})`; g.fillRect(X, Y, 31, 31);
+      g.fillStyle = encre(phrase, k, 125); g.fillText(String(phrase[k + 2] & 1), X + 16, Y + 17);
+    }
+    g.restore();
+    for (const [r, l, c] of [[rayon, 9, '#f1f5f9'], [rayon + 6, 3, '#0b1120']] as const) {
+      g.lineWidth = l; g.strokeStyle = c; g.beginPath(); g.arc(mx, my, r, 0, 7); g.stroke();
+    }
+  }
+  const pointer = (c: HTMLCanvasElement, e: PointerEvent): [number, number] => {
+    const b = c.getBoundingClientRect();
+    return [(e.clientX - b.left) / b.width * 800, (e.clientY - b.top) / b.height * 608];
+  };
+  loupe(300, 235);
+  document.fonts?.ready.then(() => loupe(300, 235));
+  for (const type of ['pointermove', 'pointerdown'] as const) couverture.addEventListener(type, (e) => loupe(...pointer(couverture, e)));
+
+  /* Zoom sur le portrait. La recette du pixel entouré est contrôlée par le test du décryptage. */
+  const RECETTE = [236, 202, 131];
+  const photo = new Image();
+  const curseurZoom = un<HTMLInputElement>('[data-zoom]');
+  function zoomer() {
+    if (!photo.naturalWidth) return;
+    const v = Number(curseurZoom.value) / 100, n = 500 * (9 / 500) ** v, t = Math.min(1, v * 1.6);
+    const fx = 250 + (213.5 - 250) * t, fy = 250 + (138.5 - 250) * t;
+    const x = Math.max(0, Math.min(504 - n, fx - n / 2)), y = Math.max(0, Math.min(500 - n, fy - n / 2)), s = 720 / n;
+    const g = pinceau(un<HTMLCanvasElement>('[data-portrait]'));
+    g.imageSmoothingEnabled = s < 5;
+    g.drawImage(photo, x, y, n, n, 0, 0, 720, 720);
+    if (s > 18) {
+      g.strokeStyle = `rgba(11,17,32,${Math.min(.55, (s - 18) / 60)})`; g.lineWidth = 1.5; g.beginPath();
+      for (let i = Math.ceil(x); i < x + n; i++) { g.moveTo((i - x) * s, 0); g.lineTo((i - x) * s, 720); }
+      for (let i = Math.ceil(y); i < y + n; i++) { g.moveTo(0, (i - y) * s); g.lineTo(720, (i - y) * s); }
+      g.stroke();
+    }
+    let texte = junior() ? 'Pour l’instant, on voit Octet, pas les pixels.' : 'À cette taille, l’œil mélange tous les carrés et voit un visage.';
+    if (s > 5) texte = junior() ? 'Les bords font des escaliers. Ce sont les pixels qui arrivent. Continue !' : 'Les contours se découpent en marches d’escalier : les pixels apparaissent.';
+    if (s > 40) {
+      for (const [l, c] of [[9, '#0b1120'], [5, '#fb8a3c']] as const) {
+        g.lineWidth = l; g.strokeStyle = c; g.strokeRect((213 - x) * s, (138 - y) * s, s, s);
+      }
+      texte = junior()
+        ? 'Voilà les pixels ! Chaque carré a une seule couleur. Celui entouré en orange, tout seul, ne ressemble à rien. Tous ensemble, ils font un singe.'
+        : `Chaque carré est un pixel. La recette de celui entouré en orange : rouge ${RECETTE[0]}, vert ${RECETTE[1]}, bleu ${RECETTE[2]}.`;
+    }
+    ecrire('[data-zoom-texte]', texte);
+  }
+  photo.onload = zoomer;
+  photo.src = '/decryptages/octet-pixels.webp';
+  curseurZoom.addEventListener('input', zoomer);
+
+  /* Deviner l'image modifiée */
+  const images = tous<HTMLCanvasElement>('[data-devine] canvas');
+  const curseur = un<HTMLInputElement>('[data-ampli]');
+  let cote = 0;
+  function peindre(crans: number) {
+    poser(images[cote], bleuir(source, COEUR, crans));
+    poser(images[1 - cote], source);
+  }
+  function recommencer() {
+    cote = Math.random() < .5 ? 0 : 1;
+    curseur.value = '1';
+    peindre(1);
+    un('[data-loupe]').hidden = true;
+    un('[data-rejouer]').hidden = true;
+    un('[data-devine="2"]').hidden = false;
+    ecrire('[data-trouve]', '');
+    tous('.im-trouvee').forEach((b) => b.classList.remove('im-trouvee'));
+  }
+  function amplifier() {
+    const k = Number(curseur.value);
+    peindre(k);
+    ecrire('[data-ampli-texte]', k === 1
+      ? `La vraie différence : 1 cran de bleu sur 255. ${junior() ? 'Fais' : 'Faites'} glisser pour l’exagérer.`
+      : `Différence multipliée par ${k}.${k > 45 ? ' Un cœur apparaît sur le soleil.' : ''}`);
+  }
+  tous('[data-devine]').forEach((b) => b.addEventListener('click', () => {
+    const choix = Number(b.dataset.devine), lettre = 'AB'[cote];
+    un(`[data-devine="${cote}"]`).classList.add('im-trouvee');
+    un('[data-loupe]').hidden = false;
+    un('[data-rejouer]').hidden = false;
+    if (choix === 2) { un('[data-rejouer]').focus(); b.hidden = true; } else un('[data-devine="2"]').hidden = true;
+    ecrire('[data-trouve]', choix === 2
+      ? `C’est normal : à l’œil nu, personne ne la voit. L’image modifiée est la ${lettre}.`
+      : choix === cote ? `C’est bien l’image ${lettre}. Un coup de chance, sans doute : l’œil ne perçoit pas un écart aussi faible.`
+        : `C’était l’image ${lettre}. À l’œil nu, on ne peut que deviner.`);
+    amplifier();
+  }));
+  un('[data-rejouer]').addEventListener('click', () => { recommencer(); un('[data-devine="0"]').focus(); });
+  curseur.addEventListener('input', amplifier);
+  recommencer();
+
+  /* Cacher un mot, puis le relire */
+  let cachee: Uint8ClampedArray = source;
+  const bouton = un<HTMLButtonElement>('[data-ou]');
+  function carte(ouverte: boolean) {
+    un('[data-carte]').hidden = !ouverte;
+    bouton.setAttribute('aria-expanded', String(ouverte));
+    bouton.textContent = ouverte ? 'Masquer les pixels cachés' : 'Montrer où il est caché';
+    const vue = new Uint8ClampedArray(cachee), changes = new Set(differences(source, cachee));
+    if (ouverte) changes.forEach((p) => vue.set([255, 122, 26], p * 4));
+    poser(un<HTMLCanvasElement>('[data-apres]'), vue);
+    if (!ouverte) return;
+    un('[data-groupes]').replaceChildren(...groupes(cachee).map(({ nom, debut, fin }) => {
+      const bloc = document.createElement('div'), titre = document.createElement('strong'), grille = document.createElement('div');
+      titre.textContent = nom;
+      grille.className = 'im-bits';
+      for (let p = debut; p < fin; p++) {
+        const i = p * 4, bit = document.createElement('span'), dose = document.createElement('small');
+        bit.style.background = `rgb(${cachee[i]},${cachee[i + 1]},${cachee[i + 2]})`;
+        bit.style.color = encre(cachee, i, 115);
+        if (changes.has(p)) bit.className = 'im-change';
+        dose.textContent = String(cachee[i + 2]);
+        bit.append(String(cachee[i + 2] & 1), dose);
+        grille.append(bit);
+      }
+      bloc.append(titre, grille);
+      return bloc;
+    }));
+  }
+  un('[data-cacher]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const champ = un<HTMLInputElement>('[data-mot]'), mot = champ.value.trim();
+    if (!mot) { champ.focus(); return; }
+    cachee = cacher(source, mot);
+    const n = differences(source, cachee).length;
+    poser(un<HTMLCanvasElement>('[data-avant]'), source);
+    un('[data-cachette]').hidden = false;
+    carte(false);
+    ecrire('[data-secret]', '');
+    ecrire('[data-bilan]', `${n} pixels sur 7 600 ont changé, d’un seul cran chacun.`);
+  });
+  bouton.addEventListener('click', () => carte(un('[data-carte]').hidden));
+  un('[data-lire]').addEventListener('click', () => ecrire('[data-secret]', lire(cachee)));
+
+  /* Et chez moi */
+  const coche = (nom: string) => document.querySelector<HTMLInputElement>(`[name="${nom}"]:checked`)?.value;
+  function conseiller() {
+    const appareil = coche('im-appareil');
+    const raison = coche('im-raison') ?? (appareil && 'curieux');
+    tous('[data-raison]').forEach((r) => { r.hidden = r.dataset.raison !== raison; });
+    tous('[data-menu]').forEach((m) => { m.hidden = m.dataset.menu !== appareil || raison === 'code'; });
+    un('[data-pour-iphone]').hidden = Boolean(appareil) && !['iphone', 'autre'].includes(appareil!);
+  }
+  tous('[name="im-appareil"], [name="im-raison"]').forEach((r) => r.addEventListener('change', conseiller));
+  conseiller();
+
+  /* Remettre dans l'ordre */
+  const lignes = tous('[data-etapes] li'), etapes = lignes.map((l) => l.querySelector('span')!.textContent!);
+  const restantes = un('[data-restantes]');
+  let faites = 0;
+  function ordonner(suivre: boolean) {
+    lignes.forEach((l, i) => {
+      l.classList.toggle('im-attente', i >= faites);
+      l.querySelector('span')!.textContent = i < faites ? etapes[i] : i === faites ? 'À vous de choisir' : '';
+    });
+    restantes.replaceChildren(...[2, 4, 0, 3, 1].filter((i) => i >= faites).map((i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'im-bouton'; b.textContent = etapes[i];
+      b.addEventListener('click', () => {
+        if (i !== faites) { ecrire('[data-ordre]', 'Il se passe autre chose avant. De quoi cette étape a-t-elle besoin pour avoir lieu ?'); return; }
+        faites++;
+        ecrire('[data-ordre]', faites === etapes.length ? 'C’est dans l’ordre.' : '');
+        ordonner(true);
+      });
+      return b;
+    }));
+    const fin = un('[data-fin-ordre]');
+    fin.hidden = faites < etapes.length;
+    if (suivre) (restantes.querySelector('button') ?? fin).focus();
+  }
+  un('[data-fin-ordre]').tabIndex = -1;
+  ordonner(false);
+
+  /* Situations */
+  tous('[data-cas]').forEach((c) => {
+    const reponse = c.querySelector<HTMLElement>('[data-pourquoi]')!, boutons = Array.from(c.querySelectorAll('button'));
+    reponse.hidden = true;
+    boutons.forEach((b) => b.addEventListener('click', () => {
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      reponse.hidden = false;
+    }));
+  });
+
+  /* Lettres cachées */
+  const secret = bleuir(source, LETTRES.flatMap(pixelsLettre), 1);
+  const discret = planche(secret);
+  const revele = new Uint8ClampedArray(secret), lettres = new Set(differences(source, secret));
+  for (let p = 0; p < LARGEUR * HAUTEUR; p++) {
+    const i = p * 4;
+    revele.set(lettres.has(p) ? [255, 227, 146] : [secret[i] * .35, secret[i + 1] * .35, secret[i + 2] * .35], i);
+  }
+  const visible = planche(revele);
+  const chasse = un<HTMLCanvasElement>('[data-chasse]');
+  let trouvees = new Set<number>(), position: [number, number] = [400, 330], indice = -1;
+  function dessinerChasse() {
+    const g = pinceau(chasse), [x, y] = position;
+    g.imageSmoothingEnabled = false;
+    g.drawImage(discret, 0, 0, 800, 608);
+    trouvees.forEach((i) => {
+      const { lettre, x: cx, y: cy } = LETTRES[i];
+      g.fillStyle = '#0b1120cc'; g.fillRect(cx * 8 - 58, cy * 8 - 72, 116, 144);
+      g.fillStyle = '#ffe392';
+      FORMES[lettre as keyof typeof FORMES].forEach((ligne, b) => [...ligne].forEach((c, a) => { if (c === '1') g.fillRect((cx - 5 + a * 2) * 8, (cy - 7 + b * 2) * 8, 16, 16); }));
+    });
+    g.save(); g.beginPath(); g.arc(x, y, 105, 0, 7); g.clip(); g.drawImage(visible, 0, 0, 800, 608); g.restore();
+    g.lineCap = 'round';
+    for (const [l, c] of [[34, '#0b1120'], [20, '#fb8a3c']] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(x + 82, y + 82); g.lineTo(x + 140, y + 140); g.stroke(); }
+    for (const [l, c] of [[18, '#0b1120'], [9, '#f1f5f9']] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.arc(x, y, 108, 0, 7); g.stroke(); }
+    tous('[data-cases] li').forEach((l, i) => { l.textContent = trouvees.has(i) ? LETTRES[i].lettre : '?'; l.classList.toggle('im-ok', trouvees.has(i)); });
+  }
+  function regarder(x: number, y: number) {
+    position = [Math.max(0, Math.min(800, x)), Math.max(0, Math.min(608, y))];
+    const i = LETTRES.findIndex((l, n) => !trouvees.has(n) && Math.hypot(l.x * 8 - position[0], l.y * 8 - position[1]) < 62);
+    if (i >= 0) {
+      trouvees.add(i);
+      indice = -1;
+      const reste = LETTRES.length - trouvees.size;
+      ecrire('[data-chasse-dit]', reste
+        ? `Tu as trouvé le ${LETTRES[i].lettre} ! Encore ${reste} ${reste > 1 ? 'lettres' : 'lettre'}.`
+        : 'BRAVO, c’est le mot secret ! Tes yeux ne voyaient qu’un paysage. La loupe, elle, repère les pixels dont la couleur a changé d’un tout petit cran. Le programme espion, lui aussi, lisait dans des logos ce que l’œil ne voit pas.');
+      un('[data-encore]').hidden = reste > 0;
+      if (!reste && document.activeElement === un('[data-aide]')) un('[data-encore]').focus();
+      un('[data-aide]').hidden = !reste;
+    }
+    dessinerChasse();
+  }
+  chasse.addEventListener('pointerdown', (e) => { chasse.setPointerCapture?.(e.pointerId); regarder(...pointer(chasse, e)); });
+  chasse.addEventListener('pointermove', (e) => regarder(...pointer(chasse, e)));
+  chasse.addEventListener('keydown', (e) => {
+    const pas = ({ ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] } as Record<string, number[]>)[e.key];
+    if (!pas) return;
+    e.preventDefault();
+    regarder(position[0] + pas[0], position[1] + pas[1]);
+  });
+  un('[data-aide]').addEventListener('click', () => {
+    const i = LETTRES.findIndex((_, n) => !trouvees.has(n));
+    if (indice === i) { regarder(LETTRES[i].x * 8, LETTRES[i].y * 8); return; }
+    indice = i;
+    ecrire('[data-chasse-dit]', `Cherche ${LETTRES[i].lieu}. Si tu ne trouves pas, appuie encore et j’y amène la loupe.`);
+  });
+  un('[data-encore]').addEventListener('click', () => {
+    trouvees = new Set(); indice = -1; position = [400, 330];
+    ecrire('[data-chasse-dit]', '');
+    un('[data-aide]').hidden = false;
+    un('[data-encore]').hidden = true;
+    dessinerChasse();
+    chasse.focus();
+  });
+  dessinerChasse();
+
+  /* Projection pour un groupe */
+  const texte = (e: Element | null) => e?.textContent?.trim() ?? '';
+  const questions = {
+    public: tous('[data-cas]').map((c) => [`${texte(c.querySelector('p'))} Faut-il vérifier quelque chose ?`, texte(c.querySelector('[data-pourquoi]'))]),
+    junior: Array.from(document.querySelector<HTMLTemplateElement>('[data-questions-junior]')!.content.children, (d) => Array.from(d.children, texte)),
+  };
+  const projection = document.querySelector<HTMLDialogElement>('[data-projection]')!;
+  const [avant, apres, montrer] = ['[data-p-avant]', '[data-p-apres]', '[data-p-montrer]'].map((s) => un<HTMLButtonElement>(s));
+  let numero = 0;
+  const liste = () => questions[junior() ? 'junior' : 'public'];
+  function projeter(n: number) {
+    numero = n;
+    ecrire('[data-p-numero]', `${junior() ? 'Junior' : 'Tout public'}, question ${n + 1} sur ${liste().length}`);
+    ecrire('[data-p-question]', liste()[n][0]);
+    ecrire('[data-p-reponse]', '');
+    montrer.hidden = false;
+    avant.disabled = n === 0;
+    apres.disabled = n === liste().length - 1;
+    montrer.focus();
+  }
+  un('[data-projeter]').addEventListener('click', () => { projection.showModal(); projeter(0); });
+  un('[data-p-quitter]').addEventListener('click', () => projection.close());
+  montrer.addEventListener('click', () => {
+    ecrire('[data-p-reponse]', liste()[numero][1]);
+    (apres.disabled ? un('[data-p-quitter]') : apres).focus();
+    montrer.hidden = true;
+  });
+  avant.addEventListener('click', () => projeter(numero - 1));
+  apres.addEventListener('click', () => projeter(numero + 1));
+
+  /* Lecture Tout public ou Junior : l'adresse garde le choix, pour l'envoyer à une classe. */
+  function lecture(choix: string) {
+    racine.classList.toggle('im-junior', choix === 'junior');
+    tous('[data-choix-lecture]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.choixLecture === choix)));
+    zoomer();
+    if (!un('[data-loupe]').hidden) amplifier();
+  }
+  tous('[data-choix-lecture]').forEach((b) => b.addEventListener('click', () => {
+    const adresse = new URL(location.href);
+    if (b.dataset.choixLecture === 'junior') adresse.searchParams.set('lecture', 'junior'); else adresse.searchParams.delete('lecture');
+    history.replaceState(null, '', adresse);
+    lecture(b.dataset.choixLecture!);
+  }));
+  tous('[data-avec-js]').forEach((e) => { e.hidden = false; });
+  if (new URLSearchParams(location.search).get('lecture') === 'junior') lecture('junior');
+</script>
+
+<style>
+  [hidden], :global(html:not(.im-junior)) [data-lecture='junior'], :global(html.im-junior) [data-lecture='public'] { display: none !important; }
+  .im-chapeau { max-width: 46rem; margin: 0; color: var(--text-muted); font-size: 1.15rem; line-height: 1.65; }
+  .im-dates { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 1.2rem 0 0; padding: 0; color: var(--text-muted); font-size: .92rem; list-style: none; }
+  .im-fil { margin: 0; }
+  .im-fil a { color: var(--brand-green); text-underline-offset: 3px; }
+  .im-petit { font-size: .92rem; }
+
+  .im-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; }
+  .im-lectures { display: flex; padding: 3px; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); }
+  .im-lectures button { min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--text-main); font: inherit; cursor: pointer; }
+  .im-lectures [aria-pressed='true'] { background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  .im-barre nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  .im-barre nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-underline-offset: 4px; }
+  .im-barre nav a:hover { color: var(--brand-green); }
+
+  .im-bloc { min-width: 0; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .im-bloc h2 { margin: 0 0 .8rem; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
+  .im-bloc h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; line-height: 1.25; }
+  .im-bloc .im-grand { margin-top: 2.6rem; font-size: 1.45rem; }
+  .im-haut h3, .im-conseil h3 { margin-top: 0; }
+  .im-bloc p { margin: 0 0 .9rem; }
+  .im-bloc strong { color: var(--text-main); }
+  .im-bloc :is(label, legend) { color: var(--text-main); font-weight: 700; }
+  .im-bloc output { display: block; color: var(--text-main); }
+  .im-bloc canvas { display: block; width: 100%; height: auto; border-radius: 14px; image-rendering: pixelated; }
+  .im-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 3rem; align-items: center; }
+  .im-haut { align-items: start; }
+  .im-deux > * { min-width: 0; }
+  .im-cles { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .im-cles li { padding-left: 1rem; border-left: 3px solid var(--brand-green); color: var(--text-main); font-size: 1.08rem; line-height: 1.5; }
+  .im-scene { margin: 0; }
+  .im-scene canvas { cursor: crosshair; }
+  .im-scene figcaption { margin-top: .5rem; color: var(--text-muted); font-size: .92rem; }
+  .im-bloc details { border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .im-bloc details:last-of-type { border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .im-bloc summary { min-height: 48px; padding-block: .7rem; color: var(--text-main); font-weight: 500; cursor: pointer; }
+  .im-octet { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.1rem; align-items: center; margin: 1.3rem 0 0; padding: 1rem 1.2rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .im-octet img { width: 100%; height: auto; border-radius: 14px; }
+  .im-octet p { margin: 0; }
+
+  .im-bloc input[type='range'] { display: block; width: 100%; height: 44px; accent-color: var(--action-bg); }
+  .im-zoom-texte { min-height: 5em; }
+  .im-paire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0 1rem; color: var(--text-main); text-align: center; }
+  .im-paire canvas { margin-bottom: .5rem; }
+  .im-paire button { padding: .6rem; border: 1px solid var(--text-muted); border-radius: 20px; background: var(--bg-card); color: var(--text-main); font: inherit; font-weight: 700; cursor: pointer; }
+  .im-paire button:hover { border-color: var(--brand-green); }
+  .im-paire .im-trouvee { border-color: var(--brand-orange); box-shadow: 0 0 0 2px var(--brand-orange); }
+  .im-rang { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+  .im-bouton { min-height: 46px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; font-weight: 500; line-height: 1.3; cursor: pointer; }
+  .im-bouton:hover:not(:disabled) { border-color: var(--brand-green); }
+  .im-bouton:disabled { opacity: .5; cursor: default; }
+  .im-bouton[aria-pressed='true'] { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  button.cta-button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .im-bloc .im-dit { margin: 1rem 0; color: var(--text-main); }
+  .im-dit:empty { display: none; }
+  .im-outil { padding: 1.2rem 1.4rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .im-rang input[type='text'] { width: min(100%, 18rem); min-height: 48px; padding: .5rem .9rem; border: 1px solid var(--text-muted); border-radius: 12px; background: var(--bg-card); color: var(--text-main); font: inherit; }
+  .im-bloc .im-secret { color: var(--brand-orange); font-size: 1.6rem; font-weight: 700; overflow-wrap: anywhere; }
+  .im-rang + p { margin-top: 1rem; }
+  .im-groupes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.2rem 1.8rem; margin-bottom: 1rem; }
+  .im-groupes :global(strong) { display: block; margin-bottom: .4rem; }
+  .im-groupes :global(.im-bits) { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .im-groupes :global(.im-bits span) { display: grid; justify-items: center; padding: .35rem 0; border-radius: 7px; font: 500 1.15rem/1.2 'JetBrains Mono', monospace; }
+  .im-groupes :global(.im-bits small) { font-size: .8rem; }
+  .im-groupes :global(.im-change) { outline: 3px solid var(--brand-orange); outline-offset: -1px; }
+
+  .im-choix { min-width: 0; margin: 0 0 1.3rem; padding: 0; border: 0; }
+  .im-choix legend { margin-bottom: .6rem; padding: 0; font-size: 1.1rem; }
+  .im-pilules { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .im-pilules label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); font-weight: 500; line-height: 1.25; cursor: pointer; }
+  .im-pilules input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .im-pilules label:hover { border-color: var(--brand-green); }
+  .im-pilules label:has(:checked) { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  .im-conseil, .im-menu { margin-bottom: 1rem; padding: 1.3rem 1.4rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .im-chaud { background: color-mix(in srgb, var(--brand-orange) 10%, var(--bg-card)); }
+  .im-conseil :last-child, .im-menu > :last-child { margin-bottom: 0; }
+  .im-bloc .im-chemin { margin-bottom: .4rem; color: var(--text-main); font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+
+  .im-titre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin-bottom: 1rem; }
+  .im-titre h2 { margin: 0; }
+  .im-etapes { margin: 0 0 1rem; padding: 0; list-style: none; }
+  .im-etapes li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: .9rem; align-items: center; min-height: 54px; padding: .5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); color: var(--text-main); line-height: 1.45; }
+  .im-etapes i { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--action-bg); border-radius: 50%; background: var(--action-bg); color: var(--action-text); font-style: normal; font-weight: 700; }
+  .im-etapes .im-attente { color: var(--text-muted); }
+  .im-etapes .im-attente i { border: 2px dashed var(--text-muted); background: none; color: var(--text-muted); }
+  .im-restantes { display: grid; gap: .6rem; margin-bottom: 1rem; }
+  .im-restantes :global(.im-bouton) { min-height: 48px; padding: .7rem 1rem; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--bg-card); color: var(--text-main); font: inherit; line-height: 1.4; text-align: left; cursor: pointer; }
+  .im-restantes :global(.im-bouton:hover) { border-color: var(--brand-green); }
+  .im-cas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1.5rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .im-cas p { margin: 0; }
+  .im-cas > [role='status'] { grid-column: 1 / -1; max-width: 46rem; }
+  .im-cases { display: flex; gap: .6rem; margin: 1.3rem 0; padding: 0; list-style: none; }
+  .im-bloc .im-cases li { display: grid; flex: 1; place-items: center; max-width: 84px; height: 72px; border: 2px dashed var(--text-muted); border-radius: 14px; font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .im-bloc .im-cases .im-ok { border: 2px solid var(--brand-green); background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); color: var(--text-main); }
+  .im-bloc .im-chasse { max-width: 800px; cursor: none; touch-action: none; }
+
+  .im-suite { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .im-suite a { display: block; margin-bottom: .2rem; font-weight: 700; line-height: 1.4; }
+  .im-sources { margin: 0 0 1rem; padding: 0; list-style: none; }
+  .im-sources li { padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .im-sources small { display: block; font-size: .92rem; }
+
+  .im-projection { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg-body); color: var(--text-main); }
+  .im-projection > div { box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; height: 100%; padding: 1.4rem clamp(1.1rem, 5vw, 4.5rem); }
+  .im-p-milieu { align-self: center; max-width: 62rem; max-height: 100%; overflow-y: auto; }
+  .im-p-question { margin: 0 0 1.5rem; font-size: clamp(1.7rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+  .im-p-reponse { margin: 0; font-size: clamp(1.2rem, 2.3vw, 1.75rem); line-height: 1.45; }
+
+  .im-lectures button:focus-visible, .im-paire button:focus-visible, .im-bouton:focus-visible, .im-restantes :global(.im-bouton:focus-visible), button.cta-button:focus-visible, .im-bloc input:focus-visible, .im-chasse:focus-visible, .im-pilules label:has(:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .im-deux { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .im-bloc { padding: 1.3rem 1.1rem; }
+    .im-paire { gap: .6rem; }
+    .im-paire button { padding: .4rem .4rem .6rem; border-radius: 16px; }
+    .im-cas { grid-template-columns: minmax(0, 1fr); }
+    .im-octet { grid-template-columns: 64px minmax(0, 1fr); padding: .9rem; }
+    .im-bloc .im-cases li { height: 60px; font-size: 1.7rem; }
+  }
+  @media print {
+    .im-barre, .im-scene, #experimenter, #jouer, .im-choix, [data-portrait], .im-bloc input, .im-bloc output, .im-fil { display: none !important; }
+  }
+</style>

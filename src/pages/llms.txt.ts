@@ -1,3 +1,4 @@
+import grands from '../data/grands-decryptages.json';
 import { getArticlesDeFond } from '../lib/articles-de-fond';
 import { getPlanches, planchePath } from '../lib/bd';
 import { jeux, jeuPath } from '../lib/jeux';
@@ -43,6 +44,7 @@ ${articles.map((post) => lien(post.data.title, url(`/blog/${post.id}/`), post.da
 
 - [Alertes arnaques et fuites de données](${url('/veille/')}): alertes publiées par d’autres sites (médias, organismes officiels, sites spécialisés), rassemblées automatiquement, avec les numéros officiels utiles.
 - [Les décryptages d’Octet](${url('/veille/briefs/')}): chaque dimanche, les arnaques de la semaine expliquées simplement, avec les réflexes pour les reconnaître et les sources.
+${grands.map((d) => lien(d.title, url(`/veille/briefs/${d.slug}/`), d.description)).join('\n')}
 ${signalClair ? lien(signalClair.name, signalClair.href, `veille arnaques et cybersécurité de l’association. ${signalClair.description}`) : ''}
 
 ## Podcast

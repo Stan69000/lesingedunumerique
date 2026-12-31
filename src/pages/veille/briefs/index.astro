@@ -2,9 +2,17 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import BriefCard from '../../../components/BriefCard.astro';
 import { getPublishedBriefs } from '../../../lib/briefs';
+import grands from '../../../data/grands-decryptages.json';
 const briefs = await getPublishedBriefs();
 ---
 <SiteLayout title="Les décryptages d’Octet | Le Singe du Numérique" description="Des arnaques expliquées simplement, avec les réflexes pour les reconnaître." eyebrow="Cyber veille" headline="Les décryptages" accent="d’Octet" intro="Comprendre le piège, reconnaître les signaux et prendre le temps de vérifier." showShare={false}>
   <p><a href="/veille/">← Retour à la veille</a></p>
+  {grands.map((d) => (
+    <article class="info-card">
+      <h2><a href={`/veille/briefs/${d.slug}/`}>{d.title}</a></h2>
+      <p>{d.description}</p>
+      <p>Le grand décryptage : une lecture pour tous, une lecture Junior, des essais et un jeu.</p>
+    </article>
+  ))}
   {briefs.length ? briefs.map((brief) => <BriefCard brief={brief} />) : <p>Le premier décryptage arrive bientôt.</p>}
 </SiteLayout>

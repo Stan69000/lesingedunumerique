@@ -3,6 +3,7 @@ import { mainNav, footerNav } from '../config/nav';
 import { lexique } from '../lib/lexique';
 import { jeux, libelles } from '../lib/jeux';
 import { getPublishedBriefs } from '../lib/briefs';
+import grands from '../data/grands-decryptages.json';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
 import { resources } from '../lib/exploratoire';
@@ -35,6 +36,7 @@ export async function GET() {
   for (const brief of (await getPublishedBriefs()).filter(brief => !brief.data.demo)) {
     entries.push({ title: brief.data.title, description: brief.data.description, type: 'Alertes', href: `/veille/briefs/${brief.id}/`, keywords: brief.data.scams.map(s => s.name).join(' ') });
   }
+  for (const d of grands) entries.push({ title: d.title, description: d.description, type: 'Alertes', href: `/veille/briefs/${d.slug}/`, keywords: d.keywords });
   for (const episode of await getEpisodes()) {
     entries.push({ title: episode.data.title, description: episode.data.description, type: 'Podcast', href: episodePath(episode), keywords: `podcast épisode audio écouter ${episode.body ?? ''}` });
   }
