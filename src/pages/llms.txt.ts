@@ -72,6 +72,7 @@ Jeux gratuits, sans compte, qui se jouent dans le navigateur.
 
 ${jeux.map((jeu) => lien(jeu.name, url(jeuPath(jeu.slug)), jeu.description || jeu.seoDescription)).join('\n')}
 - [Tous les jeux](${url('/sensibilisation/jeux/')})
+- [Mode atelier](${url('/atelier/')}): animer une séance en groupe avec un jeu, grâce à un code temporaire et une synthèse anonyme. Gratuit, sans compte, sans nom.
 
 ## BD
 
@@ -126,6 +127,11 @@ ${editions.map((e) => lien(e.title, url(adresseEdition(e)), e.description)).join
 
 - [Présentation](${url('/asso/')})
 - [Faire un don](${url('/don/')}): don du montant de son choix, via HelloAsso. Pas de reçu fiscal pour le moment.
+- [Rejoindre l’association](${url('/adhesion/')}): les adhésions ne sont pas encore ouvertes ; comment être prévenu et aider dès maintenant.
+- [Presse et partenaires](${url('/presse/')}): présentation de l’association, faits utiles, sujets, logos, captures et bannières à reprendre.
+- [Accessibilité du site](${url('/accessibilite/')}) et [journal des améliorations](${url('/accessibilite/suivi/')})
+- [Flux RSS](${url('/flux/')}): articles, BD, podcast et veille, à suivre dans un lecteur de flux.
+- [Mesure d’audience](${url('/statistiques/')}): ce que le site mesure, ce qu’il ne mesure pas, et comment s’en exclure.
 - [Contact](${url('/contact/')})
 - [Plan du site](${url('/plan-du-site/')})
 `;

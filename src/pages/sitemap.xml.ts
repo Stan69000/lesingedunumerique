@@ -9,6 +9,11 @@ import { editions } from '../lib/newsletter-editions';
 import { adresseEdition } from '../lib/newsletter.mjs';
 import { chansonPath, chansons } from '../lib/ondes';
 import { episodePath, getEpisodes } from '../lib/podcast';
+import { getPublishedMangas, mangaPath } from '../lib/mangas';
+import { entree, jour, plusRecent } from '../lib/sitemap-dates.mjs';
+
+/** Chemin et date de dernière modification, si elle est connue. */
+type Page = [string, string | undefined];
 
 export async function GET() {
   const posts = await getCollection('blog');
@@ -16,6 +21,38 @@ export async function GET() {
   const planches = (await getCollection('bd')).filter((planche) => !planche.data.draft);
   const fiches = await getFichesPubliees();
   const episodes = await getEpisodes();
+  const mangas = await getPublishedMangas();
+
+  const pages: Page[] = [
+    ...posts.map((p): Page => [`/blog/${p.id}/`, plusRecent([p.data.pubDate, p.data.updatedDate])]),
+    ...planches.map((p): Page => [`/bd/${p.id}/`, jour(p.data.pubDate)]),
+    ...mangas.map((m): Page => [mangaPath(m), jour(m.data.pubDate)]),
+    ...chansons.map((c): Page => [chansonPath(c), jour(c.publieeLe)]),
+    ...episodes.map((e): Page => [episodePath(e), jour(e.data.sortie)]),
+    ...jeux.map((j): Page => [jeuPath(j.slug), jour(j.publishedAt)]),
+    ...editions.map((e): Page => [adresseEdition(e), jour(e.date)]),
+    ...fiches.map((f): Page => [fichePath(f), plusRecent([f.data.pubDate, f.data.updatedDate])]),
+    ...briefs.map((b): Page => [`/veille/briefs/${b.id}/`, jour(b.data.pubDate)]),
+    ...resources.map((r): Page => [`/ressources/${r.slug}/`, plusRecent([r.publishedAt, r.checkedAt])]),
+  ];
+
+  // Une page de rubrique change quand un de ses contenus paraît ou est corrigé.
+  const sous = (...prefixes: string[]) =>
+    plusRecent(pages.filter(([path]) => prefixes.some((p) => path.startsWith(p))).map(([, date]) => date));
+  const rubriques: Record<string, string | undefined> = {
+    '/': sous('/blog/', '/bd/', '/veille/briefs/'),
+    '/blog/': sous('/blog/'),
+    '/bd/': sous('/bd/'),
+    '/bd/mangas/': sous('/bd/mangas/'),
+    '/a-ecouter/': sous('/chansons/', '/podcast/'),
+    '/podcast/': sous('/podcast/'),
+    '/chansons/': sous('/chansons/'),
+    '/veille/briefs/': sous('/veille/briefs/'),
+    '/sensibilisation/jeux/': sous('/sensibilisation/jeux/'),
+    '/ressources/': sous('/ressources/'),
+    '/outils/atelier/': sous('/outils/atelier/'),
+    '/newsletter/archives/': plusRecent(editions.map((e) => e.date)),
+  };
 
   const staticPaths = [
     '/',
@@ -28,6 +65,7 @@ export async function GET() {
     '/contact/',
     '/blog/',
     '/bd/',
+    ...(mangas.length ? ['/bd/mangas/'] : []),
     '/a-ecouter/',
     '/podcast/',
     ...(chansons.length ? ['/chansons/'] : []),
@@ -59,32 +97,19 @@ export async function GET() {
     '/mes-donnees-ont-fuite/',
     '/plan-du-site/',
     '/accessibilite/',
+    '/accessibilite/suivi/',
     '/mentions-legales/',
     '/statistiques/',
   ];
 
   const urls = [
-    ...staticPaths.map((path) => new URL(path, siteSettings.siteUrl).toString()),
-    ...posts.map((post) => new URL(`/blog/${post.id}/`, siteSettings.siteUrl).toString()),
-    ...planches.map((planche) => new URL(`/bd/${planche.id}/`, siteSettings.siteUrl).toString()),
-    ...chansons.map((c) => new URL(chansonPath(c), siteSettings.siteUrl).toString()),
-    ...episodes.map((episode) => new URL(episodePath(episode), siteSettings.siteUrl).toString()),
-    ...jeux.map((jeu) => new URL(jeuPath(jeu.slug), siteSettings.siteUrl).toString()),
-    ...editions.map((edition) => new URL(adresseEdition(edition), siteSettings.siteUrl).toString()),
-    ...fiches.map((fiche) => new URL(fichePath(fiche), siteSettings.siteUrl).toString()),
-    ...briefs.map((brief) => new URL(`/veille/briefs/${brief.id}/`, siteSettings.siteUrl).toString()),
-    ...resources.map((r) => new URL(`/ressources/${r.slug}/`, siteSettings.siteUrl).toString()),
-  ];
+    ...staticPaths.map((path): Page => [path, rubriques[path]]),
+    ...pages,
+  ].map(([path, date]) => entree(new URL(path, siteSettings.siteUrl).toString(), date));
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (url) => `  <url>
-    <loc>${url}</loc>
-  </url>`,
-  )
-  .join('\n')}
+${urls.join('\n')}
 </urlset>`;
 
   return new Response(body, {
