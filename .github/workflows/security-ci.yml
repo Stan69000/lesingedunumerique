@@ -56,6 +56,9 @@ jobs:
       - name: Ce que cachent les images (message caché, dessin, portrait)
         run: npm run test:images
 
+      - name: Page des décryptages (pièges regroupés, recherche)
+        run: npm run test:pieges
+
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
 

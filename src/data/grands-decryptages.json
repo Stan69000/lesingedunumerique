@@ -5,6 +5,13 @@
     "description": "Un logiciel espion lisait des adresses secrètes dans des copies de logos connus. Comment on cache un message dans une image, et les gestes utiles.",
     "pubDate": "2026-12-31",
     "image": "/decryptages/ce-que-cachent-les-images.png",
-    "keywords": "pixel stéganographie logo iPhone P7 logiciel espion malware mise à jour junior enfant jeu loupe"
+    "keywords": "pixel stéganographie logo iPhone P7 logiciel espion malware mise à jour junior enfant jeu loupe",
+    "accroche": "Un logiciel espion lisait des adresses secrètes dans des copies de logos connus.",
+    "loupe": true,
+    "actualite": {
+      "titre": "Des milliers d’iPhone infectés par un malware qui lit des adresses dissimulées dans des logos",
+      "date": "2026-12-30",
+      "href": "https://lesignalclair.fr/news/thousands-of-iphones-infected-with-malware-that-reads-c2-addresses-hidden-in-1798621628194"
+    }
   }
 ]

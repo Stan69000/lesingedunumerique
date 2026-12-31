@@ -40,6 +40,8 @@ La page d’un décryptage (`src/lib/brief-layout.mjs`) reconnaît les conventio
 
 Trois ajouts sont calculés sans rien écrire dans le brief. Une arnaque dont l’identifiant figure dans une autre édition publiée renvoie vers elle (« Déjà traitée le … » / « Revue le … ») : réutiliser le même `id` pour une même arnaque d’une semaine à l’autre. Une planche BD d’Octet est proposée d’après les mots de l’identifiant, selon les règles de `src/data/brief-bd.json`, sans répéter la même planche dans une édition. Le guide du Signal Clair qui traite la même arnaque est proposé d’après `src/data/brief-guides.json` : tous les mots d’un motif doivent figurer dans l’identifiant, sinon aucun guide n’est affiché. À compléter quand un guide sort sur Le Signal Clair.
 
+La page `/veille/briefs/` range ces mêmes arnaques par piège (`src/lib/pieges.mjs`). Une arnaque nouvelle y apparaît seule. `src/data/pieges.json` sert à affiner : thèmes, mots de recherche en plus, regroupement de deux identifiants qui parlent du même piège. Les grands décryptages du mois sont listés dans `src/data/grands-decryptages.json`.
+
 ## Préparation depuis l’admin (relecture humaine)
 
 Depuis novembre 2026, l’admin (Admin-Sites-Astro, menu Le Singe du Numérique → Décryptages) prépare chaque dimanche à 7 h un **brouillon** : Claude cherche et lit les pages des sites officiels sur la semaine écoulée, en s’aidant des actualités « Cyber Arnaque » collectées par Le Signal Clair, puis rend le décryptage au format ci-dessus. Les arnaques des huit dernières éditions sont signalées comme doublons. Rien n’est publié sans relecture : le bouton « Publier sur le site » écrit `src/content/briefs/AAAA-MM-JJ-arnaques.md`, committe sur `main` et lance le déploiement.

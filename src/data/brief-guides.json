@@ -19,5 +19,9 @@
   { "guide": "faux-site-de-vente", "titre": "Faux sites de vente en ligne : vérifier avant d’acheter", "motifs": [["promo"], ["promotions"], ["boutique"], ["site", "vente"]] },
   { "guide": "faux-placements-livret-a", "titre": "Faux placements et faux Livret A : les promesses de rendement", "motifs": [["livret"], ["placement"], ["placements"], ["crypto"]] },
   { "guide": "fausse-offre-emploi", "titre": "Fausses offres d’emploi et « tâches rémunérées » : les reconnaître", "motifs": [["emploi"]] },
-  { "guide": "fraude-au-president", "titre": "Fraude au président et faux changement de RIB : protéger votre structure", "motifs": [["president"]] }
+  { "guide": "fraude-au-president", "titre": "Fraude au président et faux changement de RIB : protéger votre structure", "motifs": [["president"]] },
+  { "guide": "ligne-mobile-detournee", "titre": "Ligne mobile détournée : quand un escroc récupère votre numéro", "motifs": [["ligne", "mobile"], ["carte", "sim"]] },
+  { "guide": "faux-policier", "titre": "Fausse convocation de la police : le message qui vous accuse à tort", "motifs": [["policier"], ["convocation"]] },
+  { "guide": "fausse-location", "titre": "Fausse annonce de location : logement ou vacances, le piège de l’acompte", "motifs": [["location"]] },
+  { "guide": "faux-recuperateur-de-fonds", "titre": "« Nous avons retrouvé votre argent » : la seconde arnaque", "motifs": [["recuperateur"]] }
 ]
