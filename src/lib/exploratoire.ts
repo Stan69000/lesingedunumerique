@@ -33,7 +33,7 @@ export interface Taxonomies { themes: string[]; formats: string[]; audiences: st
 /** Listes par défaut, identiques à celles de l'admin, tant que le catalogue n'en porte pas. */
 const DEFAULT_TAXONOMIES: Taxonomies = {
   themes: ['Autonomie numérique', 'Cybersécurité et arnaques', 'Données personnelles et vie privée', 'Intelligence artificielle', 'Démarches en ligne', 'Éducation aux médias et à l’information', 'Parentalité et numérique', 'Accessibilité et inclusion', 'Associations et numérique', 'Matériel et logiciels', 'Autre'],
-  formats: ['Test interactif', 'Jeu', 'Guide', 'Fiche pratique', 'Vidéo', 'Podcast', 'Cours ou parcours', 'Outil', 'Article', 'Autre'],
+  formats: ['Test interactif', 'Jeu', 'Guide', 'Fiche pratique', 'Vidéo', 'Podcast', 'Bande dessinée', 'Cours ou parcours', 'Outil', 'Article', 'Autre'],
   audiences: ['Grand public', 'Seniors', 'Jeunes', 'Parents', 'Enseignants et formateurs', 'Aidants et médiateurs numériques', 'Associations'],
   access: ['Gratuit', 'Gratuit avec inscription', 'Gratuit avec contenus payants', 'Payant'],
 };

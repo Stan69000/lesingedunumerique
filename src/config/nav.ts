@@ -26,6 +26,7 @@ export const navGroups: NavGroup[] = [
     { href: '/veille/', label: 'Alertes arnaques', matchPrefix: true },
     { href: '/numeros-utiles/', label: 'Numéros utiles' },
     { href: '/mes-donnees-ont-fuite/', label: 'Mes données ont fuité' },
+    { href: '/suis-je-a-jour/', label: 'Suis-je à jour ?' },
     { href: 'https://lesignalclair.fr/', label: 'Le Signal Clair', newTab: true },
   ] },
   { label: 'Expérimenter', items: [

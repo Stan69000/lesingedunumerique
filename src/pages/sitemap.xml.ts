@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { siteSettings } from '../config/site';
 import { resources } from '../lib/exploratoire';
 import { getPublishedBriefs } from '../lib/briefs';
+import { getGrands } from '../lib/grands';
 import { jeux, jeuPath } from '../lib/jeux';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { inscriptionsOuvertes } from '../config/newsletter';
@@ -22,6 +23,7 @@ export async function GET() {
   const fiches = await getFichesPubliees();
   const episodes = await getEpisodes();
   const mangas = await getPublishedMangas();
+  const grands = await getGrands();
 
   const pages: Page[] = [
     ...posts.map((p): Page => [`/blog/${p.id}/`, plusRecent([p.data.pubDate, p.data.updatedDate])]),
@@ -33,6 +35,7 @@ export async function GET() {
     ...editions.map((e): Page => [adresseEdition(e), jour(e.date)]),
     ...fiches.map((f): Page => [fichePath(f), plusRecent([f.data.pubDate, f.data.updatedDate])]),
     ...briefs.map((b): Page => [`/veille/briefs/${b.id}/`, jour(b.data.pubDate)]),
+    ...grands.map((d): Page => [`/veille/briefs/${d.slug}/`, jour(d.pubDate)]),
     ...resources.map((r): Page => [`/ressources/${r.slug}/`, plusRecent([r.publishedAt, r.checkedAt])]),
   ];
 
@@ -95,6 +98,7 @@ export async function GET() {
     '/veille-sources/',
     '/numeros-utiles/',
     '/mes-donnees-ont-fuite/',
+    '/suis-je-a-jour/',
     '/plan-du-site/',
     '/accessibilite/',
     '/accessibilite/suivi/',

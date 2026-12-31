@@ -1,3 +1,4 @@
+import { getGrands } from '../lib/grands';
 import { getArticlesDeFond } from '../lib/articles-de-fond';
 import { getPlanches, planchePath } from '../lib/bd';
 import { jeux, jeuPath } from '../lib/jeux';
@@ -24,6 +25,7 @@ export async function GET() {
   const planches = await getPlanches();
   const episodes = await getEpisodes();
   const mangas = await getPublishedMangas();
+  const grands = await getGrands();
   const { apple, spotify } = podcastSettings.plateformes;
   const signalClair = associationProjects.find((project) => project.id === 'signal-clair');
   const astroA11y = associationProjects.find((project) => project.id === 'astro-a11y');
@@ -43,6 +45,7 @@ ${articles.map((post) => lien(post.data.title, url(`/blog/${post.id}/`), post.da
 
 - [Alertes arnaques et fuites de données](${url('/veille/')}): alertes publiées par d’autres sites (médias, organismes officiels, sites spécialisés), rassemblées automatiquement, avec les numéros officiels utiles.
 - [Les décryptages d’Octet](${url('/veille/briefs/')}): chaque dimanche, les arnaques de la semaine expliquées simplement, avec les réflexes pour les reconnaître et les sources.
+${grands.map((d) => lien(d.title, url(`/veille/briefs/${d.slug}/`), d.description)).join('\n')}
 ${signalClair ? lien(signalClair.name, signalClair.href, `veille arnaques et cybersécurité de l’association. ${signalClair.description}`) : ''}
 
 ## Podcast
@@ -114,6 +117,7 @@ ${exploratoire.map((r) => lien(r.title, url(`/ressources/${r.slug}/`), `${r.desc
 - [Lexique du numérique](${url('/lexique/')})
 - [Numéros utiles](${url('/numeros-utiles/')}): les numéros et services officiels à contacter en France après une arnaque, un vol de carte bancaire, un piratage, un harcèlement ou un vol de téléphone.
 - [Mes données ont fuité : que faire ?](${url('/mes-donnees-ont-fuite/')}): rechercher un organisme touché par une fuite de données, et les gestes à faire selon ce qui a fuité (coordonnées, mot de passe, IBAN, carte bancaire, pièce d’identité, données de santé).
+- [Suis-je à jour ?](${url('/suis-je-a-jour/')}): où vérifier les mises à jour d’un iPhone, d’un Android, de Windows, d’un Mac ou de Linux, que faire selon la réponse, et comment créer un rappel dans son agenda.
 - [Le calendrier de l’Avent d’Octet](${url(AVENT_HREF)}): en décembre, une case par jour avec un petit défi numérique à faire en famille.
 
 ${inscriptionsOuvertes || editions.length ? `## La Lettre d’Octet

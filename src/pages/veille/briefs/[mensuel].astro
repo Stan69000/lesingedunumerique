@@ -1,0 +1,350 @@
+---
+// Le grand décryptage du mois, publié depuis l'admin (collection `mensuels`).
+// « Ce que cachent les images » garde sa propre page : ses expériences sont faites sur mesure.
+import { getCollection } from 'astro:content';
+import LexiqueRelated from '../../../components/LexiqueRelated.astro';
+import Texte from '../../../components/TexteLexique.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { formatBriefDate } from '../../../lib/briefs';
+import { portrait } from '../../../lib/grands';
+import { couperTitre, melange, minutes, typographier as t } from '../../../lib/grands-texte.mjs';
+import { lexique } from '../../../lib/lexique';
+import { lexiqueForPath } from '../../../lib/lexique-links.mjs';
+
+export async function getStaticPaths() {
+  return (await getCollection('mensuels')).map((entree) => ({ params: { mensuel: entree.id }, props: { d: entree.data } }));
+}
+
+const { d } = Astro.props;
+const { mensuel } = Astro.params;
+const chemin = `/veille/briefs/${mensuel}`;
+const fiches = lexiqueForPath(lexique, chemin);
+const vus = { public: new Set<string>(), junior: new Set<string>() };
+const [headline, accent] = couperTitre(d.title);
+const jour = (iso: string) => formatBriefDate(new Date(`${iso}T12:00:00Z`));
+const lectures = ['public', 'junior'] as const;
+const duree = {
+  public: minutes([d.chapeau.public, ...d.essentiel.public, ...d.comprendre.public, ...d.notion.public, ...d.proteger.gestes.map((g) => g.texte)]),
+  junior: minutes([d.chapeau.junior, ...d.essentiel.junior, ...d.comprendre.junior, ...d.notion.junior, ...d.proteger.junior], true),
+};
+---
+
+<SiteLayout
+  title={`${t(d.title)} | Le Singe du Numérique`}
+  description={t(d.description)}
+  eyebrow="Le grand décryptage d’Octet"
+  headline={headline}
+  accent={accent}
+>
+  <Fragment slot="hero">
+    {lectures.map((l) => <p class="gd-chapeau" data-lecture={l}><Texte texte={d.chapeau[l]} fiches={fiches} vus={vus[l]} /></p>)}
+    <ul class="gd-dates">
+      <li>Publié et vérifié le <time datetime={d.pubDate}>{jour(d.pubDate)}</time></li>
+      {lectures.map((l) => <li data-lecture={l}>{duree[l]} min de lecture</li>)}
+    </ul>
+  </Fragment>
+
+  <p class="gd-fil"><a href="/veille/briefs/">← Tous les décryptages</a></p>
+
+  <div class="gd-barre">
+    <div class="gd-lectures" role="group" aria-label="Choisir sa lecture" data-avec-js hidden>
+      <button type="button" data-choix-lecture="public" aria-pressed="true">Tout public</button>
+      <button type="button" data-choix-lecture="junior" aria-pressed="false">Junior</button>
+    </div>
+    <nav aria-label="Dans ce décryptage"><a href="#comprendre">Comprendre</a><a href="#notion">La notion</a><a href="#chez-moi">Et chez moi</a><a href="#proteger">Se protéger</a><a href="#jouer">Jouer</a><a href="#sources">Sources</a></nav>
+  </div>
+  <noscript><p>Le jeu et la lecture Junior ont besoin de JavaScript. Tout le reste se lit sans.</p></noscript>
+
+  <section class="prose-block gd-bloc gd-tete" aria-labelledby="essentiel">
+    <div>
+      <h2 id="essentiel">L’essentiel en 30 secondes</h2>
+      {lectures.map((l) => <ul class="gd-cles" data-lecture={l}>{d.essentiel[l].map((p) => <li><Texte texte={p} fiches={fiches} vus={vus[l]} /></li>)}</ul>)}
+    </div>
+    <img src={portrait(d.octet)} alt="" width="260" height="258" decoding="async" />
+  </section>
+
+  <section class="prose-block gd-bloc" id="comprendre">
+    <h2><span data-lecture="public">{t(d.comprendre.titrePublic)}</span><span data-lecture="junior">{t(d.comprendre.titreJunior)}</span></h2>
+    {lectures.map((l) => <div class="gd-texte" data-lecture={l}>{d.comprendre[l].map((p) => <p><Texte texte={p} fiches={fiches} vus={vus[l]} /></p>)}</div>)}
+    <div data-lecture="public">
+      {d.comprendre.questions.map((q) => <details><summary>{t(q.question)}</summary><p>{t(q.reponse)}</p></details>)}
+    </div>
+  </section>
+
+  <section class="prose-block gd-bloc" id="notion">
+    <h2>{t(d.notion.titre)}</h2>
+    {lectures.map((l) => <div class="gd-texte" data-lecture={l}>{d.notion[l].map((p) => <p><Texte texte={p} fiches={fiches} vus={vus[l]} /></p>)}</div>)}
+  </section>
+
+  <section class="prose-block gd-bloc" id="chez-moi">
+    <h2><span data-lecture="public">Et chez moi&nbsp;?</span><span data-lecture="junior">Et à la maison&nbsp;?</span></h2>
+    <div data-avec-js hidden>
+      <p><span data-lecture="public">Votre réponse reste sur cette page.</span><span data-lecture="junior">À faire avec un adulte. Votre réponse reste sur cette page.</span></p>
+      <fieldset class="gd-choix"><legend><span data-lecture="public">Qu’est-ce qui vous amène&nbsp;?</span><span data-lecture="junior">Que s’est-il passé&nbsp;?</span></legend><div class="gd-pilules">
+        {d.situations.map((s, i) => <label><input type="radio" name="gd-situation" value={i} autocomplete="off" /><span><span data-lecture="public">{t(s.public)}</span><span data-lecture="junior">{t(s.junior)}</span></span></label>)}
+      </div></fieldset>
+    </div>
+    <div role="status">
+      {d.situations.map((s, i) => (
+        <div class:list={['gd-conseil', s.urgent && 'gd-chaud']} data-situation={i}>
+          <p class="gd-rappel" data-sans-js><span data-lecture="public">{t(s.public)}</span><span data-lecture="junior">{t(s.junior)}</span></p>
+          <h3>{t(s.geste)}</h3>
+          <p><span data-lecture="public">{t(s.conseilPublic)}</span><span data-lecture="junior">{t(s.conseilJunior)}</span></p>
+        </div>
+      ))}
+    </div>
+    <p><span data-lecture="public">Besoin d’aide&nbsp;? <a href="/contact/">Écrivez-nous</a>. Un doute sur votre téléphone ou votre ordinateur&nbsp;? Voyez <a href="/suis-je-a-jour/">Suis-je à jour&nbsp;?</a></span><span data-lecture="junior">Besoin d’aide&nbsp;? L’adulte peut nous écrire&nbsp;: <a href="/contact/">contacter l’association</a>.</span></p>
+  </section>
+
+  <section class="prose-block gd-bloc" id="proteger">
+    <h2>Se protéger</h2>
+    <div data-lecture="public">
+      <div class="gd-gestes">{d.proteger.gestes.map((g) => <div><h3>{t(g.titre)}</h3><p><Texte texte={g.texte} fiches={fiches} vus={vus.public} /></p></div>)}</div>
+      {d.proteger.idees.length > 0 && <h3>{d.proteger.idees.length > 1 ? 'Des idées reçues' : 'Une idée reçue'}</h3>}
+      {d.proteger.idees.map((x) => <details><summary>{t(x.idee)}</summary><p>{t(x.reponse)}</p></details>)}
+    </div>
+    <div class="gd-texte" data-lecture="junior">
+      {d.proteger.junior.map((p) => <p><Texte texte={p} fiches={fiches} vus={vus.junior} /></p>)}
+      <div class="gd-octet"><img src={portrait('ecoute')} alt="" width="260" height="258" loading="lazy" decoding="async" /><p><strong>Quelque chose te paraît bizarre&nbsp;?</strong> Montre-le à un adulte. Et si tu as déjà appuyé, montre-le quand même. Tu as bien fait d’en parler.</p></div>
+    </div>
+  </section>
+
+  <section class="prose-block gd-bloc" id="jouer">
+    <div class="gd-titre"><h2><span data-lecture="public">{t(d.etapes.titre)}</span><span data-lecture="junior">À toi de jouer</span></h2><button type="button" class="gd-bouton" data-projeter data-avec-js hidden>Projeter pour un groupe</button></div>
+    <div data-lecture="public">
+      <p data-avec-js hidden>Touchez les étapes dans l’ordre où elles se produisent.</p>
+      <ol class="gd-etapes" data-etapes>{d.etapes.liste.map((e, i) => <li><i aria-hidden="true">{i + 1}</i><span>{t(e)}</span></li>)}</ol>
+      <div class="gd-restantes" data-restantes data-ordre-propose={melange(d.etapes.liste.length).join(' ')}></div>
+      <p role="status" data-ordre></p>
+      <p data-fin-ordre>{t(d.etapes.conclusion)}</p>
+      <h3 class="gd-grand">Et vous, que feriez-vous&nbsp;?</h3>
+    </div>
+    {lectures.map((l) => (
+      <div data-lecture={l} data-quiz={l}>
+        {d.quiz[l].map((q, i) => (
+          <div class="gd-cas" role="group" aria-labelledby={`gd-${l}-${i}`} data-cas data-bonne={q.bonne}>
+            <p id={`gd-${l}-${i}`} data-question><strong>{t(q.question)}</strong></p>
+            <div class="gd-rang" data-avec-js hidden>{q.choix.map((c) => <button type="button" class="gd-bouton" aria-pressed="false">{t(c)}</button>)}</div>
+            <div role="status"><p data-pourquoi><strong data-reponse>{t(q.choix[q.bonne])}</strong><br />{t(q.pourquoi)}</p></div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <section class="prose-block gd-bloc" id="sources">
+    {d.suite.length > 0 && <Fragment><h2>Pour continuer</h2><ul class="gd-suite">{d.suite.map((s) => <li><a href={s.href}>{t(s.titre)}</a>{t(s.texte)}</li>)}</ul></Fragment>}
+    {d.actualite && <Fragment><h2>L’actualité de départ</h2><p><a href={d.actualite.href}>{t(d.actualite.titre)}</a>, sur Le Signal Clair, le site d’actualité de l’association, le {jour(d.actualite.date)}.</p></Fragment>}
+    <h2>Ce que nous avons lu</h2>
+    <ul class="gd-sources">{d.sources.map((s) => <li><a href={s.url}>{t(s.titre)}</a>{s.note && <small>{t(s.note)}</small>}</li>)}</ul>
+    <p class="gd-petit">Brouillon préparé avec une IA, vérifié et relu par l’association avant sa publication.</p>
+  </section>
+
+  {fiches.length > 0 && <LexiqueRelated path={chemin} />}
+
+  <dialog class="gd-projection" aria-label="Mode projection" data-projection>
+    <div>
+      <div class="gd-titre"><span data-p-numero></span><button type="button" class="gd-bouton" data-p-quitter>Quitter</button></div>
+      <div class="gd-p-milieu"><p class="gd-p-question" data-p-question></p><ul class="gd-p-choix" data-p-choix></ul><p class="gd-p-reponse" role="status" data-p-reponse></p></div>
+      <div class="gd-rang"><button type="button" class="cta-button" data-p-montrer>Montrer l’explication</button><button type="button" class="gd-bouton" data-p-avant>Précédente</button><button type="button" class="gd-bouton" data-p-apres>Suivante</button><span class="gd-petit">Vote à main levée. Rien n’est enregistré.</span></div>
+    </div>
+  </dialog>
+</SiteLayout>
+
+<script>
+  const un = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const tous = <T extends HTMLElement = HTMLElement>(sel: string, dans: ParentNode = document) => Array.from(dans.querySelectorAll<T>(sel));
+  const ecrire = (sel: string, texte: string) => { un(sel).textContent = texte; };
+  const texte = (e: Element | null) => e?.textContent?.trim() ?? '';
+  const racine = document.documentElement;
+  const junior = () => racine.classList.contains('gd-junior');
+
+  /* Et chez moi */
+  const situations = tous('[data-situation]');
+  tous('[data-sans-js]').forEach((e) => { e.hidden = true; });
+  situations.forEach((s) => { s.hidden = true; });
+  tous<HTMLInputElement>('[name="gd-situation"]').forEach((r) => r.addEventListener('change', () => {
+    situations.forEach((s) => { s.hidden = s.dataset.situation !== r.value; });
+  }));
+
+  /* Remettre dans l'ordre */
+  const lignes = tous('[data-etapes] li'), etapes = lignes.map((l) => l.querySelector('span')!.textContent!);
+  const restantes = un('[data-restantes]'), fin = un('[data-fin-ordre]');
+  const propose = restantes.dataset.ordrePropose!.split(' ').map(Number);
+  let faites = 0;
+  function ordonner(suivre: boolean) {
+    lignes.forEach((l, i) => {
+      l.classList.toggle('gd-attente', i >= faites);
+      l.querySelector('span')!.textContent = i < faites ? etapes[i] : i === faites ? 'À vous de choisir' : '';
+    });
+    restantes.replaceChildren(...propose.filter((i) => i >= faites).map((i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'gd-bouton'; b.textContent = etapes[i];
+      b.addEventListener('click', () => {
+        if (i !== faites) { ecrire('[data-ordre]', 'Il se passe autre chose avant. De quoi cette étape a-t-elle besoin pour avoir lieu ?'); return; }
+        faites++;
+        ecrire('[data-ordre]', faites === etapes.length ? 'C’est dans l’ordre.' : '');
+        ordonner(true);
+      });
+      return b;
+    }));
+    fin.hidden = faites < etapes.length;
+    if (suivre) (restantes.querySelector('button') ?? fin).focus();
+  }
+  fin.tabIndex = -1;
+  ordonner(false);
+
+  /* Quiz : l'explication s'affiche quel que soit le choix. */
+  tous('[data-cas]').forEach((c) => {
+    const bonne = Number(c.dataset.bonne), explication = c.querySelector<HTMLElement>('[data-pourquoi]')!, reponse = c.querySelector('[data-reponse]')!;
+    const boutons = tous<HTMLButtonElement>('button', c), attendue = texte(reponse);
+    explication.hidden = true;
+    boutons.forEach((b, i) => b.addEventListener('click', () => {
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      reponse.textContent = i === bonne ? 'Oui, c’est ça.' : `Plutôt : « ${attendue} »`;
+      explication.hidden = false;
+    }));
+  });
+
+  /* Projection pour un groupe */
+  const questions = (lecture: string) => tous(`[data-quiz="${lecture}"] [data-cas]`).map((c) => ({
+    question: texte(c.querySelector('[data-question]')),
+    choix: tous('button', c).map(texte),
+    reponse: `${texte(tous('button', c)[Number(c.dataset.bonne)])}\n${c.querySelector('[data-pourquoi]')!.lastChild!.textContent!.trim()}`,
+  }));
+  const jeux = { public: questions('public'), junior: questions('junior') };
+  const projection = un<HTMLDialogElement>('[data-projection]');
+  const [avant, apres, montrer] = ['[data-p-avant]', '[data-p-apres]', '[data-p-montrer]'].map((s) => un<HTMLButtonElement>(s));
+  let numero = 0;
+  const liste = () => jeux[junior() ? 'junior' : 'public'];
+  function projeter(n: number) {
+    numero = n;
+    ecrire('[data-p-numero]', `${junior() ? 'Junior' : 'Tout public'}, question ${n + 1} sur ${liste().length}`);
+    ecrire('[data-p-question]', liste()[n].question);
+    un('[data-p-choix]').replaceChildren(...liste()[n].choix.map((c) => { const li = document.createElement('li'); li.textContent = c; return li; }));
+    ecrire('[data-p-reponse]', '');
+    montrer.hidden = false;
+    avant.disabled = n === 0;
+    apres.disabled = n === liste().length - 1;
+    montrer.focus();
+  }
+  un('[data-projeter]').addEventListener('click', () => { projection.showModal(); projeter(0); });
+  un('[data-p-quitter]').addEventListener('click', () => projection.close());
+  montrer.addEventListener('click', () => {
+    ecrire('[data-p-reponse]', liste()[numero].reponse);
+    (apres.disabled ? un('[data-p-quitter]') : apres).focus();
+    montrer.hidden = true;
+  });
+  avant.addEventListener('click', () => projeter(numero - 1));
+  apres.addEventListener('click', () => projeter(numero + 1));
+
+  /* Lecture Tout public ou Junior : l'adresse garde le choix, pour l'envoyer à une classe. */
+  function lecture(choix: string) {
+    racine.classList.toggle('gd-junior', choix === 'junior');
+    tous('[data-choix-lecture]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.choixLecture === choix)));
+  }
+  tous('[data-choix-lecture]').forEach((b) => b.addEventListener('click', () => {
+    const adresse = new URL(location.href);
+    if (b.dataset.choixLecture === 'junior') adresse.searchParams.set('lecture', 'junior'); else adresse.searchParams.delete('lecture');
+    history.replaceState(null, '', adresse);
+    lecture(b.dataset.choixLecture!);
+  }));
+  tous('[data-avec-js]').forEach((e) => { e.hidden = false; });
+  if (new URLSearchParams(location.search).get('lecture') === 'junior') lecture('junior');
+</script>
+
+<style>
+  [hidden], :global(html:not(.gd-junior)) [data-lecture='junior'], :global(html.gd-junior) [data-lecture='public'] { display: none !important; }
+  .gd-chapeau { max-width: 46rem; margin: 0; color: var(--text-muted); font-size: 1.15rem; line-height: 1.65; }
+  .gd-dates { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 1.2rem 0 0; padding: 0; color: var(--text-muted); font-size: .92rem; list-style: none; }
+  .gd-fil { margin: 0; }
+  .gd-fil a { color: var(--brand-green); text-underline-offset: 3px; }
+  .gd-petit { font-size: .92rem; }
+
+  .gd-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; }
+  .gd-lectures { display: flex; padding: 3px; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); }
+  .gd-lectures button { min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--text-main); font: inherit; cursor: pointer; }
+  .gd-lectures [aria-pressed='true'] { background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  .gd-barre nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  .gd-barre nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-underline-offset: 4px; }
+  .gd-barre nav a:hover { color: var(--brand-green); }
+
+  .gd-bloc { min-width: 0; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .gd-bloc h2 { margin: 0 0 .8rem; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
+  .gd-bloc * + h2 { margin-top: 2.4rem; }
+  .gd-bloc h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; line-height: 1.25; }
+  .gd-bloc .gd-grand { margin-top: 2.6rem; font-size: 1.45rem; }
+  .gd-bloc p { margin: 0 0 .9rem; }
+  .gd-texte { max-width: 46rem; }
+  .gd-bloc strong { color: var(--text-main); }
+  .gd-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 1.6rem 3rem; align-items: center; }
+  .gd-tete img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .gd-cles { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .gd-cles li { padding-left: 1rem; border-left: 3px solid var(--brand-green); color: var(--text-main); font-size: 1.08rem; line-height: 1.5; }
+  .gd-bloc details { border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .gd-bloc details:last-of-type { border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .gd-bloc summary { min-height: 48px; padding-block: .7rem; color: var(--text-main); font-weight: 500; cursor: pointer; }
+  .gd-octet { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.1rem; align-items: center; margin: 1.3rem 0 0; padding: 1rem 1.2rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .gd-octet img { width: 100%; height: auto; border-radius: 14px; }
+  .gd-octet p { margin: 0; }
+
+  .gd-rang { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+  .gd-bouton, .gd-restantes :global(.gd-bouton) { min-height: 46px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; font-weight: 500; line-height: 1.3; cursor: pointer; }
+  .gd-bouton:hover:not(:disabled), .gd-restantes :global(.gd-bouton:hover) { border-color: var(--brand-green); }
+  .gd-bouton:disabled { opacity: .5; cursor: default; }
+  .gd-bouton[aria-pressed='true'] { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  button.cta-button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
+  .gd-choix { min-width: 0; margin: 0 0 1.3rem; padding: 0; border: 0; }
+  .gd-choix legend { margin-bottom: .6rem; padding: 0; color: var(--text-main); font-size: 1.1rem; font-weight: 700; }
+  .gd-pilules { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .gd-pilules label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font-weight: 500; line-height: 1.25; cursor: pointer; }
+  .gd-pilules input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .gd-pilules label:hover { border-color: var(--brand-green); }
+  .gd-pilules label:has(:checked) { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  .gd-conseil { margin-bottom: 1rem; padding: 1.3rem 1.4rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .gd-chaud { background: color-mix(in srgb, var(--brand-orange) 10%, var(--bg-card)); }
+  .gd-conseil h3 { margin-top: 0; }
+  .gd-conseil > :last-child { margin-bottom: 0; }
+  .gd-gestes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.2rem 3rem; }
+  .gd-gestes h3 { margin-top: 0; }
+
+  .gd-titre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin-bottom: 1rem; }
+  .gd-titre h2 { margin: 0; }
+  .gd-etapes { margin: 0 0 1rem; padding: 0; list-style: none; }
+  .gd-etapes li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: .9rem; align-items: center; min-height: 54px; padding: .5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); color: var(--text-main); line-height: 1.45; }
+  .gd-etapes i { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--action-bg); border-radius: 50%; background: var(--action-bg); color: var(--action-text); font-style: normal; font-weight: 700; }
+  .gd-etapes .gd-attente { color: var(--text-muted); }
+  .gd-etapes .gd-attente i { border: 2px dashed var(--text-muted); background: none; color: var(--text-muted); }
+  .gd-restantes { display: grid; gap: .6rem; margin-bottom: 1rem; }
+  .gd-restantes :global(.gd-bouton) { padding: .7rem 1rem; border-radius: 14px; line-height: 1.4; text-align: left; }
+  .gd-cas { padding: 1.1rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .gd-cas > [role='status'] p { max-width: 46rem; margin: .9rem 0 0; }
+
+  .gd-suite { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .gd-suite a { display: block; margin-bottom: .2rem; font-weight: 700; line-height: 1.4; }
+  .gd-sources { margin: 0 0 1rem; padding: 0; list-style: none; }
+  .gd-sources li { padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .gd-sources small { display: block; font-size: .92rem; }
+
+  .gd-projection { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg-body); color: var(--text-main); }
+  .gd-projection > div { box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; height: 100%; padding: 1.4rem clamp(1.1rem, 5vw, 4.5rem); }
+  .gd-p-milieu { align-self: center; max-width: 62rem; max-height: 100%; overflow-y: auto; }
+  .gd-p-question { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 4.2vw, 3.1rem); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+  .gd-p-choix { margin: 0 0 1.5rem; padding-left: 1.2em; font-size: clamp(1.2rem, 2.6vw, 2rem); line-height: 1.5; }
+  .gd-p-reponse { margin: 0; font-size: clamp(1.2rem, 2.3vw, 1.75rem); line-height: 1.45; white-space: pre-line; }
+
+  .gd-lectures button:focus-visible, .gd-bouton:focus-visible, .gd-restantes :global(.gd-bouton:focus-visible), button.cta-button:focus-visible, .gd-pilules label:has(:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+
+  @media (max-width: 720px) {
+    .gd-tete { grid-template-columns: minmax(0, 1fr); }
+    .gd-tete img { width: 160px; }
+  }
+  @media (max-width: 560px) {
+    .gd-bloc { padding: 1.3rem 1.1rem; }
+    .gd-octet { grid-template-columns: 64px minmax(0, 1fr); padding: .9rem; }
+  }
+  @media print {
+    .gd-barre, #jouer, .gd-choix, .gd-fil { display: none !important; }
+  }
+</style>

@@ -82,8 +82,8 @@ test('each scam gets the guide on the same subject, or none', () => {
     'faux-enfant-nouveau-numero': 'coucou-maman', 'faux-vote-whatsapp': 'compte-whatsapp-pirate',
     'chantage-webcam': 'sextorsion', 'faux-livret-epargne': 'faux-placements-livret-a',
     'faux-site-demarches-administratives': 'faux-site-crit-air', 'faux-acheteur-lien-paiement': 'arnaque-leboncoin-vinted',
-    'faux-policier-infraction': null, 'rappel-numero-surtaxe': null, 'detournement-ligne-mobile': null,
-    'qr-code-piege': null, 'fausse-location-immobiliere': null, 'faux-fichage-banque-france': null,
+    'faux-policier-infraction': 'faux-policier', 'rappel-numero-surtaxe': null, 'detournement-ligne-mobile': 'ligne-mobile-detournee',
+    'qr-code-piege': null, 'fausse-location-immobiliere': 'fausse-location', 'faux-recuperateur-fonds': 'faux-recuperateur-de-fonds', 'detournement-loyer': null, 'faux-fichage-banque-france': null,
   };
   for (const [id, slug] of Object.entries(expected)) assert.equal(guide(id), slug, id);
 });

@@ -22,7 +22,7 @@ const EXPLORATOIRE_THEMES = [
     'Démarches en ligne', 'Éducation aux médias et à l’information', 'Parentalité et numérique', 'Accessibilité et inclusion',
     'Associations et numérique', 'Matériel et logiciels', 'Autre',
 ];
-const EXPLORATOIRE_FORMATS = ['Test interactif', 'Jeu', 'Guide', 'Fiche pratique', 'Vidéo', 'Podcast', 'Cours ou parcours', 'Outil', 'Article', 'Autre'];
+const EXPLORATOIRE_FORMATS = ['Test interactif', 'Jeu', 'Guide', 'Fiche pratique', 'Vidéo', 'Podcast', 'Bande dessinée', 'Cours ou parcours', 'Outil', 'Article', 'Autre'];
 const EXPLORATOIRE_AUDIENCES = ['Grand public', 'Seniors', 'Jeunes', 'Parents', 'Enseignants et formateurs', 'Aidants et médiateurs numériques', 'Associations'];
 const EXPLORATOIRE_ACCESS = ['Gratuit', 'Gratuit avec inscription', 'Gratuit avec contenus payants', 'Payant', 'Je ne sais pas'];
 /** Listes identiques à celles de proposer.astro (vérifié par tests/exploratoire.test.mjs). */

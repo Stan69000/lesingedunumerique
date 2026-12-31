@@ -1,10 +1,262 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import BriefCard from '../../../components/BriefCard.astro';
-import { getPublishedBriefs } from '../../../lib/briefs';
+import guideRules from '../../../data/brief-guides.json';
+import regles from '../../../data/pieges.json';
+import { formatBriefDate, getPublishedBriefs } from '../../../lib/briefs';
+import { getGrands } from '../../../lib/grands';
+import { layoutBrief, matchGuide } from '../../../lib/brief-layout.mjs';
+import { enTexte, extrait, normaliser, rassembler } from '../../../lib/pieges.mjs';
+
 const briefs = await getPublishedBriefs();
+const editions = briefs.map((brief) => ({ brief, blocs: layoutBrief(brief.body ?? '').scams }));
+const bloc = (scam: any, kind: string): string => scam?.blocks.find((b: any) => b.kind === kind)?.html ?? '';
+
+const lien = (id: string) => {
+  const direct = (regles.liens as Record<string, { href: string; label: string }>)[id];
+  const guide = matchGuide(id, guideRules);
+  return direct ?? (guide && { href: guide.href, label: 'Que faire ? Le guide du Signal Clair' });
+};
+const pieges = rassembler(editions.map(({ brief, blocs }) => ({
+  id: brief.id,
+  date: brief.data.pubDate,
+  demo: brief.data.demo,
+  scams: brief.data.scams.map((scam, i) => ({ ...scam, texte: enTexte(bloc(blocs[i], 'trap')) })),
+})), regles).map((p) => ({ ...p, lien: lien(p.id), cle: normaliser(`${p.nom} ${p.mots}`), texte: normaliser(`${p.nom} ${p.mots} ${p.texte}`) }));
+const guides = guideRules.map((g) => ({ href: `https://lesignalclair.fr/arnaques/${g.guide}`, titre: g.titre, cle: normaliser(`${g.titre} ${g.motifs.flat().join(' ')}`) }));
+const themes = regles.themes.map((t) => t.nom).filter((nom) => pieges.some((p) => p.theme === nom));
+
+const semaine = editions.find(({ brief }) => brief.data.type === 'weekly' && !brief.data.demo);
+const numeros = briefs.filter((brief) => !brief.data.demo);
+const [grand, ...anciens] = await getGrands();
+const VISIBLES = 8;
 ---
-<SiteLayout title="Les décryptages d’Octet | Le Singe du Numérique" description="Des arnaques expliquées simplement, avec les réflexes pour les reconnaître." eyebrow="Cyber veille" headline="Les décryptages" accent="d’Octet" intro="Comprendre le piège, reconnaître les signaux et prendre le temps de vérifier." showShare={false}>
-  <p><a href="/veille/">← Retour à la veille</a></p>
-  {briefs.length ? briefs.map((brief) => <BriefCard brief={brief} />) : <p>Le premier décryptage arrive bientôt.</p>}
+
+<SiteLayout
+  title="Les décryptages d’Octet | Le Singe du Numérique"
+  description="Trois arnaques expliquées chaque semaine, un grand sujet chaque mois, et une recherche pour retrouver un piège : colis, banque, impôts, faux conseiller…"
+  image={grand?.image}
+  eyebrow="Cyber veille"
+  headline="Les décryptages"
+  accent="d’Octet"
+  intro="L’actualité va vite. Octet s’arrête, vérifie et explique : trois arnaques chaque semaine, et un grand sujet chaque mois."
+  showShare={false}
+>
+  <form slot="hero" class="de-chercher" role="search" data-recherche-haut data-avec-js hidden>
+    <label for="de-q1">Un message vous paraît bizarre&nbsp;?</label>
+    <div><input type="search" id="de-q1" placeholder="colis, impôts, banque…" autocomplete="off" /><button class="cta-button">Chercher</button></div>
+  </form>
+
+  <p class="de-fil"><a href="/veille/">← Alertes arnaques</a></p>
+
+  {grand && (
+    <section class="prose-block de-bloc de-mois" aria-labelledby="de-grand">
+      <div>
+        <p class="de-etiquette">Le sujet du mois</p>
+        <h2 id="de-grand">{grand.title}</h2>
+        <p>{grand.accroche}{grand.loupe && <span data-avec-js hidden> Promenez la loupe sur le paysage&nbsp;: lui aussi cache une phrase.</span>}</p>
+        <p>Une lecture pour tous, une lecture Junior, un jeu.</p>
+        <a class="cta-button" href={`/veille/briefs/${grand.slug}/`}>Lire le grand décryptage</a>
+      </div>
+      {grand.loupe
+        ? <canvas width="800" height="608" data-couverture role="img" aria-label="Un coucher de soleil sur un lac, en gros pixels. Une loupe montre que chaque pixel cache un 0 ou un 1."></canvas>
+        : <img src={grand.octet} alt="" width="260" height="258" decoding="async" />}
+    </section>
+  )}
+  {anciens.length > 0 && (
+    <section class="prose-block de-bloc">
+      <h2>Les autres grands décryptages</h2>
+      <ul class="de-liste">{anciens.map((d) => <li><p><a href={`/veille/briefs/${d.slug}/`}><strong>{d.title}</strong></a><br />{d.accroche}</p></li>)}</ul>
+    </section>
+  )}
+
+  {semaine && (
+    <section class="prose-block de-bloc" id="semaine">
+      <h2>Les arnaques de la semaine</h2>
+      <p>Publié le <time datetime={semaine.brief.data.pubDate.toISOString()}>{formatBriefDate(semaine.brief.data.pubDate)}</time>. {semaine.brief.data.description}</p>
+      <div class="de-trio">
+        {semaine.brief.data.scams.map((scam, i) => {
+          const suite = lien(scam.id);
+          return (
+            <div>
+              <h3>{scam.name}</h3>
+              <p>{extrait(bloc(semaine.blocs[i], 'trap'), 90)}</p>
+              <p class="de-reflexe"><strong>Le réflexe</strong>{extrait(bloc(semaine.blocs[i], 'reflex'))}</p>
+              <p class="de-liens"><a href={`/veille/briefs/${semaine.brief.id}/#${scam.id}`} aria-label={`Lire l’explication : ${scam.name}`}>Lire l’explication</a>{suite && <a href={suite.href} aria-label={`${suite.label} : ${scam.name}`}>{suite.label}</a>}</p>
+            </div>
+          );
+        })}
+      </div>
+      <a class="cta-button" href={`/veille/briefs/${semaine.brief.id}/`}>Lire le numéro entier</a>
+    </section>
+  )}
+
+  <section class="prose-block de-bloc" id="pieges">
+    <h2>Retrouver un piège</h2>
+    <p>Tout ce qu’Octet a déjà expliqué, rangé par piège plutôt que par date.</p>
+    <div data-avec-js hidden>
+      <div class="de-chercher"><label for="de-q2">Chercher un mot</label><div><input type="search" id="de-q2" autocomplete="off" data-recherche /></div></div>
+      <div class="de-themes" role="group" aria-label="Choisir un thème">
+        {['', ...themes].map((t) => <button type="button" data-theme-choix={t} aria-pressed={t ? 'false' : 'true'}>{t || 'Tous'}</button>)}
+      </div>
+      <p class="de-petit" role="status" data-nombre></p>
+    </div>
+    <ul class="de-liste" data-liste data-visibles={VISIBLES}>
+      {pieges.map((p) => (
+        <li data-theme={p.theme} data-cle={p.cle} data-texte={p.texte}>
+          <div>
+            <a href={p.parutions[0].href}><strong>{p.nom}</strong></a>
+            <p class="de-petit">{p.parutions[0].demo ? 'Expliqué dans un exemple du' : 'Expliqué le'} {formatBriefDate(p.parutions[0].date)}{p.parutions.slice(1).map((e) => <Fragment>, <a href={e.href}>déjà vu le {formatBriefDate(e.date)}</a></Fragment>)}</p>
+          </div>
+          {p.lien && <a href={p.lien.href} aria-label={`${p.lien.label} : ${p.nom}`}>{p.lien.label}</a>}
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="de-bouton" data-tout hidden>Voir les {pieges.length} pièges</button>
+    <div class="de-octet" data-rien hidden>
+      <img src="/decryptages/octet-ecoute.webp" alt="" width="260" height="258" loading="lazy" decoding="async" />
+      <div>
+        <h3>Octet n’a pas encore expliqué celui-là</h3>
+        <div data-guides hidden>
+          <p>Mais Le Signal Clair a un guide&nbsp;:</p>
+          <ul>{guides.map((g) => <li data-cle={g.cle}><a href={g.href}>{g.titre}</a></li>)}</ul>
+        </div>
+        <p>Ne cliquez pas, ne répondez pas, ne payez rien. Vous pouvez <a href="/contact/">nous écrire</a>, ou <a href="https://lesignalclair.fr/transmettre-un-message">transmettre l’e-mail au Signal Clair</a>&nbsp;: il pourra aider d’autres personnes. Si vous avez déjà payé ou donné un code, voyez <a href="/numeros-utiles/">qui contacter</a>.</p>
+      </div>
+    </div>
+    <details>
+      <summary>Tous les numéros, par date</summary>
+      <ul>{numeros.map((brief) => <li><a href={`/veille/briefs/${brief.id}/`}>{brief.data.title}</a>, {formatBriefDate(brief.data.pubDate)}</li>)}</ul>
+    </details>
+  </section>
+
+  <section class="prose-block de-bloc" id="signal-clair">
+    <h2>Le Signal Clair donne l’info, Octet l’explique</h2>
+    <p>Les deux sites sont ceux de l’association. Sur un même sujet, chacun apporte sa part.</p>
+    {grand?.actualite && (
+      <div class="de-duo">
+        <div><p class="de-etiquette">Le Signal Clair</p><h3>{grand.actualite.titre}</h3><p>Ce qui s’est passé, les médias qui en parlent et ce qu’on peut faire tout de suite.</p><p><a href={grand.actualite.href}>Lire l’article du {formatBriefDate(new Date(grand.actualite.date))}</a> (titre raccourci)</p></div>
+        <div><p class="de-etiquette">Les décryptages d’Octet</p><h3>{grand.title}</h3><p>Comment ça marche, ce que cela change pour vous, et les gestes à garder.</p><p><a href={`/veille/briefs/${grand.slug}/`}>Lire le grand décryptage</a></p></div>
+      </div>
+    )}
+    <ul class="de-portes">
+      <li><a href="https://lesignalclair.fr/">L’actualité du jour</a>Tech et cybersécurité, avec les liens vers les sources.</li>
+      <li><a href="https://lesignalclair.fr/cyberattaques">Le calendrier des cyberattaques</a>Les incidents rendus publics, jour par jour.</li>
+      <li><a href="https://lesignalclair.fr/transmettre-un-message">Transmettre un e-mail suspect</a>Il peut servir d’exemple pour prévenir les autres.</li>
+    </ul>
+  </section>
 </SiteLayout>
+
+<script>
+  import { chercher } from '../../../lib/pieges.mjs';
+  import { suivreLoupe } from '../../../scripts/loupe-pixels';
+
+  const un = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const tous = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel));
+
+  const couverture = document.querySelector<HTMLCanvasElement>('[data-couverture]');
+  if (couverture) suivreLoupe(couverture);
+
+  const liste = un('[data-liste]'), lignes = Array.from(liste.children) as HTMLElement[];
+  const pieges = lignes.map((l) => ({ cle: l.dataset.cle!, texte: l.dataset.texte!, theme: l.dataset.theme! }));
+  const champ = un<HTMLInputElement>('[data-recherche]'), bouton = un('[data-tout]');
+  const lignesGuides = tous('[data-guides] li');
+  const guides = lignesGuides.map((l) => ({ cle: l.dataset.cle!, texte: '', theme: '' }));
+  const boutons = tous('[data-theme-choix]');
+  let theme = '', tout = false;
+
+  function afficher() {
+    const trouves = chercher(pieges, champ.value, theme);
+    const replie = !tout && !theme && !champ.value.trim() && trouves.length > Number(liste.dataset.visibles);
+    const montres = new Set(replie ? trouves.slice(0, Number(liste.dataset.visibles)) : trouves);
+    lignes.forEach((l, i) => { l.hidden = !montres.has(i); });
+    bouton.hidden = !replie;
+    un('[data-rien]').hidden = trouves.length > 0;
+    const aussi = new Set(trouves.length ? [] : chercher(guides, champ.value));
+    lignesGuides.forEach((l, i) => { l.hidden = !aussi.has(i); });
+    un('[data-guides]').hidden = !aussi.size;
+    un('[data-nombre]').textContent = !trouves.length ? (aussi.size ? 'Pas encore expliqué par Octet, mais Le Signal Clair a un guide.' : 'Aucun piège trouvé.') : trouves.length > 1 ? `${trouves.length} pièges expliqués` : '1 piège expliqué';
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoix === theme)));
+  }
+  boutons.forEach((b) => b.addEventListener('click', () => { theme = b.dataset.themeChoix!; afficher(); }));
+  champ.addEventListener('input', afficher);
+  bouton.addEventListener('click', () => {
+    tout = true;
+    afficher();
+    lignes[Number(liste.dataset.visibles)]?.querySelector('a')?.focus();
+  });
+  un('[data-recherche-haut]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    champ.value = un<HTMLInputElement>('#de-q1').value;
+    theme = '';
+    afficher();
+    un('#pieges').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    champ.focus({ preventScroll: true });
+  });
+  tous('[data-avec-js]').forEach((e) => { e.hidden = false; });
+  afficher();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .de-fil { margin: 0; }
+  .de-fil a { color: var(--brand-green); text-underline-offset: 3px; }
+  .de-petit { font-size: .92rem; }
+  .de-chercher { max-width: 34rem; margin-top: 1.6rem; }
+  .de-chercher label { display: block; margin-bottom: .5rem; color: var(--text-main); font-size: 1.1rem; font-weight: 700; }
+  .de-chercher > div { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .de-chercher input { flex: 1 1 14rem; min-width: 0; min-height: 50px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; }
+  .de-chercher button { min-height: 50px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
+  .de-bloc { min-width: 0; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .de-bloc h2 { margin: 0 0 .6rem; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
+  .de-bloc h3 { margin: 0 0 .5rem; font-size: 1.2rem; line-height: 1.3; }
+  .de-bloc p { margin: 0 0 .9rem; }
+  .de-bloc .de-etiquette { margin-bottom: .3rem; color: var(--brand-orange); font-weight: 700; }
+  .de-mois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 3rem; align-items: center; }
+  .de-mois :is(canvas, img) { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .de-mois canvas { cursor: crosshair; touch-action: pan-y; }
+  .de-mois img { max-width: 260px; justify-self: center; }
+
+  .de-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.6rem 2rem; margin: 1.5rem 0; }
+  .de-trio > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding-top: 1rem; border-top: 3px solid var(--brand-green); }
+  .de-reflexe { padding: .9rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .de-reflexe strong { display: block; color: var(--text-main); }
+  .de-bloc .de-liens { display: flex; flex-direction: column; align-items: start; margin: 0; }
+  .de-liens a { padding-block: .4rem; }
+
+  .de-themes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 1rem; }
+  .de-themes button, .de-bouton { min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; font-weight: 500; line-height: 1.25; cursor: pointer; }
+  .de-themes button:hover, .de-bouton:hover { border-color: var(--brand-green); }
+  .de-themes [aria-pressed='true'] { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  .de-liste { margin: 0 0 1.2rem; padding: 0; list-style: none; }
+  .de-liste li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 310px); gap: .2rem 2rem; align-items: center; padding: .9rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .de-liste p { margin: 0; }
+  .de-liste strong { font-size: 1.08rem; line-height: 1.4; }
+  .de-octet { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-bottom: 1.2rem; padding: 1.2rem 1.4rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .de-octet img { width: 100%; height: auto; border-radius: 14px; }
+  .de-octet p { margin: 0; }
+  .de-octet ul { margin: .3rem 0 .9rem; padding-left: 1.2rem; }
+  .de-bloc details { margin-top: 1.4rem; border-block: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .de-bloc summary { min-height: 48px; padding-block: .7rem; color: var(--text-main); font-weight: 500; cursor: pointer; }
+  .de-bloc details ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .de-bloc details li { padding-block: .25rem; }
+
+  .de-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1.3rem 0; }
+  .de-duo > div { padding: 1.2rem 1.4rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-orange) 9%, var(--bg-card)); }
+  .de-duo > div:last-child { background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .de-duo p:last-child { margin: 0; }
+  .de-duo .de-etiquette { color: var(--text-main); }
+  .de-portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem 2rem; margin: 0; padding: 0; list-style: none; }
+  .de-portes a { display: block; margin-bottom: .2rem; font-weight: 700; }
+
+  .de-chercher :focus-visible, .de-themes button:focus-visible, .de-bouton:focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .de-mois, .de-duo { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .de-bloc { padding: 1.3rem 1.1rem; }
+    .de-liste li, .de-octet { grid-template-columns: minmax(0, 1fr); }
+    .de-octet img { width: 96px; }
+  }
+</style>
