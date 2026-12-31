@@ -47,6 +47,9 @@ jobs:
       - name: La Lettre d’Octet (formulaire, éditions, mesure)
         run: npm run test:newsletter
 
+      - name: Mes données ont fuité (relais du Signal Clair, recherche)
+        run: npm run test:fuites
+
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
 
