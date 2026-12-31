@@ -95,6 +95,7 @@ export async function GET() {
     '/veille-sources/',
     '/numeros-utiles/',
     '/mes-donnees-ont-fuite/',
+    '/suis-je-a-jour/',
     '/plan-du-site/',
     '/accessibilite/',
     '/accessibilite/suivi/',

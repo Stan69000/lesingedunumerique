@@ -13,6 +13,7 @@ import { episodePath, getEpisodes } from '../lib/podcast';
 const RUBRIQUES: Record<string, { description: string; keywords?: string }> = {
   '/numeros-utiles/': { description: 'Arnaque, carte volée, harcèlement, message suspect : qui contacter, situation par situation', keywords: 'aide urgence victime plainte opposition signaler téléphone 17Cyber 3018 33700' },
   '/mes-donnees-ont-fuite/': { description: 'Chercher un organisme touché, et les gestes à faire selon ce qui a fuité', keywords: 'aide victime piratage vol données mot de passe IBAN pièce d’identité entreprise piratée' },
+  '/suis-je-a-jour/': { description: 'Téléphone ou ordinateur : vérifier ses mises à jour, et créer un rappel', keywords: 'iPhone iPad Android Windows Mac Linux réglages agenda rappel version' },
   '/ressources/': { description: 'L’Exploratoire d’Octet : des ressources d’autres acteurs, vérifiées par l’association', keywords: 'catalogue médiation externe' },
   '/ressources/proposer/': { description: 'L’Exploratoire d’Octet : suggérer une ressource à l’association', keywords: 'recommander partager' },
   '/ressources/charte/': { description: 'L’Exploratoire d’Octet : comment les ressources sont choisies', keywords: 'critères vérification' },

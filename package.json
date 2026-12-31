@@ -28,6 +28,7 @@
     "test:newsletter": "node --test tests/newsletter.test.mjs",
     "test:jeux": "node --test tests/salle-jeux.test.mjs",
     "test:exploratoire": "node --test tests/exploratoire.test.mjs",
+    "test:mises-a-jour": "node --test tests/mises-a-jour.test.mjs",
     "test:fuites": "php -l public/fuites-calendrier.php && php tests/fuites-calendrier.php && node --test tests/fuites.test.mjs"
   },
   "devDependencies": {

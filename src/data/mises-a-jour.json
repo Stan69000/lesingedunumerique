@@ -1,0 +1,71 @@
+[
+  {
+    "id": "iphone",
+    "nom": "iPhone ou iPad",
+    "forme": "telephone",
+    "chemin": ["Réglages", "Général", "Mise à jour logicielle"],
+    "ecrans": [
+      { "titre": "Réglages", "lignes": ["Wi-Fi", "Bluetooth", "Général", "Accessibilité"], "cible": 2 },
+      { "titre": "Général", "lignes": ["Informations", "Mise à jour logicielle", "Stockage"], "cible": 1 }
+    ],
+    "aide": [{ "label": "l’aide officielle d’Apple", "href": "https://support.apple.com/fr-fr/118575" }]
+  },
+  {
+    "id": "android",
+    "nom": "Android",
+    "forme": "telephone",
+    "chemin": ["Paramètres", "Système", "Mises à jour logicielles"],
+    "ecrans": [
+      { "titre": "Paramètres", "lignes": ["Réseau et Internet", "Applications", "Batterie", "Système"], "cible": 3 },
+      { "titre": "Système", "lignes": ["Langues", "Date et heure", "Mises à jour logicielles"], "cible": 2 }
+    ],
+    "note": "Sur Android, le nom du menu dépend beaucoup de la marque.",
+    "aide": [{ "label": "l’aide officielle de Google", "href": "https://support.google.com/android/answer/7680439?hl=fr" }]
+  },
+  {
+    "id": "windows",
+    "nom": "Windows",
+    "forme": "ordinateur",
+    "chemin": ["Démarrer", "Paramètres", "Windows Update"],
+    "ecrans": [
+      { "titre": "Paramètres", "lignes": ["Système", "Réseau et Internet", "Comptes", "Windows Update"], "cible": 3 }
+    ],
+    "aide": [{ "label": "l’aide officielle de Microsoft", "href": "https://support.microsoft.com/fr-fr/windows/deployment/updates-lifecycle/install-windows-updates" }]
+  },
+  {
+    "id": "mac",
+    "nom": "Mac",
+    "forme": "ordinateur",
+    "chemin": ["Réglages Système", "Général", "Mise à jour de logiciels"],
+    "ecrans": [
+      { "titre": "Réglages Système", "lignes": ["Wi-Fi", "Bluetooth", "Général", "Accessibilité"], "cible": 2 },
+      { "titre": "Général", "lignes": ["Informations", "Mise à jour de logiciels", "Stockage"], "cible": 1 }
+    ],
+    "aide": [{ "label": "l’aide officielle d’Apple", "href": "https://support.apple.com/fr-fr/108382" }]
+  },
+  {
+    "id": "linux",
+    "nom": "Linux",
+    "forme": "ordinateur",
+    "recherche": "des applications",
+    "chemin": ["Applications", "Gestionnaire de mises à jour"],
+    "ecrans": [
+      { "titre": "Applications", "lignes": ["Fichiers", "Navigateur web", "Gestionnaire de mises à jour", "Paramètres"], "cible": 2 }
+    ],
+    "note": "Sous Linux, le nom change selon la version installée : Ubuntu, Mint, Fedora…",
+    "aide": [
+      { "label": "l’aide d’Ubuntu", "href": "https://ubuntu.com/os/docs/latest/", "anglais": true },
+      { "label": "celle de Linux Mint", "href": "https://linuxmint-user-guide.readthedocs.io/en/latest/mintupdate.html", "anglais": true }
+    ]
+  },
+  {
+    "id": "autre",
+    "nom": "Autre, ou je ne sais pas",
+    "forme": "telephone",
+    "chemin": ["Réglages", "Mise à jour"],
+    "ecrans": [
+      { "titre": "Réglages", "lignes": ["Réseau", "Affichage", "À propos", "Mise à jour"], "cible": 3 }
+    ],
+    "aide": []
+  }
+]

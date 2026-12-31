@@ -50,6 +50,9 @@ jobs:
       - name: Mes données ont fuité (relais du Signal Clair, recherche)
         run: npm run test:fuites
 
+      - name: Suis-je à jour (rappel d’agenda, appareils)
+        run: npm run test:mises-a-jour
+
       - name: Security audit (root production deps)
         run: npm audit --omit=dev --audit-level=high
 

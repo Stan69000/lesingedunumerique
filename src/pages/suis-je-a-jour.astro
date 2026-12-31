@@ -1,0 +1,443 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import appareils from '../data/mises-a-jour.json';
+import { JOURS } from '../lib/rendez-vous-maj.mjs';
+
+// Menus et conseils vérifiés sur les aides officielles citées dans la page.
+// Aucun numéro de version ici : ils changent trop souvent pour rester justes.
+const reviewDate = '31 décembre 2026';
+const teintes = ['#2563eb', '#7c3aed', '#64748b', '#0f766e'];
+const semaine = [1, 2, 3, 4, 5, 6, 0];
+---
+
+<SiteLayout
+  title="Suis-je à jour ? Vérifier son téléphone ou son ordinateur | Le Singe Du Numérique"
+  description="iPhone, Android, Windows, Mac ou Linux : où regarder si une mise à jour vous attend, que faire selon la réponse, et comment ne plus y penser grâce à un rappel."
+  eyebrow="S’informer"
+  headline="Suis-je"
+  accent="à jour ?"
+  intro="Une mise à jour répare des défauts dont certains pirates se servent. Votre appareil sait dire s’il lui en manque une. Il suffit de trouver où le lui demander."
+>
+  <div class="maj-outil">
+    <div>
+      <fieldset class="maj-choix" data-choix-appareil hidden>
+        <legend>Quel appareil voulez-vous vérifier&nbsp;?</legend>
+        <div class="maj-pilules">
+          {appareils.map((a) => (
+            <label><input type="radio" name="appareil" value={a.id} autocomplete="off" /><span>{a.nom}</span></label>
+          ))}
+        </div>
+        <p class="maj-petit" data-devine hidden>Choisi d’après votre navigateur. Ce choix reste sur votre appareil, et vous pouvez en prendre un autre.</p>
+      </fieldset>
+
+      <div role="status">
+        {appareils.map((a) => (
+          <section class="maj-chemin" id={a.id} data-chemin>
+            <h2>{a.nom}</h2>
+            <p class="maj-route">{a.chemin.join(' → ')}</p>
+            <p class="maj-petit">
+              Chemin donné à titre indicatif&nbsp;: il peut changer selon l’appareil et avec le temps. {a.note}
+              {' '}S’il ne correspond pas, tapez «&nbsp;mise à jour&nbsp;» dans la recherche {a.recherche ?? 'des réglages'}, ou suivez{' '}
+              {a.aide.length ? a.aide.map((l, i) => <Fragment>{i > 0 && ' ou '}<a href={l.href} hreflang={l.anglais ? 'en' : undefined}>{l.label}</a>{l.anglais && ' (en anglais)'}</Fragment>) : 'l’aide du fabricant'}.
+            </p>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <div class="maj-essai" role="group" aria-label="Écran d’entraînement" data-essai hidden>
+      {appareils.map((a) => (
+        <div class:list={['maj-appareil', `maj-${a.forme}`]} data-appareil={a.id} hidden>
+          <div class="maj-coque"><div class="maj-ecran">
+            {a.ecrans.map((ecran, etape) => (
+              <div data-ecran={etape} hidden={etape > 0}>
+                <div class="maj-barre">
+                  {etape > 0 && <button type="button" data-retour>‹ Retour</button>}
+                  <span>{ecran.titre}</span>
+                </div>
+                <ul>
+                  {ecran.lignes.map((ligne, i) => (
+                    <li><button type="button" class:list={{ 'maj-cible': i === ecran.cible }} data-cible={ecran.lignes[ecran.cible]}><i style={`background:${teintes[i]}`}></i>{ligne}</button></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div class="maj-fin" data-ecran={a.ecrans.length} hidden>
+              <div class="maj-barre"><button type="button" data-retour>‹ Retour</button></div>
+              <div>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 20A17 17 0 0 0 10 15L6 20M6 9v11h11M8 28a17 17 0 0 0 30 5l4-5M42 39V28H31" /></svg>
+                <strong>{a.chemin.at(-1)}</strong>
+                <p>C’est ici. Votre vrai appareil vous dira s’il est à jour ou si quelque chose l’attend.</p>
+              </div>
+            </div>
+          </div></div>
+          {a.forme === 'ordinateur' && <div class="maj-pied"></div>}
+        </div>
+      ))}
+      <p class="maj-petit" role="status" data-consigne></p>
+    </div>
+  </div>
+
+  <section class="prose-block maj-bloc" id="reponse">
+    <h2>Que répond votre appareil&nbsp;?</h2>
+    <p>Ouvrez le vrai menu, puis cherchez ce qui ressemble le plus à ce que vous voyez.</p>
+    <fieldset class="maj-choix" data-choix-reponse hidden>
+      <legend class="maj-invisible">Réponse de votre appareil</legend>
+      <div class="maj-pilules">
+        <label><input type="radio" name="reponse" value="a-jour" autocomplete="off" /><span>Il dit qu’il est à jour</span></label>
+        <label><input type="radio" name="reponse" value="attend" autocomplete="off" /><span>Une mise à jour attend</span></label>
+        <label><input type="radio" name="reponse" value="echoue" autocomplete="off" /><span>La mise à jour échoue</span></label>
+        <label><input type="radio" name="reponse" value="plus-suivi" autocomplete="off" /><span>Il ne reçoit plus de mises à jour</span></label>
+        <label><input type="radio" name="reponse" value="introuvable" autocomplete="off" /><span>Je ne trouve pas le menu</span></label>
+      </div>
+    </fieldset>
+    <div role="status">
+      <div class="maj-reponse" data-reponse="a-jour">
+        <p class="maj-si">Il dit qu’il est à jour</p>
+        <h3>C’est terminé pour aujourd’hui</h3>
+        <p>Si l’option existe, activez les mises à jour automatiques dans le même menu. Puis choisissez votre prochain rendez-vous, juste en dessous.</p>
+        <p>Un appareil ancien peut se dire à jour alors qu’il n’en reçoit plus. Si vous n’avez rien installé depuis très longtemps, <a href="/contact/">écrivez-nous</a>.</p>
+      </div>
+      <div class="maj-reponse" data-reponse="attend">
+        <p class="maj-si">Une mise à jour attend</p>
+        <h3>Installez-la dès que vous avez un moment calme</h3>
+        <ol>
+          <li>Sauvegardez ce qui compte, comme vos photos.</li>
+          <li>Branchez l’appareil et connectez-le au Wi-Fi.</li>
+          <li>Lancez la mise à jour depuis ce menu, puis laissez l’appareil redémarrer.</li>
+        </ol>
+        <p>Le soir même est un bon moment, si vous n’avez pas besoin de l’appareil tout de suite.</p>
+      </div>
+      <div class="maj-reponse maj-attention" data-reponse="echoue">
+        <p class="maj-si">La mise à jour échoue</p>
+        <h3>Le plus souvent, il manque de la place ou du réseau</h3>
+        <ol>
+          <li>Vérifiez le Wi-Fi et branchez l’appareil.</li>
+          <li>Libérez un peu d’espace, après avoir sauvegardé vos photos.</li>
+          <li>Redémarrez, puis réessayez.</li>
+        </ol>
+        <p>Toujours bloqué&nbsp;? Regardez l’aide officielle de votre appareil, plus haut dans la page, ou <a href="/contact/">écrivez-nous</a>.</p>
+      </div>
+      <div class="maj-reponse maj-attention" data-reponse="plus-suivi">
+        <p class="maj-si">Il ne reçoit plus de mises à jour</p>
+        <h3>Il peut encore servir, avec quelques précautions</h3>
+        <ul>
+          <li>Sauvegardez vos photos et vos documents.</li>
+          <li>Gardez la banque, la messagerie et les achats pour un appareil encore suivi, si vous en avez un.</li>
+          <li>Continuez à mettre à jour les applications et le navigateur tant que c’est possible.</li>
+        </ul>
+        <p>Avant de racheter quoi que ce soit, <a href="/contact/">écrivez-nous</a>&nbsp;: il existe parfois une autre solution. Pour un ordinateur, voyez <a href="/blog/vieil-ordinateur-lui-offrir-une-seconde-vie/">comment lui offrir une seconde vie</a>.</p>
+      </div>
+      <div class="maj-reponse maj-attention" data-reponse="introuvable">
+        <p class="maj-si">Je ne trouve pas le menu</p>
+        <h3>C’est fréquent, les menus bougent</h3>
+        <ol>
+          <li>Ouvrez les réglages, ou la liste des applications sous Linux, et cherchez une loupe ou une barre de recherche.</li>
+          <li>Tapez «&nbsp;mise à jour&nbsp;».</li>
+          <li>Si rien n’apparaît, suivez l’aide officielle de votre appareil, plus haut dans la page.</li>
+        </ol>
+        <p>Vous pouvez aussi nous demander&nbsp;: <a href="/contact/">écrivez-nous</a> en précisant la marque de l’appareil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-block maj-bloc maj-rdv" id="rendez-vous">
+    <div>
+      <h2>Prenez rendez-vous avec vos appareils</h2>
+      <p>«&nbsp;J’y penserai&nbsp;» s’oublie vite. Un jour fixe et un rappel, beaucoup moins. <strong>Et si une mise à jour vous est proposée entre-temps, n’attendez pas le rendez-vous.</strong></p>
+      <div data-agenda hidden>
+        <div class="maj-reglages">
+          <label>Rythme<select data-rythme autocomplete="off"><option value="mois">Une fois par mois</option><option value="semaine">Chaque semaine</option></select></label>
+          <label>Jour<select data-jour autocomplete="off">{semaine.map((j) => <option value={j} selected={j === 0}>{JOURS[j]}</option>)}</select></label>
+          <label>Heure<input type="time" value="18:00" data-heure autocomplete="off" /></label>
+        </div>
+        <div class="cta-row">
+          <a class="cta-button" data-google href="https://calendar.google.com/" target="_blank" rel="noopener">Ajouter à Google Agenda</a>
+          <button type="button" class="maj-bouton" data-fichier>Autre agenda (fichier)</button>
+        </div>
+        <p class="maj-petit" role="status" data-suite>Google Agenda s’ouvre avec le rendez-vous déjà rempli, il reste à l’enregistrer. Le fichier convient aux agendas d’Apple, d’Outlook et à beaucoup d’autres.</p>
+      </div>
+      <details>
+        <summary>Un fichier d’agenda peut-il être dangereux&nbsp;?</summary>
+        <p>Celui de cette page est créé dans votre navigateur et ne contient que du texte&nbsp;: un titre, une date, un rappel. Pas de programme, pas de lien.</p>
+        <p>Un rendez-vous envoyé par un inconnu peut en revanche servir de piège, le plus souvent avec un lien frauduleux. Dans ce cas, ne touchez pas au lien et supprimez l’invitation.</p>
+      </details>
+      <p>Vous préférez une alarme ou un mot sur le frigo&nbsp;? C’est très bien aussi. Voici la phrase à noter, ou à dicter à votre téléphone&nbsp;:<br /><strong>«&nbsp;<span data-phrase>Rappelle-moi chaque premier dimanche du mois à 18 h de vérifier mes mises à jour.</span>&nbsp;»</strong></p>
+    </div>
+    <div class="maj-feuille">
+      <div data-date hidden>
+        <p class="maj-mois" data-mois></p>
+        <p class="maj-numero" data-numero></p>
+        <p class="maj-jour" data-jour-clair></p>
+      </div>
+      <ul>
+        <li>Regarder les mises à jour de l’appareil</li>
+        <li>Puis celles des applications</li>
+        <li>Sauvegarder ses photos</li>
+        <li>En profiter pour aider un proche</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prose-block maj-bloc maj-deux" id="fausse-alerte">
+    <div>
+      <h2>Une page web ne met pas votre appareil à jour</h2>
+      <p>Certains sites affichent une alerte qui fait peur, avec un gros bouton «&nbsp;Mettre à jour&nbsp;». C’est un piège connu pour faire installer un programme ou soutirer de l’argent.</p>
+      <p><strong>Le bon réflexe&nbsp;:</strong> fermer la page, puis ouvrir soi-même les réglages. Si une mise à jour existe vraiment, elle y sera.</p>
+      <p>Vous avez déjà installé quelque chose&nbsp;? Cela arrive à beaucoup de monde. <a href="https://17cyber.gouv.fr/">17Cyber</a>, le service public d’assistance, vous guide.</p>
+    </div>
+    <figure class="maj-faux">
+      <div aria-hidden="true">
+        <div class="maj-adresse"><i></i><i></i><i></i><span>une-page-inconnue.example</span></div>
+        <div class="maj-alerte"><b>Votre téléphone est en danger&nbsp;!</b><p>Installez la mise à jour dans les 2 minutes.</p><em>Mettre à jour</em></div>
+      </div>
+      <figcaption>Exemple inventé, pour montrer à quoi ressemble une fausse alerte.</figcaption>
+    </figure>
+  </section>
+
+  <section class="prose-block maj-bloc" id="reste">
+    <h2>Et le reste&nbsp;?</h2>
+    <dl>
+      <div><dt>Les applications</dt><dd>Elles se mettent à jour depuis le magasin d’applications de l’appareil. L’option automatique évite d’y penser.</dd></div>
+      <div><dt>Le navigateur</dt><dd>C’est lui qui ouvre les pages web. Sur ordinateur, le fermer puis le rouvrir de temps en temps l’aide à terminer ses mises à jour.</dd></div>
+      <div><dt>La box, la télé, la montre</dt><dd>Beaucoup le font seules. Sinon, cherchez «&nbsp;mise à jour&nbsp;» dans leurs réglages ou dans l’aide du fabricant.</dd></div>
+    </dl>
+  </section>
+
+  <section class="prose-block maj-bloc" id="dernieres">
+    <h2>Voir les dernières mises à jour</h2>
+    <p>Ces listes sont tenues par ceux qui fabriquent les systèmes. Nous n’en recopions pas les numéros&nbsp;: ils changent trop souvent. Pour savoir si vous êtes à jour, vos réglages suffisent.</p>
+    <dl>
+      <div><dt>iPhone, iPad et Mac</dt><dd><a href="https://support.apple.com/fr-fr/100100">Mises à jour de sécurité Apple</a>, en français.</dd></div>
+      <div><dt>Windows</dt><dd><a href="https://learn.microsoft.com/fr-fr/windows/release-health/">Suivi des mises à jour de Windows</a>, en français, plutôt technique.</dd></div>
+      <div><dt>Android</dt><dd><a hreflang="en" href="https://source.android.com/docs/security/bulletin">Bulletins de sécurité Android</a>, en anglais et technique. Chaque marque les distribue ensuite à son rythme.</dd></div>
+      <div><dt>Linux</dt><dd><a href="https://www.debian.org/security/index.fr.html">Sécurité de Debian</a>, en français, et <a hreflang="en" href="https://ubuntu.com/security/notices">avis de sécurité d’Ubuntu</a>, en anglais. Les deux sont techniques.</dd></div>
+    </dl>
+  </section>
+
+  <section class="prose-block maj-bloc maj-octet" id="aide">
+    <img src="/histoires/communs/octet.webp" alt="" width="362" height="496" loading="lazy" decoding="async" />
+    <div>
+      <h2>Vous êtes perdu dans les menus&nbsp;?</h2>
+      <p>Ils changent souvent, même pour les habitués. Dites-nous quel appareil vous avez et ce que vous voyez à l’écran. Ne nous envoyez jamais de mot de passe.</p>
+      <p><a class="cta-button" href="/contact/">Nous écrire</a></p>
+      <p>Pour comprendre à quoi elles servent&nbsp;: <a href="/bd/mises-a-jour-pourquoi-c-est-important/">la BD d’Octet sur les mises à jour</a>.</p>
+      <p class="maj-petit">Menus et conseils vérifiés le {reviewDate}, sur les aides officielles citées dans cette page et sur <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/mises-a-jour">Cybermalveillance.gouv.fr</a>.</p>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import { JOURS, deviner, fichierAgenda, heureEnClair, lienGoogle, phrase, prochain } from '../lib/rendez-vous-maj.mjs';
+
+  const un = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const tous = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel));
+  const ecrire = (sel: string, texte: string) => { un(sel).textContent = texte; };
+
+  const appareils = tous<HTMLInputElement>('[name="appareil"]');
+  let ecrans: HTMLElement[] = [];
+  let etape = 0;
+
+  function montrerEcran(suivre: boolean) {
+    ecrans.forEach((e, i) => { e.hidden = i !== etape; });
+    const cible = ecrans[etape].querySelector<HTMLElement>('.maj-cible');
+    ecrire('[data-consigne]', cible
+      ? `Entraînez-vous : touchez « ${cible.textContent!.trim()} ». Écran simplifié, le vôtre peut être différent.`
+      : 'Vous savez y aller. À vous, sur le vrai appareil.');
+    if (suivre) (cible ?? ecrans[etape].querySelector<HTMLElement>('[data-retour]'))?.focus({ preventScroll: true });
+  }
+
+  function choisir(id: string) {
+    appareils.forEach((a) => { a.checked = a.value === id; });
+    tous('[data-chemin]').forEach((c) => { c.hidden = c.id !== id; });
+    tous('[data-appareil]').forEach((a) => { a.hidden = a.dataset.appareil !== id; });
+    ecrans = tous(`[data-appareil="${id}"] [data-ecran]`);
+    etape = 0;
+    montrerEcran(false);
+  }
+
+  appareils.forEach((a) => a.addEventListener('change', () => {
+    un('[data-devine]').hidden = true;
+    choisir(a.value);
+  }));
+  un('[data-essai]').addEventListener('click', (e) => {
+    const bouton = (e.target as HTMLElement).closest('button');
+    if (!bouton) return;
+    if (bouton.hasAttribute('data-retour')) etape--;
+    else if (bouton.classList.contains('maj-cible')) etape++;
+    else {
+      ecrire('[data-consigne]', `Pas tout à fait. Le bon menu est entouré : « ${bouton.dataset.cible} ».`);
+      return;
+    }
+    montrerEcran(true);
+  });
+
+  const reponses = tous<HTMLInputElement>('[name="reponse"]');
+  function repondre() {
+    const choix = reponses.find((r) => r.checked)?.value;
+    tous('[data-reponse]').forEach((r) => { r.hidden = r.dataset.reponse !== choix; });
+  }
+  reponses.forEach((r) => r.addEventListener('change', repondre));
+
+  const rythme = un<HTMLSelectElement>('[data-rythme]');
+  const jour = un<HTMLSelectElement>('[data-jour]');
+  const heure = un<HTMLInputElement>('[data-heure]');
+  const lireChoix = () => ({ rythme: rythme.value, jour: Number(jour.value), heure: heure.value });
+  const fuseau = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } };
+
+  function planifier() {
+    const choix = lireChoix();
+    const t = prochain(choix);
+    const nom = JOURS[t.getDay()];
+    ecrire('[data-mois]', t.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }));
+    ecrire('[data-numero]', String(t.getDate()));
+    ecrire('[data-jour-clair]', `${nom[0].toUpperCase()}${nom.slice(1)}, ${heureEnClair(t)}`);
+    ecrire('[data-phrase]', phrase(choix, t));
+    un<HTMLAnchorElement>('[data-google]').href = lienGoogle(choix, t, fuseau());
+  }
+  rythme.addEventListener('change', () => { jour.value = rythme.value === 'semaine' ? '5' : '0'; planifier(); });
+  jour.addEventListener('change', planifier);
+  heure.addEventListener('change', planifier);
+
+  un('[data-fichier]').addEventListener('click', () => {
+    const choix = lireChoix();
+    const identifiant = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const adresse = URL.createObjectURL(new Blob([fichierAgenda(choix, prochain(choix), { identifiant })], { type: 'text/calendar;charset=utf-8' }));
+    const lien = document.createElement('a');
+    lien.href = adresse;
+    lien.download = 'mes-mises-a-jour.ics';
+    lien.click();
+    setTimeout(() => URL.revokeObjectURL(adresse), 60_000);
+    ecrire('[data-suite]', 'Fichier « mes-mises-a-jour.ics » demandé. Ouvrez-le pour créer le rendez-vous.');
+  });
+
+  // Sans JavaScript, tous les chemins et toutes les réponses restent affichés.
+  for (const sel of ['[data-choix-appareil]', '[data-essai]', '[data-choix-reponse]', '[data-agenda]', '[data-date]']) un(sel).hidden = false;
+  document.documentElement.classList.add('maj-actif');
+
+  const parAncre = () => appareils.find((a) => `#${a.value}` === location.hash)?.value;
+  const devine = deviner(navigator.userAgent, navigator.maxTouchPoints);
+  un('[data-devine]').hidden = devine === 'autre' || Boolean(parAncre());
+  choisir(parAncre() ?? devine);
+  addEventListener('hashchange', () => {
+    const id = parAncre();
+    if (!id) return;
+    un('[data-devine]').hidden = true;
+    choisir(id);
+  });
+  repondre();
+  planifier();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .maj-petit { font-size: .92rem; }
+  .maj-invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .maj-bloc { scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .maj-bloc h2 { margin: 0 0 .6rem; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
+  .maj-bloc h3 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.25; }
+  .maj-bloc p { margin: 0 0 .9rem; }
+  .maj-bloc :is(ol, ul) { margin: 0 0 .9rem; padding-left: 1.3rem; }
+  .maj-bloc strong { color: var(--text-main); }
+
+  .maj-outil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 2.5rem 3.5rem; align-items: center; margin-bottom: 1.5rem; }
+  .maj-choix { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .maj-choix legend:not(.maj-invisible) { padding: 0; margin-bottom: .7rem; color: var(--text-main); font-size: 1.2rem; font-weight: 700; }
+  .maj-pilules { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .maj-pilules label { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font-weight: 500; line-height: 1.25; cursor: pointer; }
+  .maj-pilules input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .maj-pilules label:hover { border-color: var(--brand-green); }
+  .maj-pilules label:has(:checked) { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+  .maj-pilules label:has(:focus-visible), .maj-bouton:focus-visible, .maj-reglages :focus-visible { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+  .maj-choix .maj-petit { margin: .7rem 0 0; color: var(--text-muted); line-height: 1.6; }
+  .maj-chemin { margin-top: 1.6rem; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .maj-chemin h2 { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--text-muted); }
+  :global(.maj-actif) .maj-chemin h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .maj-route { margin: 0 0 .5rem; color: var(--text-main); font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
+  .maj-chemin .maj-petit { margin: 0; color: var(--text-muted); line-height: 1.6; }
+  .maj-chemin a { color: var(--link-color, var(--brand-green)); text-decoration: underline; text-underline-offset: 3px; }
+
+  .maj-coque { margin-inline: auto; border: 2px solid #55647c; background: #0b1120; }
+  .maj-telephone .maj-coque { width: min(100%, 280px); padding: 12px; border-radius: 44px; }
+  .maj-telephone .maj-ecran { height: 450px; padding-top: 24px; border-radius: 33px; }
+  .maj-ordinateur .maj-coque { padding: 11px 11px 15px; border-radius: 18px 18px 4px 4px; }
+  .maj-ordinateur .maj-ecran { height: 316px; border-radius: 8px; }
+  .maj-pied { height: 15px; margin-inline: -8px; border-radius: 3px 3px 14px 14px; background: linear-gradient(#94a3b8, #5b6b83); }
+  .maj-ecran { overflow: hidden; background: #eef2f7; color: #1e293b; }
+  .maj-ecran > div { height: 100%; }
+  .maj-barre { display: flex; align-items: center; gap: .4rem; min-height: 52px; padding: .5rem .9rem; font-size: 1.2rem; font-weight: 700; }
+  .maj-barre button { min-height: 44px; margin-left: -.5rem; padding: 0 .6rem; border: 0; background: none; color: #0f766e; font: inherit; font-size: .95rem; cursor: pointer; }
+  .maj-ecran ul { margin: 0 12px; padding: 0; border-radius: 14px; background: #fff; list-style: none; overflow: hidden; }
+  .maj-ecran li + li { border-top: 1px solid #e2e8f0; }
+  .maj-ecran li button { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 50px; padding: .4rem .8rem; border: 0; background: none; color: #1e293b; font: inherit; line-height: 1.25; text-align: left; cursor: pointer; }
+  .maj-ordinateur .maj-ecran li button { min-height: 46px; }
+  .maj-ecran li button::after { content: '›' / ''; margin-left: auto; color: #64748b; font-size: 1.25rem; }
+  .maj-ecran li i { flex: none; width: 26px; height: 26px; border-radius: 8px; }
+  .maj-ecran .maj-cible { background: #fff1e4; box-shadow: inset 0 0 0 3px #c2410c; font-weight: 700; }
+  .maj-ecran li:first-child button { border-radius: 14px 14px 0 0; }
+  .maj-ecran li:last-child button { border-radius: 0 0 14px 14px; }
+  .maj-ecran button:focus-visible { outline: 3px solid #0f766e; outline-offset: -6px; }
+  .maj-fin { display: flex; flex-direction: column; }
+  .maj-fin > div:last-child { display: grid; flex: 1; place-content: center; justify-items: center; gap: .5rem; padding: 0 1.4rem 1.8rem; text-align: center; }
+  .maj-fin svg { width: 60px; fill: none; stroke: #0f766e; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .maj-fin strong { font-size: 1.3rem; line-height: 1.2; }
+  .maj-fin p { margin: 0; line-height: 1.4; }
+  .maj-essai > p { min-height: 3.2em; max-width: 24em; margin: 1rem auto 0; color: var(--text-muted); line-height: 1.6; text-align: center; }
+
+  .maj-reponse { margin-top: 1.3rem; padding: 1.4rem 1.5rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .maj-attention { background: color-mix(in srgb, var(--brand-orange) 10%, var(--bg-card)); }
+  .maj-reponse > :last-child { margin-bottom: 0; }
+  .maj-si { font-weight: 700; }
+  :global(.maj-actif) .maj-si { display: none; }
+
+  .maj-rdv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 2rem 3rem; align-items: center; }
+  .maj-reglages { display: flex; flex-wrap: wrap; gap: .9rem; margin: 1.2rem 0; }
+  .maj-reglages label { display: grid; gap: .3rem; color: var(--text-main); font-weight: 500; }
+  .maj-reglages :is(select, input) { min-height: 48px; padding: .5rem .75rem; border: 1px solid var(--text-muted); border-radius: 12px; background: var(--bg-card); color: var(--text-main); font: inherit; }
+  .maj-reglages input { color-scheme: dark; }
+  :global(body.light-mode) .maj-reglages input { color-scheme: light; }
+  .maj-rdv .cta-row { margin-bottom: .9rem; }
+  .maj-bouton { min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; font-weight: 700; cursor: pointer; }
+  .maj-bouton:hover { border-color: var(--brand-green); }
+  .maj-rdv details { margin: 0 0 1rem; border-block: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .maj-rdv summary { display: flex; align-items: center; min-height: 48px; padding-block: .6rem; color: var(--text-main); font-weight: 500; cursor: pointer; }
+  .maj-feuille { overflow: hidden; border-radius: 22px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+  .maj-feuille > div { padding-bottom: .4rem; text-align: center; }
+  .maj-feuille .maj-mois { margin: 0; padding: .75rem; background: var(--action-bg); color: var(--action-text); font-size: 1.15rem; font-weight: 700; }
+  .maj-feuille .maj-numero { margin: 1rem 0 0; color: var(--text-main); font-size: 6rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+  .maj-feuille .maj-jour { margin: 0; color: var(--text-main); font-size: 1.3rem; font-weight: 700; }
+  .maj-feuille ul { margin: 0; padding: 1rem 1.6rem 1.2rem; list-style: none; }
+  .maj-feuille li { margin: .3rem 0; }
+
+  .maj-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 3rem; align-items: center; }
+  .maj-faux { margin: 0; overflow: hidden; border: 1px solid #64748b; border-radius: 16px; background: #fff; color: #1e293b; }
+  .maj-adresse { display: flex; align-items: center; gap: 7px; padding: .55rem .9rem; background: #dbe3ee; font-size: .92rem; }
+  .maj-adresse i { width: 11px; height: 11px; border-radius: 50%; background: #8b9ab0; }
+  .maj-adresse span { flex: 1; min-width: 0; margin-left: .5rem; padding: .2rem .9rem; border-radius: 99px; background: #fff; overflow-wrap: anywhere; }
+  .maj-alerte { padding: 1.6rem 1.3rem 1.8rem; text-align: center; }
+  .maj-alerte b { display: block; margin-bottom: .5rem; color: #b91c1c; font-size: 1.4rem; line-height: 1.2; }
+  .maj-faux .maj-alerte p { color: #1e293b; }
+  .maj-alerte em { display: inline-block; padding: .7rem 1.25rem; border-radius: 10px; background: #b91c1c; color: #fff; font-style: normal; font-weight: 700; }
+  .maj-faux figcaption { padding: .55rem .9rem; background: #1e293b; color: #f1f5f9; font-size: .92rem; }
+
+  .maj-bloc dl { margin: 0; }
+  .maj-bloc dl > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: .2rem 1.8rem; padding: .9rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); }
+  .maj-bloc dt { color: var(--text-main); font-weight: 700; }
+  .maj-bloc dd { margin: 0; color: var(--text-muted); line-height: 1.7; }
+
+  .maj-octet { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.5rem 2.2rem; align-items: center; }
+  .maj-octet img { width: 100%; height: auto; }
+
+  @media (max-width: 900px) {
+    .maj-outil, .maj-rdv, .maj-deux { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .maj-bloc { padding: 1.3rem 1.1rem; }
+    .maj-reponse { padding: 1.2rem 1.1rem; }
+    .maj-bloc dl > div, .maj-octet { grid-template-columns: minmax(0, 1fr); }
+    .maj-octet img { width: 110px; }
+  }
+  @media print {
+    .maj-essai, .maj-choix, .maj-faux, [data-agenda] { display: none !important; }
+  }
+</style>

@@ -114,6 +114,7 @@ ${exploratoire.map((r) => lien(r.title, url(`/ressources/${r.slug}/`), `${r.desc
 - [Lexique du numérique](${url('/lexique/')})
 - [Numéros utiles](${url('/numeros-utiles/')}): les numéros et services officiels à contacter en France après une arnaque, un vol de carte bancaire, un piratage, un harcèlement ou un vol de téléphone.
 - [Mes données ont fuité : que faire ?](${url('/mes-donnees-ont-fuite/')}): rechercher un organisme touché par une fuite de données, et les gestes à faire selon ce qui a fuité (coordonnées, mot de passe, IBAN, carte bancaire, pièce d’identité, données de santé).
+- [Suis-je à jour ?](${url('/suis-je-a-jour/')}): où vérifier les mises à jour d’un iPhone, d’un Android, de Windows, d’un Mac ou de Linux, que faire selon la réponse, et comment créer un rappel dans son agenda.
 - [Le calendrier de l’Avent d’Octet](${url(AVENT_HREF)}): en décembre, une case par jour avec un petit défi numérique à faire en famille.
 
 ${inscriptionsOuvertes || editions.length ? `## La Lettre d’Octet
