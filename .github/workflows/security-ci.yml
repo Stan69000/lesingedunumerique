@@ -61,6 +61,9 @@ jobs:
       - name: Liens internes et sitemap
         run: npm run test:liens
 
+      - name: Référencement (dates du sitemap, IndexNow, llms.txt)
+        run: npm run test:referencement
+
       - name: La salle de jeux (aucun jeu oublié)
         run: npm run test:jeux
 

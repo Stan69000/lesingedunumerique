@@ -128,6 +128,11 @@ jobs:
             [ -s "dist/$f" ] || { echo "::error title=Nothing was deployed::dist/$f is missing from the artifact."; exit 1; }
           done
 
+      # Le sitemap encore en ligne, pour savoir ensuite quelles pages ont changé.
+      - name: Keep the live sitemap (IndexNow)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs avant "$RUNNER_TEMP/sitemap-avant.xml"
+
       - name: Deploy candidate to O2Switch
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287  # v4.4.0
         with:
@@ -202,6 +207,13 @@ jobs:
         if: steps.boussole.outcome == 'failure'
         run: |
           echo "::warning title=Post-deploy Boussole check failed::The deployed pages, the JSON API or /boussole/health.php did not answer as expected. Deployment was left in place; see the step log for the response diagnostic."
+
+      # Bing et les moteurs qui s'appuient sur lui sont prévenus des seules pages
+      # nouvelles ou modifiées. Un refus n'annule rien : la mise en ligne est faite.
+      - name: Notify search engines of changed pages (IndexNow)
+        if: steps.healthcheck.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs apres "$RUNNER_TEMP/sitemap-avant.xml"
 
       - name: Publish new last known good artifact
         if: steps.healthcheck.outcome == 'success'
