@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import { siteSettings } from '../config/site';
 import { resources } from '../lib/exploratoire';
 import { getPublishedBriefs } from '../lib/briefs';
-import grands from '../data/grands-decryptages.json';
+import { getGrands } from '../lib/grands';
 import { jeux, jeuPath } from '../lib/jeux';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { inscriptionsOuvertes } from '../config/newsletter';
@@ -23,6 +23,7 @@ export async function GET() {
   const fiches = await getFichesPubliees();
   const episodes = await getEpisodes();
   const mangas = await getPublishedMangas();
+  const grands = await getGrands();
 
   const pages: Page[] = [
     ...posts.map((p): Page => [`/blog/${p.id}/`, plusRecent([p.data.pubDate, p.data.updatedDate])]),

@@ -1,4 +1,4 @@
-import grands from '../data/grands-decryptages.json';
+import { getGrands } from '../lib/grands';
 import { getArticlesDeFond } from '../lib/articles-de-fond';
 import { getPlanches, planchePath } from '../lib/bd';
 import { jeux, jeuPath } from '../lib/jeux';
@@ -25,6 +25,7 @@ export async function GET() {
   const planches = await getPlanches();
   const episodes = await getEpisodes();
   const mangas = await getPublishedMangas();
+  const grands = await getGrands();
   const { apple, spotify } = podcastSettings.plateformes;
   const signalClair = associationProjects.find((project) => project.id === 'signal-clair');
   const astroA11y = associationProjects.find((project) => project.id === 'astro-a11y');

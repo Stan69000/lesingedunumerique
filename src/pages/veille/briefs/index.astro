@@ -1,9 +1,9 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import grandsBruts from '../../../data/grands-decryptages.json';
 import guideRules from '../../../data/brief-guides.json';
 import regles from '../../../data/pieges.json';
 import { formatBriefDate, getPublishedBriefs } from '../../../lib/briefs';
+import { getGrands } from '../../../lib/grands';
 import { layoutBrief, matchGuide } from '../../../lib/brief-layout.mjs';
 import { enTexte, extrait, normaliser, rassembler } from '../../../lib/pieges.mjs';
 
@@ -27,7 +27,7 @@ const themes = regles.themes.map((t) => t.nom).filter((nom) => pieges.some((p) =
 
 const semaine = editions.find(({ brief }) => brief.data.type === 'weekly' && !brief.data.demo);
 const numeros = briefs.filter((brief) => !brief.data.demo);
-const [grand, ...anciens] = [...grandsBruts].sort((a, b) => b.pubDate.localeCompare(a.pubDate));
+const [grand, ...anciens] = await getGrands();
 const VISIBLES = 8;
 ---
 
@@ -59,7 +59,7 @@ const VISIBLES = 8;
       </div>
       {grand.loupe
         ? <canvas width="800" height="608" data-couverture role="img" aria-label="Un coucher de soleil sur un lac, en gros pixels. Une loupe montre que chaque pixel cache un 0 ou un 1."></canvas>
-        : <img src={grand.image} alt="" width="1200" height="630" decoding="async" />}
+        : <img src={grand.octet} alt="" width="260" height="258" decoding="async" />}
     </section>
   )}
   {anciens.length > 0 && (
@@ -215,6 +215,7 @@ const VISIBLES = 8;
   .de-mois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 3rem; align-items: center; }
   .de-mois :is(canvas, img) { display: block; width: 100%; height: auto; border-radius: 14px; }
   .de-mois canvas { cursor: crosshair; touch-action: pan-y; }
+  .de-mois img { max-width: 260px; justify-self: center; }
 
   .de-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.6rem 2rem; margin: 1.5rem 0; }
   .de-trio > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding-top: 1rem; border-top: 3px solid var(--brand-green); }

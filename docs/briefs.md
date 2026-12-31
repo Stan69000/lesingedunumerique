@@ -48,6 +48,15 @@ Depuis novembre 2026, l’admin (Admin-Sites-Astro, menu Le Singe du Numérique 
 
 Cette préparation remplace l’automatisation Codex décrite ci-dessous, à désactiver dans Codex une fois l’admin déployé. Si les deux tournent la même semaine, l’admin refuse de publier une édition déjà présente sur `main`.
 
+## Le grand décryptage du mois
+
+Un seul sujet expliqué à fond, avec une lecture Tout public, une lecture Junior et un jeu. Deux origines, réunies par `src/lib/grands.ts` pour la page des décryptages, le plan du site, la recherche et `llms.txt` :
+
+- une page faite à la main, comme `ce-que-cachent-les-images.astro`, déclarée dans `src/data/grands-decryptages.json` ;
+- un fichier `src/content/mensuels/<adresse>.json` écrit par l'admin après relecture, affiché par `src/pages/veille/briefs/[mensuel].astro`.
+
+Le schéma `mensuels` de `src/content.config.ts` refuse un texte vide ou une source sans https : la construction échoue et rien n'est mis en ligne. Les mots du lexique sont reliés tout seuls à leur première apparition (`src/lib/grands-texte.mjs`). Les textes viennent du fichier et sont affichés comme du texte, jamais comme du HTML.
+
 ## Ancienne publication automatique (Codex)
 
 L’automatisation Codex « Brief hebdomadaire d’Octet — publication automatique » prépare l’édition chaque dimanche à 8 h (Europe/Paris). Elle couvre le dimanche précédent au samedi inclus, consulte des sources primaires et crée `src/content/briefs/AAAA-MM-JJ-arnaques.md` sur une branche dédiée. Elle reprend une PR existante pour éviter les doublons.

@@ -1,0 +1,7 @@
+---
+// Un texte de décryptage, avec ses mots du lexique reliés. Les morceaux sont du texte, jamais du HTML.
+import { relier } from '../lib/grands-texte.mjs';
+interface Props { texte: string; fiches: { terme: string; aussi?: string[] }[]; vus: Set<string> }
+const { texte, fiches, vus } = Astro.props;
+---
+{relier(texte, fiches, vus).map((m) => (m.href ? <a href={m.href}>{m.text}</a> : m.text))}

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {domainsFor,matchesLexique,normalizeLexique} from '../src/lib/lexique-domains.mjs';
 import {glossaryAnchor} from '../src/lib/boussole-plan.mjs';
 const load=name=>JSON.parse(readFileSync(new URL(`../src/data/${name}.json`,import.meta.url),'utf8'));
@@ -69,6 +69,12 @@ test('editorial relations reference existing terms and published content',()=>{
     assert.equal(new Set(relation.termes).size,relation.termes.length);
     for(const term of relation.termes)assert.ok(all.some(e=>e.terme===term),term);
     const path=relation.href.replace(/^\/veille\/briefs\//,'/briefs/').replace(/\/$/,'');
+    // Un grand décryptage venu de l'admin est un fichier JSON, sans brouillon possible.
+    const mensuel=new URL(`../src/content${path.replace(/^\/briefs\//,'/mensuels/')}.json`,import.meta.url);
+    if(existsSync(mensuel)){
+      assert.equal(JSON.parse(readFileSync(mensuel,'utf8')).title,relation.label);
+      continue;
+    }
     const content=readFileSync(new URL(`../src/content${path}.md`,import.meta.url),'utf8');
     const frontmatter=content.split('---')[1];
     assert.doesNotMatch(frontmatter,/^draft:\s*true\s*$/m);
