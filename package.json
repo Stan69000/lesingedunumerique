@@ -27,7 +27,8 @@
     "test:observatoire": "node --test tests/observatoire.test.mjs",
     "test:newsletter": "node --test tests/newsletter.test.mjs",
     "test:jeux": "node --test tests/salle-jeux.test.mjs",
-    "test:exploratoire": "node --test tests/exploratoire.test.mjs"
+    "test:exploratoire": "node --test tests/exploratoire.test.mjs",
+    "test:fuites": "php -l public/fuites-calendrier.php && php tests/fuites-calendrier.php && node --test tests/fuites.test.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

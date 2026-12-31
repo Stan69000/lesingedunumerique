@@ -1,63 +1,174 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import situations from '../data/fuites-situations.json';
+import { URGENCE } from '../lib/fuites.mjs';
 
 // Conseils tirés des pages officielles citées en bas. À revérifier tous les six
 // mois avec les numéros utiles, puis mettre cette date à jour.
 const reviewDate = '27 décembre 2026';
+
+const parUrgence = [...situations].sort((a, b) => URGENCE.indexOf(a.id) - URGENCE.indexOf(b.id));
+const chiffres = [
+  ['contact', 'E-mail, téléphone ou adresse'],
+  ['nom', 'Nom ou date de naissance'],
+  ['mot-de-passe', 'Mot de passe'],
+  ['iban', 'IBAN'],
+  ['identite', 'Pièce d’identité'],
+  ['sante', 'Sécurité sociale ou santé'],
+  ['carte', 'Carte bancaire'],
+];
 ---
 
 <SiteLayout
   title="Mes données ont fuité : que faire ? | Le Singe Du Numérique"
-  description="E-mail, mot de passe, IBAN, pièce d’identité : choisissez ce qui a fuité, Octet vous dit ce que vous risquez et quoi faire, sans jargon ni panique."
+  description="Cherchez un organisme touché par une fuite de données, ou choisissez ce qui a fuité : Octet vous dit ce que vous risquez et quoi faire, sans jargon ni panique."
   eyebrow="S’informer"
   headline="Mes données ont fuité :"
   accent="que faire ?"
-  intro="Un site vous annonce que vos données ont été volées ? Ce n’est pas votre faute, et il y a des gestes simples à faire. Choisissez ce qui vous ressemble : Octet vous dit quoi vérifier."
+  intro="Ce n’est pas votre faute, et il y a des gestes simples à faire. Cherchez un nom, ou montrez à Octet ce qui a fuité."
 >
-  <p class="fu-meta">Vérifié le {reviewDate}</p>
+  <div class="fu-outil" data-outil hidden>
+    <div class="fu-recherche">
+      <div data-recherche hidden>
+        <label class="fu-titre" for="fu-nom">Chez qui êtes-vous client, patient ou adhérent&nbsp;?</label>
+        <input type="search" id="fu-nom" autocomplete="off" spellcheck="false" maxlength="80" aria-describedby="fu-depuis fu-prive" />
+        <p id="fu-depuis">Recherche parmi les incidents annoncés <strong>depuis le <span data-depuis></span></strong>. Liste à jour au <span data-maj></span>.</p>
+        <p id="fu-prive" class="fu-petit">Le nom que vous tapez reste sur votre appareil.</p>
+        <p class="fu-petit" role="status" data-compte></p>
+        <ul class="fu-resultats" data-resultats></ul>
+      </div>
+      <p data-attente>Chargement de la recherche par nom…</p>
+      <p data-panne hidden>La recherche par nom ne marche pas pour le moment. Vous pouvez indiquer ce qui a fuité, ou parcourir le <a href="https://lesignalclair.fr/cyberattaques">calendrier du Signal Clair</a>.</p>
+    </div>
 
-  <section class="prose-block fu-bloc" id="concerne">
-    <h2>Suis-je concerné&nbsp;?</h2>
-    <ul>
-      <li><strong>Si la fuite présente un risque élevé pour vous</strong>, l’organisme doit en principe vous prévenir directement.</li>
-      <li><strong>Vous avez un doute&nbsp;?</strong> Posez-lui la question. Il est le mieux placé pour vous répondre&nbsp;: la CNIL ne peut pas vous dire si vos données sont dans une fuite.</li>
-      <li><strong>Le message qui vous prévient peut être un faux.</strong> Ne cliquez pas dessus&nbsp;: allez vous-même sur le site de l’organisme, ou appelez-le à son numéro habituel.</li>
-      <li><strong>Des sites proposent de vérifier si vous êtes dans une fuite.</strong> La CNIL déconseille ceux qui disent détenir les données volées.</li>
-      <li><strong>Vous voulez savoir quelles fuites ont été rendues publiques&nbsp;?</strong> Le Signal Clair, notre site de veille, tient un <a href="https://lesignalclair.fr/cyberattaques">calendrier des cyberattaques</a>, avec ses sources. La liste n’est pas exhaustive.</li>
-    </ul>
+    <fieldset class="fu-choix">
+      <legend class="fu-titre">Vous savez déjà ce qui a fuité&nbsp;?</legend>
+      <div class="fu-papiers">
+        {situations.map((s) => (
+          <label class="fu-papier">
+            <input type="checkbox" value={s.id} autocomplete="off" />
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              {s.id === 'contact' && <><rect x="4" y="10" width="40" height="28" rx="4" /><path d="m5 13 19 15 19-15" /></>}
+              {s.id === 'mot-de-passe' && <><circle cx="15" cy="24" r="9" /><path d="M24 24h20v8M36 24v6" /></>}
+              {s.id === 'iban' && <path d="M5 19 24 7l19 12zM10 19v17M19 19v17M29 19v17M38 19v17M5 40h38" />}
+              {s.id === 'carte' && <><rect x="4" y="10" width="40" height="28" rx="4" /><path d="M4 19h40M11 30h10" /></>}
+              {s.id === 'identite' && <><rect x="4" y="9" width="40" height="30" rx="4" /><circle cx="16" cy="21" r="5" /><path d="M9 33c2-6 12-6 14 0M29 19h9M29 27h9" /></>}
+              {s.id === 'sante' && <><path d="M24 41C10 32 5 25 5 17a9 9 0 0 1 19-3 9 9 0 0 1 19 3c0 8-5 15-19 24z" /><path d="M24 18v12M18 24h12" /></>}
+            </svg>
+            <span>{s.nom}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="fu-partie prose-block fu-fiche" id="fiche" tabindex="-1" aria-labelledby="fu-fiche-titre" data-fiche hidden>
+    <div>
+      <p class="fu-petit" data-annonce></p>
+      <h2 id="fu-fiche-titre" data-nom></h2>
+      <p class="fu-quoi" data-quoi></p>
+      <p data-via></p>
+      <div class="fu-etat" data-etat><strong data-etat-titre></strong><p data-etat-texte></p></div>
+      <p data-citees></p>
+      <p><a data-lien href="https://lesignalclair.fr/cyberattaques">Voir le calendrier du Signal Clair</a></p>
+      <p class="fu-petit" data-prudence>Vérifiez que c’est bien le bon organisme&nbsp;: plusieurs peuvent avoir un nom proche. Une erreur dans cette fiche&nbsp;? <a href="https://lesignalclair.fr/contact">Signalez-la</a>.</p>
+    </div>
+    <div class="fu-note" data-note-trouve>
+      <h3>Suis-je concerné&nbsp;?</h3>
+      <p>Cette fiche ne prouve pas que vos données en font partie. L’organisme est le mieux placé pour vous le dire.</p>
+      <p>Si la fuite présente un risque élevé pour vous, il doit en principe vous prévenir directement.</p>
+    </div>
+    <div class="fu-note" data-note-absent hidden>
+      <h3>Ce que cela veut dire</h3>
+      <p>Notre liste commence le <span data-depuis></span>. Une fuite annoncée avant n’y figure pas.</p>
+      <p>Elle n’est pas complète non plus, et une fuite peut être découverte longtemps après. Un nom absent n’est donc pas une garantie.</p>
+      <p>Vous avez reçu un message d’alerte&nbsp;? Posez la question à l’organisme, en allant vous-même sur son site.</p>
+    </div>
   </section>
 
-  <fieldset class="fu-choix" data-choix hidden>
-    <legend>Qu’est-ce qui a fuité&nbsp;?</legend>
-    <p id="fu-aide">Vous pouvez en cocher plusieurs. Le message de l’organisme le précise, en général.</p>
-    <div class="fu-options">
-      {situations.map((s) => (
-        <label><input type="checkbox" value={s.id} aria-describedby="fu-aide" /> <span>{s.choix}</span></label>
-      ))}
+  <section class="fu-partie prose-block" id="gestes">
+    <h2>Que faire maintenant&nbsp;?</h2>
+    <p class="fu-meta">Conseils vérifiés le {reviewDate}</p>
+    <p role="status" data-consigne></p>
+
+    <div class="fu-gestes" id="verifier" data-defaut>
+      <div>
+        <h3>Vérifier sans se presser</h3>
+        <p>Le message qui annonce une fuite peut lui-même être un faux.</p>
+      </div>
+      <ol>
+        <li>Ne cliquez pas sur le lien. Allez vous-même sur le site de l’organisme, ou appelez-le à son numéro habituel.</li>
+        <li>Demandez-lui si vos données sont concernées, et lesquelles. La CNIL ne peut pas vous dire si vos données sont dans une fuite.</li>
+        <li>Ne donnez jamais un code ou un mot de passe à une personne qui vous contacte.</li>
+        <li>Évitez les sites qui disent détenir les données volées pour vérifier si vous y êtes&nbsp;: la CNIL les déconseille.</li>
+      </ol>
     </div>
-    <p class="fu-statut" role="status" data-statut></p>
-  </fieldset>
 
-  {situations.map((s) => (
-    <section class="prose-block fu-bloc" id={s.id} data-situation>
-      <h2>{s.titre}</h2>
-      <p>{s.risque}</p>
-      <ol>{s.gestes.map((geste) => <li>{geste}</li>)}</ol>
-      {s.lien && <p class="fu-lien"><a href={s.lien.href}>{s.lien.label}</a></p>}
-    </section>
-  ))}
+    {parUrgence.map((s) => (
+      <div class="fu-gestes" id={s.id} data-situation>
+        <div>
+          <h3 data-fuite={s.titre} data-peut-etre={s.nom}>{s.titre}</h3>
+          <p>{s.risque}</p>
+          {s.lien && <p><a href={s.lien.href}>{s.lien.label}</a></p>}
+        </div>
+        <ol>{s.gestes.map((geste) => <li>{geste}</li>)}</ol>
+      </div>
+    ))}
+    <button type="button" class="fu-bouton" data-effacer hidden>Tout effacer</button>
+  </section>
 
-  <section class="prose-block fu-bloc" id="aide">
+  <section class="fu-partie prose-block fu-message" id="pourquoi">
+    <div>
+      <h2>Pourquoi voler un nom ou une adresse&nbsp;?</h2>
+      <p>Pour fabriquer un faux message auquel on croit. <span data-invite hidden>Ajoutez des informations volées et regardez-le changer.</span></p>
+      <div class="fu-ajouts" role="group" aria-label="Informations ajoutées au faux message" data-ajouts hidden>
+        <button type="button" class="fu-bouton" aria-pressed="false" value="nom">Le nom</button>
+        <button type="button" class="fu-bouton" aria-pressed="false" value="commande">Une commande</button>
+        <button type="button" class="fu-bouton" aria-pressed="false" value="iban">La fin d’un IBAN</button>
+      </div>
+      <p class="fu-effet" role="status" data-effet>Tout semble juste. Pourtant, il est faux.</p>
+      <p>Un message qui vous connaît n’est pas forcément vrai. Ouvrez vous-même le site ou l’application, sans passer par le message. <a href="/veille/briefs/2026-12-20-arnaques/#fuite-donnees-hameconnage">Octet a décrypté ce piège</a>.</p>
+    </div>
+    <figure class="fu-telephone">
+      <div>
+        <p class="fu-expediteur">Service client</p>
+        <p class="fu-bulle">Bonjour<span data-si="nom"> <mark>Camille Martin</mark></span>, un problème bloque <span data-si="commande">le remboursement de <mark>vos chaussures livrées rue des Lilas</mark></span><span data-sinon="commande" hidden>votre remboursement</span><span data-si="iban">, prévu sur <mark>le compte finissant par 482</mark></span>. Confirmez vos informations aujourd’hui.</p>
+        <figcaption>Exemple inventé</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <section class="fu-partie prose-block" id="chiffres" data-chiffres hidden>
+    <h2>Ce qui a été volé en <span data-mois></span></h2>
+    <p>Sur 100 fuites confirmées dont on connaît le contenu, voici combien contenaient chaque information. Une même fuite en contient souvent plusieurs.</p>
+    <ul class="fu-barres">
+      {chiffres.map(([id, nom]) => (
+        <li><span>{nom}</span><span class="fu-barre"><i data-barre={id}></i><strong data-part={id}></strong></span></li>
+      ))}
+    </ul>
+    <p class="fu-petit">Calcul sur <span data-total></span> incidents, tirés du <a href="https://lesignalclair.fr/cyberattaques">calendrier du Signal Clair</a>. La liste n’est pas exhaustive.</p>
+  </section>
+
+  <section class="fu-partie prose-block fu-enfant" id="enfant">
+    <img src="/histoires/communs/octet.webp" alt="" width="362" height="496" loading="lazy" decoding="async" />
+    <div>
+      <h2>Et pour l’expliquer à un enfant&nbsp;?</h2>
+      <p>«&nbsp;Quand tu t’inscris quelque part, on range ton nom dans un tiroir. Parfois, un voleur force le tiroir et recopie ce qu’il y a dedans.</p>
+      <p>Ce n’est pas ta faute. Mais si un message connaît ton prénom, ne lui réponds pas tout de suite. Montre-le d’abord à un adulte.&nbsp;»</p>
+    </div>
+  </section>
+
+  <section class="fu-partie prose-block" id="aide">
     <h2>Se faire aider, porter plainte</h2>
     <ul>
       <li><strong>On s’est servi de vos données&nbsp;?</strong> Gardez les preuves et portez plainte à la police ou à la gendarmerie. <a href="/numeros-utiles/">Qui appeler, selon votre situation</a></li>
       <li><strong>L’organisme a mal protégé vos données&nbsp;?</strong> Vous pouvez <a href="https://www.cnil.fr/fr/adresser-une-plainte">adresser une plainte à la CNIL</a>.</li>
       <li><strong>Un proche est peut-être concerné&nbsp;?</strong> Parlez-lui de ces gestes, surtout s’il utilise peu internet.</li>
+      <li><strong>Vous hésitez encore&nbsp;?</strong> <a href="/contact/">Écrivez-nous</a>, sans envoyer de mot de passe ni de numéro de carte.</li>
     </ul>
   </section>
 
-  <section class="prose-block fu-bloc fu-sources">
+  <section class="fu-partie prose-block fu-sources">
     <details>
       <summary>Sources officielles consultées</summary>
       <ul>
@@ -71,51 +182,309 @@ const reviewDate = '27 décembre 2026';
 </SiteLayout>
 
 <script>
-  // Sans JavaScript, toutes les situations restent affichées, à la suite.
-  const choix = document.querySelector<HTMLFieldSetElement>('[data-choix]')!;
-  const cases = Array.from(choix.querySelectorAll<HTMLInputElement>('input'));
-  const blocs = Array.from(document.querySelectorAll<HTMLElement>('[data-situation]'));
-  const statut = choix.querySelector<HTMLElement>('[data-statut]')!;
+  import { chercher, chiffresDuMois, donneesCitees, lireListe } from '../lib/fuites.mjs';
 
-  const afficher = () => {
-    const coches = cases.filter((c) => c.checked).map((c) => c.value);
-    blocs.forEach((bloc) => { bloc.hidden = coches.length > 0 && !coches.includes(bloc.id); });
-    statut.textContent = coches.length === 0
-      ? 'Toutes les situations sont affichées ci-dessous.'
-      : `${coches.length} situation${coches.length > 1 ? 's' : ''} affichée${coches.length > 1 ? 's' : ''} ci-dessous.`;
+  type Incident = {
+    nom: string; jour: string; statut: 'confirme' | 'en-cours' | 'revendique'; presse: boolean;
+    donnees: string[]; identite: boolean; quoi: string; via: string; sources: number;
   };
 
-  choix.hidden = false;
-  choix.addEventListener('change', afficher);
-  afficher();
+  const un = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const tous = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel));
+  const ecrire = (sel: string, texte: string) => tous(sel).forEach((n) => { n.textContent = texte; });
+  const enClair = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const jourEnClair = (jour: string) => enClair.format(new Date(`${jour}T00:00:00Z`));
+  const jourDeParis = (ms: number) => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
+
+  const MAX_RESULTATS = 6;
+  const champ = un<HTMLInputElement>('#fu-nom');
+  const resultats = un<HTMLUListElement>('[data-resultats]');
+  const cases = tous<HTMLInputElement>('.fu-papier input');
+  const fiche = un('[data-fiche]');
+  const effacer = un<HTMLButtonElement>('[data-effacer]');
+
+  let incidents: Incident[] = [];
+  let choisi: Incident | null = null;
+  let absent = '';
+
+  const ETATS = {
+    presse: ['Confirmé, selon la presse', 'La presse ou un site spécialisé rapporte que l’incident est reconnu.'],
+    confirme: ['Confirmé', 'L’organisation, son prestataire ou une autorité l’a reconnu.'],
+    'en-cours': ['En cours de vérification', 'La presse le rapporte, l’organisation ne s’est pas encore exprimée.'],
+    revendique: ['Affirmé par des pirates', 'Rien ne le prouve à ce stade. Des pirates mentent parfois pour faire peur ou se faire connaître.'],
+  } as const;
+
+  function afficherGestes() {
+    const coches = cases.filter((c) => c.checked).map((c) => c.value);
+    const citees = choisi ? donneesCitees(choisi) : [];
+    cases.forEach((c) => { c.closest<HTMLElement>('.fu-papier')!.dataset.etiquette = citees.includes(c.value) ? 'Cité' : 'Volé'; });
+    tous('[data-situation]').forEach((bloc) => {
+      bloc.hidden = !coches.includes(bloc.id);
+      const titre = bloc.querySelector('h3')!;
+      titre.textContent = (choisi ? titre.dataset.peutEtre : titre.dataset.fuite)!;
+    });
+    un('[data-defaut]').hidden = coches.length > 0;
+    un('[data-consigne]').textContent = coches.length
+      ? [choisi ? 'Si vos données en font partie, voici les gestes utiles.' : 'Voici les gestes utiles.', coches.length > 1 ? 'Les plus pressés sont en premier.' : ''].join(' ').trim()
+      : choisi?.statut === 'revendique'
+        ? 'Rien ne presse sur cette seule annonce. Gardez ces réflexes.'
+        : 'Indiquez ce qui a fuité pour voir les gestes adaptés. En attendant, voici ceux qui servent toujours.';
+    effacer.hidden = !coches.length && !choisi && !absent;
+  }
+
+  function afficherFiche() {
+    fiche.hidden = !choisi && !absent;
+    un('[data-note-trouve]').hidden = !choisi;
+    un('[data-note-absent]').hidden = Boolean(choisi);
+    for (const sel of ['[data-annonce]', '[data-etat]', '[data-citees]', '[data-prudence]']) un(sel).hidden = !choisi;
+    un('[data-via]').hidden = !choisi?.via;
+    const lien = un<HTMLAnchorElement>('[data-lien]');
+    if (!choisi) {
+      ecrire('[data-nom]', `Nous n’avons rien trouvé pour « ${absent} »`);
+      ecrire('[data-quoi]', 'Vérifiez l’orthographe, ou essayez un nom plus court.');
+      lien.href = 'https://lesignalclair.fr/cyberattaques';
+      lien.textContent = 'Parcourir le calendrier du Signal Clair';
+      return;
+    }
+    const [titre, texte] = ETATS[choisi.statut === 'confirme' && choisi.presse ? 'presse' : choisi.statut];
+    ecrire('[data-annonce]', `Annoncé le ${jourEnClair(choisi.jour)}`);
+    ecrire('[data-nom]', choisi.nom);
+    ecrire('[data-quoi]', choisi.quoi);
+    ecrire('[data-via]', `L’incident est passé par un prestataire : ${choisi.via}.`);
+    ecrire('[data-etat-titre]', titre);
+    ecrire('[data-etat-texte]', texte);
+    un('[data-etat]').classList.toggle('fu-doute', choisi.statut !== 'confirme');
+    const noms = donneesCitees(choisi).map((id: string) => cases.find((c) => c.value === id)?.closest('.fu-papier')?.textContent?.trim()).filter(Boolean);
+    if (choisi.identite) noms.unshift('Nom ou date de naissance');
+    un('[data-citees]').hidden = choisi.statut === 'revendique';
+    ecrire('[data-citees]', noms.length
+      ? `Informations citées : ${noms.join(' ; ')}.`
+      : 'Le type de données volées n’est pas précisé. Si l’organisme vous l’a dit, cochez-le plus haut.');
+    lien.href = `https://lesignalclair.fr/cyberattaques/${choisi.jour.slice(0, 7)}`;
+    lien.textContent = choisi.sources > 1 ? `Voir les ${choisi.sources} sources sur Le Signal Clair` : 'Voir la fiche sur Le Signal Clair';
+  }
+
+  function viderResultats() {
+    resultats.replaceChildren();
+    ecrire('[data-compte]', '');
+  }
+
+  function ouvrir(incident: Incident | null) {
+    choisi = incident;
+    absent = incident ? '' : champ.value.trim();
+    if (incident) champ.value = incident.nom;
+    const citees = incident ? donneesCitees(incident) : [];
+    cases.forEach((c) => { c.checked = citees.includes(c.value); });
+    viderResultats();
+    afficherFiche();
+    afficherGestes();
+    fiche.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    fiche.focus({ preventScroll: true });
+  }
+
+  function proposer() {
+    viderResultats();
+    if (champ.value.trim().length < 2) return;
+    const trouves = chercher(incidents, champ.value) as Incident[];
+    const ligne = (texte: string, precision: string, incident: Incident | null) => {
+      const li = document.createElement('li');
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.append(texte);
+      if (precision) {
+        const span = document.createElement('span');
+        span.textContent = precision;
+        bouton.append(' ', span);
+      }
+      bouton.addEventListener('click', () => ouvrir(incident));
+      li.append(bouton);
+      return li;
+    };
+    if (!trouves.length) {
+      ecrire('[data-compte]', 'Aucun nom trouvé.');
+      resultats.append(ligne('Ce nom n’est pas dans la liste : que faire ?', '', null));
+      return;
+    }
+    ecrire('[data-compte]', trouves.length > MAX_RESULTATS
+      ? `${trouves.length} noms trouvés, voici les ${MAX_RESULTATS} premiers. Précisez votre recherche.`
+      : trouves.length > 1 ? `${trouves.length} noms trouvés.` : '1 nom trouvé.');
+    resultats.append(...trouves.slice(0, MAX_RESULTATS).map((i) => ligne(i.nom, jourEnClair(i.jour), i)));
+  }
+
+  champ.addEventListener('input', proposer);
+  champ.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    const boutons = resultats.querySelectorAll('button');
+    // Plusieurs noms proches : la personne choisit, on n'ouvre pas le premier à sa place.
+    if (boutons.length === 1) boutons[0].click();
+    else boutons[0]?.focus();
+  });
+  cases.forEach((c) => c.addEventListener('change', afficherGestes));
+  effacer.addEventListener('click', () => {
+    choisi = null;
+    absent = '';
+    champ.value = '';
+    cases.forEach((c) => { c.checked = false; });
+    viderResultats();
+    afficherFiche();
+    afficherGestes();
+    (un('[data-recherche]').hidden ? cases[0] : champ).focus();
+  });
+
+  function afficherChiffres(liste: { depuis: string; incidents: Incident[] }) {
+    const chiffres = chiffresDuMois(liste, jourDeParis(Date.now()));
+    if (!chiffres) return;
+    ecrire('[data-mois]', new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${chiffres.mois}-01T00:00:00Z`)));
+    ecrire('[data-total]', String(chiffres.total));
+    for (const [id, part] of Object.entries(chiffres.parts)) {
+      un(`[data-barre="${id}"]`).style.setProperty('--part', String(Number(part) / 100));
+      ecrire(`[data-part="${id}"]`, String(part));
+    }
+    un('[data-chiffres]').hidden = false;
+  }
+
+  async function charger() {
+    try {
+      const reponse = await fetch('/fuites-calendrier.php', { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000) });
+      if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+      const liste = lireListe(await reponse.json());
+      incidents = liste.incidents;
+      ecrire('[data-depuis]', jourEnClair(liste.depuis));
+      ecrire('[data-maj]', jourEnClair(jourDeParis(liste.maj * 1000)));
+      un('[data-recherche]').hidden = false;
+      afficherChiffres(liste);
+    } catch {
+      un('[data-panne]').hidden = false;
+    } finally {
+      un('[data-attente]').hidden = true;
+    }
+  }
+
+  const EFFETS = [
+    'Un message vague. On s’en méfie facilement.',
+    'Il vous connaît un peu. On commence à hésiter.',
+    'Il a l’air de savoir de quoi il parle.',
+    'Tout semble juste. Pourtant, il est faux.',
+  ];
+  const ajouts = tous<HTMLButtonElement>('[data-ajouts] button');
+  function afficherMessage() {
+    const actifs = ajouts.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.value);
+    tous('[data-si]').forEach((n) => { n.hidden = !actifs.includes(n.dataset.si!); });
+    tous('[data-sinon]').forEach((n) => { n.hidden = actifs.includes(n.dataset.sinon!); });
+    ecrire('[data-effet]', EFFETS[actifs.length]);
+  }
+  ajouts.forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    afficherMessage();
+  }));
+
+  // Sans JavaScript, toutes les situations et le faux message complet restent affichés.
+  un('[data-outil]').hidden = false;
+  un('[data-ajouts]').hidden = false;
+  un('[data-invite]').hidden = false;
+  // Lien direct vers une situation, par exemple /mes-donnees-ont-fuite/#iban.
+  function suivreAncre() {
+    const visee = cases.find((c) => `#${c.value}` === location.hash);
+    if (!visee) return;
+    visee.checked = true;
+    afficherGestes();
+    document.getElementById(visee.value)!.scrollIntoView();
+  }
+  afficherGestes();
+  afficherMessage();
+  suivreAncre();
+  addEventListener('hashchange', suivreAncre);
+  charger();
 </script>
 
 <style>
-  .fu-meta { margin: 0 0 1.5rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
-  .fu-bloc { margin: 0 0 1.5rem; scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
-  .fu-bloc[hidden], .fu-choix[hidden] { display: none; }
-  .fu-bloc h2 { margin-bottom: .5rem; font-size: 1.45rem; line-height: 1.25; }
-  .fu-bloc ol, .fu-bloc ul { margin: .8rem 0 0; padding-left: 1.3rem; }
-  .fu-bloc li { margin: .5rem 0; }
-  .fu-bloc strong { color: var(--text-main); }
-  .fu-lien { margin: 1rem 0 0; }
+  [hidden] { display: none !important; }
+  .fu-partie { scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .fu-partie h2 { margin: 0 0 .6rem; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
+  .fu-partie h3 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.25; }
+  .fu-partie strong { color: var(--text-main); }
+  .fu-partie p { margin: 0 0 .9rem; }
+  .fu-partie p:last-child { margin-bottom: 0; }
+  .fu-petit { font-size: .92rem; }
+  .fu-meta { font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
 
-  .fu-choix { min-width: 0; margin: 0 0 1.5rem; padding: 1.2rem; border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); }
-  .fu-choix legend { float: left; width: 100%; margin: 0 0 .3rem; padding: 0; color: var(--text-main); font-size: 1.25rem; font-weight: 700; }
-  .fu-choix p { clear: both; margin: 0; color: var(--text-muted); }
-  .fu-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; }
-  .fu-options label { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--text-muted); border-radius: 22px; background: var(--bg-body); color: var(--text-main); font-weight: 500; line-height: 1.35; cursor: pointer; }
-  .fu-options label:hover, .fu-options label:has(:checked) { border-color: var(--brand-green); }
-  .fu-options label:has(:checked) { box-shadow: inset 0 0 0 1px var(--brand-green); }
-  .fu-options label:has(:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
-  .fu-options input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--brand-green); }
-  .fu-options input:focus-visible { outline: none; }
+  .fu-outil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 2.5rem 3.5rem; align-items: start; margin-bottom: 1.5rem; }
+  .fu-titre { display: block; margin: 0 0 .8rem; padding: 0; color: var(--text-main); font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+  .fu-recherche p { margin: .7rem 0 0; color: var(--text-muted); line-height: 1.6; }
+  .fu-recherche p strong { color: var(--text-main); }
+  .fu-recherche .fu-petit { margin-top: .3rem; }
+  .fu-recherche a { color: var(--link-color, var(--brand-green)); text-underline-offset: 3px; }
+  .fu-recherche input { box-sizing: border-box; width: 100%; min-height: 54px; padding: .5rem 1.25rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; font-size: 1.1rem; }
+  .fu-resultats { margin: .5rem 0 0; padding: 0; list-style: none; }
+  /* Lignes créées par le script : elles n'ont pas l'attribut de portée d'Astro. */
+  .fu-resultats :global(button) { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 48px; padding: .5rem .25rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); background: none; color: var(--text-main); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+  .fu-resultats :global(button:hover) { color: var(--brand-green); }
+  .fu-resultats :global(span) { flex: none; color: var(--text-muted); font-size: .9rem; font-weight: 400; }
 
+  .fu-choix { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .fu-papiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .fu-papier { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: .9rem; min-height: 146px; box-sizing: border-box; padding: 1rem; border: 1px solid var(--text-muted); border-radius: 16px; background: var(--bg-card); color: var(--text-main); font-weight: 500; line-height: 1.25; cursor: pointer; }
+  .fu-papier input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .fu-papier svg { width: 44px; height: 44px; fill: none; stroke: var(--brand-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fu-papier:hover { border-color: var(--brand-green); }
+  .fu-papier:has(:checked) { border-color: var(--brand-orange); background: color-mix(in srgb, var(--brand-orange) 11%, var(--bg-card)); box-shadow: inset 0 0 0 2px var(--brand-orange); font-weight: 700; }
+  .fu-papier:has(:checked) svg { stroke: var(--brand-orange); }
+  .fu-papier:has(:checked)::after { content: attr(data-etiquette); position: absolute; top: .85rem; right: .75rem; color: var(--text-main); font-size: .88rem; }
+  .fu-papier:has(:focus-visible), .fu-recherche input:focus-visible, .fu-bouton:focus-visible, .fu-resultats :global(button:focus-visible) { outline: 3px solid var(--brand-green); outline-offset: 3px; }
+
+  .fu-fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 1.5rem 3rem; align-items: start; }
+  .fu-fiche:focus { outline: none; }
+  .fu-fiche h2 { overflow-wrap: anywhere; }
+  .fu-partie .fu-quoi { color: var(--text-main); font-size: 1.15rem; }
+  .fu-etat { margin: 1.1rem 0; padding: .1rem 0 .1rem 1.1rem; border-left: 5px solid var(--brand-green); }
+  .fu-etat.fu-doute { border-color: var(--brand-orange); }
+  .fu-etat strong { font-size: 1.1rem; }
+  .fu-note { padding: 1.3rem 1.4rem; border-radius: 18px; background: color-mix(in srgb, var(--brand-green) 12%, var(--bg-card)); }
+
+  .fu-gestes { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: .8rem 3rem; padding: 1.4rem 0; border-top: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); scroll-margin-top: calc(var(--nav-height, 70px) + 1rem); }
+  .fu-gestes ol { margin: 0; padding-left: 1.3rem; }
+  .fu-gestes li { margin: 0 0 .5rem; }
+  .fu-bouton { min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--text-muted); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font: inherit; font-weight: 500; cursor: pointer; }
+  .fu-bouton:hover { border-color: var(--brand-green); }
+  .fu-bouton[aria-pressed='true'] { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-text); font-weight: 700; }
+
+  .fu-message { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; align-items: center; }
+  .fu-ajouts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0; }
+  .fu-partie .fu-effet { min-height: 3.2em; color: var(--text-main); font-size: 1.12rem; font-weight: 700; }
+  .fu-telephone { justify-self: center; width: 100%; max-width: 390px; box-sizing: border-box; margin: 0; padding: 12px; border: 2px solid #55647c; border-radius: 36px; background: #0b1120; }
+  .fu-telephone > div { display: flex; flex-direction: column; min-height: 270px; padding: 1.2rem 1rem; border-radius: 25px; background: #eef2f7; }
+  .fu-partie .fu-expediteur { margin: 0 0 1rem; color: #1e293b; font-weight: 700; text-align: center; }
+  .fu-partie .fu-bulle { margin: 0; padding: .85rem 1.05rem; border-radius: 6px 20px 20px 20px; background: #fff; color: #1e293b; line-height: 1.5; }
+  .fu-bulle mark { padding: 0 2px; border-radius: 4px; background: #ffe0c7; color: inherit; }
+  .fu-telephone figcaption { margin-top: auto; padding-top: 1rem; color: #475569; font-size: .92rem; text-align: center; }
+
+  .fu-partie .fu-barres { margin: 1.3rem 0 1rem; padding: 0; list-style: none; }
+  .fu-barres li { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: .2rem 1rem; align-items: center; padding: .3rem 0; color: var(--text-main); }
+  .fu-barre { display: flex; align-items: center; gap: .6rem; }
+  .fu-barre i { flex: none; width: calc((100% - 3.2rem) * var(--part, 0)); height: 16px; border-radius: 0 4px 4px 0; background: var(--brand-green); }
+
+  .fu-enfant { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.5rem 2.2rem; align-items: center; }
+  .fu-enfant img { width: 100%; height: auto; }
+  .fu-enfant p { font-size: 1.1rem; }
+
+  #aide li { margin: .5rem 0; }
+  #aide ul { margin: .8rem 0 0; padding-left: 1.3rem; }
   .fu-sources summary { display: flex; align-items: center; min-height: 44px; color: var(--text-main); font-weight: 700; cursor: pointer; }
-  .fu-sources ul { font-size: .92rem; }
+  .fu-sources ul { margin: .5rem 0 0; padding-left: 1.3rem; font-size: .92rem; }
+  .fu-sources li { margin: .5rem 0; }
 
+  @media (max-width: 900px) {
+    .fu-outil, .fu-fiche, .fu-message, .fu-gestes { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .fu-partie { padding: 1.3rem 1.1rem; }
+    .fu-papiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fu-papier { min-height: 128px; }
+    .fu-barres li, .fu-enfant { grid-template-columns: minmax(0, 1fr); }
+    .fu-enfant img { width: 110px; }
+  }
   @media print {
-    .fu-choix, .fu-sources { display: none; }
-    .fu-bloc { break-inside: avoid; }
+    .fu-outil, .fu-message, .fu-sources, #chiffres, .fu-bouton { display: none !important; }
+    .fu-gestes { break-inside: avoid; }
   }
 </style>

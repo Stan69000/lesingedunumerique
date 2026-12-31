@@ -12,7 +12,7 @@ import { episodePath, getEpisodes } from '../lib/podcast';
 // Mots que les visiteurs tapent et que le libellé du menu ne contient pas.
 const RUBRIQUES: Record<string, { description: string; keywords?: string }> = {
   '/numeros-utiles/': { description: 'Arnaque, carte volée, harcèlement, message suspect : qui contacter, situation par situation', keywords: 'aide urgence victime plainte opposition signaler téléphone 17Cyber 3018 33700' },
-  '/mes-donnees-ont-fuite/': { description: 'Mot de passe, IBAN, pièce d’identité : les gestes à faire selon ce qui a fuité', keywords: 'aide victime piratage vol données' },
+  '/mes-donnees-ont-fuite/': { description: 'Chercher un organisme touché, et les gestes à faire selon ce qui a fuité', keywords: 'aide victime piratage vol données mot de passe IBAN pièce d’identité entreprise piratée' },
   '/ressources/': { description: 'L’Exploratoire d’Octet : des ressources d’autres acteurs, vérifiées par l’association', keywords: 'catalogue médiation externe' },
   '/ressources/proposer/': { description: 'L’Exploratoire d’Octet : suggérer une ressource à l’association', keywords: 'recommander partager' },
   '/ressources/charte/': { description: 'L’Exploratoire d’Octet : comment les ressources sont choisies', keywords: 'critères vérification' },

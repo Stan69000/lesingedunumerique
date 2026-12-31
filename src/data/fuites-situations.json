@@ -1,7 +1,7 @@
 [
   {
     "id": "contact",
-    "choix": "Mon e-mail, mon téléphone ou mon adresse",
+    "nom": "E-mail, téléphone, adresse",
     "titre": "Vos coordonnées ont fuité",
     "risque": "Vous risquez surtout de recevoir plus de faux messages et de faux appels. Ils peuvent citer votre nom ou votre adresse pour paraître vrais.",
     "gestes": [
@@ -13,7 +13,7 @@
   },
   {
     "id": "mot-de-passe",
-    "choix": "Mon mot de passe",
+    "nom": "Mot de passe",
     "titre": "Votre mot de passe a fuité",
     "risque": "Quelqu’un peut l’essayer sur ce site, et sur tous ceux où vous utilisez le même.",
     "gestes": [
@@ -25,7 +25,7 @@
   },
   {
     "id": "iban",
-    "choix": "Mon IBAN",
+    "nom": "IBAN",
     "titre": "Votre IBAN a fuité",
     "risque": "Un IBAN seul ne permet pas de vider un compte. Mais il peut servir à tenter un prélèvement en se faisant passer pour vous, ou à rendre crédible l’appel d’un faux conseiller.",
     "gestes": [
@@ -37,7 +37,7 @@
   },
   {
     "id": "carte",
-    "choix": "Ma carte bancaire",
+    "nom": "Carte bancaire",
     "titre": "Votre carte bancaire a fuité",
     "risque": "Quelqu’un peut tenter de payer en ligne avec ses numéros.",
     "gestes": [
@@ -49,7 +49,7 @@
   },
   {
     "id": "identite",
-    "choix": "Ma pièce d’identité",
+    "nom": "Pièce d’identité",
     "titre": "Votre pièce d’identité a fuité",
     "risque": "Quelqu’un peut tenter de se faire passer pour vous, par exemple pour ouvrir un compte ou demander un crédit.",
     "gestes": [
@@ -62,7 +62,7 @@
   },
   {
     "id": "sante",
-    "choix": "Mon numéro de sécurité sociale ou mes données de santé",
+    "nom": "Sécurité sociale, santé",
     "titre": "Votre numéro de sécurité sociale ou des données de santé ont fuité",
     "risque": "Ces informations rendent plus crédibles les faux messages de l’Assurance Maladie, d’une mutuelle ou d’un soignant. Leur divulgation peut aussi être difficile à vivre : vous avez le droit d’en parler et d’être aidé.",
     "gestes": [
