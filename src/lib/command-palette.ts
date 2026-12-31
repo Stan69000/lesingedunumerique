@@ -24,6 +24,7 @@ const besoins: [RegExp, string[]][] = [
   [/\b(carte|cb|compte|telephone|portable|identite|argent|facebook|instagram|messagerie|mail)\b.*\b(volee?s?|piratee?s?|hackee?s?|perdue?s?|usurpee?s?|debitee?s?)\b/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
   [/\b(volee?|piratee?|hackee?|perdue?)\b.*\b(carte|cb|compte|telephone|portable|identite|argent|facebook|instagram|messagerie|mail)\b/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
   [/^(piratee?|pirater|hackee?)$/, ['/numeros-utiles/', '/mes-donnees-ont-fuite/']],
+  [/\b(a jour|maj|mises? a jour|mettre a jour|windows update)\b/, ['/suis-je-a-jour/']],
   [/\b(harcelement|cyberharcelement|harcelee?|sextorsion|chantage|suicide)\b/, ['/numeros-utiles/']],
 ];
 export function pagesAide(query: string): string[] {

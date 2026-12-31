@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "ce-que-cachent-les-images",
+    "title": "Ce que cachent les images",
+    "description": "Un logiciel espion lisait des adresses secrètes dans des copies de logos connus. Comment on cache un message dans une image, et les gestes utiles.",
+    "pubDate": "2026-12-31",
+    "image": "/decryptages/ce-que-cachent-les-images.png",
+    "keywords": "pixel stéganographie logo iPhone P7 logiciel espion malware mise à jour junior enfant jeu loupe",
+    "accroche": "Un logiciel espion lisait des adresses secrètes dans des copies de logos connus.",
+    "loupe": true,
+    "actualite": {
+      "titre": "Des milliers d’iPhone infectés par un malware qui lit des adresses dissimulées dans des logos",
+      "date": "2026-12-30",
+      "href": "https://lesignalclair.fr/news/thousands-of-iphones-infected-with-malware-that-reads-c2-addresses-hidden-in-1798621628194"
+    },
+    "reseaux": {
+      "essentiel": [
+        "Dans cette affaire, regarder un logo ne suffit pas à infecter un iPhone.",
+        "Le logiciel P7, déjà installé, y lit les adresses où envoyer les données volées.",
+        "Le geste utile est d’installer les mises à jour. Pas de trier ses photos."
+      ],
+      "notion": {
+        "titre": "C’est quoi, un pixel ?",
+        "texte": "Une image sur un écran est faite de petits carrés, collés les uns aux autres. Chaque carré s’appelle un pixel et n’a qu’une seule couleur. Si cette couleur change à peine, l’œil ne voit pas la différence. C’est là que le message se cache."
+      },
+      "gestes": [
+        "Installer les mises à jour",
+        "Utiliser un mot de passe différent pour chaque compte",
+        "Activer la double authentification quand le service la propose"
+      ],
+      "question": {
+        "question": "Un proche vous envoie une image avec le logo d’une marque.",
+        "choix": [
+          "À vérifier",
+          "Rien à faire"
+        ]
+      }
+    }
+  }
+]

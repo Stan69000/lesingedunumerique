@@ -176,4 +176,45 @@ const podcast = defineCollection({
   }),
 });
 
-export const collections = { blog, bd, briefs, atelier, mangas, podcast };
+// Le grand décryptage du mois, écrit par l'admin après relecture : une page par
+// fichier. Un texte manquant ou une source sans https fait échouer le build.
+const phrase = z.string().trim().min(1);
+const deuxLectures = z.object({ public: phrase, junior: phrase });
+const paragraphes = z.array(phrase).min(1);
+const questions = z.array(z.object({
+  question: phrase,
+  choix: z.array(phrase).min(2).max(4),
+  bonne: z.number().int().min(0),
+  pourquoi: phrase,
+}).refine((q) => q.bonne < q.choix.length, { message: 'La bonne réponse ne figure pas dans les choix.', path: ['bonne'] })).min(1);
+const mensuels = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/mensuels' }),
+  schema: z.object({
+    title: phrase,
+    description: phrase,
+    pubDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    keywords: z.string().default(''),
+    accroche: phrase,
+    octet: z.enum(['explique', 'ecoute', 'loupe']),
+    actualite: z.object({ titre: phrase, date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), href: z.string().startsWith('https://lesignalclair.fr/') }).nullable(),
+    chapeau: deuxLectures,
+    essentiel: z.object({ public: paragraphes, junior: paragraphes }),
+    comprendre: z.object({
+      titrePublic: phrase, titreJunior: phrase, public: paragraphes, junior: paragraphes,
+      questions: z.array(z.object({ question: phrase, reponse: phrase })),
+    }),
+    notion: z.object({ titre: phrase, public: paragraphes, junior: paragraphes }),
+    situations: z.array(z.object({ public: phrase, junior: phrase, geste: phrase, conseilPublic: phrase, conseilJunior: phrase, urgent: z.boolean() })).min(1),
+    proteger: z.object({
+      gestes: z.array(z.object({ titre: phrase, texte: phrase })).min(1),
+      junior: paragraphes,
+      idees: z.array(z.object({ idee: phrase, reponse: phrase })),
+    }),
+    etapes: z.object({ titre: phrase, liste: z.array(phrase).min(3).max(6), conclusion: phrase }),
+    quiz: z.object({ public: questions, junior: questions }),
+    suite: z.array(z.object({ href: z.string().startsWith('/'), titre: phrase, texte: z.string() })),
+    sources: z.array(z.object({ titre: phrase, url: z.string().url().startsWith('https://'), note: z.string() })).min(1),
+  }),
+});
+
+export const collections = { blog, bd, briefs, atelier, mangas, mensuels, podcast };

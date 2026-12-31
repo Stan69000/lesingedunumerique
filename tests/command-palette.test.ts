@@ -28,6 +28,8 @@ test('une personne en difficulté trouve d’abord les pages d’aide', () => {
   assert.equal(search(query)[0]?.entry.href, '/numeros-utiles/', query);
  assert.equal(search('mes données ont fuité')[0].entry.href, '/mes-donnees-ont-fuite/');
  assert.equal(search('fuite de données')[0].entry.href, '/mes-donnees-ont-fuite/');
+ for (const query of ['mise à jour', 'suis-je à jour', 'mettre à jour mon téléphone'])
+  assert.equal(search(query)[0]?.entry.href, '/suis-je-a-jour/', query);
 });
 test('une recherche pour apprendre ne renvoie pas d’abord vers l’aide', () => {
  for (const query of ['arnaque', 'mot de passe', 'compte', 'SMS suspect', 'téléphone', 'enfants'])

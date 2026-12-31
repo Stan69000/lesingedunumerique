@@ -7,15 +7,17 @@ export async function getPublishedBriefs() {
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id));
 }
 
-export const formatBriefDate = (date: Date) => new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris',
-}).format(date);
-
 const parts = (date: Date) => Object.fromEntries(new Intl.DateTimeFormat('fr-FR', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris',
 }).formatToParts(date).map(({ type, value }) => [type, value]));
 
 const dayLabel = (day: string) => (day === '1' ? '1er' : day);
+
+/** « 1er novembre 2026 » */
+export const formatBriefDate = (date: Date) => {
+  const p = parts(date);
+  return `${dayLabel(p.day)} ${p.month} ${p.year}`;
+};
 
 /** « Du 1er au 7 novembre 2026 », ou « Du 25 octobre au 1er novembre 2026 ». */
 export function formatBriefPeriod(start: Date, end: Date) {

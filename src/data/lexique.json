@@ -985,8 +985,37 @@
       "label": "La stéganographie — Office québécois de la langue française"
     },
     "lien": {
-      "href": "/bd/mises-a-jour-pourquoi-c-est-important/",
-      "label": "Découvrir avec Octet pourquoi les mises à jour sont importantes"
+      "href": "/veille/briefs/ce-que-cachent-les-images/",
+      "label": "Lire le décryptage « Ce que cachent les images »"
+    }
+  },
+  {
+    "terme": "Pixel",
+    "aussi": [
+      "pixels"
+    ],
+    "definition": "Le plus petit point de couleur d’une image numérique. Une photo en contient souvent des millions, et l’œil ne voit que l’ensemble.",
+    "theme": "Internet et appareils",
+    "situation": "Vous agrandissez beaucoup une petite photo et des carrés apparaissent.",
+    "reflexe": "Pour imprimer ou agrandir une image, partez du fichier d’origine : une copie réduite contient moins de pixels, et l’agrandir ne les fait pas revenir.",
+    "lien": {
+      "href": "/veille/briefs/ce-que-cachent-les-images/",
+      "label": "Lire le décryptage « Ce que cachent les images »"
+    }
+  },
+  {
+    "terme": "Faille de sécurité",
+    "aussi": [
+      "vulnérabilité",
+      "faille"
+    ],
+    "definition": "Un défaut dans un logiciel ou un appareil, dont quelqu’un peut se servir pour y entrer ou voler des informations. Une mise à jour peut le corriger.",
+    "theme": "Comptes et sécurité",
+    "situation": "Votre téléphone propose une mise à jour qui « corrige des problèmes de sécurité ».",
+    "reflexe": "Installez les mises à jour depuis les réglages de l’appareil. Le défaut vient du logiciel, pas de vous.",
+    "lien": {
+      "href": "/suis-je-a-jour/",
+      "label": "Vérifier si mon appareil est à jour"
     }
   }
 ]
