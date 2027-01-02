@@ -20,6 +20,7 @@ const RUBRIQUES: Record<string, { description: string; keywords?: string }> = {
   '/ressources/charte/': { description: 'L’Exploratoire d’Octet : comment les ressources sont choisies', keywords: 'critères vérification' },
   '/a-ecouter/': { description: 'Les Ondes d’Octet : tout ce qui s’écoute sur le site', keywords: 'podcast chanson musique audio son écouter' },
   '/atelier/': { description: 'Mode atelier : animer un jeu en classe, en famille ou avec un groupe', keywords: 'animateur enseignant médiateur élèves séance code' },
+  '/banane/': { description: 'Le chocoblast d’Octet : prendre en équipe le réflexe de verrouiller son écran', keywords: 'chocoblast verrouiller verrouillage session poste ordinateur bureau télétravail fond d’écran affiche visio raccourci croissants' },
 };
 
 export async function GET() {

@@ -1,0 +1,88 @@
+/* Banané ! (/banane/) : le chocoblast d'Octet. La scène plein écran est déplacée sous <body> par le script. */
+.banane-haut,.banane,.scene{--jaune:#ffd23f;--nuit:#0b1120;--bleu:#16324f;--vert:#2dd4bf}
+.banane-haut *,.banane *,.scene,.scene *{box-sizing:border-box}
+.banane-haut :is(h1,legend,.lancer),.banane :is(h2,h3,strong.regle),.scene .titre{font-family:Fredoka,'Space Grotesk',sans-serif;font-weight:600;line-height:1.1;text-wrap:balance}
+.banane-haut :is(h1,p),.banane :is(h2,h3,p),.scene p{margin:0}
+.banane-haut{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:end;padding-top:clamp(2rem,5vw,3.5rem);background:var(--jaune);color:var(--nuit);box-shadow:0 0 0 100vmax var(--jaune);clip-path:inset(0 -100vmax)}
+.banane-haut h1{font-size:clamp(3.4rem,10vw,7.4rem);letter-spacing:-.03em;line-height:1}
+.banane-haut .chapo{font-size:clamp(1.1rem,1.7vw,1.25rem);max-width:33em;margin-top:1.1rem}
+.banane-haut .octet{width:min(100%,350px);justify-self:center;display:block;margin-bottom:-1.6rem;overflow:visible}
+.banane-haut button{cursor:pointer}
+.banane-haut form{padding-block:1.8rem 2.6rem}
+.banane-haut fieldset{border:0;padding:0;margin:0 0 1.4rem;min-width:0}
+.banane-haut legend{font-size:1.3rem;padding:0;margin-bottom:.7rem}
+.banane-haut .choix{display:flex;flex-wrap:wrap;gap:.6rem}
+.banane-haut .choix label{position:relative}
+.banane-haut .choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.banane-haut .choix input+span{display:block;padding:.5rem 1rem;border:2.5px solid var(--nuit);border-radius:99px;font-weight:700}
+.banane-haut .choix input:checked+span{background:var(--nuit);color:var(--jaune)}
+.banane-haut :is(.choix input:focus-visible+span,.lancer:focus-visible,.libre input:focus-visible){outline:3px solid var(--nuit);outline-offset:3px}
+.banane-haut .libre{margin-top:.9rem;max-width:30rem}.banane-haut .libre[hidden]{display:none}.banane-haut .libre label{display:block;font-weight:700;margin-bottom:.3rem}
+.banane-haut .libre input{width:100%;font:inherit;color:var(--nuit);background:#fff;border:2.5px solid var(--nuit);border-radius:12px;padding:.65rem .9rem}.banane-haut .libre input::placeholder{color:#5b6472;opacity:1}
+.banane-haut .lancer{background:var(--nuit);color:#fff;border:0;border-radius:18px;padding:1rem 1.7rem;font-size:1.5rem}
+.banane-haut .lancer:hover{background:var(--bleu)}
+.banane-haut .aide{margin-top:.8rem;max-width:36em}
+.banane{display:grid;gap:clamp(2.5rem,6vw,4rem);padding-top:2rem}
+.banane h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:1.2rem}
+.banane .sous{font-size:1.5rem;margin:2.4rem 0 1rem}
+.banane .pourquoi{max-width:44em;font-size:1.1rem}
+.banane .conseil{background:var(--jaune);color:var(--nuit);border-radius:16px;padding:1.2rem 1.5rem;margin-top:1.8rem;max-width:50rem}.banane .conseil h3{font-size:1.5rem;margin-bottom:.4rem}
+.banane .raccourcis{width:100%;border-collapse:collapse}
+.banane .raccourcis th{text-align:left;font-weight:700}.banane .raccourcis :is(td,th){padding:.75rem 0;border-top:1px solid var(--text-muted)}
+.banane .raccourcis td{text-align:right}
+.banane kbd,.scene kbd{display:inline-block;font:700 1em 'Space Grotesk',sans-serif;background:#fff;color:#0b1120;border:2px solid #0b1120;border-bottom-width:5px;border-radius:9px;padding:.18em .6em;white-space:nowrap}
+.banane .panneau{background:var(--jaune);color:var(--nuit);border-radius:22px;padding:clamp(1.5rem,4vw,2.8rem)}
+.banane .regles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2.5rem;padding:0;margin:0;list-style:none}
+.banane strong.regle{display:block;font-size:1.3rem;margin-bottom:.2rem}
+.banane .fonds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.6rem}
+.banane .fonds img{display:block;width:100%;height:auto;border-radius:12px}
+.banane .fonds h3{font-size:1.25rem;margin:.8rem 0 .3rem}
+.banane .liens{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+.banane .liens a{font-weight:700;padding:.2rem 0}
+@media(max-width:760px){.banane-haut,.banane .regles,.banane .fonds{grid-template-columns:minmax(0,1fr)}.banane-haut .octet{width:190px;margin-top:-.5rem}}
+@media(max-width:480px){.banane .raccourcis :is(td,th){display:block;text-align:left;padding:.5rem 0}.banane .raccourcis td{border:0;padding-top:0}}
+
+.scene{position:fixed;inset:0;z-index:1000;overflow:hidden;background:var(--nuit);display:none;cursor:none}
+.scene.ouverte{display:block}.scene.fin{cursor:auto}
+.scene .fond{position:absolute;inset:0}.scene .fond>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .depart{position:absolute;inset:0;z-index:5;display:grid;place-content:center;text-align:center;gap:1.1rem;background:var(--nuit);color:#fff;padding:1.5rem}
+.scene .depart .titre{font-size:clamp(2rem,6vw,4.4rem)}
+.scene .depart p{font-size:clamp(1.05rem,2vw,1.5rem)}
+.scene .depart .compte{font:600 clamp(5rem,16vh,10rem)/1 Fredoka,'Space Grotesk',sans-serif;color:var(--jaune);font-variant-numeric:tabular-nums}
+.scene .pluie i{position:absolute;top:-14vh;width:clamp(44px,6.5vw,104px);animation:tombe linear infinite}
+.scene .pluie svg{display:block;width:100%;overflow:visible;animation:tourne linear infinite;animation-duration:inherit}
+@keyframes tombe{to{transform:translateY(130vh)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.scene .cri{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 clamp(4rem,17vw,19rem)/.9 Fredoka,'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#fff}
+.scene .ticket{display:flex;align-items:center;gap:1rem;background:#fff;border:3px solid var(--nuit);border-radius:16px;padding:.7rem 1.2rem;margin-top:1.5rem;width:fit-content;max-width:100%}
+.scene .ticket svg{width:clamp(56px,7vw,96px);flex:none;overflow:visible}
+.scene .ticket p{margin:0;min-width:0;overflow-wrap:anywhere}.scene .ticket strong{display:block;font:600 clamp(1.3rem,2.3vw,2.1rem)/1.1 Fredoka,'Space Grotesk',sans-serif}
+.scene .maj{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.8rem;color:#fff;text-align:center;padding:1.5rem}
+.scene .maj .titre{font-size:clamp(2.1rem,5.6vw,5rem)}
+.scene .maj p{font-size:clamp(1rem,1.7vw,1.4rem);min-height:3.1em;max-width:32em}
+.scene .regime{width:min(88vw,1080px);display:flex;justify-content:space-between}
+.scene .regime svg{width:9.4%;overflow:visible;opacity:.16;transition:opacity .4s}.scene .regime svg.mure{opacity:1}
+.scene .fond .feuille{transform-box:fill-box}
+.scene .plan{animation:pousse 5s cubic-bezier(.16,1,.3,1) both;transform-origin:center}
+.scene .plan0{animation-duration:3s}.scene .plan2{animation-delay:1.2s}
+@keyframes pousse{from{transform:scale(1.9);opacity:0}to{transform:none;opacity:1}}
+.scene .regard{animation:cligne 5s infinite}.scene .regard:nth-of-type(2n){animation-delay:1.7s}
+@keyframes cligne{0%,92%,100%{opacity:1}95%{opacity:0}}
+.scene .veilleur{position:absolute;left:50%;bottom:7%;height:min(66vh,70vw);transform:translateX(-50%)}
+.scene .respire{animation:respire 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes respire{50%{transform:scaleY(1.018)}}
+.scene .final{position:absolute;inset:0;z-index:4;background:var(--jaune);color:var(--nuit);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(1rem,4vw,4rem);align-items:center;padding:clamp(1.2rem,4vw,4rem);overflow:auto;animation:arrive .45s cubic-bezier(.16,1,.3,1)}
+@keyframes arrive{from{clip-path:circle(0 at 50% 60%)}to{clip-path:circle(120% at 50% 60%)}}
+.scene .final[hidden],.scene .depart[hidden]{display:none}
+.scene .final>svg{height:min(78vh,680px);width:100%}
+.scene .final .titre{font-size:clamp(2.6rem,6.3vw,6.2rem);letter-spacing:-.02em}
+.scene .final p{font-size:clamp(1.05rem,1.55vw,1.4rem);max-width:30em;margin-top:1rem}
+.scene .final .ticket p{margin:0;min-width:0;overflow-wrap:anywhere}
+.scene .final .touches{font-size:clamp(1.5rem,3.1vw,2.8rem);margin-top:1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35em}
+.scene .final button{margin-top:1.7rem;background:var(--nuit);color:#fff;border:0;border-radius:14px;padding:.8rem 1.4rem;font:600 1.15rem Fredoka,'Space Grotesk',sans-serif}
+.scene .final :focus-visible{outline-color:var(--nuit)!important}
+@media(max-width:760px){.scene .final{grid-template-columns:minmax(0,1fr);align-content:safe center}.scene .final>svg{height:22vh}.scene .cri{font-size:21vw}}
+@media(min-width:761px) and (max-height:760px){.scene .final{align-items:safe center;padding-block:1rem}.scene .final .titre{font-size:clamp(2.2rem,8.5vh,4rem)}.scene .final p{font-size:1.05rem;margin-top:.6rem}.scene .final .touches{font-size:1.6rem;margin-top:.7rem}.scene .ticket{margin-top:.9rem;padding-block:.45rem}.scene .ticket svg{width:56px}.scene .ticket strong{font-size:1.4rem}.scene .final button{margin-top:.9rem}}
+.banane .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.scene .final>svg,.scene .veilleur{overflow:visible}
+.scene button:focus-visible{outline:3px solid var(--nuit);outline-offset:3px}

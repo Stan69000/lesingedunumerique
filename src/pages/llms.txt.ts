@@ -57,6 +57,7 @@ Le podcast d’Octet (« ${podcastSettings.title} ») : de courtes histoires aud
 - [Flux RSS du podcast](${url(podcastSettings.feedPath)})
 ${apple ? `- [Le podcast d’Octet sur Apple Podcasts](${apple})` : ''}
 ${spotify ? `- [Le podcast d’Octet sur Spotify](${spotify})` : ''}
+- [Le podcast d’Octet sur YouTube](${podcastSettings.youtube})
 ${episodes.map((e) => lien(e.data.title, url(episodePath(e)), `${e.data.description} (${dureeLisible(e.data.duree)}, transcription incluse)`)).join('\n')}
 - [Le point du jour du Signal Clair](${POINT_DU_JOUR_URL}): l’actualité du numérique et des arnaques, chaque matin du lundi au samedi, en quelques minutes à deux voix. Texte écrit par une IA à partir des sujets publiés, voix générées par IA.
 - [Le point du jour sur Apple Podcasts](${POINT_DU_JOUR_APPLE})
@@ -76,6 +77,7 @@ Jeux gratuits, sans compte, qui se jouent dans le navigateur.
 ${jeux.map((jeu) => lien(jeu.name, url(jeuPath(jeu.slug)), jeu.description || jeu.seoDescription)).join('\n')}
 - [Tous les jeux](${url('/sensibilisation/jeux/')})
 - [Mode atelier](${url('/atelier/')}): animer une séance en groupe avec un jeu, grâce à un code temporaire et une synthèse anonyme. Gratuit, sans compte, sans nom.
+- [Banané !](${url('/banane/')}): le chocoblast d’Octet, pour prendre en équipe le réflexe de verrouiller son écran, avec raccourcis par système, règles du jeu, fonds d’écran, affiche et cartes à imprimer.
 
 ## BD
 

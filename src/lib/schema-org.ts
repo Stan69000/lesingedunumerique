@@ -11,6 +11,7 @@ const autreQueAssociation = /^https:\/\/(podcasts\.apple\.com|open\.spotify\.com
 const sameAs = [
   'https://www.facebook.com/profile.php?id=61596450785542',
   'https://www.instagram.com/lesingedunumerique/',
+  siteSettings.youtubeUrl,
   // Page de l’association sur HelloAsso, déduite de l’adresse du formulaire de don.
   siteSettings.donUrl.replace(/\/formulaires\/.*$/, ''),
   ...externalPresence.map((item) => item.url).filter((href) => !autreQueAssociation.test(href)),
