@@ -503,3 +503,55 @@ body a.cta-button:any-link:hover {
   .explo-seule .explo-card .explo-meta { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; padding-left: 28px; border-left: 2px solid var(--brand-green); }
   .explo-seule .explo-card h3 { font-size: 1.5rem; }
 }
+
+/* --- Se former avec Octet --- */
+
+.explo-filters[hidden],
+.explo-entree[hidden],
+.explo-leave[hidden] {
+  display: none;
+}
+
+.explo-badge.is-coeur {
+  border-color: rgba(244, 114, 182, 0.55);
+  background: rgba(244, 114, 182, 0.12);
+}
+
+.explo-badge.is-teste {
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.formo-mot {
+  margin: 14px 0 0;
+  border-left: 4px solid var(--brand-green);
+  padding: 6px 0 6px 16px;
+}
+
+.formo-conseil {
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  background: var(--bg-card);
+}
+
+.explo-entree {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--brand-green);
+  border-radius: 22px;
+  background: var(--bg-card);
+}
+
+.explo-entree h2,
+.explo-entree p {
+  margin: 0;
+}
+
+.explo-entree > div {
+  flex: 1 1 320px;
+  display: grid;
+  gap: 6px;
+}

@@ -6,7 +6,7 @@ import { getPublishedBriefs } from '../lib/briefs';
 import { getGrands } from '../lib/grands';
 import { getFichesPubliees, fichePath } from '../lib/atelier';
 import { getPublishedMangas, mangaPath } from '../lib/mangas';
-import { resources } from '../lib/exploratoire';
+import { resources, formations } from '../lib/exploratoire';
 import { chansonPath, chansons } from '../lib/ondes';
 import { episodePath, getEpisodes } from '../lib/podcast';
 
@@ -49,6 +49,7 @@ export async function GET() {
   for (const game of jeux) entries.push({ title: game.name, description: game.description, type: 'Jeux', href: `/sensibilisation/jeux/${game.slug}/`, keywords: `${game.tags.join(' ')} ${libelles(game, 'theme').join(' ')} ${libelles(game, 'public').join(' ')} ${game.ageRange} ${game.bodyMd}` });
   // Type à part : les « Rubriques » sont proposées d'office quand la recherche est vide.
   for (const r of resources) entries.push({ title: r.title, description: r.description, type: 'Exploratoire', href: `/ressources/${r.slug}/`, keywords: `ressource externe ${r.theme} ${r.subtheme} ${r.author} ${r.organization} ${r.format} ${r.audience.join(' ')}` });
+  if (formations.length) entries.push({ title: 'Se former avec Octet', description: 'Des formations gratuites sur le numérique, à suivre à votre rythme', type: 'Rubriques', href: '/ressources/formations/', keywords: 'formation cours mooc apprendre parcours gratuit' });
   for (const item of [{ href: '/', label: 'Accueil' }, ...footerNav]) entries.push({ title: item.label, description: RUBRIQUES[item.href]?.description ?? 'Explorer le site', type: 'Rubriques', href: item.href, keywords: `${mainNav.some(n => n.href === item.href) ? 'navigation' : ''} ${RUBRIQUES[item.href]?.keywords ?? ''}`.trim() });
   return new Response(JSON.stringify(entries.filter(e => !/^https?:\/\//.test(e.href))), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

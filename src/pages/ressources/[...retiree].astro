@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { formations, retirees, byline, type Retiree } from '../../lib/exploratoire';
+import { trier } from '../../lib/formations.mjs';
+import '../../styles/exploratoire.css';
+
+// Ancienne adresse d'une formation retirée : la page reste, sans la fiche, et propose d'autres formations.
+// Elle n'est ni dans le sitemap, ni dans la recherche, et les moteurs ne l'indexent pas.
+export function getStaticPaths() {
+  return retirees.map((retiree) => ({ params: { retiree: retiree.slug }, props: { retiree } }));
+}
+
+const { retiree } = Astro.props as { retiree: Retiree };
+const autres = trier(formations).slice(0, 3);
+const closes = retiree.reason === 'inscriptions';
+---
+
+<SiteLayout
+  title={`${retiree.title} | L’Exploratoire d’Octet`}
+  description="Cette formation n’est plus proposée dans l’Exploratoire d’Octet."
+  headline={retiree.title}
+  eyebrow="L’Exploratoire d’Octet · Formation retirée"
+  intro={closes ? 'Les inscriptions à cette formation sont closes.' : 'Cette formation n’est plus dans notre sélection.'}
+  image="/images/exploratoire-octet.webp"
+  showShare={false}
+  noindex
+>
+  <section class="prose-block" aria-labelledby="formo-retiree">
+    <h2 id="formo-retiree">{closes ? 'Les inscriptions sont closes' : 'Cette formation n’est plus proposée ici'}</h2>
+    <p>
+      {closes
+        ? 'Nous avons retiré cette formation à la fin de ses inscriptions. Si une nouvelle session ouvre, elle reviendra à cette adresse.'
+        : 'Nous l’avons retirée de notre sélection : elle a changé, ou ne correspond plus à nos critères.'}
+    </p>
+    {autres.length > 0 && (
+      <>
+        <p>D’autres formations sont ouvertes :</p>
+        <ul>
+          {autres.map((a) => <li data-cloture={a.formation.enrollEnd}><a href={`/ressources/${a.slug}/`}>{a.title}</a> ({a.organization || byline(a)})</li>)}
+        </ul>
+      </>
+    )}
+    <p>
+      {formations.length > 0
+        ? <a href="/ressources/formations/">Voir toutes les formations</a>
+        : <a href="/ressources/">Voir les ressources de l’Exploratoire</a>}
+    </p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { inscriptionsOuvertes } from '../../lib/formations.mjs';
+  document.querySelectorAll<HTMLElement>('li[data-cloture]').forEach((li) => { if (!inscriptionsOuvertes(li.dataset.cloture ?? '')) li.remove(); });
+</script>

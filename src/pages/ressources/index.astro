@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { jsonLd } from '../../lib/markdown-sur.mjs';
 import { siteSettings } from '../../config/site';
 import { publisherRef } from '../../lib/schema-org';
-import { resources, taxonomies, byline, originLabel, frDate, cle } from '../../lib/exploratoire';
+import { resources, formations, taxonomies, byline, originLabel, frDate, cle } from '../../lib/exploratoire';
 import '../../styles/exploratoire.css';
 
 const url = `${siteSettings.siteUrl}/ressources/`;
@@ -75,6 +75,19 @@ const schema = {
       </ul>
     </div>
   </section>
+
+  {formations.length > 0 && (
+    <section class="prose-block explo-entree" aria-labelledby="explo-former">
+      <div>
+        <h2 id="explo-former">Se former avec Octet</h2>
+        <p>
+          {formations.length > 1 ? `${formations.length} formations gratuites` : 'Une formation gratuite'} pour apprendre à votre rythme,
+          de quelques minutes à plusieurs soirées.
+        </p>
+      </div>
+      <a class="cta-button" href="/ressources/formations/">Choisir une formation</a>
+    </section>
+  )}
 
   <section class="prose-block" aria-labelledby="explo-catalogue">
     <h2 id="explo-catalogue">Explorer les ressources</h2>
