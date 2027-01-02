@@ -1,4 +1,5 @@
 import data from '../data/exploratoire.json';
+import { formationValide, trier } from './formations.mjs';
 
 /**
  * L'Exploratoire d'Octet. Le catalogue est écrit par l'admin
@@ -26,7 +27,38 @@ export interface Resource {
   origin: 'externe' | 'interne';
   checkedAt: string;
   publishedAt: string;
+  /** Présent seulement pour une formation (« Se former avec Octet »). */
+  formation?: Formation;
 }
+
+type Tri = 'oui' | 'non' | 'inconnu';
+
+/** Bloc écrit par l'admin : ni note interne de test, ni gratuité (elle conditionne la publication). */
+export interface Formation {
+  id: string;
+  officialTitle: string;
+  pick: string;
+  kind: string;
+  need: string;
+  level: string;
+  prerequisites: string;
+  modalities: string;
+  durationMin: number | null;
+  durationMax: number | null;
+  stepMin: number | null;
+  stepMax: number | null;
+  account: Tri;
+  certificate: Tri;
+  enrollEnd: string;
+  courseEnd: string;
+  advice: string;
+  related: string[];
+  tested: boolean;
+  favorite: boolean;
+  note: string;
+}
+
+export type ResourceFormation = Resource & { formation: Formation };
 
 export interface Taxonomies { themes: string[]; formats: string[]; audiences: string[]; access: string[] }
 
@@ -49,13 +81,19 @@ export function isPublishable(r: Partial<Resource>): r is Resource {
     && Array.isArray(r.audience);
 }
 
+function sansBlocInvalide(r: Resource): Resource {
+  if (r.formation === undefined || formationValide(r.formation)) return r;
+  const { formation: _ecarte, ...reste } = r;
+  return reste;
+}
+
 export function parseCatalog(raw: unknown): { resources: Resource[]; taxonomies: Taxonomies } {
   // Ancienne forme (tableau) acceptée tant que l'admin n'a rien publié.
   const obj = Array.isArray(raw) ? { resources: raw } : (raw ?? {}) as { resources?: unknown; taxonomies?: Partial<Taxonomies> };
   const list = Array.isArray(obj.resources) ? obj.resources as Partial<Resource>[] : [];
   const taxonomies = { ...DEFAULT_TAXONOMIES, ...('taxonomies' in obj ? obj.taxonomies : {}) };
   return {
-    resources: list.filter(isPublishable).sort((a, b) => a.title.localeCompare(b.title, 'fr')),
+    resources: list.filter(isPublishable).map(sansBlocInvalide).sort((a, b) => a.title.localeCompare(b.title, 'fr')),
     taxonomies,
   };
 }
@@ -63,6 +101,10 @@ export function parseCatalog(raw: unknown): { resources: Resource[]; taxonomies:
 const catalog = parseCatalog(data);
 export const resources: Resource[] = catalog.resources;
 export const taxonomies: Taxonomies = catalog.taxonomies;
+
+export const estFormation = (r: Resource): r is ResourceFormation => r.formation !== undefined;
+/** Formations publiées, coups de cœur en tête. Les inscriptions closes sont retirées par l'admin, et masquées dans le navigateur d'ici là. */
+export const formations: ResourceFormation[] = trier(resources.filter(estFormation));
 
 export const originLabel = (r: Pick<Resource, 'origin'>) => (r.origin === 'interne' ? 'Création du Singe' : 'Ressource externe');
 export const byline = (r: Pick<Resource, 'author' | 'organization'>) => [r.author, r.organization].filter(Boolean).join(' — ');

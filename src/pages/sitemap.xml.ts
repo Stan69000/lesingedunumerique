@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import { siteSettings } from '../config/site';
-import { resources } from '../lib/exploratoire';
+import { resources, formations } from '../lib/exploratoire';
 import { getPublishedBriefs } from '../lib/briefs';
 import { getGrands } from '../lib/grands';
 import { jeux, jeuPath } from '../lib/jeux';
@@ -53,6 +53,7 @@ export async function GET() {
     '/veille/briefs/': sous('/veille/briefs/'),
     '/sensibilisation/jeux/': sous('/sensibilisation/jeux/'),
     '/ressources/': sous('/ressources/'),
+    '/ressources/formations/': plusRecent(formations.flatMap((r) => [r.publishedAt, r.checkedAt])),
     '/outils/atelier/': sous('/outils/atelier/'),
     '/newsletter/archives/': plusRecent(editions.map((e) => e.date)),
   };
@@ -90,6 +91,8 @@ export async function GET() {
     '/ressources/',
     '/ressources/charte/',
     '/ressources/proposer/',
+    // « Se former avec Octet » n'existe qu'avec une formation publiée.
+    ...(formations.length ? ['/ressources/formations/'] : []),
     '/calendrier-avent-octet/',
     // L'atelier n'entre dans le sitemap qu'avec sa première fiche publiée.
     ...(fiches.length ? ['/outils/atelier/'] : []),

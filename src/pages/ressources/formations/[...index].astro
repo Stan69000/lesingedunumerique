@@ -1,0 +1,203 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { jsonLd } from '../../../lib/markdown-sur.mjs';
+import { siteSettings } from '../../../config/site';
+import { publisherRef } from '../../../lib/schema-org';
+import { formations, byline, cle } from '../../../lib/exploratoire';
+import { PLAFONDS, besoinsCouverts, dureeLisible, enPlusieursFois, libellePlafond } from '../../../lib/formations.mjs';
+import '../../../styles/exploratoire.css';
+
+// Sans formation publiée, la page n'existe pas : ni route, ni lien, ni ligne dans le sitemap.
+export function getStaticPaths() {
+  return formations.length > 0 ? [{ params: { index: undefined } }] : [];
+}
+
+const url = `${siteSettings.siteUrl}/ressources/formations/`;
+const besoins = besoinsCouverts(formations);
+const description = 'Des formations en ligne gratuites sur le numérique, choisies par l’association Le Singe Du Numérique : arnaques, enfants et écrans, intelligence artificielle, boîte mail. À suivre à votre rythme.';
+const compte = { oui: 'Compte nécessaire', non: 'Sans compte', inconnu: '' };
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#page`,
+      url,
+      name: 'Se former avec Octet',
+      description,
+      inLanguage: 'fr-FR',
+      publisher: publisherRef,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: formations.length,
+        itemListElement: formations.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteSettings.siteUrl}/ressources/${r.slug}/`, name: r.title })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteSettings.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'L’Exploratoire d’Octet', item: `${siteSettings.siteUrl}/ressources/` },
+        { '@type': 'ListItem', position: 3, name: 'Se former avec Octet', item: url },
+      ],
+    },
+  ],
+};
+---
+
+<SiteLayout
+  title="Se former avec Octet : formations gratuites sur le numérique | Le Singe Du Numérique"
+  description={description}
+  headline="Se former"
+  accent="avec Octet"
+  eyebrow="L’Exploratoire d’Octet · Formations gratuites"
+  intro="Vous avez cinq minutes pour apprendre à réagir au cyberharcèlement ? Une soirée pour mieux comprendre l’intelligence artificielle ? Choisissez un sujet et avancez à votre rythme."
+  image="/images/exploratoire-octet.webp"
+>
+  <script type="application/ld+json" set:html={jsonLd(schema)} />
+
+  <nav class="prose-block" aria-label="Fil d’Ariane">
+    <a href="/ressources/">← Toutes les ressources de l’Exploratoire</a>
+  </nav>
+
+  <section class="prose-block" aria-labelledby="formo-liste">
+    <div class="explo-filters" data-formo-filtres hidden>
+      <div class="explo-facets">
+        <fieldset class="explo-group" data-facette="besoin">
+          <legend>Que voulez-vous apprendre ?</legend>
+          {besoins.map((b) => (
+            <button type="button" class="explo-chip" aria-pressed="false" data-valeur={cle(b)}>{b}</button>
+          ))}
+        </fieldset>
+        <fieldset class="explo-group" data-facette="temps">
+          <legend>De combien de temps disposez-vous ?</legend>
+          {PLAFONDS.map((p) => (
+            <button type="button" class="explo-chip" aria-pressed={p === 0 ? 'true' : 'false'} data-valeur={String(p)}>{libellePlafond(p)}</button>
+          ))}
+        </fieldset>
+      </div>
+      <p class="explo-status">
+        <span id="formo-compte" role="status">{formations.length} formation{formations.length > 1 ? 's' : ''}</span>
+        <button type="button" class="explo-chip" data-reinitialiser hidden>Effacer les filtres</button>
+      </p>
+    </div>
+
+    <h2 id="formo-liste">Les formations</h2>
+    <ul class:list={['explo-grid', formations.length === 1 && 'explo-seule']} aria-labelledby="formo-liste">
+      {formations.map((r) => {
+        const f = r.formation;
+        const duree = dureeLisible(f.durationMin, f.durationMax);
+        const etape = dureeLisible(f.stepMin, f.stepMax);
+        return (
+          <li class="explo-card" data-formation data-besoin={cle(f.need)} data-max={f.durationMax ?? ''} data-cloture={f.enrollEnd}>
+            <ul class="explo-badges" aria-label="Caractéristiques">
+              {f.favorite && <li class="explo-badge is-coeur"><span aria-hidden="true">♥ </span>Coup de cœur de l’asso</li>}
+              {f.tested && <li class="explo-badge is-teste">Testé par l’asso</li>}
+              <li class="explo-badge">{f.kind}</li>
+            </ul>
+            <h3><a href={`/ressources/${r.slug}/`}>{r.title}</a></h3>
+            <p>{r.description}</p>
+            <p class="explo-meta">
+              {r.organization || byline(r)}<br />
+              {duree || 'Durée non indiquée'}{etape && ` · par étape : ${etape}`}
+              {enPlusieursFois(f.durationMax) && <><br />À suivre en plusieurs fois</>}
+              {(f.level || compte[f.account]) && <><br />{[f.level, compte[f.account]].filter(Boolean).join(' · ')}</>}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="explo-empty" id="formo-vide" hidden>
+      <p>Aucune formation ne correspond à ces choix pour l’instant.</p>
+      <button type="button" class="explo-chip" data-reinitialiser>Voir toutes les formations</button>
+    </div>
+  </section>
+
+  <section class="prose-block explo-notice" aria-labelledby="formo-savoir">
+    <h2 id="formo-savoir">Bon à savoir</h2>
+    <p>
+      Ces formations sont proposées par d’autres organismes, qui en restent responsables. Nous vérifions qu’elles sont gratuites et en
+      français le jour où nous les ajoutons. Leur présence ici n’est ni une certification, ni un partenariat.
+    </p>
+    <p>
+      Une formation a changé, ou vous en connaissez une autre ? <a href="/ressources/proposer/">Dites-le nous</a>.{' '}
+      <a href="/ressources/charte/">Lire notre charte de sélection</a>.
+    </p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { inscriptionsOuvertes, tientDans } from '../../../lib/formations.mjs';
+
+  const racine = document.querySelector<HTMLElement>('[data-formo-filtres]');
+  const toutes = Array.from(document.querySelectorAll<HTMLElement>('[data-formation]'));
+  // Une formation dont les inscriptions viennent de fermer sort de la liste sans attendre la prochaine mise à jour du site.
+  const cartes = toutes.filter((c) => {
+    const ouverte = inscriptionsOuvertes(c.dataset.cloture ?? '');
+    if (!ouverte) c.remove();
+    return ouverte;
+  });
+
+  if (racine) {
+    const groupes = Array.from(racine.querySelectorAll<HTMLFieldSetElement>('[data-facette]'));
+    const compte = document.getElementById('formo-compte')!;
+    const vide = document.getElementById('formo-vide')!;
+    const reinit = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-reinitialiser]'));
+    const boutons = (id: string) => Array.from(groupes.find((g) => g.dataset.facette === id)?.querySelectorAll<HTMLButtonElement>('button[data-valeur]') ?? []);
+    const choisi = (id: string) => boutons(id).find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.valeur ?? '';
+    const choisir = (id: string, valeur: string) => boutons(id).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.valeur === valeur)));
+    const nombre = (n: number) => `${n} formation${n > 1 ? 's' : ''}`;
+
+    // Un besoin dont toutes les formations viennent de fermer n'est plus proposé.
+    boutons('besoin').forEach((b) => { b.hidden = !cartes.some((c) => c.dataset.besoin === b.dataset.valeur); });
+
+    function appliquer() {
+      const besoin = choisi('besoin');
+      const plafond = Number(choisi('temps') || 0);
+      let n = 0;
+      for (const carte of cartes) {
+        const max = carte.dataset.max ? Number(carte.dataset.max) : null;
+        const ok = (!besoin || carte.dataset.besoin === besoin) && tientDans(plafond, max);
+        carte.hidden = !ok;
+        if (ok) n++;
+      }
+      compte.textContent = n === cartes.length ? nombre(n) : `${nombre(n)} sur ${cartes.length}`;
+      vide.hidden = n > 0;
+      const filtre = Boolean(besoin) || plafond > 0;
+      reinit.forEach((b) => { if (b.closest('#formo-vide') === null) b.hidden = !filtre; });
+
+      const params = new URLSearchParams();
+      if (besoin) params.set('besoin', besoin);
+      if (plafond) params.set('temps', String(plafond));
+      const suite = params.toString();
+      history.replaceState(null, '', suite ? `?${suite}` : location.pathname);
+    }
+
+    groupes.forEach((g) => g.addEventListener('click', (e) => {
+      const bouton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-valeur]');
+      if (!bouton) return;
+      const id = g.dataset.facette!;
+      // Un seul choix par question. Recliquer sur un besoin le retire ; le temps revient à « Sans limite ».
+      const deja = bouton.getAttribute('aria-pressed') === 'true';
+      choisir(id, deja ? (id === 'temps' ? '0' : '') : bouton.dataset.valeur!);
+      appliquer();
+    }));
+
+    reinit.forEach((b) => b.addEventListener('click', () => {
+      choisir('besoin', '');
+      choisir('temps', '0');
+      appliquer();
+      boutons('besoin').find((x) => !x.hidden)?.focus();
+    }));
+
+    // Choix repris de l'adresse : lien partagé, ou retour depuis une fiche.
+    const params = new URLSearchParams(location.search);
+    const besoin = params.get('besoin') ?? '';
+    const temps = params.get('temps') ?? '';
+    if (boutons('besoin').some((b) => b.dataset.valeur === besoin && !b.hidden)) choisir('besoin', besoin);
+    if (boutons('temps').some((b) => b.dataset.valeur === temps)) choisir('temps', temps);
+    racine.hidden = false;
+    appliquer();
+  }
+</script>
