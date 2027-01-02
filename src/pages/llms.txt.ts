@@ -76,6 +76,7 @@ Jeux gratuits, sans compte, qui se jouent dans le navigateur.
 ${jeux.map((jeu) => lien(jeu.name, url(jeuPath(jeu.slug)), jeu.description || jeu.seoDescription)).join('\n')}
 - [Tous les jeux](${url('/sensibilisation/jeux/')})
 - [Mode atelier](${url('/atelier/')}): animer une séance en groupe avec un jeu, grâce à un code temporaire et une synthèse anonyme. Gratuit, sans compte, sans nom.
+- [Banané !](${url('/banane/')}): le chocoblast d’Octet, pour prendre en équipe le réflexe de verrouiller son écran, avec raccourcis par système, règles du jeu, fonds d’écran, affiche et cartes à imprimer.
 
 ## BD
 

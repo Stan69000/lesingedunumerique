@@ -1,26 +1,26 @@
 {
   "actif": true,
-  "surtitre": "Musique & prévention",
-  "titre": "Les chansons d’Octet",
-  "accroche": "Des histoires à chanter ensemble pour garder les bons réflexes en ligne.",
-  "texte": "Sept chansons à écouter gratuitement, avec paroles et activités, pour parler des arnaques et du cyberharcèlement à tout âge.",
+  "surtitre": "Hygiène numérique",
+  "titre": "Banané !",
+  "accroche": "Tu te lèves ? Tu verrouilles. Le chocoblast d’Octet, pour prendre le réflexe en équipe.",
+  "texte": "Une surprise à lancer sur un poste resté ouvert, des fonds d’écran, une affiche et des cartes à imprimer.",
   "points": [
-    "Écouter",
-    "Chanter",
-    "En parler"
+    "Jouer",
+    "Verrouiller",
+    "Afficher"
   ],
   "image": {
-    "src": "/ondes/octet-casque-720.webp",
-    "alt": "Octet, le singe mascotte de l’association, casque sur les oreilles, devant un disque vinyle.",
+    "src": "/banane/a-la-une.webp",
+    "alt": "Octet, le singe mascotte de l’association, tient une banane et fait un clin d’œil.",
     "width": 720,
     "height": 480
   },
   "lien": {
-    "href": "/chansons/",
-    "label": "Écouter les chansons"
+    "href": "/banane/",
+    "label": "Découvrir le jeu"
   },
   "lienSecondaire": {
-    "href": "/blog/les-aventures-d-octet-commencent-ici-decouvrez-le-cadeau-impossible/",
-    "label": "Lire Le cadeau impossible"
+    "href": "/bd/verrouiller-ses-appareils-un-geste-tout-simple/",
+    "label": "Lire la BD"
   }
 }

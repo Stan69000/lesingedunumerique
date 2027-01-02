@@ -110,6 +110,10 @@ const schema = {
     <LexiqueRelated path={Astro.url.pathname} />
   </section>
 
+  {planche.id === 'verrouiller-ses-appareils-un-geste-tout-simple' && (
+    <p>À faire en équipe&nbsp;: <a href="/banane/">Banané&nbsp;!</a>, le jeu d’Octet pour prendre le réflexe de verrouiller son écran.</p>
+  )}
+
   <ChansonsLiees id={`bd:${planche.id}`} />
   <LettreInvitation source="bd" />
 

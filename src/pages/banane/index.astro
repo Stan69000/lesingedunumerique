@@ -1,0 +1,146 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { octet, banane, peau, croissant, chocolat, cafe, cadeau, enMain } from '../../lib/banane/octet.mjs';
+import { jungle } from '../../lib/banane/decor.mjs';
+import '../../styles/banane.css';
+
+const dessin = (pose: object, classe = '') =>
+  `<svg class="${classe}" viewBox="0 0 224 303" role="img" aria-label="Octet, le petit singe en sweat bleu">${octet(pose)}</svg>`;
+const mini = (trait: () => string) => `<svg viewBox="-46 -32 92 64">${trait()}</svg>`;
+const gages = Object.entries({ bananes: banane, chocolats: chocolat, croissants: croissant, cafe, autre: cadeau });
+const decorJungle = `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${jungle(1600, 1000, 7)}</svg>`;
+const octetDort = `<svg class="veilleur" style="width:auto;inset:auto auto 9% 50%;height:min(58vh,70vw)" viewBox="0 0 224 303"><g class="respire">${octet({ oeil: 'dort', bouche: 'dodo', geste: 'banane' })}</g></svg>`;
+
+const fonds = [
+  { id: 'verrouille', nom: 'Tu te lèves\u00a0? Tu verrouilles.' },
+  { id: 'pause', nom: 'Pause banane' },
+  { id: 'jungle', nom: 'La jungle, la nuit' },
+  { id: 'motif', nom: 'Cherche le cadenas' },
+];
+const formats = [
+  { suffixe: 'windows', nom: 'Windows, Linux (16:9)' },
+  { suffixe: 'mac', nom: 'Mac (16:10)' },
+  { suffixe: 'telephone', nom: 'Téléphone' },
+];
+const visio = [
+  { id: 'jungle', nom: 'La jungle' },
+  { id: 'regime', nom: 'Le mur de bananes' },
+];
+---
+
+<SiteLayout
+  title="Banané ! Le chocoblast d’Octet pour verrouiller son écran | Le Singe Du Numérique"
+  description="Prendre en équipe le réflexe de verrouiller son écran, avec Octet : une surprise à lancer sur un poste resté ouvert, des fonds d’écran, une affiche et des cartes. Gratuit et sans compte."
+  headline="Banané !"
+  image="/banane/partage.png"
+>
+  <div slot="bandeau" class="banane-haut">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" />
+    <div>
+<h1>Banané&nbsp;!</h1>
+<p class="chapo">Verrouiller son écran, c’est un geste d’hygiène numérique, comme se laver les mains. Octet t’aide à en faire un réflexe, avec le sourire&nbsp;: c’est le chocoblast, sans message envoyé à la place de quelqu’un.</p>
+<form id="jeu">
+<fieldset><legend>La surprise au retour</legend><div class="choix">
+<label><input type="radio" name="scene" value="pluie" checked><span>Une pluie de <span id="pluie-de" >bananes</span></span></label>
+<label><input type="radio" name="scene" value="maj"><span>Banane OS</span></label>
+<label><input type="radio" name="scene" value="jungle"><span>La jungle</span></label></div></fieldset>
+<fieldset><legend>Le gage annoncé au retour</legend><div class="choix">
+<label><input type="radio" name="gage" value="bananes" checked><span>Bananes</span></label>
+<label><input type="radio" name="gage" value="chocolats"><span>Chocolats</span></label>
+<label><input type="radio" name="gage" value="croissants"><span>Croissants</span></label>
+<label><input type="radio" name="gage" value="cafe"><span>Café</span></label>
+<label><input type="radio" name="gage" value="autre"><span>Autre</span></label>
+<label><input type="radio" name="gage" value="rien"><span>Aucun</span></label></div>
+<p class="libre" id="libre" hidden><label for="gage-libre">Ton gage</label><input type="text" id="gage-libre" maxlength="60" autocomplete="off" placeholder="une blague au prochain point d’équipe"></p></fieldset>
+<button class="lancer" type="submit">Lâcher Octet</button>
+<p class="aide" id="annonce" role="status"></p>
+<p class="aide">À lancer sur un poste resté ouvert, sans personne devant. La page passe en plein écran. Verrouille ensuite le poste&nbsp;: la surprise l’attendra au déverrouillage. Échap arrête tout.</p>
+</form>
+    </div>
+    <Fragment set:html={dessin({ geste: 'banane' }, 'octet')} />
+  </div>
+
+  <div class="banane">
+<section>
+<h2>Pourquoi verrouiller&nbsp;?</h2>
+<p class="pourquoi">Devant un écran ouvert, n’importe qui peut lire tes messages, écrire à ta place, copier des fichiers ou installer un logiciel espion. La CNIL conseille d’inscrire ce réflexe dans la charte informatique&nbsp;: <a href="https://www.cnil.fr/fr/securite-definir-un-cadre-pour-les-utilisateurs">verrouiller son ordinateur dès que l’on quitte son poste</a>. Elle recommande aussi le <a href="https://www.cnil.fr/fr/securite-securiser-les-postes-de-travail">verrouillage automatique</a>, pour les jours d’oubli.</p>
+<div class="conseil"><h3>Même en télétravail, on verrouille</h3><p>À la maison, prends l’habitude de verrouiller chaque fois que tu te lèves. En déplacement ou dans l’entreprise, le réflexe sera déjà là.</p></div>
+<h3 class="sous">Le geste, sur chaque appareil</h3>
+<table class="raccourcis"><tbody>
+<tr><th scope="row">Windows</th><td><kbd>Windows</kbd> + <kbd>L</kbd></td></tr>
+<tr><th scope="row">Mac</th><td><kbd>ctrl</kbd> + <kbd>cmd</kbd> + <kbd>Q</kbd></td></tr>
+<tr><th scope="row">Linux (GNOME, KDE)</th><td><kbd>Super</kbd> + <kbd>L</kbd></td></tr>
+<tr><th scope="row">Chromebook</th><td><kbd>Recherche</kbd> + <kbd>L</kbd></td></tr>
+<tr><th scope="row">Téléphone, tablette</th><td>Le bouton latéral, une pression brève</td></tr>
+</tbody></table>
+<p class="liens" style="margin-top:1.2rem"><a href="/bd/verrouiller-ses-appareils-un-geste-tout-simple/">Lire la BD d’Octet&nbsp;: verrouiller ses appareils</a></p>
+</section>
+
+<section class="panneau">
+<h2>Les règles d’Octet</h2>
+<ol class="regles">
+<li><strong class="regle">On joue entre gens prévenus</strong>L’équipe a dit oui avant la première banane. Au travail, parles-en d’abord au responsable ou à l’informatique&nbsp;: c’est une action de sensibilisation, ils ont tout intérêt à te suivre.</li>
+<li><strong class="regle">On ouvre cette page, rien d’autre</strong>Pas de mail envoyé, pas de message lu, pas de réglage changé, rien d’installé.</li>
+<li><strong class="regle">On verrouille derrière soi</strong>Le poste est protégé tout de suite. C’est le vrai but du jeu.</li>
+<li><strong class="regle">On laisse tranquille un travail en cours</strong>Une présentation, un appel, un calcul qui tourne&nbsp;: on passe son tour.</li>
+<li><strong class="regle">On joue seulement si la place est vide</strong>La personne est encore à côté&nbsp;? On lui rappelle le geste, tout simplement.</li>
+<li><strong class="regle">On s’entraide</strong>Le but est que chacun prenne le réflexe. Pas de photo, pas de moquerie&nbsp;: ça arrive à tout le monde.</li>
+</ol>
+</section>
+
+<section>
+<h2>Pour que ça reste en tête</h2>
+<div class="fonds">
+{fonds.map(({ id, nom }) => (
+  <div>
+    <img src={`/banane/apercus/${id}.webp`} alt={`Aperçu du fond d’écran ${nom}`} width="1040" height="650" loading="lazy" decoding="async" />
+    <h3>{nom}</h3>
+    <p class="liens">{formats.map((f) => <a href={`/banane/fonds/${id}-${f.suffixe}.png`} download>{f.nom}<span class="sr-only"> : fond d’écran {nom}</span></a>)}</p>
+  </div>
+))}
+</div>
+<h3 class="sous">Derrière toi en visio</h3>
+<div class="fonds">
+{visio.map(({ id, nom }) => (
+  <div>
+    <img src={`/banane/apercus/visio-${id}.webp`} alt={`Aperçu du fond de visio ${nom}`} width="1040" height="585" loading="lazy" decoding="async" />
+    <h3>{nom}</h3>
+    <p class="liens"><a href={`/banane/visio/${id}.png`} download>Fond de visio, 1920 × 1080<span class="sr-only"> : {nom}</span></a></p>
+  </div>
+))}
+</div>
+<h3 class="sous">Sur papier</h3>
+<p>L’affiche des règles et huit cartes à poser sur un clavier, pour jouer sans même toucher à l’ordinateur.</p>
+<p class="liens"><a href="/banane/imprimer/banane-affiche-et-cartes.pdf" download>Affiche et cartes, PDF A4</a></p>
+</section>
+  </div>
+
+<div class="scene" id="scene" role="dialog" aria-modal="true" aria-label="Surprise d’Octet" tabindex="-1">
+<div class="fond" id="fond" aria-hidden="true"></div>
+<div class="depart" id="depart"><p class="compte" id="compte" aria-hidden="true">3</p><p class="titre">Verrouille le poste maintenant</p><p id="depart-touches"></p><p>Octet prend la suite.</p></div>
+<div class="final" id="final" hidden>
+<Fragment set:html={dessin({ geste: 'banane', oeil: 'clin' })} />
+<div>
+<p class="titre" id="final-titre" style="max-width:none;margin:0">Tu t’es fait bananer&nbsp;!</p>
+<p>Ton écran était resté ouvert. La règle du jeu&nbsp;: ouvrir cette page, et rien d’autre. Mais quelqu’un d’autre aurait pu lire tes messages, écrire à ta place ou installer un logiciel espion.</p>
+<p><strong>Le bon réflexe, dès que tu te lèves&nbsp;:</strong></p>
+<div class="touches" id="touches"></div>
+<div class="ticket"><span id="gage-dessin" aria-hidden="true" style="display:contents"></span><p><strong id="gage"></strong><span id="gage-note"></span></p></div>
+<button type="button" id="fermer">Compris, rends-moi mon écran</button>
+</div></div></div>
+
+{gages.map(([nom, trait]) => (
+  <>
+    <template id={`g-${nom}`} set:html={mini(trait)} />
+    <template id={`m-${nom}`} set:html={`<svg>${(enMain as Record<string, string>)[nom]}</svg>`} />
+  </>
+))}
+<template id="t-banane" set:html={mini(banane)} />
+<template id="t-peau" set:html={mini(peau)} />
+<template id="t-jungle" set:html={decorJungle} />
+<template id="t-dodo" set:html={octetDort} />
+</SiteLayout>
+
+<script>
+  import '../../lib/banane/jeu.js';
+</script>
