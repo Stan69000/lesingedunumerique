@@ -507,6 +507,7 @@ body a.cta-button:any-link:hover {
 /* --- Se former avec Octet --- */
 
 .explo-filters[hidden],
+.explo-entree[hidden],
 .explo-leave[hidden] {
   display: none;
 }

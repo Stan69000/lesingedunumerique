@@ -3,7 +3,7 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { jsonLd } from '../../../lib/markdown-sur.mjs';
 import { siteSettings } from '../../../config/site';
 import { publisherRef } from '../../../lib/schema-org';
-import { formations, byline, cle } from '../../../lib/exploratoire';
+import { formations, formationDuMois, byline, cle } from '../../../lib/exploratoire';
 import { PLAFONDS, besoinsCouverts, dureeLisible, enPlusieursFois, libellePlafond } from '../../../lib/formations.mjs';
 import '../../../styles/exploratoire.css';
 
@@ -60,6 +60,17 @@ const schema = {
   <nav class="prose-block" aria-label="Fil d’Ariane">
     <a href="/ressources/">← Toutes les ressources de l’Exploratoire</a>
   </nav>
+
+  {formationDuMois && (
+    <section class="prose-block explo-entree" aria-labelledby="formo-mois" data-formo-mois={formationDuMois.month} data-cloture={formationDuMois.formation.formation.enrollEnd} hidden>
+      <div>
+        <h2 id="formo-mois">La formation du mois</h2>
+        <p><strong>{formationDuMois.formation.title}</strong>, avec {formationDuMois.formation.organization || byline(formationDuMois.formation)}.</p>
+        <p>{formationDuMois.formation.description}</p>
+      </div>
+      <a class="cta-button" href={`/ressources/${formationDuMois.formation.slug}/`} aria-label={`Découvrir cette formation : ${formationDuMois.formation.title}`}>Découvrir cette formation</a>
+    </section>
+  )}
 
   <section class="prose-block" aria-labelledby="formo-liste">
     <div class="explo-filters" data-formo-filtres hidden>
@@ -128,7 +139,11 @@ const schema = {
 </SiteLayout>
 
 <script>
-  import { inscriptionsOuvertes, tientDans } from '../../../lib/formations.mjs';
+  import { inscriptionsOuvertes, jourParis, tientDans } from '../../../lib/formations.mjs';
+
+  // La formation du mois ne s'affiche que pendant son mois, inscriptions ouvertes. Sinon, rien à sa place.
+  const mois = document.querySelector<HTMLElement>('[data-formo-mois]');
+  if (mois) mois.hidden = mois.dataset.formoMois !== jourParis().slice(0, 7) || !inscriptionsOuvertes(mois.dataset.cloture ?? '');
 
   const racine = document.querySelector<HTMLElement>('[data-formo-filtres]');
   const toutes = Array.from(document.querySelectorAll<HTMLElement>('[data-formation]'));

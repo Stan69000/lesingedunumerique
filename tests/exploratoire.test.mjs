@@ -22,6 +22,9 @@ test('le catalogue du dépôt ne contient que des champs publics', () => {
   const publics = new Set(['slug', 'title', 'url', 'author', 'organization', 'description', 'interest', 'audience', 'theme', 'subtheme', 'format', 'access', 'accessDetails', 'license', 'language', 'origin', 'checkedAt', 'publishedAt', 'formation']);
   const blocPublic = new Set(['id', 'officialTitle', 'pick', 'kind', 'need', 'level', 'prerequisites', 'modalities', 'durationMin', 'durationMax', 'stepMin', 'stepMax', 'account', 'certificate', 'enrollEnd', 'courseEnd', 'advice', 'related', 'tested', 'favorite', 'note']);
   const resources = Array.isArray(catalog) ? catalog : catalog.resources;
+  // Anciennes adresses et formation du mois : une adresse, un titre, un motif, un mois. Rien d'interne.
+  for (const x of catalog.retired ?? []) assert.deepEqual(Object.keys(x).sort(), ['reason', 'slug', 'title']);
+  if (catalog.featured) assert.deepEqual(Object.keys(catalog.featured).sort(), ['month', 'slug']);
   for (const r of resources) {
     for (const key of Object.keys(r)) assert.ok(publics.has(key), `champ non public : ${key}`);
     assert.match(r.url, /^https:\/\//);
