@@ -26,7 +26,7 @@ const schema = {
   url: `${siteSettings.siteUrl}/podcast/`,
   image: new URL(podcastSettings.image, siteSettings.siteUrl).toString(),
   webFeed: feedUrl,
-  sameAs: [apple, spotify].filter(Boolean),
+  sameAs: [apple, spotify, podcastSettings.youtube].filter(Boolean),
   inLanguage: 'fr-FR',
   publisher: { '@type': 'Organization', name: siteSettings.siteName, url: siteSettings.siteUrl },
 };
@@ -48,7 +48,7 @@ const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[
 
 <SiteLayout
   title="Le podcast d’Octet : un réflexe à la fois | Le Singe Du Numérique"
-  description="Le podcast d’Octet : de courtes histoires audio pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Gratuit, sur le site, Apple Podcasts et Spotify."
+  description="Le podcast d’Octet : de courtes histoires audio pour vivre une arnaque de l’intérieur et repartir avec le bon réflexe. Gratuit, sur le site, Apple Podcasts, Spotify et YouTube."
   feed={{ title: podcastSettings.title, href: podcastSettings.feedPath }}
   eyebrow="Podcast"
   headline="Le podcast"
@@ -73,7 +73,7 @@ const sections: { id: string; titre: string; intro?: string; liste: Episode[] }[
       <p class="pod-mention"><strong>À savoir :</strong> {podcastSettings.mentionIa} Les histoires sont inventées, les pièges, eux, existent.</p>
       <div class="pod-subscribe">
         <p class="pod-subscribe-title">S’abonner</p>
-        <PodcastPlatforms apple={apple} spotify={spotify} label="Écouter le podcast d’Octet sur une plateforme" />
+        <PodcastPlatforms apple={apple} spotify={spotify} youtube={podcastSettings.youtube} label="Écouter le podcast d’Octet sur une plateforme" />
         <ul role="list" class="pod-subscribe-autres">
           <li><a href={podcastSettings.feedPath}>Flux RSS du podcast</a></li>
           <li><button type="button" class="pod-copy" data-copy={feedUrl}>Copier l’adresse du flux</button></li>
