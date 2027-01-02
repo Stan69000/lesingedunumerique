@@ -3,6 +3,7 @@ import AssociationProjects from '../components/AssociationProjects.astro';
 import LettreInvitation from '../components/newsletter/LettreInvitation.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { jsonLd } from '../lib/markdown-sur.mjs';
+import { siteSettings } from '../config/site';
 import { organizationSchema } from '../lib/schema-org';
 
 const ressources = [
@@ -10,7 +11,7 @@ const ressources = [
   { href: '/veille/', icone: '🚨', teinte: '#ff8a5c', nom: 'Alertes arnaques', texte: 'Les arnaques du moment, et chaque dimanche les décryptages d’Octet.' },
   { href: '/bd/', icone: '💬', teinte: '#5bbcff', nom: 'BD d’Octet', texte: 'Une planche chaque lundi, avec sa transcription.' },
   { href: '/livres/', icone: '📚', teinte: '#ffd166', nom: 'Livres d’Octet', texte: 'Des contes illustrés et interactifs, à lire en famille.' },
-  { href: '/podcast/', icone: '🎧', teinte: '#5bbcff', nom: 'Podcast d’Octet', texte: 'De courtes histoires audio pour vivre une arnaque de l’intérieur, aussi sur Apple Podcasts et Spotify.' },
+  { href: '/podcast/', icone: '🎧', teinte: '#5bbcff', nom: 'Podcast d’Octet', texte: 'De courtes histoires audio pour vivre une arnaque de l’intérieur, aussi sur Apple Podcasts, Spotify et YouTube.' },
   { href: '/chansons/', icone: '🎵', teinte: '#ff8a5c', nom: 'Chansons d’Octet', texte: 'Des chansons pour garder les bons réflexes, avec paroles et activités.' },
   { href: '/sensibilisation/jeux/', icone: '🎮', teinte: '#ffd166', nom: 'Salle de jeux d’Octet', texte: 'Pour s’entraîner seul ou en groupe.' },
   { href: '/lexique/', icone: '🐒', teinte: '#2dd4bf', nom: 'Lexique d’Octet', texte: 'Les mots du numérique expliqués simplement.' },
@@ -103,6 +104,7 @@ const ressources = [
       <li><a class="asso-contact" href="/contact/">Prendre contact</a></li>
       <li><a href="https://www.facebook.com/profile.php?id=61596450785542" target="_blank" rel="noopener noreferrer" aria-label="Facebook (ouvre un nouvel onglet)">Facebook</a></li>
       <li><a href="https://www.instagram.com/lesingedunumerique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (ouvre un nouvel onglet)">Instagram</a></li>
+      <li><a href={siteSettings.youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="YouTube (ouvre un nouvel onglet)">YouTube</a></li>
     </ul>
   </section>
 

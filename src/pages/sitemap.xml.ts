@@ -78,6 +78,7 @@ export async function GET() {
     '/sensibilisation/jeux/',
     '/atelier/',
     '/atelier/declarer/',
+    '/banane/',
     '/flux/',
     '/lexique/',
     '/outils/',

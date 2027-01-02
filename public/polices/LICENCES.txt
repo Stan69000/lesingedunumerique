@@ -1,0 +1,8 @@
+Polices servies par le site, au format WOFF2 (sous-ensembles latin et latin etendu).
+Toutes sont distribuees sous la licence SIL Open Font License 1.1 : https://openfontlicense.org
+
+Space Grotesk - Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+JetBrains Mono - Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Bungee - Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+
+Fichiers repris de Google Fonts le 2 janvier 2027, sans modification.
