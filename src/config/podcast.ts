@@ -1,4 +1,5 @@
 import plateformes from '../data/podcast-plateformes.json';
+import { siteSettings } from './site';
 
 export const podcastSettings = {
   title: 'Le Singe du Numérique, le podcast',
@@ -20,4 +21,6 @@ export const podcastSettings = {
   // Liens d'écoute, remplis depuis l'admin une fois le flux validé par chaque
   // plateforme (src/data/podcast-plateformes.json).
   plateformes: plateformes as { apple: string; spotify: string },
+  // À part : l'admin réécrit le fichier des plateformes et ne connaît pas YouTube.
+  youtube: `${siteSettings.youtubeUrl}/podcasts`,
 } as const;

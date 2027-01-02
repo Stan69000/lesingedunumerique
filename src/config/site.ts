@@ -6,6 +6,7 @@ export const siteSettings = {
   defaultDescription:
     "Association dédiée à l'inclusion numérique, aux ressources pratiques et à l'accompagnement des associations locales.",
   donUrl: 'https://www.helloasso.com/associations/le-singe-du-numerique/formulaires/1',
+  youtubeUrl: 'https://www.youtube.com/channel/UC1gAjnPBbLu6bKknseJrDAA',
   // Mode maintenance côté Astro.
   // Pour une coupure globale côté O2Switch/Apache, utiliser aussi public/.htaccess
   // et public/maintenance.html.
